@@ -33,7 +33,7 @@ And this is the bi-encoder architecture for tackling the above challenge:
 
 It's all about representations!
 BM25 generates bag-of-words sparse lexical vectors where the terms are assigned BM25 weights in an unsupervised manner.
-Contriever and BGE-base, which are examples of dense retrieval models, use transformer-based encoders, trained on large amounts of supervised data, that generate _dense_ vectors.
+BGE-base, which is an example of a dense retrieval model, uses a transformer-based encoder, trained on large amounts of supervised data, that generates _dense_ vectors.
 
 ## Learned Sparse Retrieval Models
 
