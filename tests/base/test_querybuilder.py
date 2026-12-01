@@ -95,6 +95,16 @@ class TestQueryBuilding(unittest.TestCase):
             self.assertEqual(h1.docid, h2.docid)
             self.assertEqual(h1.score, h2.score)
 
+    def testPhraseQuery(self):
+        query = querybuilder.get_phrase_query('information retrieval')
+        self.assertEqual(str(query.toString()), 'contents:"inform retriev"')
+        self.assertTrue(self.searcher.search(query))
+
+        analyzer = get_lucene_analyzer(stemming=False)
+        query = querybuilder.get_phrase_query('systems of information', field='title', analyzer=analyzer)
+        self.assertEqual(str(query.toString()), 'title:"systems ? information"')
+        self.assertEqual(self.searcher.search(querybuilder.get_phrase_query('the')), [])
+
     def testIncompatabilityWithRM3(self):
         should = querybuilder.JBooleanClauseOccur['should'].value
         query_builder = querybuilder.get_boolean_query_builder()

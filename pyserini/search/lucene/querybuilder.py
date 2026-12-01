@@ -32,6 +32,8 @@ JTerm = autoclass('org.apache.lucene.index.Term')
 JBooleanClause = autoclass('org.apache.lucene.search.BooleanClause')
 JBoostQuery = autoclass('org.apache.lucene.search.BoostQuery')
 JTermQuery = autoclass('org.apache.lucene.search.TermQuery')
+JQueryBuilder = autoclass('org.apache.lucene.util.QueryBuilder')
+JMatchNoDocsQuery = autoclass('org.apache.lucene.search.MatchNoDocsQuery')
 
 # Wrappers around Anserini classes
 JQueryGeneratorUtils = autoclass('io.anserini.search.query.QueryGeneratorUtils')
@@ -72,6 +74,15 @@ def get_term_query(term, field="contents", analyzer=get_lucene_analyzer()):
     """
     analyzer = Analyzer(analyzer)
     return JTermQuery(JTerm(field, analyzer.analyze(term)[0]))
+
+
+def get_phrase_query(phrase, field="contents", analyzer=get_lucene_analyzer()):
+    """Build an exact phrase query using the analyzer's token positions.
+
+    If the analyzer removes every term, the query matches no documents.
+    """
+    query = JQueryBuilder(analyzer).createPhraseQuery(field, phrase)
+    return query if query is not None else JMatchNoDocsQuery()
 
 
 def get_boost_query(query, boost):
