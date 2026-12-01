@@ -280,6 +280,7 @@ def init_query_encoder(
     device = resolve_device(device, backend='torch')
     if encoder:
         _encoder_class = encoder_class
+        warning_encoder_class = encoder_class
 
         # determine encoder_class
         if encoder_class is not None:
@@ -289,7 +290,7 @@ def init_query_encoder(
             # use that encoder class
             for class_keyword in query_encoder_class_map:
                 if class_keyword in encoder.lower():
-                    _encoder_class = class_keyword
+                    warning_encoder_class = class_keyword
                     encoder_class = query_encoder_class_map[class_keyword]
                     break
 
@@ -297,9 +298,10 @@ def init_query_encoder(
             # use the AutoQueryEncoder
             if encoder_class is None:
                 _encoder_class = "auto"
+                warning_encoder_class = "auto"
                 encoder_class = AutoQueryEncoder
 
-        _warn_if_query_fp16_is_ignored(_encoder_class, fp16)
+        _warn_if_query_fp16_is_ignored(warning_encoder_class, fp16)
 
         # prepare arguments to encoder class
         kwargs = dict(

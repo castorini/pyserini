@@ -28,7 +28,12 @@ from pyserini.util import resolve_device
 
 def _warn_if_document_fp16_is_ignored(encoder, fp16: bool) -> None:
     """Warn when ``--fp16`` targets a document encoder without an fp16 parameter."""
-    if fp16 and "fp16" not in inspect.signature(encoder.encode).parameters:
+    parameters = inspect.signature(encoder.encode).parameters
+    accepts_kwargs = any(
+        parameter.kind is inspect.Parameter.VAR_KEYWORD
+        for parameter in parameters.values()
+    )
+    if fp16 and "fp16" not in parameters and not accepts_kwargs:
         warnings.warn(
             f"--fp16 is not implemented for document encoder '{type(encoder).__name__}' and will be ignored.",
             UserWarning,

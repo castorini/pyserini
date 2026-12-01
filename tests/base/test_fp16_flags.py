@@ -17,6 +17,11 @@ class _DocumentEncoderWithFp16:
 
 
 class _DocumentEncoderWithoutFp16:
+    def encode(self, texts):
+        return texts
+
+
+class _DocumentEncoderWithKwargs:
     def encode(self, texts, **kwargs):
         return texts
 
@@ -65,12 +70,36 @@ class Fp16FlagTests(unittest.TestCase):
             [warning for warning in caught if "not implemented" in str(warning.message)]
         )
 
+    def test_inferred_qwen3_preserves_existing_configuration(self):
+        with patch.dict(
+            faiss_main.query_encoder_class_map, {"qwen3": _FakeEncoder}, clear=True
+        ):
+            result = faiss_main.init_query_encoder(
+                "qwen3-model",
+                None,
+                None,
+                "topics",
+                None,
+                "cpu",
+                256,
+                "cls",
+                False,
+                None,
+                fp16=True,
+            )
+        self.assertNotIn("max_length", result.kwargs)
+        self.assertNotIn("explicit_truncate", result.kwargs)
+
     def test_document_encoder_warning_uses_encode_signature(self):
         with self.assertWarnsRegex(UserWarning, "document encoder"):
             _warn_if_document_fp16_is_ignored(_DocumentEncoderWithoutFp16(), True)
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             _warn_if_document_fp16_is_ignored(_DocumentEncoderWithFp16(), True)
+        self.assertFalse(caught)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            _warn_if_document_fp16_is_ignored(_DocumentEncoderWithKwargs(), True)
         self.assertFalse(caught)
 
 
