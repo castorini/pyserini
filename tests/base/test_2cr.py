@@ -111,7 +111,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                          language=None, dataset=None, model=None)
         for name in runners:
             runner = importlib.import_module(f'pyserini.2cr.{name}')
-            execution = base if name in ('msmarco', 'mrtydi') else runner
+            execution = base if name in ('msmarco', 'mrtydi', 'miracl', 'ciral') else runner
             filename = {'msmarco': 'msmarco-v1-passage', 'odqa': 'odqa_nq'}.get(name, name)
             config = yaml.safe_load(base.read_file(f'{filename}.yaml'))
             cases = [(0.5, base.ok_str), (0.5001, base.okish_str), (0.5002, base.fail_str), (0.5003, base.fail_str), (0.4, base.okish_str)]

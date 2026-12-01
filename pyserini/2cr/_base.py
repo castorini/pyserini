@@ -175,11 +175,12 @@ def run_fusion(run_ls, output, k):
     return run_command(cmd, capture_output=False).returncode
 
 
-def run_conditions(args, get_run_command, format_command, *, select_condition=None):
-    """Run selected conditions and return scores keyed by condition, topic, and metric.
+def run_conditions(args, get_run_command, format_command, *, select_condition=None, prepare_run=None):
+    """Run selected conditions and return scores keyed by condition, evaluation key, and metric.
 
     Dry runs and skipped evaluations return expected scores; evaluated runs return
     observed scores. Topics without an available run have no observed scores.
+    Before creating a run, prepare_run may return False to skip missing dependencies.
     """
     start = time.time()
 
@@ -203,11 +204,13 @@ def run_conditions(args, get_run_command, format_command, *, select_condition=No
             runfile, cmd = get_run_command(args.collection, condition, topic_set, args.directory)
 
             if not os.path.exists(runfile) and not args.dry_run:
+                if prepare_run is not None and not prepare_run(condition, topic_set):
+                    continue
                 os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
                 run_command(cmd, capture_output=False, check=True)
 
             scores = {}
-            results.setdefault(name, {})[topic_set['topic_key']] = scores
+            results.setdefault(name, {})[eval_key] = scores
             eval_commands = []
             for expected in topic_set['scores']:
                 for metric, expected_value in expected.items():
