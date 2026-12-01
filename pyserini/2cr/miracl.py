@@ -15,7 +15,6 @@
 #
 
 import argparse
-from argparse import Namespace
 import importlib.resources
 import os
 import sys
@@ -28,8 +27,9 @@ import yaml
 from ._base import (
     format_eval_command,
     format_run_command,
+    get_condition_names,
     read_file,
-    run_conditions as _run_conditions,
+    run_conditions,
 )
 
 dense_threads = 16
@@ -67,14 +67,6 @@ html_display['mdpr-tied-pft-msmarco-ft-miracl'] = 'mDPR pFT+FT2'
 html_display['mcontriever-tied-pft-msmarco'] = 'mContriever'
 
 models = list(html_display)
-
-def get_condition_names():
-    config = yaml.safe_load(read_file('miracl.yaml'))
-    return [condition['name'] for condition in config['conditions']]
-
-
-def list_conditions():
-    print('\n'.join(get_condition_names()))
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
@@ -240,21 +232,6 @@ def get_run_command(collection, condition, topic_set, directory=''):
     return runfile, Template(condition['command']).substitute(**values)
 
 
-def run_conditions(args):
-    def prepare_run(condition, topic_set):
-        if 'hybrid' in condition['name']:
-            for key, path in get_fusion_inputs(condition, topic_set, args.directory).items():
-                if not os.path.exists(path):
-                    label = 'BM25' if key == 'bm25_output' else 'mDPR'
-                    print(f'Missing {label} file: {path}')
-                    return False
-        return True
-
-    run_args = Namespace(**{**vars(args), 'collection': 'miracl'})
-    _run_conditions(run_args, get_run_command, format_run_command,
-                              prepare_run=prepare_run)
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate regression matrix for MIRACL.')
     parser.add_argument('--condition', type=str, help='Condition to run', required=False)
@@ -270,9 +247,10 @@ if __name__ == '__main__':
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
+    condition_names = get_condition_names('miracl.yaml')
 
     if args.list_conditions:
-        list_conditions()
+        print('\n'.join(condition_names))
         sys.exit()
 
     if args.generate_report:
@@ -283,11 +261,14 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.condition and args.condition not in get_condition_names():
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition: {args.condition}')
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
     if not args.all and not args.condition:
         parser.error('Must specify --condition or --all.')
 
-    run_conditions(args)
+    run_conditions(
+        'miracl', get_run_command, format_run_command,
+        condition=args.condition, all_conditions=args.all, directory=args.directory,
+        dry_run=args.dry_run, skip_eval=args.skip_eval, print_commands=args.print_commands)

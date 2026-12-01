@@ -18,7 +18,6 @@ import argparse
 import importlib.resources
 import os
 import sys
-from argparse import Namespace
 from collections import defaultdict
 from shlex import quote
 from string import Template
@@ -28,10 +27,9 @@ import yaml
 from ._base import (
     format_eval_command,
     format_run_command,
+    get_condition_names,
     read_file,
-)
-from ._base import (
-    run_conditions as _run_conditions,
+    run_conditions,
 )
 
 dense_threads = 16
@@ -62,14 +60,6 @@ html_display = {
     'mdpr-tied-pft-msmarco': 'mDPR (tied) pFT MS MARCO',
     'mdpr-tied-pft-msmarco-ft-all': 'mDPR (tied) pFT MS MARCO + FT all'
 }
-
-def get_condition_names():
-    config = yaml.safe_load(read_file('mrtydi.yaml'))
-    return [condition['name'] for condition in config['conditions']]
-
-
-def list_conditions():
-    print('\n'.join(get_condition_names()))
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
@@ -194,12 +184,6 @@ def get_run_command(collection, condition, topic_set, directory=''):
     return runfile, command
 
 
-def run_conditions(args):
-    # The collection is fixed by this entry point.
-    run_args = Namespace(**{**vars(args), 'collection': 'mrtydi'})
-    _run_conditions(run_args, get_run_command, format_run_command)
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate regression matrix for Mr.TyDi.')
     parser.add_argument('--condition', type=str, help='Condition to run', required=False)
@@ -215,9 +199,10 @@ if __name__ == '__main__':
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
+    condition_names = get_condition_names('mrtydi.yaml')
 
     if args.list_conditions:
-        list_conditions()
+        print('\n'.join(condition_names))
         sys.exit()
 
     if args.generate_report:
@@ -228,11 +213,14 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.condition and args.condition not in get_condition_names():
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition: {args.condition}')
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
     if not args.all and not args.condition:
         parser.error('Must specify --condition or --all.')
 
-    run_conditions(args)
+    run_conditions(
+        'mrtydi', get_run_command, format_run_command,
+        condition=args.condition, all_conditions=args.all, directory=args.directory,
+        dry_run=args.dry_run, skip_eval=args.skip_eval, print_commands=args.print_commands)

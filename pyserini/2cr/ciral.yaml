@@ -425,8 +425,7 @@ conditions:
           - nDCG@20: 0.1458
             R@100: 0.3249
 
-
-# afriberta-pft-msmarco-ft-mrtydi-latin
+  # afriberta-pft-msmarco-ft-mrtydi-latin
   - name: afriberta-pft-msmarco-ft-mrtydi.ha
     display: "AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi: Hausa"
     language: ha
@@ -604,7 +603,6 @@ conditions:
         scores:
           - nDCG@20: 0.2935
             R@100: 0.6007
-
   - name: bm25-dt-afriberta-dpr-fusion.so
     display: "RRF Fusion of BM25 Machine DT and AfriBERTa-DPR: Somali"
     language: so
@@ -640,7 +638,6 @@ conditions:
         scores:
           - nDCG@20: 0.2878
             R@100: 0.5618
-
   - name: bm25-dt-afriberta-dpr-fusion.sw
     display: "RRF Fusion of BM25 Machine DT and AfriBERTa-DPR: Swahili"
     language: sw
@@ -676,7 +673,6 @@ conditions:
         scores:
           - nDCG@20: 0.3187
             R@100: 0.7007
-
   - name: bm25-dt-afriberta-dpr-fusion.yo
     display: "RRF Fusion of BM25 Machine DT and AfriBERTa-DPR: Yoruba"
     language: yo

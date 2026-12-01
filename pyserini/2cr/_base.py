@@ -75,6 +75,12 @@ def read_file(filename):
         return f.read()
 
 
+def get_condition_names(yaml_filename):
+    """Return runnable condition names from a packaged YAML resource."""
+    config = yaml.safe_load(read_file(yaml_filename))
+    return [condition['name'] for condition in config['conditions']]
+
+
 def format_run_command(raw):
     options = (
         '--threads ',
@@ -175,34 +181,29 @@ def run_fusion(run_ls, output, k):
     return run_command(cmd, capture_output=False).returncode
 
 
-def run_conditions(args, get_run_command, format_command, *, select_condition=None, prepare_run=None):
-    """Run selected conditions and display per-topic scores and verification status.
-
-    Before creating a run, prepare_run may return False to skip missing dependencies.
-    """
+def run_conditions(collection, get_run_command, format_command, *, condition=None,
+                   all_conditions=False, directory='', dry_run=False, skip_eval=False,
+                   print_commands=False):
+    """Run selected conditions and display per-topic scores and verification status."""
     start = time.time()
 
-    yaml_data = yaml.safe_load(read_file(f'{args.collection}.yaml'))
-    for condition in yaml_data['conditions']:
-        selected = (select_condition(condition) if select_condition is not None
-                    else args.all or condition['name'] == args.condition)
-        if not selected:
+    yaml_data = yaml.safe_load(read_file(f'{collection}.yaml'))
+    for entry in yaml_data['conditions']:
+        if not all_conditions and entry['name'] != condition:
             continue
 
-        name = condition['name']
-        display = condition['display']
+        name = entry['name']
+        display = entry['display']
         print(f'# Running condition "{name}": {display}\n')
-        for topic_set in condition['topics']:
+        for topic_set in entry['topics']:
             eval_key = topic_set['eval_key']
             definitions = topic_set['metric_definitions']
 
             print(f'  - {topic_set["display"]}\n')
 
-            runfile, cmd = get_run_command(args.collection, condition, topic_set, args.directory)
+            runfile, cmd = get_run_command(collection, entry, topic_set, directory)
 
-            if not os.path.exists(runfile) and not args.dry_run:
-                if prepare_run is not None and not prepare_run(condition, topic_set):
-                    continue
+            if not os.path.exists(runfile) and not dry_run:
                 os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
                 run_command(cmd, capture_output=False, check=True)
 
@@ -210,9 +211,9 @@ def run_conditions(args, get_run_command, format_command, *, select_condition=No
             for expected in topic_set['scores']:
                 for metric, expected_value in expected.items():
                     expected_score = float(expected_value)
-                    if args.dry_run:
+                    if dry_run:
                         print(f'    {metric:7}: {expected_score:.4f}')
-                    elif args.skip_eval:
+                    elif skip_eval:
                         continue
                     elif os.path.exists(runfile):
                         score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
@@ -222,10 +223,10 @@ def run_conditions(args, get_run_command, format_command, *, select_condition=No
                     else:
                         continue
 
-                    if not args.skip_eval:
+                    if not skip_eval:
                         eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
 
-            if args.print_commands:
+            if print_commands:
                 commands = format_command(cmd)
                 if eval_commands:
                     commands += '\n\n' + '\n'.join(eval_commands)

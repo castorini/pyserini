@@ -15,7 +15,6 @@
 #
 
 import argparse
-from argparse import Namespace
 import importlib.resources
 import os
 import sys
@@ -28,8 +27,9 @@ import yaml
 from ._base import (
     format_eval_command,
     format_run_command,
+    get_condition_names,
     read_file,
-    run_conditions as _run_conditions,
+    run_conditions,
 )
 
 dense_threads = 16
@@ -60,14 +60,6 @@ html_display['afriberta-pft-msmarco-ft-mrtydi'] = 'AfriBERTa, pre-FT w/ MS MARCO
 html_display['bm25-dt-afriberta-dpr-fusion'] = 'RRF Fusion of BM25 Machine DT and AfriBERTa-DPR'
 
 models = list(html_display)
-
-def get_condition_names():
-    config = yaml.safe_load(read_file('ciral.yaml'))
-    return [condition['name'] for condition in config['conditions']]
-
-
-def list_conditions():
-    print('\n'.join(get_condition_names()))
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
@@ -167,27 +159,13 @@ def get_fusion_inputs(condition, topic_set, directory=''):
 
 def get_run_command(collection, condition, topic_set, directory=''):
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["split"]}.txt')
-    values = dict(topics=quote(topic_set['topic_key']), output=quote(runfile),
-                  sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                  dense_threads=dense_threads, dense_batch_size=dense_batch_size,
-                  fusion_tag=fusion_tag)
+    values = {'topics': quote(topic_set['topic_key']), 'output': quote(runfile),
+                  'sparse_threads': sparse_threads, 'sparse_batch_size': sparse_batch_size,
+                  'dense_threads': dense_threads, 'dense_batch_size': dense_batch_size,
+                  'fusion_tag': fusion_tag}
     if 'fusion' in condition['name']:
         values.update({key: quote(path) for key, path in get_fusion_inputs(condition, topic_set, directory).items()})
     return runfile, Template(condition['command']).substitute(**values)
-
-
-def run_conditions(args):
-    def prepare_run(condition, topic_set):
-        if 'fusion' in condition['name']:
-            for path in get_fusion_inputs(condition, topic_set, args.directory).values():
-                if not os.path.exists(path):
-                    print(f'Missing fusion input file: {path}')
-                    return False
-        return True
-
-    run_args = Namespace(**{**vars(args), 'collection': 'ciral'})
-    _run_conditions(run_args, get_run_command, format_run_command,
-                              prepare_run=prepare_run)
 
 
 if __name__ == '__main__':
@@ -206,9 +184,10 @@ if __name__ == '__main__':
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
+    condition_names = get_condition_names('ciral.yaml')
 
     if args.list_conditions:
-        list_conditions()
+        print('\n'.join(condition_names))
         sys.exit()
 
     if args.generate_report:
@@ -219,11 +198,14 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.condition and args.condition not in get_condition_names():
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition: {args.condition}')
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
     if not args.all and not args.condition:
         parser.error('Must specify --condition or --all.')
 
-    run_conditions(args)
+    run_conditions(
+        'ciral', get_run_command, format_run_command,
+        condition=args.condition, all_conditions=args.all, directory=args.directory,
+        dry_run=args.dry_run, skip_eval=args.skip_eval, print_commands=args.print_commands)

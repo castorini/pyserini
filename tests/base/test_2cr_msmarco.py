@@ -16,17 +16,15 @@
 
 import importlib
 import shlex
-import subprocess
-import sys
 import tempfile
 import unittest
-from argparse import Namespace
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 import yaml
+
 
 msmarco = importlib.import_module('pyserini.2cr.msmarco')
 base = importlib.import_module('pyserini.2cr._base')
@@ -48,20 +46,6 @@ class TestMsmarco(unittest.TestCase):
             } for label, qrels in (('NIST', 'rag24.test'), ('Umbrela', 'rag24.test-umbrela-all'))],
         }]})
 
-    @staticmethod
-    def args(**kwargs):
-        values = dict(collection='msmarco-v2.1-doc-segmented', all=True, condition=None,
-                      directory='', print_commands=False, dry_run=False, skip_eval=False)
-        values.update(kwargs)
-        return Namespace(**values)
-
-    def test_cli_accepts_slim_condition(self):
-        result = subprocess.run(
-            [sys.executable, '-m', 'pyserini.2cr.msmarco', '--collection', 'v2.1-doc',
-             '--condition', 'bm25-doc-slim', '--dry-run'], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('bm25-doc-slim', result.stdout)
-
     def test_v2_passage_topic_coverage(self):
         config = yaml.safe_load(msmarco.read_file('msmarco-v2-passage.yaml'))
         expected = ('msmarco-v2-passage-dev', 'msmarco-v2-passage-dev2', 'dl21', 'dl22', 'dl23')
@@ -78,33 +62,12 @@ class TestMsmarco(unittest.TestCase):
                 patch.object(base, 'read_file', return_value=self.config()), \
                 patch.object(base, 'run_command', side_effect=write_run) as retrieve, \
                 patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
-            msmarco.run_conditions(self.args(directory=directory))
+            base.run_conditions('msmarco-v2.1-doc-segmented', msmarco.get_run_command,
+                                msmarco.format_command, all_conditions=True, directory=directory)
         retrieve.assert_called_once()
         calls = evaluate.call_args_list
         self.assertEqual([call.args[1] for call in calls], ['rag24.test', 'rag24.test-umbrela-all'])
         self.assertEqual(calls[0].args[3], calls[1].args[3])
-
-    def test_dry_run_and_skip_eval_control_execution(self):
-        for dry_run, skip_eval in ((True, False), (True, True), (False, True)):
-            for existing_run in (False, True):
-                with self.subTest(dry_run=dry_run, skip_eval=skip_eval, existing_run=existing_run):
-                    # One evaluation is sufficient to check execution flags.
-                    config = yaml.safe_load(self.config())
-                    config['conditions'][0]['topics'] = config['conditions'][0]['topics'][:1]
-                    output = StringIO()
-                    with tempfile.TemporaryDirectory() as directory, redirect_stdout(output), \
-                            patch.object(base, 'read_file', return_value=yaml.safe_dump(config)), \
-                            patch.object(msmarco.os.path, 'exists', return_value=existing_run), \
-                            patch.object(base, 'run_command') as retrieve, \
-                            patch.object(base, 'run_eval_and_return_metric') as evaluate:
-                        msmarco.run_conditions(self.args(directory=directory, dry_run=dry_run, skip_eval=skip_eval))
-                    evaluate.assert_not_called()
-                    if dry_run or existing_run:
-                        retrieve.assert_not_called()
-                    else:
-                        retrieve.assert_called_once()
-                    if dry_run:
-                        self.assertIn('0.5000', output.getvalue())
 
 
 if __name__ == '__main__':

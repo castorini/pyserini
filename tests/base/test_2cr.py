@@ -29,6 +29,7 @@ from unittest.mock import patch
 
 import yaml
 
+
 base = importlib.import_module('pyserini.2cr._base')
 ReproductionStatus = base.ReproductionStatus
 
@@ -105,7 +106,7 @@ class TestScoreClassification(unittest.TestCase):
 
 class TestRunnerScoreClassification(unittest.TestCase):
     def test_all_runners_classify_and_display_scores(self):
-        runners = ['atomic', 'beir', 'bright', 'ciral', 'dse', 'm_beir', 'miracl', 'mmeb', 'mrtydi', 'msmarco', 'odqa']
+        runners = ['atomic', 'beir', 'bright', 'dse', 'm_beir', 'mmeb', 'msmarco', 'odqa']
         args = Namespace(all=True, condition=None, directory='unused', display_commands=False, print_commands=False,
                          dry_run=False, skip_eval=False, full_topk=False, collection='msmarco-v1-passage',
                          language=None, dataset=None, model=None)
@@ -137,7 +138,11 @@ class TestRunnerScoreClassification(unittest.TestCase):
                             runner.run_topic_conditions(args, *runner.topic_configs()[1])
                         else:
                             stack.enter_context(patch.object(execution, 'run_eval_and_return_metric', return_value=0.5))
-                            runner.run_conditions(args)
+                            if name in ('msmarco', 'mrtydi', 'miracl', 'ciral'):
+                                base.run_conditions(args.collection, runner.get_run_command, runner.format_command,
+                                                    all_conditions=True, directory=args.directory)
+                            else:
+                                runner.run_conditions(args)
                     self.assertGreater(comparison.call_count, 0)
                     self.assertEqual(output.getvalue().count(label), comparison.call_count)
                     for call in comparison.call_args_list:

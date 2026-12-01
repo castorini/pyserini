@@ -24,10 +24,9 @@ from string import Template
 import yaml
 
 from ._base import (
+    get_condition_names,
     read_file,
-)
-from ._base import (
-    run_conditions as _run_conditions,
+    run_conditions,
 )
 
 dense_threads = 16
@@ -206,7 +205,6 @@ models = {
 }
 
 
-
 def get_runfile_name(collection, condition_name, topic_key):
     """Build a run filename using the full topic key for every collection."""
     return f'run.{collection}.{condition_name}.{topic_key}.txt'
@@ -245,11 +243,6 @@ def format_command(raw):
         .replace('--encoded-corpus', '\\\n  --encoded-corpus') \
         .replace('--encoded-queries', '\\\n  --encoded-queries') \
         .replace('.txt ', '.txt \\\n  ')
-
-
-def get_condition_names(collection):
-    config = yaml.safe_load(read_file(f'{collection}.yaml'))
-    return [condition['name'] for condition in config['conditions']]
 
 
 REPORT_TOPICS = {
@@ -387,10 +380,6 @@ def generate_report(args):
             example_condition=models[args.collection][0]))
 
 
-def run_conditions(args):
-    _run_conditions(args, get_run_command, format_command)
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
     parser.add_argument('--collection', type=str, choices=[collection.removeprefix('msmarco-') for collection in models], required=True)
@@ -409,11 +398,12 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     args.collection = f'msmarco-{args.collection}'
-    if args.condition and args.condition not in get_condition_names(args.collection):
+    condition_names = get_condition_names(f'{args.collection}.yaml')
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition for {args.collection}: {args.condition}')
 
     if args.list_conditions:
-        print('\n'.join(get_condition_names(args.collection)))
+        print('\n'.join(condition_names))
         sys.exit()
 
     if args.generate_report:
@@ -426,4 +416,7 @@ if __name__ == '__main__':
     if not args.all and not args.condition:
         parser.error('Must specify a specific condition using --condition or use --all to run all conditions.')
 
-    run_conditions(args)
+    run_conditions(
+        args.collection, get_run_command, format_command,
+        condition=args.condition, all_conditions=args.all, directory=args.directory,
+        dry_run=args.dry_run, skip_eval=args.skip_eval, print_commands=args.print_commands)
