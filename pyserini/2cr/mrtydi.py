@@ -18,21 +18,20 @@ import argparse
 import importlib.resources
 import os
 import sys
-import time
+from argparse import Namespace
 from collections import defaultdict
-from datetime import UTC, datetime
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
     format_eval_command,
-    format_reproduction_status,
     format_run_command,
     read_file,
-    run_eval_and_return_metric,
+)
+from ._base import (
+    run_conditions as _run_conditions,
 )
 
 dense_threads = 16
@@ -63,12 +62,6 @@ html_display = {
     'mdpr-tied-pft-msmarco': 'mDPR (tied) pFT MS MARCO',
     'mdpr-tied-pft-msmarco-ft-all': 'mDPR (tied) pFT MS MARCO + FT all'
 }
-
-trec_eval_metric_definitions = {
-    'MRR@100': '-c -M 100 -m recip_rank',
-    'R@100': '-c -m recall.100',
-}
-
 
 def list_conditions():
     print('Conditions:\n-----------')
@@ -178,24 +171,21 @@ def generate_report(args):
         yaml_data = yaml.safe_load(f)
         for condition in yaml_data['conditions']:
             name = condition['name']
-            eval_key = condition['eval_key']
-            cmd_template = condition['command']
 
-            for splits in condition['splits']:
-                split = splits['split']
+            for topic_set in condition['topics']:
+                split = topic_set['split']
+                runfile, cmd = get_run_command('mrtydi', condition, topic_set, args.directory)
+                # These report tables show test queries only.
+                if split == 'test':
+                    commands[name] = format_run_command(cmd)
 
-                runfile = os.path.join(args.directory, f'run.mrtydi.{name}.{split}.txt')
-                cmd = Template(cmd_template).substitute(split=split, output=runfile,
-                                                        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                                        dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-                commands[name] = format_run_command(cmd)
-
-                for expected in splits['scores']:
-                    for metric in expected:
-                        table[name][split][metric] = expected[metric]
-
-                        eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {eval_key}-{split} {runfile}'
-                        eval_commands[name][metric] = format_eval_command(eval_cmd)
+                for expected in topic_set['scores']:
+                    for metric, score in expected.items():
+                        table[name][split][metric] = score
+                        if split == 'test':
+                            definitions = topic_set['metric_definitions'][metric]
+                            eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
+                            eval_commands[name][metric] = format_eval_command(eval_cmd)
 
         tables_html = []
 
@@ -213,77 +203,35 @@ def generate_report(args):
         out.write(Template(html_template).substitute(title='Pyserini: Mr.TyDi', tables=' '.join(tables_html)))
 
 
+def get_run_command(collection, condition, topic_set, directory=''):
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["split"]}.txt')
+    command = Template(condition['command']).substitute(
+        topics=quote(topic_set['topic_key']), output=quote(runfile),
+        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
+        dense_threads=dense_threads, dense_batch_size=dense_batch_size)
+    return runfile, command
+
+
 def run_conditions(args):
-    start = time.time()
+    def select_condition(condition):
+        return args.all or (condition['name'].rsplit('.', 1)[0] == args.condition
+                            and (not args.language or condition['language'] == args.language))
 
+    # The collection is fixed by this entry point.
+    run_args = Namespace(**{**vars(args), 'collection': 'mrtydi'})
+    results = _run_conditions(run_args, get_run_command, format_run_command,
+                              select_condition=select_condition)
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-
-    with importlib.resources.files('pyserini.2cr').joinpath('mrtydi.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name']
-            encoder = name.split('.')[0]
-            lang = name.split('.')[-1]
-            if args.all:
-                pass
-            elif args.condition != encoder or args.language and args.language != lang:
-                continue
-            eval_key = condition['eval_key']
-            cmd_template = condition['command']
-
-            print(f'condition {name}:')
-
-            for splits in condition['splits']:
-                split = splits['split']
-
-                print(f'  - split: {split}')
-
-                runfile = os.path.join(args.directory, f'run.mrtydi.{name}.{split}.txt')
-                cmd = Template(cmd_template).substitute(split=split, output=runfile,
-                                                        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                                        dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-
-                if args.display_commands:
-                    print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
-
-                if not os.path.exists(runfile) and not args.dry_run:
-                    run_command(cmd, capture_output=False)
-
-                for expected in splits['scores']:
-                    for metric in expected:
-                        if not args.skip_eval:
-                            if not os.path.exists(runfile):
-                                continue
-
-                            score = float(run_eval_and_return_metric(metric, f'{eval_key}-{split}',
-                                trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
-
-                            expected_score = float(expected[metric])
-                            status = compare_reproduction_score(score, expected_score)
-                            result_str = format_reproduction_status(status, expected_score)
-                            print(f'      {metric:7}: {score:.4f} {result_str}')
-                            table[name][split][metric] = score
-                        else:
-                            table[name][split][metric] = expected[metric]
-
-            print()
-
+    for name, topics in results.items():
+        for topic_key, scores in topics.items():
+            table[name][topic_key.rsplit('-', 1)[-1]].update(scores)
     for metric in ['MRR@100', 'R@100']:
         for split in ['test', 'dev', 'train']:
             print_results(table, metric, split)
 
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
-
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate regression matrix for MIRACL.')
+    parser = argparse.ArgumentParser(description='Generate regression matrix for Mr.TyDi.')
     parser.add_argument('--condition', type=str, help='Condition to run', required=False)
     # To list all conditions
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')

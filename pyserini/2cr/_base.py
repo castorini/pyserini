@@ -15,9 +15,14 @@
 #
 
 import importlib.resources
+import os
+import time
+from datetime import UTC, datetime
 from decimal import Decimal
 from enum import Enum
+from shlex import quote
 
+import yaml
 from pyserini.util import run_command
 
 fail_str = '\033[91m[FAIL]\033[0m'
@@ -168,3 +173,77 @@ def run_fusion(run_ls, output, k):
     run_files = ' '.join(run_ls)
     cmd = f'python -m pyserini.fusion --runs {run_files} --output {output} --k {k}'
     return run_command(cmd, capture_output=False).returncode
+
+
+def run_conditions(args, get_run_command, format_command, *, select_condition=None):
+    """Run selected conditions and return scores keyed by condition, topic, and metric.
+
+    Dry runs and skipped evaluations return expected scores; evaluated runs return
+    observed scores. Topics without an available run have no observed scores.
+    """
+    start = time.time()
+
+    results = {}
+    yaml_data = yaml.safe_load(read_file(f'{args.collection}.yaml'))
+    for condition in yaml_data['conditions']:
+        selected = (select_condition(condition) if select_condition is not None
+                    else args.all or condition['name'] == args.condition)
+        if not selected:
+            continue
+
+        name = condition['name']
+        display = condition['display']
+        print(f'# Running condition "{name}": {display}\n')
+        for topic_set in condition['topics']:
+            eval_key = topic_set['eval_key']
+            definitions = topic_set['metric_definitions']
+
+            print(f'  - {topic_set["display"]}\n')
+
+            runfile, cmd = get_run_command(args.collection, condition, topic_set, args.directory)
+
+            if not os.path.exists(runfile) and not args.dry_run:
+                os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
+                run_command(cmd, capture_output=False, check=True)
+
+            scores = {}
+            results.setdefault(name, {})[topic_set['topic_key']] = scores
+            eval_commands = []
+            for expected in topic_set['scores']:
+                for metric, expected_value in expected.items():
+                    expected_score = float(expected_value)
+                    if args.dry_run or args.skip_eval:
+                        scores[metric] = expected_score
+                    if args.dry_run:
+                        print(f'    {metric:7}: {expected_score:.4f}')
+                    elif args.skip_eval:
+                        continue
+                    elif os.path.exists(runfile):
+                        score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
+                        scores[metric] = score
+                        status = compare_reproduction_score(score, expected_score)
+                        result_str = format_reproduction_status(status, expected_score)
+                        print(f'    {metric:7}: {score:.4f} {result_str}')
+                    else:
+                        continue
+
+                    if not args.skip_eval:
+                        eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
+
+            if args.display_commands or args.dry_run:
+                commands = format_command(cmd)
+                if eval_commands:
+                    commands += '\n\n' + '\n'.join(eval_commands)
+                print(f'\n```bash\n{commands}\n```')
+            print()
+
+    end = time.time()
+    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
+    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
+
+    print('\n')
+    print(f'Start time: {start_str}')
+    print(f'End time: {end_str}')
+    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+
+    return results

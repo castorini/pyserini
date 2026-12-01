@@ -29,6 +29,7 @@ from unittest.mock import patch
 import yaml
 
 msmarco = importlib.import_module('pyserini.2cr.msmarco')
+base = importlib.import_module('pyserini.2cr._base')
 
 
 class TestMsmarco(unittest.TestCase):
@@ -74,9 +75,9 @@ class TestMsmarco(unittest.TestCase):
             Path(tokens[tokens.index('--output') + 1]).touch()
 
         with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()), \
-                patch.object(msmarco, 'read_file', return_value=self.config()), \
-                patch.object(msmarco, 'run_command', side_effect=write_run) as retrieve, \
-                patch.object(msmarco, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
+                patch.object(base, 'read_file', return_value=self.config()), \
+                patch.object(base, 'run_command', side_effect=write_run) as retrieve, \
+                patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
             msmarco.run_conditions(self.args(directory=directory))
         retrieve.assert_called_once()
         calls = evaluate.call_args_list
@@ -92,10 +93,10 @@ class TestMsmarco(unittest.TestCase):
                     config['conditions'][0]['topics'] = config['conditions'][0]['topics'][:1]
                     output = StringIO()
                     with tempfile.TemporaryDirectory() as directory, redirect_stdout(output), \
-                            patch.object(msmarco, 'read_file', return_value=yaml.safe_dump(config)), \
+                            patch.object(base, 'read_file', return_value=yaml.safe_dump(config)), \
                             patch.object(msmarco.os.path, 'exists', return_value=existing_run), \
-                            patch.object(msmarco, 'run_command') as retrieve, \
-                            patch.object(msmarco, 'run_eval_and_return_metric') as evaluate:
+                            patch.object(base, 'run_command') as retrieve, \
+                            patch.object(base, 'run_eval_and_return_metric') as evaluate:
                         msmarco.run_conditions(self.args(directory=directory, dry_run=dry_run, skip_eval=skip_eval))
                     evaluate.assert_not_called()
                     if dry_run or existing_run:

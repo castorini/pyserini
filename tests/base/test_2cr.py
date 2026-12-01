@@ -111,6 +111,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                          language=None, dataset=None, model=None)
         for name in runners:
             runner = importlib.import_module(f'pyserini.2cr.{name}')
+            execution = base if name in ('msmarco', 'mrtydi') else runner
             filename = {'msmarco': 'msmarco-v1-passage', 'odqa': 'odqa_nq'}.get(name, name)
             config = yaml.safe_load(base.read_file(f'{filename}.yaml'))
             cases = [(0.5, base.ok_str), (0.5001, base.okish_str), (0.5002, base.fail_str), (0.5003, base.fail_str), (0.4, base.okish_str)]
@@ -123,10 +124,10 @@ class TestRunnerScoreClassification(unittest.TestCase):
                         stack.enter_context(patch.object(runner.yaml, 'safe_load', return_value=config))
                         stack.enter_context(patch.object(runner.os.path, 'exists', return_value=True))
                         command = stack.enter_context(patch.object(runner.os, 'system') if name == 'bright'
-                                                      else patch.object(runner, 'run_command'))
+                                                      else patch.object(execution, 'run_command'))
                         command.return_value.stdout = 'Top-k Accuracy: 0.5\n'
                         comparison = stack.enter_context(
-                            patch.object(runner, 'compare_reproduction_score', wraps=base.compare_reproduction_score)
+                            patch.object(execution, 'compare_reproduction_score', wraps=base.compare_reproduction_score)
                         )
                         if name == 'odqa':
                             stack.enter_context(patch.object(
@@ -135,7 +136,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                             ))
                             runner.run_topic_conditions(args, *runner.topic_configs()[1])
                         else:
-                            stack.enter_context(patch.object(runner, 'run_eval_and_return_metric', return_value=0.5))
+                            stack.enter_context(patch.object(execution, 'run_eval_and_return_metric', return_value=0.5))
                             runner.run_conditions(args)
                     self.assertGreater(comparison.call_count, 0)
                     self.assertEqual(output.getvalue().count(label), comparison.call_count)
