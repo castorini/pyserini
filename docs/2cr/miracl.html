@@ -6012,22 +6012,17 @@ To list all the experimental conditions:</p>
 python -m pyserini.2cr.miracl --list-conditions
 </tt></blockquote>
 
-<p>Run all languages for a specific condition and show commands:</p>
+<p>Run a specific condition and show commands:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.miracl --condition bm25 --display-commands
+python -m pyserini.2cr.miracl --condition bm25.ar --print-commands
 </tt></blockquote>
 
-<p>Run a particular language for a specific condition and show commands:</p>
+
+<p>Run all conditions and show commands:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.miracl --condition bm25 --language ko --display-commands
-</tt></blockquote>
-
-<p>Run all languages for all conditions and show commands:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.miracl --all --display-commands
+python -m pyserini.2cr.miracl --all --print-commands
 </tt></blockquote>
 
 <p>With the above commands, run files will be placed in the current directory. Use the option <tt>--directory runs</tt> to place the runs in a sub-directory.</p>
@@ -6035,21 +6030,16 @@ python -m pyserini.2cr.miracl --all --display-commands
 <p>For a specific condition, just show the commands and do not run:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.miracl --condition bm25 --display-commands --dry-run
+python -m pyserini.2cr.miracl --condition bm25.ar --print-commands --dry-run
 </tt></blockquote>
 
-<p>This will generate exactly the commands for a specific condition above (corresponding to a row in the table).</p>
+<p>This will generate exactly the commands for a specific condition above.</p>
 
-<p>For a specific condition and language, just show the commands and do not run:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.miracl --condition bm25 --language ko --display-commands --dry-run
-</tt></blockquote>
 
 <p>For all conditions, just show the commands and do not run and skip evaluation:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.miracl --all --display-commands --dry-run --skip-eval
+python -m pyserini.2cr.miracl --all --print-commands --dry-run --skip-eval
 </tt></blockquote>
 
 <p>Finally, to generate this page:</p>

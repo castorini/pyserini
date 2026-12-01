@@ -17,8 +17,8 @@ mrtydi = importlib.import_module('pyserini.2cr.mrtydi')
 
 class TestMrtydi(unittest.TestCase):
     def args(self, **kwargs):
-        values = dict(all=False, condition='bm25', language='ar', directory='',
-                      dry_run=False, skip_eval=False, display_commands=False)
+        values = dict(all=False, condition='bm25.ar', directory='',
+                      dry_run=False, skip_eval=False, print_commands=False)
         values.update(kwargs)
         return Namespace(**values)
 
@@ -48,7 +48,7 @@ class TestMrtydi(unittest.TestCase):
                 mrtydi.run_conditions(self.args())
         evaluate.assert_not_called()
 
-    def test_selection_and_observed_summary(self):
+    def test_selection_and_per_topic_scores(self):
         output = StringIO()
         with redirect_stdout(output), patch.object(base.os.path, 'exists', return_value=True), \
                 patch.object(base, 'run_command') as retrieve, \
@@ -58,6 +58,8 @@ class TestMrtydi(unittest.TestCase):
         self.assertEqual(evaluate.call_count, 6)
         self.assertEqual({call.args[1] for call in evaluate.call_args_list},
                          {f'mrtydi-v1.1-arabic-{split}' for split in ('train', 'dev', 'test')})
+        self.assertNotIn('Metric =', output.getvalue())
+        self.assertIn('Total elapsed time:', output.getvalue())
         self.assertIn('0.123', output.getvalue())
         self.assertNotIn('# Running condition "bm25.bn"', output.getvalue())
 
@@ -66,14 +68,14 @@ class TestMrtydi(unittest.TestCase):
                 patch.object(base.os.path, 'exists', return_value=True), \
                 patch.object(base, 'run_command') as retrieve, \
                 patch.object(base, 'run_eval_and_return_metric') as evaluate:
-            mrtydi.run_conditions(self.args(dry_run=True))
+            mrtydi.run_conditions(self.args(dry_run=True, print_commands=True))
         retrieve.assert_not_called()
         evaluate.assert_not_called()
         self.assertIn('python -m pyserini.search.lucene', output.getvalue())
 
     def test_cli_and_report(self):
         result = subprocess.run([sys.executable, '-m', 'pyserini.2cr.mrtydi',
-                                 '--condition', 'bm25', '--language', 'ar', '--dry-run'],
+                                 '--condition', 'bm25.ar', '--dry-run'],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         with tempfile.TemporaryDirectory() as directory:

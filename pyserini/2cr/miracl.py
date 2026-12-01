@@ -68,13 +68,13 @@ html_display['mcontriever-tied-pft-msmarco'] = 'mContriever'
 
 models = list(html_display)
 
+def get_condition_names():
+    config = yaml.safe_load(read_file('miracl.yaml'))
+    return [condition['name'] for condition in config['conditions']]
+
+
 def list_conditions():
-    print('Conditions:\n-----------')
-    for condition in html_display:
-        print(condition)
-    print('\nLanguages\n---------')
-    for language in languages:
-        print(language[0])
+    print('\n'.join(get_condition_names()))
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
@@ -176,24 +176,6 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
     return html_rows
 
 
-def print_results(table, metric, split):
-    print(f'Metric = {metric}, Split = {split}')
-    print(' ' * 35, end='')
-    for lang in languages:
-        print(f'{lang[0]:3}    ', end='')
-
-    print()
-
-    for model in models:
-        print(f'{model:33}', end='')
-        for lang in languages:
-            key = f'{model}.{lang[0]}'
-            print(f'{table[key][split][metric]:7.3f}', end='')
-        print()
-
-    print()
-
-
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
     commands = defaultdict(lambda: '')
@@ -259,14 +241,6 @@ def get_run_command(collection, condition, topic_set, directory=''):
 
 
 def run_conditions(args):
-    if args.condition == 'mdpr-tied-pft-msmarco-ft-miracl' and args.language in ['de', 'yo']:
-        print('MIRACL de and yo datasets do not have train splits to finetune with')
-        return
-
-    def select_condition(condition):
-        return args.all or (condition['name'].rsplit('.', 1)[0] == args.condition
-                            and (not args.language or condition['language'] == args.language))
-
     def prepare_run(condition, topic_set):
         if 'hybrid' in condition['name']:
             for key, path in get_fusion_inputs(condition, topic_set, args.directory).items():
@@ -277,15 +251,8 @@ def run_conditions(args):
         return True
 
     run_args = Namespace(**{**vars(args), 'collection': 'miracl'})
-    results = _run_conditions(run_args, get_run_command, format_run_command,
-                              select_condition=select_condition, prepare_run=prepare_run)
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-    for name, topics in results.items():
-        for topic_key, scores in topics.items():
-            table[name][topic_key.rsplit('-', 1)[-1]].update(scores)
-    for metric in ['nDCG@10', 'R@100']:
-        for split in ['dev', 'train']:
-            print_results(table, metric, split)
+    _run_conditions(run_args, get_run_command, format_run_command,
+                              prepare_run=prepare_run)
 
 
 if __name__ == '__main__':
@@ -297,12 +264,11 @@ if __name__ == '__main__':
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     # For actually running the experimental conditions
-    parser.add_argument('--all', action='store_true', default=False, help='Run using all languages.')
-    parser.add_argument('--language', type=str, help='Language to run.', required=False)
+    parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
 
     if args.list_conditions:
@@ -317,8 +283,11 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.all and (args.condition or args.language):
-        print('Specifying --all will run all conditions and languages')
-        sys.exit()
+    if args.condition and args.condition not in get_condition_names():
+        parser.error(f'Unknown condition: {args.condition}')
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
+    if not args.all and not args.condition:
+        parser.error('Must specify --condition or --all.')
 
     run_conditions(args)

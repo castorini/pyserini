@@ -51,7 +51,7 @@ class TestMsmarco(unittest.TestCase):
     @staticmethod
     def args(**kwargs):
         values = dict(collection='msmarco-v2.1-doc-segmented', all=True, condition=None,
-                      directory='', display_commands=False, dry_run=False, skip_eval=False)
+                      directory='', print_commands=False, dry_run=False, skip_eval=False)
         values.update(kwargs)
         return Namespace(**values)
 

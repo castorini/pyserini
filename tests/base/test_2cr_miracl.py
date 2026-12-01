@@ -17,8 +17,8 @@ miracl = importlib.import_module('pyserini.2cr.miracl')
 
 class TestMiracl(unittest.TestCase):
     def args(self, **kwargs):
-        values = dict(all=False, condition='bm25', language='ar', directory='',
-                      dry_run=False, skip_eval=False, display_commands=False)
+        values = dict(all=False, condition='bm25.ar', directory='',
+                      dry_run=False, skip_eval=False, print_commands=False)
         values.update(kwargs)
         return Namespace(**values)
 
@@ -34,7 +34,7 @@ class TestMiracl(unittest.TestCase):
                     self.assertEqual(topic['topic_key'], f'miracl-v1.0-{condition["language"]}-{topic["split"]}')
                     self.assertEqual(topic['topic_key'], topic['eval_key'])
 
-    def test_selection_and_summary(self):
+    def test_selection_and_per_topic_scores(self):
         with redirect_stdout(StringIO()) as output, patch.object(base.os.path, 'exists', return_value=True), \
                 patch.object(base, 'run_command') as retrieve, \
                 patch.object(base, 'run_eval_and_return_metric', return_value=0.1234) as evaluate:
@@ -43,6 +43,8 @@ class TestMiracl(unittest.TestCase):
         self.assertEqual(evaluate.call_count, 4)
         self.assertEqual({call.args[1] for call in evaluate.call_args_list},
                          {'miracl-v1.0-ar-train', 'miracl-v1.0-ar-dev'})
+        self.assertNotIn('Metric =', output.getvalue())
+        self.assertIn('Total elapsed time:', output.getvalue())
         self.assertIn('0.123', output.getvalue())
         self.assertNotIn('# Running condition "bm25.bn"', output.getvalue())
 
@@ -57,7 +59,7 @@ class TestMiracl(unittest.TestCase):
                     patch.object(base.os.path, 'exists', side_effect=exists), \
                     patch.object(base, 'run_command') as retrieve, \
                     patch.object(base, 'run_eval_and_return_metric') as evaluate:
-                miracl.run_conditions(self.args(condition='bm25-mdpr-tied-pft-msmarco-hybrid', skip_eval=True))
+                miracl.run_conditions(self.args(condition='bm25-mdpr-tied-pft-msmarco-hybrid.ar', skip_eval=True))
             self.assertEqual(retrieve.call_count, 2 if missing is None else 0)
             evaluate.assert_not_called()
             if missing:
@@ -72,7 +74,7 @@ class TestMiracl(unittest.TestCase):
         with redirect_stdout(StringIO()) as output, patch.object(base.os.path, 'exists', return_value=False), \
                 patch.object(base, 'run_command') as retrieve, \
                 patch.object(base, 'run_eval_and_return_metric') as evaluate:
-            miracl.run_conditions(self.args(condition='bm25-mdpr-tied-pft-msmarco-hybrid', dry_run=True))
+            miracl.run_conditions(self.args(condition='bm25-mdpr-tied-pft-msmarco-hybrid.ar', dry_run=True, print_commands=True))
         retrieve.assert_not_called()
         evaluate.assert_not_called()
         self.assertIn('python -m pyserini.fusion', output.getvalue())
@@ -84,7 +86,7 @@ class TestMiracl(unittest.TestCase):
 
     def test_cli_and_report(self):
         result = subprocess.run([sys.executable, '-m', 'pyserini.2cr.miracl', '--condition',
-                                 'bm25', '--language', 'ar', '--dry-run'], capture_output=True, text=True)
+                                 'bm25.ar', '--dry-run'], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'report.html'

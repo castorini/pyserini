@@ -106,7 +106,7 @@ class TestScoreClassification(unittest.TestCase):
 class TestRunnerScoreClassification(unittest.TestCase):
     def test_all_runners_classify_and_display_scores(self):
         runners = ['atomic', 'beir', 'bright', 'ciral', 'dse', 'm_beir', 'miracl', 'mmeb', 'mrtydi', 'msmarco', 'odqa']
-        args = Namespace(all=True, condition=None, directory='unused', display_commands=False,
+        args = Namespace(all=True, condition=None, directory='unused', display_commands=False, print_commands=False,
                          dry_run=False, skip_eval=False, full_topk=False, collection='msmarco-v1-passage',
                          language=None, dataset=None, model=None)
         for name in runners:
