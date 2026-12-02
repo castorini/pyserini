@@ -182,7 +182,7 @@ def run_fusion(run_ls, output, k):
 
 
 def run_conditions(collection, get_run_command, format_command, *, condition=None,
-                   all_conditions=False, directory='', dry_run=False, skip_eval=False,
+                   all_conditions=False, dataset=None, directory='', dry_run=False, skip_eval=False,
                    print_commands=False):
     """Run selected conditions and display per-topic scores and verification status."""
     start = time.time()
@@ -196,6 +196,8 @@ def run_conditions(collection, get_run_command, format_command, *, condition=Non
         display = entry['display']
         print(f'# Running condition "{name}": {display}\n')
         for topic_set in entry['topics']:
+            if dataset is not None and topic_set.get('dataset') != dataset:
+                continue
             eval_key = topic_set['eval_key']
             definitions = topic_set['metric_definitions']
 
