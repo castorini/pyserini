@@ -172,7 +172,7 @@ conditions:
           - nDCG@5: 0.5032
             nDCG@10: 0.5354
             R@5: 0.5925
-            R@10: 0.6893
+            R@10: 0.6693
       - dataset: ViDoRe_esg_reports_v2_multilingual
         scores:
           - nDCG@5: 0.4854
