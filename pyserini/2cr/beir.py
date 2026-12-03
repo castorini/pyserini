@@ -158,16 +158,16 @@ def generate_report(args):
             s = Template(row_template)
             s = s.substitute(row_cnt=row_cnt,
                              dataset=dataset.split('-')[1] if dataset.startswith('cqadupstack-') else dataset,
-                             s1=f'{table[dataset]["bm25-flat"]["nDCG@10"]:8.3f}',
-                             s2=f'{table[dataset]["bm25-flat"]["R@100"]:8.3f}',
-                             s3=f'{table[dataset]["bm25-multifield"]["nDCG@10"]:8.3f}',
-                             s4=f'{table[dataset]["bm25-multifield"]["R@100"]:8.3f}',
-                             s5=f'{table[dataset]["splade-v3"]["nDCG@10"]:8.3f}',
-                             s6=f'{table[dataset]["splade-v3"]["R@100"]:8.3f}',
-                             s7=f'{table[dataset]["slideon-pytorch"]["nDCG@10"]:8.3f}',
-                             s8=f'{table[dataset]["slideon-pytorch"]["R@100"]:8.3f}',
-                             s9=f'{table[dataset]["bge-base-en-v1.5.faiss"]["nDCG@10"]:8.3f}',
-                             s10=f'{table[dataset]["bge-base-en-v1.5.faiss"]["R@100"]:8.3f}',
+                             s1=f'{table[dataset]["bm25-flat"]["nDCG@10"]:8.4f}',
+                             s2=f'{table[dataset]["bm25-flat"]["R@100"]:8.4f}',
+                             s3=f'{table[dataset]["bm25-multifield"]["nDCG@10"]:8.4f}',
+                             s4=f'{table[dataset]["bm25-multifield"]["R@100"]:8.4f}',
+                             s5=f'{table[dataset]["splade-v3"]["nDCG@10"]:8.4f}',
+                             s6=f'{table[dataset]["splade-v3"]["R@100"]:8.4f}',
+                             s7=f'{table[dataset]["slideon-pytorch"]["nDCG@10"]:8.4f}',
+                             s8=f'{table[dataset]["slideon-pytorch"]["R@100"]:8.4f}',
+                             s9=f'{table[dataset]["bge-base-en-v1.5.faiss"]["nDCG@10"]:8.4f}',
+                             s10=f'{table[dataset]["bge-base-en-v1.5.faiss"]["R@100"]:8.4f}',
 
                              cmd1=commands[dataset]["bm25-flat"],
                              cmd2=commands[dataset]["bm25-multifield"],
@@ -195,16 +195,16 @@ def generate_report(args):
                     cqa_row = Template(row_template)
                     cqa_row = cqa_row.substitute(row_cnt=row_cnt,
                              dataset='cqadupstack (average)',
-                             s1=f'{cqadupstack_sums["bm25-flat"]["nDCG@10"]/12:8.3f}',
-                             s2=f'{cqadupstack_sums["bm25-flat"]["R@100"]/12:8.3f}',
-                             s3=f'{cqadupstack_sums["bm25-multifield"]["nDCG@10"]/12:8.3f}',
-                             s4=f'{cqadupstack_sums["bm25-multifield"]["R@100"]/12:8.3f}',
-                             s5=f'{cqadupstack_sums["splade-v3"]["nDCG@10"]/12:8.3f}',
-                             s6=f'{cqadupstack_sums["splade-v3"]["R@100"]/12:8.3f}',
-                             s7=f'{cqadupstack_sums["slideon-pytorch"]["nDCG@10"]/12:8.3f}',
-                             s8=f'{cqadupstack_sums["slideon-pytorch"]["R@100"]/12:8.3f}',
-                             s9=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["nDCG@10"]/12:8.3f}',
-                             s10=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["R@100"]/12:8.3f}',
+                             s1=f'{cqadupstack_sums["bm25-flat"]["nDCG@10"]/12:8.4f}',
+                             s2=f'{cqadupstack_sums["bm25-flat"]["R@100"]/12:8.4f}',
+                             s3=f'{cqadupstack_sums["bm25-multifield"]["nDCG@10"]/12:8.4f}',
+                             s4=f'{cqadupstack_sums["bm25-multifield"]["R@100"]/12:8.4f}',
+                             s5=f'{cqadupstack_sums["splade-v3"]["nDCG@10"]/12:8.4f}',
+                             s6=f'{cqadupstack_sums["splade-v3"]["R@100"]/12:8.4f}',
+                             s7=f'{cqadupstack_sums["slideon-pytorch"]["nDCG@10"]/12:8.4f}',
+                             s8=f'{cqadupstack_sums["slideon-pytorch"]["R@100"]/12:8.4f}',
+                             s9=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["nDCG@10"]/12:8.4f}',
+                             s10=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["R@100"]/12:8.4f}',
 
                              cmd1=cqa_commands["bm25-flat"],
                              cmd2=cqa_commands["bm25-multifield"],
@@ -233,8 +233,8 @@ def generate_report(args):
                 scores = [table[dataset][model][metric] for dataset in main_datasets]
                 cqa_average = mean(table[dataset][model][metric] for dataset in cqa_datasets)
                 scores.append(cqa_average)
-                averages[f's{2 * i + j}'] = f'{mean(scores):.3f}'
-                cqa_averages[f's{2 * i + j}'] = f'{cqa_average:.3f}'
+                averages[f's{2 * i + j}'] = f'{mean(scores):.4f}'
+                cqa_averages[f's{2 * i + j}'] = f'{cqa_average:.4f}'
         avg_template = Template(read_file('beir_html_avg_row.template'))
         avg_row = avg_template.substitute(averages)
         cqa_avg_row = avg_template.substitute(cqa_averages)

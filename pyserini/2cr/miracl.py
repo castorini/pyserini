@@ -93,54 +93,17 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
     for model in models:
         s = Template(row_template)
 
-        keys = {}
-        used_langs = 0
-        for lang in languages:
-            keys[lang[0]] = f'{model}.{lang[0]}'
-            used_langs += 1 if table[keys[lang[0]]][split][metric] != 0 else 0
-
-        sum = table[keys["ar"]][split][metric] + \
-              table[keys["bn"]][split][metric] + \
-              table[keys["en"]][split][metric] + \
-              table[keys["es"]][split][metric] + \
-              table[keys["fa"]][split][metric] + \
-              table[keys["fi"]][split][metric] + \
-              table[keys["fr"]][split][metric] + \
-              table[keys["hi"]][split][metric] + \
-              table[keys["id"]][split][metric] + \
-              table[keys["ja"]][split][metric] + \
-              table[keys["ko"]][split][metric] + \
-              table[keys["ru"]][split][metric] + \
-              table[keys["sw"]][split][metric] + \
-              table[keys["te"]][split][metric] + \
-              table[keys["th"]][split][metric] + \
-              table[keys["zh"]][split][metric] + \
-              table[keys["de"]][split][metric] + \
-              table[keys["yo"]][split][metric]
-        avg = sum / used_langs
+        keys = {lang: f'{model}.{lang}' for lang, _ in languages}
+        scores = {lang: table[key][split][metric] for lang, key in keys.items()
+                  if metric in table[key][split]}
+        cells = {lang: f'{scores[lang]:.4f}' if lang in scores else '--' for lang in keys}
+        avg = f'{sum(scores.values()) / len(scores):.4f}' if scores else '--'
 
         s = s.substitute(table_cnt=table_id,
                          row_cnt=row_cnt,
                          model=html_display[model],
-                         ar=f'{table[keys["ar"]][split][metric]:.3f}',
-                         bn=f'{table[keys["bn"]][split][metric]:.3f}',
-                         en=f'{table[keys["en"]][split][metric]:.3f}',
-                         es=f'{table[keys["es"]][split][metric]:.3f}',
-                         fa=f'{table[keys["fa"]][split][metric]:.3f}',
-                         fi=f'{table[keys["fi"]][split][metric]:.3f}',
-                         fr=f'{table[keys["fr"]][split][metric]:.3f}',
-                         hi=f'{table[keys["hi"]][split][metric]:.3f}',
-                         id=f'{table[keys["id"]][split][metric]:.3f}',
-                         ja=f'{table[keys["ja"]][split][metric]:.3f}',
-                         ko=f'{table[keys["ko"]][split][metric]:.3f}',
-                         ru=f'{table[keys["ru"]][split][metric]:.3f}',
-                         sw=f'{table[keys["sw"]][split][metric]:.3f}',
-                         te=f'{table[keys["te"]][split][metric]:.3f}',
-                         th=f'{table[keys["th"]][split][metric]:.3f}',
-                         zh=f'{table[keys["zh"]][split][metric]:.3f}',
-                         de=f'{table[keys["de"]][split][metric]:.3f}',
-                         yo=f'{table[keys["yo"]][split][metric]:.3f}',
-                         avg=f'{avg:.3f}',
+                         **cells,
+                         avg=avg,
                          cmd1=f'{commands[keys["ar"]]}',
                          cmd2=f'{commands[keys["bn"]]}',
                          cmd3=f'{commands[keys["en"]]}',
@@ -178,7 +141,6 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
                          eval_cmd17=f'{eval_commands[keys["de"]][metric]}',
                          eval_cmd18=f'{eval_commands[keys["yo"]][metric]}')
 
-        s = s.replace("0.000", "--")
         html_rows.append(s)
         row_cnt += 1
 
@@ -197,7 +159,7 @@ def print_results(table, metric, split):
         print(f'{model:33}', end='')
         for lang in languages:
             key = f'{model}.{lang[0]}'
-            print(f'{table[key][split][metric]:7.3f}', end='')
+            print(f'{table[key][split][metric]:7.4f}', end='')
         print()
 
     print()
@@ -250,11 +212,6 @@ def generate_report(args):
 
                 for expected in splits['scores']:
                     for metric in expected:
-                        if str(expected[metric])[-1] == "5":
-                            # without adding epsilon, there is a chance that f-string would round 0.5 to 0 rather than 1
-                            # e.g., 0.8885 -> 0.888 rather than 0.889
-                            # add an epsilon to the expected score to avoid rounding error
-                            expected[metric] += 1e-5
                         table[name][split][metric] = expected[metric]
 
                         eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {eval_key}-{split} {runfile}'

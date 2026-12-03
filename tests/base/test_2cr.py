@@ -33,6 +33,20 @@ base = importlib.import_module('pyserini.2cr._base')
 ReproductionStatus = base.ReproductionStatus
 
 
+def set_scores(node, value):
+    if isinstance(node, dict):
+        for key, child in node.items():
+            if key == 'scores':
+                for scores in child:
+                    for metric in scores:
+                        scores[metric] = value
+            else:
+                set_scores(child, value)
+    elif isinstance(node, list):
+        for child in node:
+            set_scores(child, value)
+
+
 class TestScoreClassification(unittest.TestCase):
     def test_equality_and_floating_point_differences(self):
         for observed, expected in [(0.0, 0.0), (1.0, 1.0), (0.3, 0.1 + 0.2), (0.5 + 5e-10, 0.5), (0.5 - 5e-10, 0.5)]:
@@ -116,7 +130,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
             cases = [(0.5, base.ok_str), (0.5001, base.okish_str), (0.5002, base.fail_str), (0.5003, base.fail_str), (0.4, base.okish_str)]
             for expected, label in cases:
                 with self.subTest(runner=name, expected=expected):
-                    self.set_scores(config, expected)
+                    set_scores(config, expected)
                     output = StringIO()
                     with ExitStack() as stack:
                         stack.enter_context(redirect_stdout(output))
@@ -151,20 +165,6 @@ class TestRunnerScoreClassification(unittest.TestCase):
                         self.assertNotIn(' expected ', output.getvalue())
                     else:
                         self.assertIn(f'{label} expected {expected:.4f}', output.getvalue())
-
-    @classmethod
-    def set_scores(cls, node, value):
-        if isinstance(node, dict):
-            for key, child in node.items():
-                if key == 'scores':
-                    for scores in child:
-                        for metric in scores:
-                            scores[metric] = value
-                else:
-                    cls.set_scores(child, value)
-        elif isinstance(node, list):
-            for child in node:
-                cls.set_scores(child, value)
 
 
 class TestBeirConditionSelection(unittest.TestCase):
@@ -226,6 +226,43 @@ class TestFractionalScoreReports(unittest.TestCase):
                     config = yaml.safe_load(base.read_file('dse.yaml'))
                     expected = config['conditions'][0]['datasets'][0]['scores'][0]['Top-1']
                 self.assertIn(f'{expected:.4f}', cells)
+
+    def test_reports_and_summaries_preserve_fractional_precision(self):
+        for name in ('beir', 'bright', 'miracl', 'mrtydi', 'atomic'):
+            with self.subTest(runner=name), tempfile.TemporaryDirectory() as directory:
+                runner = importlib.import_module(f'pyserini.2cr.{name}')
+                config = yaml.safe_load(base.read_file(f'{name}.yaml'))
+                set_scores(config, 0.831)
+                report = Path(directory) / 'report.html'
+                args = Namespace(directory=directory, output=str(report), all=True, condition=None, dataset=None,
+                                 display_commands=False, dry_run=True, skip_eval=True)
+                console = StringIO()
+                with patch.object(runner.yaml, 'safe_load', return_value=config):
+                    runner.generate_report(args)
+                    with redirect_stdout(console):
+                        runner.run_conditions(args)
+
+                # Unconfigured entries may appear as zeros or dashes in these tables.
+                cells = re.findall(r'<td>\s*([0-9.]+)\s*</td>', report.read_text())
+                summary = re.findall(r'(?<!\S)([01]\.\d+)(?!\S)', console.getvalue())
+                for output, values in [('HTML', cells), ('console', summary)]:
+                    with self.subTest(output=output):
+                        self.assertIn('0.8310', set(values))
+                        self.assertLessEqual(set(values), {'0.8310', '0.0000'})
+
+    def test_miracl_displays_scored_zero_and_missing_languages(self):
+        runner = importlib.import_module('pyserini.2cr.miracl')
+        config = yaml.safe_load(base.read_file('miracl.yaml'))
+        bm25_ar = next(c for c in config['conditions'] if c['name'] == 'bm25.ar')
+        dev = next(s for s in bm25_ar['splits'] if s['split'] == 'dev')
+        dev['scores'][0]['nDCG@10'] = 0.0
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'report.html'
+            with patch.object(runner.yaml, 'safe_load', return_value=config):
+                runner.generate_report(Namespace(directory=directory, output=str(output)))
+            html = output.read_text()
+            self.assertRegex(html, r'<td>BM25</td>\s*<td>0\.0000</td>')
+            self.assertIn('<td>--</td>', html)
 
     def test_odqa_skipped_evaluation_prints_fractional_summary(self):
         runner = importlib.import_module('pyserini.2cr.odqa')
