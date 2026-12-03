@@ -4,56 +4,56 @@ conditions:
     datasets:
       - dataset: MMLongBench-page
         scores:
-          - nDCG@5: 0.1173
+          - nDCG@5: 0.1174
             nDCG@10: 0.1478
-            R@5: 0.1763
+            R@5: 0.1769
             R@10: 0.2595
       - dataset: ViDoRe_arxivqa
         scores:
-          - nDCG@5: 0.7987
-            nDCG@10: 0.8146
-            R@5: 0.8600
-            R@10: 0.9080
+          - nDCG@5: 0.8022
+            nDCG@10: 0.8161
+            R@5: 0.8620
+            R@10: 0.9040
       - dataset: ViDoRe_biomedical_lectures_v2_multilingual
         scores:
-          - nDCG@5: 0.4720
-            nDCG@10: 0.5205
-            R@5: 0.5158
-            R@10: 0.6524
+          - nDCG@5: 0.4721
+            nDCG@10: 0.5211
+            R@5: 0.5144
+            R@10: 0.6523
       - dataset: ViDoRe_docvqa
         scores:
-          - nDCG@5: 0.4501
-            nDCG@10: 0.4728
+          - nDCG@5: 0.4514
+            nDCG@10: 0.4745
             R@5: 0.5369
-            R@10: 0.6051
+            R@10: 0.6073
       - dataset: ViDoRe_economics_reports_v2_multilingual
         scores:
-          - nDCG@5: 0.4939
-            nDCG@10: 0.4770
-            R@5: 0.2505
-            R@10: 0.3618
+          - nDCG@5: 0.4956
+            nDCG@10: 0.4768
+            R@5: 0.2511
+            R@10: 0.3617
       - dataset: ViDoRe_esg_reports_human_labeled_v2
         scores:
-          - nDCG@5: 0.5326
-            nDCG@10: 0.5628
+          - nDCG@5: 0.5397
+            nDCG@10: 0.5696
             R@5: 0.5926
             R@10: 0.6869
       - dataset: ViDoRe_esg_reports_v2_multilingual
         scores:
-          - nDCG@5: 0.3944
-            nDCG@10: 0.4313
-            R@5: 0.4160
-            R@10: 0.5343
+          - nDCG@5: 0.3927
+            nDCG@10: 0.4325
+            R@5: 0.4124
+            R@10: 0.5374
       - dataset: ViDoRe_infovqa
         scores:
-          - nDCG@5: 0.8387
+          - nDCG@5: 0.8408
             nDCG@10: 0.8563
-            R@5: 0.8937
-            R@10: 0.9474
+            R@5: 0.8978
+            R@10: 0.9453
       - dataset: ViDoRe_shiftproject
         scores:
-          - nDCG@5: 0.6014
-            nDCG@10: 0.6477
+          - nDCG@5: 0.6027
+            nDCG@10: 0.6491
             R@5: 0.7200
             R@10: 0.8600
       - dataset: ViDoRe_syntheticDocQA_artificial_intelligence
@@ -70,9 +70,9 @@ conditions:
             R@10: 0.9600
       - dataset: ViDoRe_syntheticDocQA_government_reports
         scores:
-          - nDCG@5: 0.8568
+          - nDCG@5: 0.8530
             nDCG@10: 0.8694
-            R@5: 0.9400
+            R@5: 0.9300
             R@10: 0.9800
       - dataset: ViDoRe_syntheticDocQA_healthcare_industry
         scores:
@@ -88,20 +88,20 @@ conditions:
             R@10: 0.9750
       - dataset: ViDoRe_tatdqa
         scores:
-          - nDCG@5: 0.4387
-            nDCG@10: 0.4671
-            R@5: 0.5541
-            R@10: 0.6416
+          - nDCG@5: 0.4382
+            nDCG@10: 0.4672
+            R@5: 0.5535
+            R@10: 0.6428
       - dataset: ViDoSeek-page
         scores:
-          - nDCG@5: 0.2199
-            nDCG@10: 0.2763
-            R@5: 0.3967
-            R@10: 0.5692
+          - nDCG@5: 0.2205
+            nDCG@10: 0.2761
+            R@5: 0.3984
+            R@10: 0.5683
       - dataset: VisRAG_ArxivQA
         scores:
-          - nDCG@5: 0.7654
-            nDCG@10: 0.7769
+          - nDCG@5: 0.7653
+            nDCG@10: 0.7768
             R@5: 0.8235
             R@10: 0.8591
       - dataset: VisRAG_ChartQA
@@ -112,26 +112,26 @@ conditions:
             R@10: 0.9365
       - dataset: VisRAG_InfoVQA
         scores:
-          - nDCG@5: 0.8538
-            nDCG@10: 0.8615
+          - nDCG@5: 0.8531
+            nDCG@10: 0.8608
             R@5: 0.9387
             R@10: 0.9624
       - dataset: VisRAG_MP-DocVQA
         scores:
-          - nDCG@5: 0.7128
-            nDCG@10: 0.7311
-            R@5: 0.8173
-            R@10: 0.8731
+          - nDCG@5: 0.7108
+            nDCG@10: 0.7292
+            R@5: 0.8156
+            R@10: 0.8714
       - dataset: VisRAG_PlotQA
         scores:
-          - nDCG@5: 0.6624
-            nDCG@10: 0.6927
-            R@5: 0.7961
+          - nDCG@5: 0.6622
+            nDCG@10: 0.6928
+            R@5: 0.7949
             R@10: 0.8888
       - dataset: VisRAG_SlideVQA
         scores:
-          - nDCG@5: 0.9177
-            nDCG@10: 0.9239
+          - nDCG@5: 0.9172
+            nDCG@10: 0.9235
             R@5: 0.9541
             R@10: 0.9712
   - name: gme-qwen2-vl-2b-instruct
@@ -140,55 +140,55 @@ conditions:
       - dataset: MMLongBench-page
         scores:
           - nDCG@5: 0.1554
-            nDCG@10: 0.1920
-            R@5: 0.2203
-            R@10: 0.3213
+            nDCG@10: 0.1921
+            R@5: 0.2197
+            R@10: 0.3211
       - dataset: ViDoRe_arxivqa
         scores:
-          - nDCG@5: 0.8237
-            nDCG@10: 0.8349
+          - nDCG@5: 0.8247
+            nDCG@10: 0.8359
             R@5: 0.8740
             R@10: 0.9080
       - dataset: ViDoRe_biomedical_lectures_v2_multilingual
         scores:
-          - nDCG@5: 0.5391
-            nDCG@10: 0.5702
-            R@5: 0.5799
-            R@10: 0.6786
+          - nDCG@5: 0.5378
+            nDCG@10: 0.5697
+            R@5: 0.5779
+            R@10: 0.6802
       - dataset: ViDoRe_docvqa
         scores:
-          - nDCG@5: 0.5269
-            nDCG@10: 0.5450
-            R@5: 0.6023
-            R@10: 0.6581
+          - nDCG@5: 0.5288
+            nDCG@10: 0.5463
+            R@5: 0.6045
+            R@10: 0.6586
       - dataset: ViDoRe_economics_reports_v2_multilingual
         scores:
-          - nDCG@5: 0.5222
-            nDCG@10: 0.4985
-            R@5: 0.2578
-            R@10: 0.3669
+          - nDCG@5: 0.5213
+            nDCG@10: 0.4969
+            R@5: 0.2580
+            R@10: 0.3651
       - dataset: ViDoRe_esg_reports_human_labeled_v2
         scores:
           - nDCG@5: 0.5032
-            nDCG@10: 0.5354
+            nDCG@10: 0.5375
             R@5: 0.5925
-            R@10: 0.6893
+            R@10: 0.6741
       - dataset: ViDoRe_esg_reports_v2_multilingual
         scores:
-          - nDCG@5: 0.4854
-            nDCG@10: 0.5175
-            R@5: 0.5590
-            R@10: 0.6624
+          - nDCG@5: 0.4832
+            nDCG@10: 0.5163
+            R@5: 0.5568
+            R@10: 0.6627
       - dataset: ViDoRe_infovqa
         scores:
-          - nDCG@5: 0.9007
-            nDCG@10: 0.9065
-            R@5: 0.9427
+          - nDCG@5: 0.9022
+            nDCG@10: 0.9073
+            R@5: 0.9447
             R@10: 0.9599
       - dataset: ViDoRe_shiftproject
         scores:
-          - nDCG@5: 0.8917
-            nDCG@10: 0.8950
+          - nDCG@5: 0.8924
+            nDCG@10: 0.8957
             R@5: 0.9700
             R@10: 0.9800
       - dataset: ViDoRe_syntheticDocQA_artificial_intelligence
@@ -205,67 +205,67 @@ conditions:
             R@10: 0.9500
       - dataset: ViDoRe_syntheticDocQA_government_reports
         scores:
-          - nDCG@5: 0.9395
-            nDCG@10: 0.9426
+          - nDCG@5: 0.9389
+            nDCG@10: 0.9417
             R@5: 0.9700
             R@10: 0.9800
       - dataset: ViDoRe_syntheticDocQA_healthcare_industry
         scores:
-          - nDCG@5: 0.9795
-            nDCG@10: 0.9795
+          - nDCG@5: 0.9832
+            nDCG@10: 0.9832
             R@5: 1.0000
             R@10: 1.0000
       - dataset: ViDoRe_tabfquad
         scores:
-          - nDCG@5: 0.9368
-            nDCG@10: 0.9390
+          - nDCG@5: 0.9365
+            nDCG@10: 0.9388
             R@5: 0.9679
             R@10: 0.9750
       - dataset: ViDoRe_tatdqa
         scores:
-          - nDCG@5: 0.6992
-            nDCG@10: 0.7232
-            R@5: 0.8199
-            R@10: 0.8935
+          - nDCG@5: 0.7003
+            nDCG@10: 0.7239
+            R@5: 0.8205
+            R@10: 0.8928
       - dataset: ViDoSeek-page
         scores:
-          - nDCG@5: 0.2176
-            nDCG@10: 0.2897
-            R@5: 0.4116
-            R@10: 0.6349
+          - nDCG@5: 0.2159
+            nDCG@10: 0.2900
+            R@5: 0.4072
+            R@10: 0.6366
       - dataset: VisRAG_ArxivQA
         scores:
           - nDCG@5: 0.8201
-            nDCG@10: 0.8299
+            nDCG@10: 0.8303
             R@5: 0.8725
-            R@10: 0.9032
+            R@10: 0.9044
       - dataset: VisRAG_ChartQA
         scores:
-          - nDCG@5: 0.7923
-            nDCG@10: 0.8027
+          - nDCG@5: 0.7981
+            nDCG@10: 0.8086
             R@5: 0.8889
             R@10: 0.9206
       - dataset: VisRAG_InfoVQA
         scores:
-          - nDCG@5: 0.9124
-            nDCG@10: 0.9193
+          - nDCG@5: 0.9122
+            nDCG@10: 0.9192
             R@5: 0.9666
             R@10: 0.9875
       - dataset: VisRAG_MP-DocVQA
         scores:
-          - nDCG@5: 0.8471
-            nDCG@10: 0.8554
-            R@5: 0.9103
-            R@10: 0.9357
+          - nDCG@5: 0.8470
+            nDCG@10: 0.8553
+            R@5: 0.9086
+            R@10: 0.9340
       - dataset: VisRAG_PlotQA
         scores:
-          - nDCG@5: 0.6426
-            nDCG@10: 0.6721
-            R@5: 0.7659
-            R@10: 0.8563
+          - nDCG@5: 0.6415
+            nDCG@10: 0.6711
+            R@5: 0.7648
+            R@10: 0.8552
       - dataset: VisRAG_SlideVQA
         scores:
-          - nDCG@5: 0.9302
-            nDCG@10: 0.9356
-            R@5: 0.9631
+          - nDCG@5: 0.9308
+            nDCG@10: 0.9355
+            R@5: 0.9649
             R@10: 0.9775
