@@ -223,5 +223,3 @@ MMLongBench-page                                   | 0.4427
 -------------------------------------------------------------------
 ```
 ## Reproduction Log[*](reproducibility.md)
-
-+ Results reproduced by [@zdann15](https://github.com/zdann15) on 2026-12-02 (commit [`fbfe965`](https://github.com/castorini/pyserini/commit/fbfe965fce10960029c7c616165c657704b63050)), via the MMEB 2CR on an NVIDIA RTX A6000

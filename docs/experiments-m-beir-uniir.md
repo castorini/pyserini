@@ -166,4 +166,3 @@ recall_5           	all	0.4387
 
 ## Reproduction Log[*](reproducibility.md)
 
-+ Results reproduced by [@zdann15](https://github.com/zdann15) on 2026-12-03 (commit [`fbfe965`](https://github.com/castorini/pyserini/commit/fbfe965fce10960029c7c616165c657704b63050)), via the M-BEIR 2CR on NVIDIA RTX A6000s; GPU scores differ from the CPU reference by at most 0.0010
