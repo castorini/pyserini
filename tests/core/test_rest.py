@@ -268,55 +268,59 @@ class TestRestServer(unittest.TestCase):
         self.assertEqual(_unpad_climbmix_row('shard_00012_00345'), 'shard_00012_345')
         self.assertEqual(_unpad_climbmix_row('shard_00012_0345'), 'shard_00012_345')
         self.assertEqual(_unpad_climbmix_row('shard_00012_00000'), 'shard_00012_0')
-        self.assertIsNone(_unpad_climbmix_row('shard_00012_345'))
-        self.assertIsNone(_unpad_climbmix_row('shard_00012_0'))
-        self.assertIsNone(_unpad_climbmix_row('shard_12_00345'))
-        self.assertIsNone(_unpad_climbmix_row('CACM-0345'))
+        self.assertEqual(_unpad_climbmix_row('shard_00012_345'), 'shard_00012_345')
+        self.assertEqual(_unpad_climbmix_row('shard_00012_0'), 'shard_00012_0')
+        self.assertEqual(_unpad_climbmix_row('shard_12_00345'), 'shard_12_00345')
+        self.assertEqual(_unpad_climbmix_row('CACM-0345'), 'CACM-0345')
 
-    def _get_doc_with_fake_store(self, docid, stored):
-        """GET /doc/{docid} against a fake document store holding ``stored``; return (response, fetched docids)."""
+    def _get_docs_with_fake_store(self, docids, stored):
+        """GET /doc/{docid} for each of ``docids`` against a fake document store holding ``stored``.
+
+        Returns (responses, docids looked up in the store).
+        """
         backend = self.client.app.state.search_backend
         fetched = []
 
-        def fake_fetch(docids, start_index_name, *, parse, allow_local_index):
-            fetched.append(list(docids))
-            missing = [d for d in docids if d not in stored]
+        def fake_fetch(lookup, start_index_name, *, parse, allow_local_index):
+            fetched.append(list(lookup))
+            missing = [d for d in lookup if d not in stored]
             if missing:
                 raise DocumentNotFoundError(f'Document {missing[0]} not found in index {start_index_name}')
-            return {d: stored[d] for d in docids}
+            return {d: stored[d] for d in lookup}
 
         backend._document_cached.cache_clear()
         try:
             with unittest.mock.patch.object(backend, '_bulk_fetch_and_format_documents', side_effect=fake_fetch):
-                response = self.client.get(f'/{API_VERSION}/{_REST_INDEX}/doc/{docid}')
+                responses = [self.client.get(f'/{API_VERSION}/{_REST_INDEX}/doc/{d}') for d in docids]
         finally:
             backend._document_cached.cache_clear()
-        return response, fetched
+        return responses, fetched
 
-    def test_get_doc_climbmix_padded_row_falls_back_to_unpadded_row(self):
-        response, fetched = self._get_doc_with_fake_store('shard_00012_00345', {'shard_00012_345': 'climbmix doc'})
+    def test_get_doc_climbmix_padded_row_is_looked_up_unpadded(self):
+        (response,), fetched = self._get_docs_with_fake_store(['shard_00012_00345'], {'shard_00012_345': 'climbmix doc'})
         self.assertEqual(response.status_code, 200, msg=response.text)
         self.assertEqual(response.json()['docid'], 'shard_00012_00345')
         self.assertEqual(response.json()['doc'], 'climbmix doc')
-        self.assertEqual(fetched, [['shard_00012_00345'], ['shard_00012_345']])
+        self.assertEqual(fetched, [['shard_00012_345']])
 
-    def test_get_doc_climbmix_padded_row_found_as_given_is_not_unpadded(self):
-        stored = {'shard_00012_00345': 'stored padded', 'shard_00012_345': 'stored unpadded'}
-        response, fetched = self._get_doc_with_fake_store('shard_00012_00345', stored)
-        self.assertEqual(response.status_code, 200, msg=response.text)
-        self.assertEqual(response.json()['doc'], 'stored padded')
-        self.assertEqual(fetched, [['shard_00012_00345']])
+    def test_get_doc_climbmix_padded_and_unpadded_rows_share_cache_entry(self):
+        responses, fetched = self._get_docs_with_fake_store(
+            ['shard_00012_00345', 'shard_00012_345', 'shard_00012_0345'], {'shard_00012_345': 'climbmix doc'}
+        )
+        self.assertEqual([r.status_code for r in responses], [200, 200, 200])
+        self.assertEqual([r.json()['doc'] for r in responses], ['climbmix doc'] * 3)
+        self.assertEqual(fetched, [['shard_00012_345']])
 
     def test_get_doc_climbmix_padded_row_not_found_reports_requested_docid(self):
-        response, fetched = self._get_doc_with_fake_store('shard_00012_00345', {})
+        (response,), fetched = self._get_docs_with_fake_store(['shard_00012_00345'], {})
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json()['error'], 'Document not found: shard_00012_00345')
-        self.assertEqual(fetched, [['shard_00012_00345'], ['shard_00012_345']])
+        self.assertEqual(fetched, [['shard_00012_345']])
 
-    def test_get_doc_not_found_retries_only_climbmix_padded_rows(self):
+    def test_get_doc_other_docids_are_looked_up_as_given(self):
         for docid in ('does-not-exist-xyz', 'shard_00012_345', 'shard_12_00345'):
             with self.subTest(docid=docid):
-                response, fetched = self._get_doc_with_fake_store(docid, {})
+                (response,), fetched = self._get_docs_with_fake_store([docid], {})
                 self.assertEqual(response.status_code, 404)
                 self.assertEqual(fetched, [[docid]])
 
