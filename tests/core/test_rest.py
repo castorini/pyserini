@@ -27,8 +27,8 @@ import yaml
 from fastapi.testclient import TestClient
 
 # Keep this test in tests/core: the REST server imports search backends including Faiss.
-from pyserini.server.backend import SharedSearchBackend
-from pyserini.server.errors import BadSearchRequestError
+from pyserini.server.backend import SharedSearchBackend, _unpad_climbmix_row
+from pyserini.server.errors import BadSearchRequestError, DocumentNotFoundError
 from pyserini.server.rest.app import (
     API_VERSION,
     ROUTE_ERROR,
@@ -263,6 +263,62 @@ class TestRestServer(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertIn('not found', response.json().get('error', '').lower())
         self.assertIn('Document not found', response.json().get('error', ''))
+
+    def test_unpad_climbmix_row(self):
+        self.assertEqual(_unpad_climbmix_row('shard_00012_00345'), 'shard_00012_345')
+        self.assertEqual(_unpad_climbmix_row('shard_00012_0345'), 'shard_00012_345')
+        self.assertEqual(_unpad_climbmix_row('shard_00012_00000'), 'shard_00012_0')
+        self.assertIsNone(_unpad_climbmix_row('shard_00012_345'))
+        self.assertIsNone(_unpad_climbmix_row('shard_00012_0'))
+        self.assertIsNone(_unpad_climbmix_row('shard_12_00345'))
+        self.assertIsNone(_unpad_climbmix_row('CACM-0345'))
+
+    def _get_doc_with_fake_store(self, docid, stored):
+        """GET /doc/{docid} against a fake document store holding ``stored``; return (response, fetched docids)."""
+        backend = self.client.app.state.search_backend
+        fetched = []
+
+        def fake_fetch(docids, start_index_name, *, parse, allow_local_index):
+            fetched.append(list(docids))
+            missing = [d for d in docids if d not in stored]
+            if missing:
+                raise DocumentNotFoundError(f'Document {missing[0]} not found in index {start_index_name}')
+            return {d: stored[d] for d in docids}
+
+        backend._document_cached.cache_clear()
+        try:
+            with unittest.mock.patch.object(backend, '_bulk_fetch_and_format_documents', side_effect=fake_fetch):
+                response = self.client.get(f'/{API_VERSION}/{_REST_INDEX}/doc/{docid}')
+        finally:
+            backend._document_cached.cache_clear()
+        return response, fetched
+
+    def test_get_doc_climbmix_padded_row_falls_back_to_unpadded_row(self):
+        response, fetched = self._get_doc_with_fake_store('shard_00012_00345', {'shard_00012_345': 'climbmix doc'})
+        self.assertEqual(response.status_code, 200, msg=response.text)
+        self.assertEqual(response.json()['docid'], 'shard_00012_00345')
+        self.assertEqual(response.json()['doc'], 'climbmix doc')
+        self.assertEqual(fetched, [['shard_00012_00345'], ['shard_00012_345']])
+
+    def test_get_doc_climbmix_padded_row_found_as_given_is_not_unpadded(self):
+        stored = {'shard_00012_00345': 'stored padded', 'shard_00012_345': 'stored unpadded'}
+        response, fetched = self._get_doc_with_fake_store('shard_00012_00345', stored)
+        self.assertEqual(response.status_code, 200, msg=response.text)
+        self.assertEqual(response.json()['doc'], 'stored padded')
+        self.assertEqual(fetched, [['shard_00012_00345']])
+
+    def test_get_doc_climbmix_padded_row_not_found_reports_requested_docid(self):
+        response, fetched = self._get_doc_with_fake_store('shard_00012_00345', {})
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json()['error'], 'Document not found: shard_00012_00345')
+        self.assertEqual(fetched, [['shard_00012_00345'], ['shard_00012_345']])
+
+    def test_get_doc_not_found_retries_only_climbmix_padded_rows(self):
+        for docid in ('does-not-exist-xyz', 'shard_00012_345', 'shard_12_00345'):
+            with self.subTest(docid=docid):
+                response, fetched = self._get_doc_with_fake_store(docid, {})
+                self.assertEqual(response.status_code, 404)
+                self.assertEqual(fetched, [[docid]])
 
     def test_unknown_route_404(self):
         response = self.client.get(f'/{API_VERSION}/bad/extra/route')

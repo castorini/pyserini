@@ -218,7 +218,9 @@ paths:
           required: true
           schema:
             type: string
-          description: Document id in the index.
+          description: >-
+            Document id in the index. A ClimbMix docid with a zero-padded row (`shard_00012_00345`)
+            that is not found as given is retried with the row unpadded (`shard_00012_345`).
         - name: parse
           in: query
           required: false

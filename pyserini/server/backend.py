@@ -19,6 +19,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 import threading
 import traceback
 from dataclasses import dataclass
@@ -71,6 +72,10 @@ _MBEIR_NAME_TO_INSTR_FILE = {
     'webqa_task2': 'webqa_task2_instr.yaml',
 }
 
+# ClimbMix docids are ``shard_{shard:05d}_{row}``, with the row not zero-padded (``shard_00012_345``).
+# Some ClimbMix tooling writes the row padded to five digits (``shard_00012_00345``); see _unpad_climbmix_row.
+_CLIMBMIX_PADDED_ROW_DOCID = re.compile(r'(shard_\d{5}_)0+(\d+)')
+
 _UNIIR_IMPORT_ERROR: str | None = None
 _UNIIR_QUERY_ENCODER: type | None = None
 
@@ -91,6 +96,16 @@ def _get_uniir_query_encoder():
 
     _UNIIR_QUERY_ENCODER = UniIRQueryEncoder
     return _UNIIR_QUERY_ENCODER
+
+
+def _unpad_climbmix_row(docid: str) -> str | None:
+    """Return ``docid`` with the leading zeros of its row removed if it is a ClimbMix docid with a padded row.
+
+    ``shard_00012_00345`` -> ``shard_00012_345`` and ``shard_00012_00000`` -> ``shard_00012_0``; any other
+    docid (including a ClimbMix docid whose row is already unpadded) -> ``None``.
+    """
+    m = _CLIMBMIX_PADDED_ROW_DOCID.fullmatch(docid)
+    return m.group(1) + m.group(2) if m else None
 
 
 def _norm_opt_str(value: str | None) -> str:
@@ -544,7 +559,17 @@ class SharedSearchBackend:
         parse: bool = True,
         allow_local_index: bool = True,
     ) -> dict[str, Any] | str:
-        return self._bulk_fetch_and_format_documents([docid], index_name, parse=parse, allow_local_index=allow_local_index)[docid]
+        try:
+            return self._bulk_fetch_and_format_documents([docid], index_name, parse=parse, allow_local_index=allow_local_index)[docid]
+        except DocumentNotFoundError as not_found:
+            # A ClimbMix docid with a zero-padded row: retry with the row as the index stores it.
+            unpadded = _unpad_climbmix_row(docid)
+            if unpadded is None:
+                raise
+            try:
+                return self._bulk_fetch_and_format_documents([unpadded], index_name, parse=parse, allow_local_index=allow_local_index)[unpadded]
+            except DocumentNotFoundError:
+                raise not_found from None
 
     def get_document(
         self,
