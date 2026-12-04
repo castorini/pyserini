@@ -181,23 +181,21 @@ def run_fusion(run_ls, output, k):
     return run_command(cmd, capture_output=False).returncode
 
 
-def run_conditions(collection, get_run_command, format_command, *, condition=None,
-                   all_conditions=False, dataset=None, directory='', dry_run=False, skip_eval=False,
+def run_conditions(collection, get_run_command, format_command, *, condition,
+                   directory='', dry_run=False,
                    print_commands=False):
-    """Run selected conditions and display per-topic scores and verification status."""
+    """Run the named condition, or all conditions when condition is None, and display per-topic scores."""
     start = time.time()
 
     yaml_data = yaml.safe_load(read_file(f'{collection}.yaml'))
     for entry in yaml_data['conditions']:
-        if not all_conditions and entry['name'] != condition:
+        if condition is not None and entry['name'] != condition:
             continue
 
         name = entry['name']
         display = entry['display']
         print(f'# Running condition "{name}": {display}\n')
         for topic_set in entry['topics']:
-            if dataset is not None and topic_set.get('dataset') != dataset:
-                continue
             eval_key = topic_set['eval_key']
             definitions = topic_set['metric_definitions']
 
@@ -215,8 +213,6 @@ def run_conditions(collection, get_run_command, format_command, *, condition=Non
                     expected_score = float(expected_value)
                     if dry_run:
                         print(f'    {metric:7}: {expected_score:.4f}')
-                    elif skip_eval:
-                        continue
                     elif os.path.exists(runfile):
                         score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
                         status = compare_reproduction_score(score, expected_score)
@@ -225,8 +221,7 @@ def run_conditions(collection, get_run_command, format_command, *, condition=Non
                     else:
                         continue
 
-                    if not skip_eval:
-                        eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
+                    eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
 
             if print_commands:
                 commands = format_command(cmd)

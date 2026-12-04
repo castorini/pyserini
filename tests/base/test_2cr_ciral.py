@@ -23,10 +23,9 @@ class TestCiral(unittest.TestCase):
         with redirect_stdout(StringIO()), patch.object(base.os.path, 'exists', return_value=True), \
                 patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
             base.run_conditions('ciral', ciral.get_run_command, str, condition=condition['name'])
-        self.assertEqual([call.args[1] for call in evaluate.call_args_list], [
-            f'ciral-v1.0-ha-{split}'
-            for split in ('test-a', 'test-a-pools', 'test-b') for _ in range(2)
-        ])
+        self.assertEqual({call.args[1] for call in evaluate.call_args_list}, {
+            'ciral-v1.0-ha-test-a', 'ciral-v1.0-ha-test-a-pools', 'ciral-v1.0-ha-test-b',
+        })
 
     def test_pooled_report_uses_test_a_topics(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,42 @@
+import importlib
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from argparse import Namespace
+from pathlib import Path
+
+import yaml
+
+atomic = importlib.import_module('pyserini.2cr.atomic')
+base = importlib.import_module('pyserini.2cr._base')
+
+
+class TestAtomic(unittest.TestCase):
+    def test_condition_runs_all_configured_models(self):
+        result = subprocess.run([
+            sys.executable, '-m', 'pyserini.2cr.atomic',
+            '--condition', 'large-i2t', '--dry-run', '--print-commands',
+            '--directory', 'runs with spaces',
+        ], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        config = yaml.safe_load(base.read_file('atomic.yaml'))
+        condition = next(c for c in config['conditions'] if c['name'] == 'large-i2t')
+        for topic in condition['topics']:
+            self.assertIn(f'  - {topic["model"]}', result.stdout)
+            runfile, _ = atomic.get_run_command('atomic', condition, topic, 'runs with spaces')
+            self.assertIn(f"'{runfile}'", result.stdout)
+        self.assertNotIn('Running condition "large-t2i"', result.stdout)
+        self.assertNotIn('Metric =', result.stdout)
+
+    def test_report_runfile_and_small_i2t_scores(self):
+        with tempfile.TemporaryDirectory(dir='tmp') as directory:
+            output = Path(directory) / 'atomic.html'
+            atomic.generate_report(Namespace(directory='', output=str(output)))
+            report = output.read_text()
+        model = 'ViT-L-14.laion2b_s32b_b82k'
+        self.assertIn('run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.txt', report)
+        row = report.split(f'<!-- Condition: {model} -->', 1)[1].split('</tr>', 1)[0]
+        cells = re.findall(r'<td>(.*?)</td>', row)
+        self.assertEqual([cell.strip() for cell in cells[-3:]], ['0.3158', '0.4797', '0.9418'])

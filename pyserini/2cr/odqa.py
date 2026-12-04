@@ -366,7 +366,7 @@ def run_topic_conditions(args, topic_arg, default_topics, yaml_path):
                     cmd = [i + ' --hits 100' for i in cmd]
 
                 for i in range(len(runfile)):
-                    if args.display_commands:
+                    if args.print_commands:
                         if name == 'DPR-Hybrid':
                             formatted_command = format_hybrid_search_command(cmd[i])
                         else:
@@ -398,7 +398,7 @@ def run_topic_conditions(args, topic_arg, default_topics, yaml_path):
                 runfile = [output]
 
             # TREC conversion + evaluation
-            if not args.skip_eval:
+            if not args.dry_run:
                 if not os.path.exists(runfile[0]):
                     continue
                 jsonfile = runfile[0].replace('.txt', '.json')
@@ -417,9 +417,9 @@ def run_topic_conditions(args, topic_arg, default_topics, yaml_path):
             # comparing ground truth scores with the generated ones 
             for expected in condition['scores']:
                 for metric, expected_score in expected.items():
-                    if not args.skip_eval and metric not in score.keys():
+                    if not args.dry_run and metric not in score:
                         continue
-                    if not args.skip_eval:
+                    if not args.dry_run:
                         expected_score = float(expected_score)
                         status = compare_reproduction_score(score[metric], expected_score)
                         result_str = format_reproduction_status(status, expected_score)
@@ -450,40 +450,36 @@ def run_conditions(args):
 
 
 if __name__ == '__main__': 
-    parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
-    # To list all conditions
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    # For generating reports
+    parser = argparse.ArgumentParser(description='Run reproductions for ODQA datasets.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    # For actually running the experimental conditions
-    parser.add_argument('--full-topk', action='store_true', default=False, help='Run topk 5-1000, default is topk 5-100')
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
+    parser.add_argument('--full-topk', action='store_true', default=False, help='Run topk 5-1000, default is topk 5-100')
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
-    
+
+    if args.generate_report:
+        if not args.output:
+            parser.error('Must specify report filename with --output.')
+
+        generate_report(args)
+        sys.exit()
+
     if args.list_conditions:
         list_conditions()
         sys.exit()
 
-    if args.generate_report:
-        if not args.output:
-            print('Must specify report filename with --output.')
-            sys.exit()
-
-        generate_report(args)
-        sys.exit()
-        
     if not args.all and not args.condition:
-        print('Must specify a specific condition using --condition or use --all to run all conditions.')
-        sys.exit()
-    
+        parser.error('Must specify --condition or --all.')
+
+    if args.condition and args.condition not in models['models']:
+        parser.error(f'Unknown condition: {args.condition}')
+
     if args.all and args.condition:
-        print('Specifying --all will run all conditions')
-        sys.exit()
+        parser.error('Specify either --all or --condition.')
 
     run_conditions(args)

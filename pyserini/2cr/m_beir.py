@@ -27,6 +27,7 @@ import yaml
 from pyserini.util import run_command
 
 from ._base import (
+    get_condition_names,
     compare_reproduction_score,
     format_eval_command,
     format_reproduction_status,
@@ -110,7 +111,7 @@ def run_conditions(args):
                             cmd = cmd.replace(f'--index m-beir-{dataset}.', f'--index m-beir-{sub_dataset}.')
                         cmd = cmd.replace(f'--topics m-beir-{dataset}-test', f'--topics m-beir-{sub_dataset}-test')  
                           
-                        if args.display_commands:  
+                        if args.print_commands:
                             print(f'\n```bash\n{format_run_command(cmd)}\n```\n')  
                           
                         if not os.path.exists(runfile):
@@ -119,12 +120,12 @@ def run_conditions(args):
                           
                         for expected in sub['scores']:  
                             for metric in expected:  
-                                if not args.skip_eval and not args.dry_run:  
+                                if not args.dry_run:
                                     if not os.path.exists(runfile):  
                                         continue  
 
                                     score = float(run_eval_and_return_metric(metric, 'm-beir-' + sub_dataset.replace('_', '-'),
-                                        trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
+                                        trec_eval_metric_definitions[metric], runfile, display_command=args.print_commands))
 
                                     expected_score = float(expected[metric])
                                     status = compare_reproduction_score(score, expected_score)
@@ -137,7 +138,7 @@ def run_conditions(args):
                     runfile = os.path.join(args.directory, f'run.m-beir-{dataset}.{name}.txt')  
                     cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size)  
                       
-                    if args.display_commands:  
+                    if args.print_commands:
                         print(f'\n```bash\n{format_run_command(cmd)}\n```\n')  
                           
                     if not os.path.exists(runfile):
@@ -146,12 +147,12 @@ def run_conditions(args):
                               
                     for expected in datasets['scores']:  
                         for metric in expected:  
-                            if not args.skip_eval and not args.dry_run:  
+                            if not args.dry_run:
                                 if not os.path.exists(runfile):  
                                     continue  
 
                                 score = float(run_eval_and_return_metric(metric, 'm-beir-' + dataset.replace('_', '-'),
-                                    trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
+                                    trec_eval_metric_definitions[metric], runfile, display_command=args.print_commands))
 
                                 expected_score = float(expected[metric])
                                 status = compare_reproduction_score(score, expected_score)
@@ -261,38 +262,35 @@ def generate_report(args):
 
 
 if __name__ == '__main__':  
-    parser = argparse.ArgumentParser(description='Generate regression matrix for UniIR datasets.')
-      
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
+    parser = argparse.ArgumentParser(description='Run reproductions for UniIR datasets.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--dataset', type=str, help='Dataset to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
-      
-    args = parser.parse_args()  
-  
-    if args.list_conditions:  
-        list_conditions()  
-        sys.exit()  
-  
-    if args.generate_report:  
-        if not args.output:  
-            print('Must specify report filename with --output.')  
-            sys.exit()  
-        generate_report(args)  
-        sys.exit()  
-  
-    if not args.all and not args.condition:  
-        print('Must specify a specific condition using --condition or use --all to run all conditions.')  
-        sys.exit()  
-          
-    if args.all and (args.condition or args.dataset):  
-        print('Specifying --all will run all conditions and datasets')  
-        sys.exit()  
-  
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
+    args = parser.parse_args()
+
+    if args.generate_report:
+        if not args.output:
+            parser.error('Must specify report filename with --output.')
+        generate_report(args)
+        sys.exit()
+
+    if args.list_conditions:
+        list_conditions()
+        sys.exit()
+
+    if not args.all and not args.condition:
+        parser.error('Must specify --condition or --all.')
+
+    if args.condition and args.condition not in get_condition_names('m_beir.yaml'):
+        parser.error(f'Unknown condition: {args.condition}')
+
+    if args.all and (args.condition or args.dataset):
+        parser.error('Cannot combine --all with --condition or --dataset.')
+
     run_conditions(args)

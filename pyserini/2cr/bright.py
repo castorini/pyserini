@@ -55,11 +55,6 @@ models = ['bm25',
           'reason-embed-qwen3-4b-0928']
 
 
-def list_datasets():
-    for dataset in bright_keys:
-        print(dataset)
-
-
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
     commands = defaultdict(lambda: defaultdict(lambda: ''))
@@ -134,57 +129,41 @@ def get_run_command(collection, condition, topic_set, directory=''):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate regression matrix for BRIGHT corpora.')
-    # To list all conditions/datasets
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--list-datasets', action='store_true', default=False, help='List available datasets.')
-    # For generating reports
+    parser = argparse.ArgumentParser(description='Run reproductions for BRIGHT.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    # For actually running the experimental conditions
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
-    parser.add_argument('--dataset', type=str, help='Dataset to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
     parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
+
+    if args.generate_report:
+        if not args.output:
+            parser.error('Must specify report filename with --output.')
+
+        generate_report(args)
+        sys.exit()
+
     condition_names = get_condition_names('bright.yaml')
 
     if args.list_conditions:
         print('\n'.join(condition_names))
         sys.exit()
-    
-    if args.list_datasets:
-        list_datasets()
-        sys.exit()
-
-    if args.generate_report:
-        if not args.output:
-            print('Must specify report filename with --output.')
-            sys.exit()
-
-        generate_report(args)
-        sys.exit()
-
-    if args.dataset and args.dataset not in bright_keys:
-        parser.error(f'Unknown dataset: {args.dataset}')
-
-    if args.condition and args.condition not in condition_names:
-        print(f'Invalid condition: {args.condition}')
-        sys.exit()
 
     if not args.all and not args.condition:
-        print('Must specify a specific condition using --condition or use --all to run all conditions.')
-        sys.exit()
-        
-    if args.all and (args.condition or args.dataset):
-        print('Specifying --all will run all conditions and datasets')
-        sys.exit()
+        parser.error('Must specify --condition or --all.')
+
+    if args.condition and args.condition not in condition_names:
+        parser.error(f'Unknown condition: {args.condition}')
+
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
 
     run_conditions(
         'bright', get_run_command, format_run_command,
-        condition=args.condition, all_conditions=args.all, dataset=args.dataset,
-        directory=args.directory, dry_run=args.dry_run, skip_eval=args.skip_eval,
+        condition=args.condition,
+        directory=args.directory, dry_run=args.dry_run,
         print_commands=args.print_commands)
