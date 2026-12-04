@@ -30,6 +30,7 @@ from ._base import (
     compare_reproduction_score,
     format_reproduction_status,
     format_run_command,
+    get_condition_names,
     read_file,
     run_eval_and_return_metric,
 )
@@ -82,7 +83,7 @@ def run_conditions(args):
                 topics_name = datasets.get('topics', dataset)
                 cmd = Template(cmd_template).substitute(dataset=dataset, index=index_name, topics=topics_name, output=runfile)
 
-                if args.display_commands:
+                if args.print_commands:
                     print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
 
                 if not os.path.exists(runfile):
@@ -91,7 +92,7 @@ def run_conditions(args):
 
                 for expected in datasets['scores']:
                     for metric in expected:
-                        if not args.skip_eval and not args.dry_run:
+                        if not args.dry_run:
                             if not os.path.exists(runfile):
                                 continue
                             
@@ -116,7 +117,7 @@ def run_conditions(args):
                                     trec_eval_metric = '-c -m recall.10'
                                 
                                 score = float(run_eval_and_return_metric(metric, dataset,
-                                    trec_eval_metric, runfile, display_command=args.display_commands))
+                                    trec_eval_metric, runfile, display_command=args.print_commands))
 
 
                             expected_score = float(expected[metric])
@@ -216,42 +217,41 @@ def generate_report(args):
         out.write(Template(html_template).substitute(title='Pyserini: DSE', wiki_rows='\n'.join(wiki_rows), slide_rows='\n'.join(slide_rows)))
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Run DSE 2CR experiments.')
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--list-datasets', action='store_true', default=False, help='List available datasets.')
+    parser = argparse.ArgumentParser(description='Run reproductions for DSE.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
+    parser.add_argument('--list-datasets', action='store_true', default=False, help='List available datasets.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--dataset', type=str, help='Dataset to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running evaluation.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
-
-    if args.list_conditions:
-        list_conditions()
-        sys.exit()
-    
-    if args.list_datasets:
-        list_datasets()
-        sys.exit()
 
     if args.generate_report:
         if not args.output:
-            print(f'Must specify report filename with --output.')
-            sys.exit()
+            parser.error('Must specify report filename with --output.')
 
         generate_report(args)
         sys.exit()
 
-    if not args.all and not args.condition:
-        print(f'Must specify a specific condition using --condition or use --all to run all conditions.')
+    if args.list_conditions:
+        list_conditions()
         sys.exit()
 
-    if args.all and (args.condition or args.dataset):
-        print('Specifying --all will run all conditions and datasets')
+    if args.list_datasets:
+        list_datasets()
         sys.exit()
+
+    if not args.all and not args.condition:
+        parser.error('Must specify --condition or --all.')
+
+    if args.condition and args.condition not in get_condition_names('dse.yaml'):
+        parser.error(f'Unknown condition: {args.condition}')
+
+    if args.all and (args.condition or args.dataset):
+        parser.error('Cannot combine --all with --condition or --dataset.')
 
     run_conditions(args)

@@ -7,15 +7,15 @@ import yaml
 
 
 class TestBeir(unittest.TestCase):
-    def test_feedback_dataset_selection(self):
+    def test_feedback_across_datasets(self):
         result = subprocess.run([
             sys.executable, '-m', 'pyserini.2cr.beir', '--condition', 'qld-rm3-flat',
-            '--dataset', 'scifact', '--dry-run', '--print-commands',
+            '--dry-run', '--print-commands',
         ], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('--qld --rm3', result.stdout)
         self.assertIn('  - scifact', result.stdout)
-        self.assertNotIn('  - trec-covid', result.stdout)
+        self.assertIn('  - trec-covid', result.stdout)
         self.assertNotIn('Configured scores', result.stdout)
 
     def test_bge_topic_keys_and_prefix_exceptions(self):

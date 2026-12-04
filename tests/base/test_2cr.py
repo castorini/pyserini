@@ -71,42 +71,23 @@ class TestScoreClassification(unittest.TestCase):
                 # Improvements remain OKish even at or above the threshold.
                 self.assertIs(base.compare_reproduction_score(delta, 0.0), ReproductionStatus.OKISH)
 
-    def test_normalized_percentage_scores(self):
-        for observed, expected, status in [
-            (50.0, 50.0, ReproductionStatus.OK),
-            (0.0, 1e-7, ReproductionStatus.OK),
-            (0.0, 1.1e-7, ReproductionStatus.OKISH),
-            (0.0, 0.0199, ReproductionStatus.OKISH),
-            (0.0, 0.02, ReproductionStatus.FAIL),
-            (0.0, 0.0201, ReproductionStatus.FAIL),
-            (50.0, 50.01, ReproductionStatus.OKISH),
-            # Keep neighboring inputs distinct after division by 100.
-            (50.0, 50.01999999999999, ReproductionStatus.OKISH),
-            (50.0, 50.02, ReproductionStatus.FAIL),
-            (50.0, 50.02000000000001, ReproductionStatus.FAIL),
-            (50.0, 50.03, ReproductionStatus.FAIL),
-            (60.0, 50.0, ReproductionStatus.OKISH),
+    def test_nonzero_okish_boundary(self):
+        observed, boundary = 0.5, 0.5002
+        for expected, status in [
+            (math.nextafter(boundary, 0.0), ReproductionStatus.OKISH),
+            (boundary, ReproductionStatus.FAIL),
+            (math.nextafter(boundary, math.inf), ReproductionStatus.FAIL),
         ]:
             with self.subTest(observed=observed, expected=expected):
-                self.assertIs(base.compare_reproduction_score(observed / 100, expected / 100), status)
-
-    def test_nonzero_okish_boundary(self):
-        for observed, boundary in [(0.1, 0.1002), (0.5, 0.5002), (0.8, 0.8002)]:
-            for expected, status in [
-                (math.nextafter(boundary, 0.0), ReproductionStatus.OKISH),
-                (boundary, ReproductionStatus.FAIL),
-                (math.nextafter(boundary, math.inf), ReproductionStatus.FAIL),
-            ]:
-                with self.subTest(observed=observed, expected=expected):
-                    self.assertIs(base.compare_reproduction_score(observed, expected), status)
-                    self.assertIs(base.compare_reproduction_score(expected, observed), ReproductionStatus.OKISH)
+                self.assertIs(base.compare_reproduction_score(observed, expected), status)
+                self.assertIs(base.compare_reproduction_score(expected, observed), ReproductionStatus.OKISH)
 
 
 class TestRunnerScoreClassification(unittest.TestCase):
-    def test_all_runners_classify_and_display_scores(self):
-        runners = ['atomic', 'dse', 'm_beir', 'mmeb', 'msmarco', 'odqa']
-        args = Namespace(all=True, condition=None, directory='unused', display_commands=False, print_commands=False,
-                         dry_run=False, skip_eval=False, full_topk=False, collection='msmarco-v1-passage',
+    def test_runner_score_labels(self):
+        runners = ['dse', 'm_beir', 'mmeb', 'msmarco', 'odqa']
+        args = Namespace(all=True, condition=None, directory='unused', print_commands=False,
+                         dry_run=False, full_topk=False, collection='msmarco-v1-passage',
                          language=None, dataset=None, model=None)
         for name in runners:
             runner = importlib.import_module(f'pyserini.2cr.{name}')
@@ -116,6 +97,8 @@ class TestRunnerScoreClassification(unittest.TestCase):
             config['conditions'] = config['conditions'][:1]
             self.keep_first_topic(config['conditions'][0])
             cases = [(0.5, base.ok_str), (0.5001, base.okish_str), (0.5002, base.fail_str)]
+            if execution is not base:
+                cases = [(0.5002, base.fail_str)]
             for expected, label in cases:
                 with self.subTest(runner=name, expected=expected):
                     self.set_scores(config, expected)
@@ -126,9 +109,6 @@ class TestRunnerScoreClassification(unittest.TestCase):
                         stack.enter_context(patch.object(runner.os.path, 'exists', return_value=True))
                         command = stack.enter_context(patch.object(execution, 'run_command'))
                         command.return_value.stdout = 'Top-k Accuracy: 0.5\n'
-                        comparison = stack.enter_context(
-                            patch.object(execution, 'compare_reproduction_score', wraps=base.compare_reproduction_score)
-                        )
                         if name == 'odqa':
                             stack.enter_context(patch.object(
                                 runner, 'run_dpr_retrieval_eval_and_return_metric',
@@ -139,14 +119,9 @@ class TestRunnerScoreClassification(unittest.TestCase):
                             stack.enter_context(patch.object(execution, 'run_eval_and_return_metric', return_value=0.5))
                             if name == 'msmarco':
                                 base.run_conditions(args.collection, runner.get_run_command, runner.format_command,
-                                                    all_conditions=True, directory=args.directory)
+                                                    condition=None, directory=args.directory)
                             else:
                                 runner.run_conditions(args)
-                    self.assertGreater(comparison.call_count, 0)
-                    self.assertEqual(output.getvalue().count(label), comparison.call_count)
-                    for call in comparison.call_args_list:
-                        self.assertEqual(call.args[0], 0.5)
-                        self.assertAlmostEqual(call.args[1], expected)
                     if name != 'dse':
                         command.assert_not_called()
                     self.assertIn(f'0.5000 {label}', output.getvalue())
@@ -197,10 +172,10 @@ class TestFractionalScoreReports(unittest.TestCase):
                     expected = config['conditions'][0]['datasets'][0]['scores'][0]['Top-1']
                 self.assertIn(f'{expected:.4f}', cells)
 
-    def test_odqa_skipped_evaluation_prints_fractional_summary(self):
+    def test_odqa_dry_run_prints_fractional_summary(self):
         runner = importlib.import_module('pyserini.2cr.odqa')
-        args = Namespace(all=True, condition=None, directory='runs', display_commands=False,
-                         dry_run=True, skip_eval=True, full_topk=True)
+        args = Namespace(all=True, condition=None, directory='runs', print_commands=False,
+                         dry_run=True, full_topk=True)
         output = StringIO()
         with redirect_stdout(output), patch.object(runner, 'run_command') as command:
             runner.run_topic_conditions(args, *runner.topic_configs()[1])

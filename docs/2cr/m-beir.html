@@ -3764,13 +3764,13 @@ python -m pyserini.2cr.m_beir --list-conditions
 <p>For all conditions, just show the commands in a "dry run":</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.m_beir --all --display-commands --dry-run
+python -m pyserini.2cr.m_beir --all --print-commands --dry-run
 </tt></blockquote>
 
 <p>If you want to run the complete regression (i.e., encode the indexes from scratch), download the 4 parts of the image dataset from <a href="https://huggingface.co/datasets/TIGER-Lab/M-BEIR/tree/main">here</a>, merge them into 1 tar.gz file and extract it by following the specified <a href="https://huggingface.co/datasets/TIGER-Lab/M-BEIR/blob/main/README.md#downloading-the-m-beir-dataset">instructions</a>. Make sure the extracted folder is in <code>collections/m-beir</code>.</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.m_beir --all --display-commands
+python -m pyserini.2cr.m_beir --all --print-commands
 </tt></blockquote>
 
 <p>With the above command, run files will be placed in the current directory.
@@ -3779,7 +3779,7 @@ Use the option <tt>--directory runs/</tt> to place the runs in a sub-directory.<
 <p>To show the commands for a specific condition:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.m_beir --condition clip-sf-large --display-commands --dry-run
+python -m pyserini.2cr.m_beir --condition clip-sf-large --print-commands --dry-run
 </tt></blockquote>
 
 <p>This will generate exactly the commands for a specific condition above (corresponding to a row in the table).</p>
@@ -3787,7 +3787,7 @@ python -m pyserini.2cr.m_beir --condition clip-sf-large --display-commands --dry
 <p>To actually run a specific condition:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.m_beir --condition clip-sf-large --display-commands
+python -m pyserini.2cr.m_beir --condition clip-sf-large --print-commands
 </tt></blockquote>
 
 <p>Again, with the above command, run files will be placed in the current directory.
