@@ -125,6 +125,7 @@ def get_run_command(collection, condition, topic_set, directory=''):
     command = Template(condition['command']).substitute(
         dataset=dataset, topics=quote(topic_set['topic_key']), output=quote(runfile),
         query_prefix=topic_set.get('query_prefix', ''))
+
     return runfile, command
 
 

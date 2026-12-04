@@ -30,6 +30,14 @@ ok_str = '[OK]'
 okish_str = '\033[94m[OKish]\033[0m'
 
 
+RETRIEVAL_DEFAULTS = {
+    'dense_threads': 16,
+    'dense_batch_size': 512,
+    'sparse_threads': 16,
+    'sparse_batch_size': 128,
+}
+
+
 # Shared policy on the 0–1 scale, matching Anserini's absent-tolerance path.
 NUMERICAL_TOLERANCE = 1e-9
 OKISH_THRESHOLD = 0.0002

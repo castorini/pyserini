@@ -25,6 +25,7 @@ from string import Template
 import yaml
 
 from ._base import (
+    RETRIEVAL_DEFAULTS,
     format_eval_command,
     format_run_command,
     get_condition_names,
@@ -32,10 +33,6 @@ from ._base import (
     run_conditions,
 )
 
-dense_threads = 16
-dense_batch_size = 512
-sparse_threads = 16
-sparse_batch_size = 128
 fusion_tag='rrf-afridpr-bmdt'
 
 languages = [
@@ -148,24 +145,19 @@ def generate_report(args):
         out.write(Template(html_template).substitute(title='Pyserini: CIRAL', tables=' '.join(tables_html)))
 
 
-def get_fusion_inputs(condition, topic_set, directory=''):
-    lang = condition['language']
-    split = topic_set['split']
-    return {
-        'bm25_dt_output': os.path.join(directory, f'run.ciral.bm25-dt.{lang}.{split}.txt'),
-        'afriberta_dpr_output': os.path.join(directory, f'run.ciral.afriberta-pft-msmarco-ft-mrtydi.{lang}.{split}.txt'),
-    }
-
-
 def get_run_command(collection, condition, topic_set, directory=''):
-    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["split"]}.txt')
+    split = topic_set['split']
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{split}.txt')
     values = {'topics': quote(topic_set['topic_key']), 'output': quote(runfile),
-                  'sparse_threads': sparse_threads, 'sparse_batch_size': sparse_batch_size,
-                  'dense_threads': dense_threads, 'dense_batch_size': dense_batch_size,
                   'fusion_tag': fusion_tag}
     if 'fusion' in condition['name']:
-        values.update({key: quote(path) for key, path in get_fusion_inputs(condition, topic_set, directory).items()})
-    return runfile, Template(condition['command']).substitute(**values)
+        lang = condition['language']
+        bm25 = f'run.ciral.bm25-dt.{lang}.{split}.txt'
+        dpr = f'run.ciral.afriberta-pft-msmarco-ft-mrtydi.{lang}.{split}.txt'
+        values['bm25_dt_output'] = quote(os.path.join(directory, bm25))
+        values['afriberta_dpr_output'] = quote(os.path.join(directory, dpr))
+
+    return runfile, Template(condition['command']).substitute(RETRIEVAL_DEFAULTS, **values)
 
 
 if __name__ == '__main__':

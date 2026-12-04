@@ -27,6 +27,7 @@ import yaml
 from pyserini.util import run_command
 
 from ._base import (
+    RETRIEVAL_DEFAULTS,
     compare_reproduction_score,
     convert_trec_run_to_dpr_retrieval_json,
     format_reproduction_status,
@@ -35,11 +36,6 @@ from ._base import (
     run_dpr_retrieval_eval_and_return_metric,
     run_fusion,
 )
-
-dense_threads = 16
-dense_batch_size = 512
-sparse_threads = 16
-sparse_batch_size = 128
 
 # The models: the rows of the results table will be ordered this way.
 models = {
@@ -252,14 +248,10 @@ def generate_report(args):
             if name != 'GarT5RRF-DKRR-RRF':
                 hits = 100 if name not in HITS_1K else 1000
                 cmd_tqa = [Template(cmd_template_tqa[i])
-                           .substitute(output=runfile_tqa[i],
-                                       sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                       dense_threads=dense_threads, dense_batch_size=dense_batch_size) +
+                           .substitute(RETRIEVAL_DEFAULTS, output=runfile_tqa[i]) +
                            f' --hits {hits}' for i in range(len(cmd_template_tqa))]
                 cmd_nq = [Template(cmd_template_nq[i])
-                          .substitute(output=runfile_nq[i],
-                                      sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                      dense_threads=dense_threads, dense_batch_size=dense_batch_size) +
+                          .substitute(RETRIEVAL_DEFAULTS, output=runfile_nq[i]) +
                           f' --hits {hits}' for i in range(len(cmd_template_nq))]
                 if name == 'DPR-Hybrid':
                     commands[name][TQA_TOPICS].extend([format_hybrid_search_command(i) for i in cmd_tqa])
@@ -357,11 +349,7 @@ def run_topic_conditions(args, topic_arg, default_topics, yaml_path):
                 runfile = [os.path.join(args.directory, f'run.odqa.{name}.{topics}.hits-{hits}.txt')]
 
             if name != 'GarT5RRF-DKRR-RRF':
-                cmd = [Template(cmd_template[i]).substitute(output=runfile[i],
-                                                            sparse_threads=sparse_threads,
-                                                            sparse_batch_size=sparse_batch_size,
-                                                            dense_threads=dense_threads,
-                                                            dense_batch_size=dense_batch_size) for i in range(len(runfile))]
+                cmd = [Template(cmd_template[i]).substitute(RETRIEVAL_DEFAULTS, output=runfile[i]) for i in range(len(runfile))]
                 if hits == 100:
                     cmd = [i + ' --hits 100' for i in cmd]
 

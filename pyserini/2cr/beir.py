@@ -26,17 +26,13 @@ from string import Template
 import yaml
 
 from ._base import (
+    RETRIEVAL_DEFAULTS,
     format_eval_command,
     format_run_command,
     get_condition_names,
     read_file,
     run_conditions,
 )
-
-dense_threads = 16
-dense_batch_size = 512
-sparse_threads = 16
-sparse_batch_size = 128
 
 metrics = ['nDCG@10', 'R@100', 'R@1000']
 
@@ -220,10 +216,9 @@ def get_run_command(collection, condition, topic_set, directory=''):
     dataset = topic_set['dataset']
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{dataset}.txt')
     command = Template(condition['command']).substitute(
-        dataset=dataset, topics=quote(topic_set['topic_key']), output=quote(runfile),
-        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-        dense_threads=dense_threads, dense_batch_size=dense_batch_size,
+        RETRIEVAL_DEFAULTS, dataset=dataset, topics=quote(topic_set['topic_key']), output=quote(runfile),
         query_prefix=topic_set.get('query_prefix', '""'))
+
     return runfile, command
 
 

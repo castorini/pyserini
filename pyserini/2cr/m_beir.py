@@ -27,6 +27,7 @@ import yaml
 from pyserini.util import run_command
 
 from ._base import (
+    RETRIEVAL_DEFAULTS,
     get_condition_names,
     compare_reproduction_score,
     format_eval_command,
@@ -35,9 +36,6 @@ from ._base import (
     read_file,
     run_eval_and_return_metric,
 )
-
-dense_threads = 16
-dense_batch_size = 512
 
 trec_eval_metric_definitions = {
     'R@5': '-c -m recall.5',
@@ -106,7 +104,7 @@ def run_conditions(args):
                         print(f'    - {sub_dataset} on {dataset}')  
                           
                         runfile = os.path.join(args.directory, f'run.m-beir-{sub_dataset}.{dataset}.{name}.txt')  
-                        cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size)  
+                        cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
                         if dataset != 'union':
                             cmd = cmd.replace(f'--index m-beir-{dataset}.', f'--index m-beir-{sub_dataset}.')
                         cmd = cmd.replace(f'--topics m-beir-{dataset}-test', f'--topics m-beir-{sub_dataset}-test')  
@@ -136,7 +134,7 @@ def run_conditions(args):
                                     table[f'{dataset}_{sub_dataset}'][name][metric] = expected[metric]  
                 else:  
                     runfile = os.path.join(args.directory, f'run.m-beir-{dataset}.{name}.txt')  
-                    cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size)  
+                    cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
                       
                     if args.print_commands:
                         print(f'\n```bash\n{format_run_command(cmd)}\n```\n')  
@@ -203,7 +201,7 @@ def generate_report(args):
                         table_key = f'{dataset}_{sub_dataset}'    
                             
                         runfile = os.path.join(args.directory, f'run.m-beir-{sub_dataset}.{dataset}.{name}.txt')    
-                        cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size)    
+                        cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
                         if dataset != 'union':
                             cmd = cmd.replace(f'--index m-beir-{dataset}.', f'--index m-beir-{sub_dataset}.')
                         cmd = cmd.replace(f'--topics m-beir-{dataset}-test', f'--topics m-beir-{sub_dataset}-test')    
@@ -216,7 +214,7 @@ def generate_report(args):
                                 table[table_key][name][metric] = expected[metric]    
                 else:    
                     runfile = os.path.join(args.directory, f'run.m-beir-{dataset}.{name}.txt')    
-                    cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size)    
+                    cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
                     commands[dataset][name] = format_run_command(cmd)    
                         
                     for expected in datasets['scores']:    

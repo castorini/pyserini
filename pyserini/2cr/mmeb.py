@@ -27,6 +27,7 @@ import yaml
 from pyserini.util import run_command
 
 from ._base import (
+    RETRIEVAL_DEFAULTS,
     get_condition_names,
     compare_reproduction_score,
     format_eval_command,
@@ -35,9 +36,6 @@ from ._base import (
     read_file,
     run_eval_and_return_metric,
 )
-
-dense_threads = 16
-dense_batch_size = 512
 
 trec_eval_metric_definitions = {
     'nDCG@5': '-c -m ndcg_cut.5',
@@ -116,7 +114,7 @@ def run_conditions(args):
                 print(f'  - Dataset: {dataset}')  
                   
                 runfile = os.path.join(args.directory, f'run.mmeb-visdoc-{dataset}.{name}.txt')  
-                cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size, split=split)  
+                cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile, split=split)
                   
                 if args.print_commands:
                     print_command_block(cmd)
@@ -180,7 +178,7 @@ def generate_report(args):
                 split = get_split(dataset)
                     
                 runfile = os.path.join(args.directory, f'run.mmeb-visdoc-{dataset}.{name}.txt')    
-                cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, dense_threads=dense_threads, dense_batch_size=dense_batch_size, split=split)
+                cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile, split=split)
                 commands[dataset][name] = format_run_command(cmd)    
                     
                 qrels_name = f"mmeb-visdoc-{dataset}-{get_split(dataset)}"

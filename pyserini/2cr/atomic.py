@@ -33,13 +33,6 @@ from ._base import (
 )
 
 
-def get_run_command(collection, condition, topic_set, directory=''):
-    model = topic_set['model']
-    runfile = os.path.join(directory, f'run.{collection}.{model}.{condition["name"]}.txt')
-    command = Template(condition['command']).substitute(model=model, output=quote(runfile))
-    return runfile, command
-
-
 def generate_report(args):
     atomic_models = []
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
@@ -114,6 +107,14 @@ def generate_report(args):
         all_rows = '\n'.join(html_rows)
         with open(args.output, 'w') as out:
             out.write(Template(html_template).substitute(title='Pyserini: AToMiC', rows=all_rows))
+
+
+def get_run_command(collection, condition, topic_set, directory=''):
+    model = topic_set['model']
+    runfile = os.path.join(directory, f'run.{collection}.{model}.{condition["name"]}.txt')
+    command = Template(condition['command']).substitute(model=model, output=quote(runfile))
+
+    return runfile, command
 
 
 if __name__ == '__main__':

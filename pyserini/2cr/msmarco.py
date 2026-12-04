@@ -24,15 +24,11 @@ from string import Template
 import yaml
 
 from ._base import (
+    RETRIEVAL_DEFAULTS,
     get_condition_names,
     read_file,
     run_conditions,
 )
-
-dense_threads = 16
-dense_batch_size = 512
-sparse_threads = 16
-sparse_batch_size = 128
 
 # The models: the rows of the results table will be ordered this way.
 models = {
@@ -205,21 +201,6 @@ models = {
 }
 
 
-def get_runfile_name(collection, condition_name, topic_key):
-    """Build a run filename using the full topic key for every collection."""
-    return f'run.{collection}.{condition_name}.{topic_key}.txt'
-
-
-def get_run_command(collection, condition, topic_set, directory=''):
-    topic_key = topic_set['topic_key']
-    runfile = os.path.join(directory, get_runfile_name(collection, condition['name'], topic_key))
-    command = Template(condition['command']).substitute(
-        topics=quote(topic_key), output=quote(runfile),
-        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-        dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-    return runfile, command
-
-
 def format_command(raw):
     # Format hybrid commands differently.
     if 'pyserini.search.hybrid' in raw:
@@ -378,6 +359,15 @@ def generate_report(args):
             corpus=args.collection, headers=headers, rows='\n'.join(rows),
             references=references,
             example_condition=models[args.collection][0]))
+
+
+def get_run_command(collection, condition, topic_set, directory=''):
+    topic_key = topic_set['topic_key']
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_key}.txt')
+    command = Template(condition['command']).substitute(
+        RETRIEVAL_DEFAULTS, topics=quote(topic_key), output=quote(runfile))
+
+    return runfile, command
 
 
 if __name__ == '__main__':
