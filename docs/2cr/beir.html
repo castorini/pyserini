@@ -8239,13 +8239,13 @@ python -m pyserini.2cr.beir --list-conditions
 <p>For all conditions, just show the commands in a "dry run":</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.beir --all --display-commands --dry-run
+python -m pyserini.2cr.beir --all --print-commands --dry-run
 </tt></blockquote>
 
 <p>To actually run all the experimental conditions:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.beir --all --display-commands
+python -m pyserini.2cr.beir --all --print-commands
 </tt></blockquote>
 
 <p>With the above command, run files will be placed in the current directory.
@@ -8254,7 +8254,7 @@ Use the option <tt>--directory runs/</tt> to place the runs in a sub-directory.<
 <p>To show the commands for a specific condition:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.beir --condition bm25-flat --display-commands --dry-run
+python -m pyserini.2cr.beir --condition bm25-flat --print-commands --dry-run
 </tt></blockquote>
 
 <p>This will generate exactly the commands for a specific condition above (corresponding to a row in the table).</p>
@@ -8262,7 +8262,7 @@ python -m pyserini.2cr.beir --condition bm25-flat --display-commands --dry-run
 <p>To actually run a specific condition:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.beir --condition bm25-flat --display-commands
+python -m pyserini.2cr.beir --condition bm25-flat --print-commands
 </tt></blockquote>
 
 <p>Again, with the above command, run files will be placed in the current directory.

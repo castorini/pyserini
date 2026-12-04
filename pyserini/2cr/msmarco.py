@@ -17,20 +17,16 @@
 import argparse
 import os
 import sys
-import time
-from datetime import UTC, datetime
 from html import escape
 from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
-    format_reproduction_status,
+    get_condition_names,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
 
 dense_threads = 16
@@ -209,7 +205,6 @@ models = {
 }
 
 
-
 def get_runfile_name(collection, condition_name, topic_key):
     """Build a run filename using the full topic key for every collection."""
     return f'run.{collection}.{condition_name}.{topic_key}.txt'
@@ -248,11 +243,6 @@ def format_command(raw):
         .replace('--encoded-corpus', '\\\n  --encoded-corpus') \
         .replace('--encoded-queries', '\\\n  --encoded-queries') \
         .replace('.txt ', '.txt \\\n  ')
-
-
-def get_condition_names(collection):
-    config = yaml.safe_load(read_file(f'{collection}.yaml'))
-    return [condition['name'] for condition in config['conditions']]
 
 
 REPORT_TOPICS = {
@@ -390,66 +380,6 @@ def generate_report(args):
             example_condition=models[args.collection][0]))
 
 
-def run_conditions(args):
-    start = time.time()
-
-    yaml_data = yaml.safe_load(read_file(f'{args.collection}.yaml'))
-    for condition in yaml_data['conditions']:
-        # Either we're running all conditions, or running only the condition specified in --condition
-        if not args.all and condition['name'] != args.condition:
-            continue
-
-        name = condition['name']
-        display = condition['display']
-        print(f'# Running condition "{name}": {display}\n')
-        for topic_set in condition['topics']:
-            eval_key = topic_set['eval_key']
-            definitions = topic_set['metric_definitions']
-
-            print(f'  - {topic_set["display"]}\n')
-
-            runfile, cmd = get_run_command(args.collection, condition, topic_set, args.directory)
-
-            if not os.path.exists(runfile) and not args.dry_run:
-                os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
-                run_command(cmd, capture_output=False, check=True)
-
-            eval_commands = []
-            for expected in topic_set['scores']:
-                for metric, expected_value in expected.items():
-                    expected_score = float(expected_value)
-                    if args.dry_run:
-                        print(f'    {metric:7}: {expected_score:.4f}')
-                    elif args.skip_eval:
-                        continue
-                    elif os.path.exists(runfile):
-                        score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
-                        status = compare_reproduction_score(score, expected_score)
-                        result_str = format_reproduction_status(status, expected_score)
-                        print(f'    {metric:7}: {score:.4f} {result_str}')
-                    else:
-                        continue
-
-                    if not args.skip_eval:
-                        eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
-
-            if args.display_commands or args.dry_run:
-                commands = format_command(cmd)
-                if eval_commands:
-                    commands += '\n\n' + '\n'.join(eval_commands)
-                print(f'\n```bash\n{commands}\n```')
-            print()
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
     parser.add_argument('--collection', type=str, choices=[collection.removeprefix('msmarco-') for collection in models], required=True)
@@ -462,17 +392,18 @@ if __name__ == '__main__':
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
 
     args.collection = f'msmarco-{args.collection}'
-    if args.condition and args.condition not in get_condition_names(args.collection):
+    condition_names = get_condition_names(f'{args.collection}.yaml')
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition for {args.collection}: {args.condition}')
 
     if args.list_conditions:
-        print('\n'.join(get_condition_names(args.collection)))
+        print('\n'.join(condition_names))
         sys.exit()
 
     if args.generate_report:
@@ -485,4 +416,7 @@ if __name__ == '__main__':
     if not args.all and not args.condition:
         parser.error('Must specify a specific condition using --condition or use --all to run all conditions.')
 
-    run_conditions(args)
+    run_conditions(
+        args.collection, get_run_command, format_command,
+        condition=args.condition, all_conditions=args.all, directory=args.directory,
+        dry_run=args.dry_run, skip_eval=args.skip_eval, print_commands=args.print_commands)

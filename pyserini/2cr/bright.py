@@ -18,31 +18,21 @@ import argparse
 import importlib.resources
 import os
 import sys
-import time
 from collections import defaultdict
-from datetime import UTC, datetime
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
     format_eval_command,
-    format_reproduction_status,
     format_run_command,
+    get_condition_names,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
 
-metrics = ['nDCG@10', 'R@100', 'R@1000']
-
-trec_eval_metric_definitions = {
-    'nDCG@10': '-c -m ndcg_cut.10',
-    'R@100': '-c -m recall.100',
-    'R@1000': '-c -m recall.1000'
-}
-
+# Dataset order for the HTML report.
 bright_keys = ['biology', 
              'earth-science', 
              'economics', 
@@ -65,13 +55,6 @@ models = ['bm25',
           'reason-embed-qwen3-4b-0928']
 
 
-def list_conditions():
-    with importlib.resources.files('pyserini.2cr').joinpath('bright.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            print(condition['name'])
-
-
 def list_datasets():
     for dataset in bright_keys:
         print(dataset)
@@ -89,18 +72,15 @@ def generate_report(args):
         yaml_data = yaml.safe_load(f)
         for condition in yaml_data['conditions']:
             name = condition['name']
-            cmd_template = condition['command']
 
-            for datasets in condition['datasets']:
-                dataset = datasets['dataset']
-                query_prefix = datasets.get('query_prefix', '')
-                runfile = os.path.join(args.directory, f'run.bright.{name}.{dataset}.txt')
-                cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, query_prefix=query_prefix)
+            for topic_set in condition['topics']:
+                dataset = topic_set['dataset']
+                runfile, cmd = get_run_command('bright', condition, topic_set, args.directory)
                 commands[dataset][name] = format_run_command(cmd)
 
-                for expected in datasets['scores']:
+                for expected in topic_set['scores']:
                     for metric in expected:
-                        eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} bright-{dataset} {runfile}'
+                        eval_cmd = f'python -m pyserini.eval.trec_eval {topic_set['metric_definitions'][metric]} {topic_set['eval_key']} {quote(runfile)}'
                         eval_commands[dataset][name] += format_eval_command(eval_cmd) + '\n\n'
                         
                         table[dataset][name][metric] = expected[metric]
@@ -144,105 +124,13 @@ def generate_report(args):
             out.write(Template(html_template).substitute(title='Pyserini: BRIGHT', main_rows=main_rows))
 
 
-def run_conditions(args):
-    start = time.time()
-
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-
-    with importlib.resources.files('pyserini.2cr').joinpath('bright.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name']
-            cmd_template = condition['command']
-
-            if args.all or args.condition == name:
-                print(f'condition {name}:')
-            else:
-                continue
-
-            for datasets in condition['datasets']:
-                dataset = datasets['dataset']
-                if args.all:
-                    pass
-                elif args.condition != name or args.dataset and args.dataset != dataset:
-                    continue
-
-                print(f'  - dataset: {dataset}')
-
-                query_prefix = datasets.get('query_prefix', '')
-                runfile = os.path.join(args.directory, f'run.bright.{name}.{dataset}.txt')
-                cmd = Template(cmd_template).substitute(dataset=dataset, output=runfile, query_prefix=query_prefix)
-                
-                if args.display_commands:
-                    print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
-
-                if not os.path.exists(runfile) and not args.dry_run:
-                    run_command(cmd, capture_output=False)
-
-                for expected in datasets['scores']:
-                    for metric in expected:
-                        if not args.skip_eval and not args.dry_run:
-                            if not os.path.exists(runfile):
-                                continue
-
-                            score = float(run_eval_and_return_metric(metric, f'bright-{dataset}',
-                                trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
-
-                            expected_score = float(expected[metric])
-                            status = compare_reproduction_score(score, expected_score)
-                            result = format_reproduction_status(status, expected_score)
-                            print(f'      {metric:7}: {score:.4f} {result}')
-
-                            table[dataset][name][metric] = score
-                        else:
-                            table[dataset][name][metric] = expected[metric]
-                    print()
-
-            print()
-
-    top_level_sums = defaultdict(lambda: defaultdict(float))
-    final_scores = defaultdict(lambda: defaultdict(float))
-
-    # Compute the running sums to compute the final mean scores
-    for key in bright_keys:
-        for model in models:
-            for metric in metrics:
-                    top_level_sums[model][metric] += table[key][model][metric]
-
-    # Compute the final mean
-    for model in models:
-        for metric in metrics:
-            final_score = top_level_sums[model][metric] / 12
-            final_scores[model][metric] = final_score
-
-    print(' ' * 33 + 'BM25' + ' ' * 14 + 'BM25QS' + ' ' * 12 + 'SPLADE' + ' ' * 15 + 'BGE' + ' ' * 14 + 'Diver' + ' ' * 10 + 'R-Embed')
-    print(' ' * 28 + 'nDCG    R@100      ' * 6)
-    print(' ' * 28 + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ')
-    for dataset in bright_keys:
-        print(f'{dataset:25}' +
-              f'{table[dataset]["bm25"]["nDCG@10"]:8.3f}{table[dataset]["bm25"]["R@100"]:8.3f}   ' +
-              f'{table[dataset]["bm25qs"]["nDCG@10"]:8.3f}{table[dataset]["bm25qs"]["R@100"]:8.3f}   ' +
-              f'{table[dataset]["splade-v3"]["nDCG@10"]:8.3f}{table[dataset]["splade-v3"]["R@100"]:8.3f}   ' +
-              f'{table[dataset]["bge-large-en-v1.5.flat"]["nDCG@10"]:8.3f}{table[dataset]["bge-large-en-v1.5.flat"]["R@100"]:8.3f}   ' +
-              f'{table[dataset]["diver-retriever-4b"]["nDCG@10"]:8.3f}{table[dataset]["diver-retriever-4b"]["R@100"]:8.3f}   ' +
-              f'{table[dataset]["reason-embed-qwen3-4b-0928"]["nDCG@10"]:8.3f}{table[dataset]["reason-embed-qwen3-4b-0928"]["R@100"]:8.3f}   ')
-    print(' ' * 28 + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ' + '-' * 13 + '      ')
-    print('avg' + ' ' * 22 + f'{final_scores["bm25"]["nDCG@10"]:8.3f}{final_scores["bm25"]["R@100"]:8.3f}   ' +
-          f'{final_scores["bm25qs"]["nDCG@10"]:8.3f}{final_scores["bm25qs"]["R@100"]:8.3f}   ' +
-          f'{final_scores["splade-v3"]["nDCG@10"]:8.3f}{final_scores["splade-v3"]["R@100"]:8.3f}   ' +
-          f'{final_scores["bge-large-en-v1.5.flat"]["nDCG@10"]:8.3f}{final_scores["bge-large-en-v1.5.flat"]["R@100"]:8.3f}   ' +
-          f'{final_scores["diver-retriever-4b"]["nDCG@10"]:8.3f}{final_scores["diver-retriever-4b"]["R@100"]:8.3f}   ' +
-          f'{final_scores["reason-embed-qwen3-4b-0928"]["nDCG@10"]:8.3f}{final_scores["reason-embed-qwen3-4b-0928"]["R@100"]:8.3f}   ')
-
-    print('\n')
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+def get_run_command(collection, condition, topic_set, directory=''):
+    dataset = topic_set['dataset']
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{dataset}.txt')
+    command = Template(condition['command']).substitute(
+        dataset=dataset, topics=quote(topic_set['topic_key']), output=quote(runfile),
+        query_prefix=topic_set.get('query_prefix', ''))
+    return runfile, command
 
 
 if __name__ == '__main__':
@@ -258,13 +146,14 @@ if __name__ == '__main__':
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--dataset', type=str, help='Dataset to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
+    condition_names = get_condition_names('bright.yaml')
 
     if args.list_conditions:
-        list_conditions()
+        print('\n'.join(condition_names))
         sys.exit()
     
     if args.list_datasets:
@@ -279,7 +168,10 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.condition and args.condition not in models:
+    if args.dataset and args.dataset not in bright_keys:
+        parser.error(f'Unknown dataset: {args.dataset}')
+
+    if args.condition and args.condition not in condition_names:
         print(f'Invalid condition: {args.condition}')
         sys.exit()
 
@@ -291,4 +183,8 @@ if __name__ == '__main__':
         print('Specifying --all will run all conditions and datasets')
         sys.exit()
 
-    run_conditions(args)
+    run_conditions(
+        'bright', get_run_command, format_run_command,
+        condition=args.condition, all_conditions=args.all, dataset=args.dataset,
+        directory=args.directory, dry_run=args.dry_run, skip_eval=args.skip_eval,
+        print_commands=args.print_commands)

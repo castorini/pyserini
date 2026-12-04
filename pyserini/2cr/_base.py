@@ -15,9 +15,14 @@
 #
 
 import importlib.resources
+import os
+import time
+from datetime import UTC, datetime
 from decimal import Decimal
 from enum import Enum
+from shlex import quote
 
+import yaml
 from pyserini.util import run_command
 
 fail_str = '\033[91m[FAIL]\033[0m'
@@ -68,6 +73,12 @@ def format_reproduction_status(status: ReproductionStatus, expected: float, *, p
 def read_file(filename):
     with importlib.resources.files('pyserini.2cr').joinpath(filename).open('r') as f:
         return f.read()
+
+
+def get_condition_names(yaml_filename):
+    """Return runnable condition names from a packaged YAML resource."""
+    config = yaml.safe_load(read_file(yaml_filename))
+    return [condition['name'] for condition in config['conditions']]
 
 
 def format_run_command(raw):
@@ -168,3 +179,66 @@ def run_fusion(run_ls, output, k):
     run_files = ' '.join(run_ls)
     cmd = f'python -m pyserini.fusion --runs {run_files} --output {output} --k {k}'
     return run_command(cmd, capture_output=False).returncode
+
+
+def run_conditions(collection, get_run_command, format_command, *, condition=None,
+                   all_conditions=False, dataset=None, directory='', dry_run=False, skip_eval=False,
+                   print_commands=False):
+    """Run selected conditions and display per-topic scores and verification status."""
+    start = time.time()
+
+    yaml_data = yaml.safe_load(read_file(f'{collection}.yaml'))
+    for entry in yaml_data['conditions']:
+        if not all_conditions and entry['name'] != condition:
+            continue
+
+        name = entry['name']
+        display = entry['display']
+        print(f'# Running condition "{name}": {display}\n')
+        for topic_set in entry['topics']:
+            if dataset is not None and topic_set.get('dataset') != dataset:
+                continue
+            eval_key = topic_set['eval_key']
+            definitions = topic_set['metric_definitions']
+
+            print(f'  - {topic_set["display"]}\n')
+
+            runfile, cmd = get_run_command(collection, entry, topic_set, directory)
+
+            if not os.path.exists(runfile) and not dry_run:
+                os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
+                run_command(cmd, capture_output=False, check=True)
+
+            eval_commands = []
+            for expected in topic_set['scores']:
+                for metric, expected_value in expected.items():
+                    expected_score = float(expected_value)
+                    if dry_run:
+                        print(f'    {metric:7}: {expected_score:.4f}')
+                    elif skip_eval:
+                        continue
+                    elif os.path.exists(runfile):
+                        score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
+                        status = compare_reproduction_score(score, expected_score)
+                        result_str = format_reproduction_status(status, expected_score)
+                        print(f'    {metric:7}: {score:.4f} {result_str}')
+                    else:
+                        continue
+
+                    if not skip_eval:
+                        eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
+
+            if print_commands:
+                commands = format_command(cmd)
+                if eval_commands:
+                    commands += '\n\n' + '\n'.join(eval_commands)
+                print(f'\n```bash\n{commands}\n```')
+            print()
+
+    end = time.time()
+    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
+    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
+
+    print(f'Start time: {start_str}')
+    print(f'End time: {end_str}')
+    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')

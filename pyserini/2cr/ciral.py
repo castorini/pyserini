@@ -18,21 +18,18 @@ import argparse
 import importlib.resources
 import os
 import sys
-import time
 from collections import OrderedDict, defaultdict
-from datetime import UTC, datetime
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
     format_eval_command,
-    format_reproduction_status,
     format_run_command,
+    get_condition_names,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
 
 dense_threads = 16
@@ -63,38 +60,6 @@ html_display['afriberta-pft-msmarco-ft-mrtydi'] = 'AfriBERTa, pre-FT w/ MS MARCO
 html_display['bm25-dt-afriberta-dpr-fusion'] = 'RRF Fusion of BM25 Machine DT and AfriBERTa-DPR'
 
 models = list(html_display)
-
-trec_eval_metric_definitions = {
-    'nDCG@20': '-c -m ndcg_cut.20',
-    'R@100': '-c -m recall.100',
-}
-
-
-def list_conditions():
-    print('Conditions:\n-----------')
-    for condition in html_display:
-        print(condition)
-    print('\nLanguages\n---------')
-    for language in languages:
-        print(language[1])
-
-
-def print_results(table, metric, split):
-    print(f'Metric = {metric}, Split = {split}')
-    print(' ' * 32, end='')
-    for lang in languages:
-        print(f' {lang[1]:4}   ', end='')
-
-    print()
-
-    for model in models:
-        print(f'{model:32}', end='')
-        for lang in languages:
-            key = f'{model}.{lang[0]}'
-            print(f'{table[key][split][metric]:7.4f}', end='   ')
-        print()
-
-    print()
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
@@ -141,12 +106,6 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
     return html_rows
 
 
-def extract_topic_fn_from_cmd(cmd):
-    cmd = cmd.split()
-    topic_idx = cmd.index('--topics')
-    return cmd[topic_idx + 1]
-
-
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
     commands = defaultdict(lambda: '')
@@ -160,45 +119,18 @@ def generate_report(args):
         yaml_data = yaml.safe_load(f)
         for condition in yaml_data['conditions']:
             name = condition['name']
-            lang = name.split('.')[-1]
-            eval_key = condition['eval_key']
-            cmd_template = condition['command']
-            is_fusion = 'fusion' in name
-            
             display_split = args.display_split
-
-            runfile = os.path.join(args.directory, f'run.ciral.{name}.{display_split}.txt')
-            if is_fusion:
-                bm25_dt_output = os.path.join(args.directory, f'run.ciral.bm25-dt.{lang}.{display_split}.txt')
-                afriberta_dpr_output = os.path.join(args.directory, f'run.ciral.afriberta-pft-msmarco-ft-mrtydi.{lang}.{display_split}.txt')
-                expected_args = {
-                    'output': runfile,
-                    'bm25_dt_output': bm25_dt_output,
-                    'afriberta_dpr_output': afriberta_dpr_output,
-                    'fusion_tag': fusion_tag
-                    }
-            else:
-                expected_args = {
-                    'split': display_split,
-                    'output': runfile,
-                    'sparse_threads': sparse_threads,
-                    'sparse_batch_size': sparse_batch_size,
-                    'dense_threads': dense_threads,
-                    'dense_batch_size': dense_batch_size
-                    }
-
-            cmd = Template(cmd_template).substitute(**expected_args)
-            commands[name] = format_run_command(cmd)
-
-            # for expected in condition['splits'][0]['scores']:
-            for split in condition['splits']:
-                if split['split'] == display_split:
-                    for scores in split['scores']:
-                        for metric in scores:
-                            table[name][display_split][metric] = scores[metric]
-
-                            eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {eval_key}-{display_split} {runfile}'
-                            eval_commands[name][metric] = format_eval_command(eval_cmd)
+            for topic_set in condition['topics']:
+                if topic_set['split'] != display_split:
+                    continue
+                runfile, cmd = get_run_command('ciral', condition, topic_set, args.directory)
+                commands[name] = format_run_command(cmd)
+                for scores in topic_set['scores']:
+                    for metric, score in scores.items():
+                        table[name][display_split][metric] = score
+                        definitions = topic_set['metric_definitions'][metric]
+                        eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
+                        eval_commands[name][metric] = format_eval_command(eval_cmd)
 
         tables_html = []
 
@@ -216,89 +148,24 @@ def generate_report(args):
         out.write(Template(html_template).substitute(title='Pyserini: CIRAL', tables=' '.join(tables_html)))
 
 
-def run_conditions(args):
-    start = time.time()
+def get_fusion_inputs(condition, topic_set, directory=''):
+    lang = condition['language']
+    split = topic_set['split']
+    return {
+        'bm25_dt_output': os.path.join(directory, f'run.ciral.bm25-dt.{lang}.{split}.txt'),
+        'afriberta_dpr_output': os.path.join(directory, f'run.ciral.afriberta-pft-msmarco-ft-mrtydi.{lang}.{split}.txt'),
+    }
 
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
 
-    with importlib.resources.files('pyserini.2cr').joinpath('ciral.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name']
-            encoder = name.split('.')[0]
-            lang = name.split('.')[-1]
-
-            lang_name = next(item[1] for item in languages if item[0] == lang)
-            if args.all:
-                pass
-            elif args.condition != encoder or args.language and args.language != lang_name:
-                continue
-
-            eval_key = condition['eval_key']
-            cmd_template = condition['command']
-
-            # split = "dev"
-            print(f'condition {name}:')
-            is_fusion = 'fusion' in name
-
-            for splits in condition['splits']:
-                split = splits['split']
-                print(f'  - split: {split}')
-                
-                if split.endswith('pools'):
-                    test_split = "test-a"
-                else:
-                    test_split = split
-                runfile = os.path.join(args.directory, f'run.ciral.{name}.{split}.txt')
-                if is_fusion:
-                    bm25_dt_output = os.path.join(args.directory,
-                                                f'run.ciral.bm25-dt.{lang}.{split}.txt')
-                    afriberta_dpr_output = os.path.join(args.directory,
-                                                f'run.ciral.afriberta-pft-msmarco-ft-mrtydi.{lang}.{split}.txt')
-                    cmd = Template(cmd_template).substitute(split=test_split, output=runfile, bm25_dt_output=bm25_dt_output,
-                                                            afriberta_dpr_output=afriberta_dpr_output, fusion_tag=fusion_tag)
-                else:
-                    cmd = Template(cmd_template).substitute(split=test_split, output=runfile,
-                                        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                        dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-            
-                if args.display_commands:
-                        print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
-
-                if not os.path.exists(runfile) and not args.dry_run:
-                    run_command(cmd, capture_output=False)
-
-                for expected in splits['scores']:
-                    for metric in expected:
-                        if not args.skip_eval:
-                            if not os.path.exists(runfile):
-                                continue
-
-                            score = float(run_eval_and_return_metric(metric, f'{eval_key}-{split}',
-                                trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
-
-                            expected_score = float(expected[metric])
-                            status = compare_reproduction_score(score, expected_score)
-                            result_str = format_reproduction_status(status, expected_score)
-                            print(f'      {metric:7}: {score:.4f} {result_str}')
-                            table[name][split][metric] = score
-                        else:
-                            table[name][split][metric] = expected[metric]
-
-                print()
-
-    for metric in ['nDCG@20', 'R@100']:
-        for split in ['test-a', 'test-b']: # To add test later 
-            print_results(table, metric, split)
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+def get_run_command(collection, condition, topic_set, directory=''):
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["split"]}.txt')
+    values = {'topics': quote(topic_set['topic_key']), 'output': quote(runfile),
+                  'sparse_threads': sparse_threads, 'sparse_batch_size': sparse_batch_size,
+                  'dense_threads': dense_threads, 'dense_batch_size': dense_batch_size,
+                  'fusion_tag': fusion_tag}
+    if 'fusion' in condition['name']:
+        values.update({key: quote(path) for key, path in get_fusion_inputs(condition, topic_set, directory).items()})
+    return runfile, Template(condition['command']).substitute(**values)
 
 
 if __name__ == '__main__':
@@ -311,16 +178,16 @@ if __name__ == '__main__':
     parser.add_argument('--display-split', type=str, help='Split to generate report on.', default='test-b', required=False)
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     # For actually running the experimental conditions
-    parser.add_argument('--all', action='store_true', default=False, help='Run using all languages.')
-    parser.add_argument('--language', type=str, help='Language to run.', required=False)
+    parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
+    condition_names = get_condition_names('ciral.yaml')
 
     if args.list_conditions:
-        list_conditions()
+        print('\n'.join(condition_names))
         sys.exit()
 
     if args.generate_report:
@@ -331,8 +198,14 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.all and (args.condition or args.language):
-        print('Specifying --all will run all conditions and languages')
-        sys.exit()
+    if args.condition and args.condition not in condition_names:
+        parser.error(f'Unknown condition: {args.condition}')
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
+    if not args.all and not args.condition:
+        parser.error('Must specify --condition or --all.')
 
-    run_conditions(args)
+    run_conditions(
+        'ciral', get_run_command, format_run_command,
+        condition=args.condition, all_conditions=args.all, directory=args.directory,
+        dry_run=args.dry_run, skip_eval=args.skip_eval, print_commands=args.print_commands)
