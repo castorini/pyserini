@@ -68,3 +68,14 @@ for i in range(0, 10):
 ```
 
 Note that the results are different, because we've placed more weight on the term `hubble`.
+
+## Exact phrase search
+
+For an index built with term positions (`--storePositions`), use `get_phrase_query` to match the analyzed terms in order at their original relative positions:
+
+```python
+query = querybuilder.get_phrase_query('hubble space telescope')
+hits = searcher.search(query)
+```
+
+The default field is `contents`. Use the `field` and `analyzer` arguments when querying a field with different analysis settings.
