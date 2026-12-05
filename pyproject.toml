@@ -62,5 +62,6 @@ Issues = "https://github.com/castorini/pyserini/issues"
 
 [project.optional-dependencies]
 optional = [
-    "uniir-for-pyserini>=0.1.4"
+    "uniir-for-pyserini>=0.1.4",
+    "vlm2vec-for-pyserini>=0.3.0"
 ]
