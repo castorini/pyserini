@@ -25,6 +25,8 @@ import yaml
 
 from ._base import (
     RETRIEVAL_DEFAULTS,
+    format_eval_command,
+    format_run_command,
     get_condition_names,
     read_file,
     run_conditions,
@@ -201,31 +203,6 @@ models = {
 }
 
 
-def format_command(raw):
-    # Format hybrid commands differently.
-    if 'pyserini.search.hybrid' in raw:
-        return raw.replace('dense', '\\\n  dense ') \
-                .replace('--encoder', '\\\n         --encoder') \
-                .replace('sparse', '\\\n  sparse') \
-                .replace('fusion', '\\\n  fusion') \
-                .replace('run --', '\\\n  run    --') \
-                .replace('--topics ', '\\\n         --topics ') \
-                .replace('--output ', '\\\n         --output ')
-
-    # After "--output foo.txt" are additional options like "--hits 1000 --impact".
-    # We want these on a separate line for better readability, but note that sometimes that might
-    # be the end of the command, in which case we don't want to add an extra line break.
-    return raw.replace('--topics', '\\\n  --topics') \
-        .replace('--threads', '\\\n  --threads') \
-        .replace('--index', '\\\n  --index') \
-        .replace('--output ', '\\\n  --output ') \
-        .replace('--encoder', '\\\n  --encoder') \
-        .replace('--onnx-encoder', '\\\n  --onnx-encoder') \
-        .replace('--encoded-corpus', '\\\n  --encoded-corpus') \
-        .replace('--encoded-queries', '\\\n  --encoded-queries') \
-        .replace('.txt ', '.txt \\\n  ')
-
-
 REPORT_TOPICS = {
     'msmarco-v1-passage': {
         'TREC 2019': ('AP@1K', 'nDCG@10', 'R@1K'),
@@ -330,8 +307,8 @@ def generate_report(args):
                 panel = command_template.substitute(
                     tab_id=tab_id, active=' show active' if tab_num == 1 else '',
                     topics=escape(topic_set['topic_key']), qrels=escape(topic_set['eval_key']),
-                    command=escape(format_command(command)),
-                    eval_commands=escape('\n'.join(eval_commands)))
+                    command=escape(format_run_command(command)),
+                    eval_commands=escape('\n'.join(format_eval_command(cmd) for cmd in eval_commands)))
             else:
                 panel = f'<div class="tab-pane fade{" show active" if tab_num == 1 else ""}" id="{tab_id}" role="tabpanel" aria-labelledby="{tab_id}-header">Not available.</div>'
             commands.append(panel)
@@ -355,8 +332,11 @@ def generate_report(args):
 
     with open(args.output, 'w') as out:
         out.write(Template(read_file('msmarco_html.template')).substitute(
-            title=title, collection=args.collection.removeprefix('msmarco-'),
-            corpus=args.collection, headers=headers, rows='\n'.join(rows),
+            title=title,
+            collection=args.collection.removeprefix('msmarco-'),
+            corpus=args.collection,
+            headers=headers,
+            rows='\n'.join(rows),
             references=references,
             example_condition=models[args.collection][0]))
 
@@ -365,7 +345,9 @@ def get_run_command(collection, condition, topic_set, directory=''):
     topic_key = topic_set['topic_key']
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_key}.txt')
     command = Template(condition['command']).substitute(
-        RETRIEVAL_DEFAULTS, topics=quote(topic_key), output=quote(runfile))
+        RETRIEVAL_DEFAULTS,
+        topics=quote(topic_key),
+        output=quote(runfile))
 
     return runfile, command
 
@@ -407,7 +389,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        args.collection, get_run_command, format_command,
-        condition=args.condition, directory=args.directory,
-        dry_run=args.dry_run, print_commands=args.print_commands)
+    run_conditions(args.collection, get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

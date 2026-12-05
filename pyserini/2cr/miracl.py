@@ -258,7 +258,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        'miracl', get_run_command, format_run_command,
-        condition=args.condition, directory=args.directory,
-        dry_run=args.dry_run, print_commands=args.print_commands)
+    run_conditions('miracl', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

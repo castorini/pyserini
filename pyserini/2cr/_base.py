@@ -90,7 +90,19 @@ def get_condition_names(yaml_filename):
 
 
 def format_run_command(raw):
+    # Format hybrid commands differently.
+    if 'pyserini.search.hybrid' in raw:
+        return raw.replace('dense', '\\\n  dense ') \
+                .replace('--encoder', '\\\n         --encoder') \
+                .replace('sparse', '\\\n  sparse') \
+                .replace('fusion', '\\\n  fusion') \
+                .replace('run --', '\\\n  run    --') \
+                .replace('--topics ', '\\\n         --topics ') \
+                .replace('--output ', '\\\n         --output ')
+
     options = (
+        '--bm25',
+        '--impact',
         '--threads ',
         '--topics ',
         '--topics-format ',
@@ -98,6 +110,7 @@ def format_run_command(raw):
         '--onnx-encoder ',
         '--encoder-class ',
         '--encoder ',
+        '--encoded-corpus ',
         '--encoded-queries ',
         '--query-prefix ',
         '--output ',
@@ -189,9 +202,8 @@ def run_fusion(run_ls, output, k):
     return run_command(cmd, capture_output=False).returncode
 
 
-def run_conditions(collection, get_run_command, format_command, *, condition,
-                   directory='', dry_run=False,
-                   print_commands=False):
+def run_conditions(collection, get_run_command, *, condition, directory='',
+                   dry_run=False, print_commands=False):
     """Run the named condition, or all conditions when condition is None, and display per-topic scores."""
     start = time.time()
 
@@ -232,7 +244,7 @@ def run_conditions(collection, get_run_command, format_command, *, condition,
                     eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
 
             if print_commands:
-                commands = format_command(cmd)
+                commands = format_run_command(cmd)
                 if eval_commands:
                     commands += '\n\n' + '\n'.join(eval_commands)
                 print(f'\n```bash\n{commands}\n```')

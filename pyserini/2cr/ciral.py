@@ -49,7 +49,6 @@ all_splits = {
 }
 
 html_display = OrderedDict()
-# html_display['bm25-mono'] = 'BM25 Monolingual (Human QT)'
 html_display['bm25-qt'] = 'BM25 Human QT'
 html_display['bm25-dt'] = 'BM25 Machine DT'
 html_display['mdpr-tied-pft-msmarco'] = 'mDPR (tied encoders), pre-FT w/ MS MARCO'
@@ -114,32 +113,28 @@ def generate_report(args):
 
     with importlib.resources.files('pyserini.2cr').joinpath('ciral.yaml').open('r') as f:
         yaml_data = yaml.safe_load(f)
+
+    tables_html = []
+    for split, split_name in all_splits.items():
         for condition in yaml_data['conditions']:
             name = condition['name']
-            display_split = args.display_split
             for topic_set in condition['topics']:
-                if topic_set['split'] != display_split:
+                if topic_set['split'] != split:
                     continue
                 runfile, cmd = get_run_command('ciral', condition, topic_set, args.directory)
                 commands[name] = format_run_command(cmd)
                 for scores in topic_set['scores']:
                     for metric, score in scores.items():
-                        table[name][display_split][metric] = score
+                        table[name][split][metric] = score
                         definitions = topic_set['metric_definitions'][metric]
                         eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
                         eval_commands[name][metric] = format_eval_command(eval_cmd)
 
-        tables_html = []
-
-        # Build the table for nDCG@20, dev queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 1, display_split, 'nDCG@20')
-        all_rows = '\n'.join(html_rows)
-        tables_html.append(Template(table_template).substitute(desc=f'nDCG@20, {all_splits[display_split]}', rows=all_rows))
-
-        # Build the table for R@100, dev queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 3, display_split, 'R@100')
-        all_rows = '\n'.join(html_rows)
-        tables_html.append(Template(table_template).substitute(desc=f'Recall@100, {all_splits[display_split]}', rows=all_rows))
+        for metric, label in [('nDCG@20', 'nDCG@20'), ('R@100', 'Recall@100')]:
+            html_rows = generate_table_rows(
+                table, row_template, commands, eval_commands, len(tables_html) + 1, split, metric)
+            tables_html.append(Template(table_template).substitute(
+                desc=f'{label}, {split_name}', rows='\n'.join(html_rows)))
 
     with open(args.output, 'w') as out:
         out.write(Template(html_template).substitute(title='Pyserini: CIRAL', tables=' '.join(tables_html)))
@@ -148,8 +143,10 @@ def generate_report(args):
 def get_run_command(collection, condition, topic_set, directory=''):
     split = topic_set['split']
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{split}.txt')
-    values = {'topics': quote(topic_set['topic_key']), 'output': quote(runfile),
-                  'fusion_tag': fusion_tag}
+    values = {'topics': quote(topic_set['topic_key']),
+              'output': quote(runfile),
+              'fusion_tag': fusion_tag}
+
     if 'fusion' in condition['name']:
         lang = condition['language']
         bm25 = f'run.ciral.bm25-dt.{lang}.{split}.txt'
@@ -164,7 +161,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Run reproductions for CIRAL.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    parser.add_argument('--display-split', type=str, help='Split to generate report on.', default='test-b', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
@@ -195,7 +191,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        'ciral', get_run_command, format_run_command,
-        condition=args.condition, directory=args.directory,
-        dry_run=args.dry_run, print_commands=args.print_commands)
+    run_conditions('ciral', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

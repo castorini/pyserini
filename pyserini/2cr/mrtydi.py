@@ -174,7 +174,9 @@ def generate_report(args):
 def get_run_command(collection, condition, topic_set, directory=''):
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["split"]}.txt')
     command = Template(condition['command']).substitute(
-        RETRIEVAL_DEFAULTS, topics=quote(topic_set['topic_key']), output=quote(runfile))
+        RETRIEVAL_DEFAULTS,
+        topics=quote(topic_set['topic_key']),
+        output=quote(runfile))
 
     return runfile, command
 
@@ -213,7 +215,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        'mrtydi', get_run_command, format_run_command,
-        condition=args.condition, directory=args.directory,
-        dry_run=args.dry_run, print_commands=args.print_commands)
+    run_conditions('mrtydi', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

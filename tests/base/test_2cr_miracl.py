@@ -16,7 +16,7 @@ class TestMiracl(unittest.TestCase):
                 patch.object(base, 'run_command', side_effect=subprocess.CalledProcessError(1, 'fusion')) as retrieve, \
                 patch.object(base, 'run_eval_and_return_metric') as evaluate:
             with self.assertRaises(subprocess.CalledProcessError):
-                base.run_conditions('miracl', miracl.get_run_command, miracl.format_run_command,
+                base.run_conditions('miracl', miracl.get_run_command,
                                     condition='bm25-mdpr-tied-pft-msmarco-hybrid.ar')
         retrieve.assert_called_once()
         self.assertTrue(retrieve.call_args.kwargs['check'])

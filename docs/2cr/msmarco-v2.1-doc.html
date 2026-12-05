@@ -189,14 +189,21 @@ Not all experimental conditions are shown in the table below.</p>
   --index msmarco-v2.1-doc \
   --topics dl21-doc \
   --output run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt \
-  --hits 1000 --bm25 --k1 0.9 --b 0.4
+  --hits 1000 \
+  --bm25 --k1 0.9 --b 0.4
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl21-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt
-python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl21-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt
-python -m pyserini.eval.trec_eval -c -m recall.1000 dl21-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -M 100 -m map dl21-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 dl21-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 dl21-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl21-doc.txt
 </code></pre>
 </div>
 </div>
@@ -210,14 +217,21 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl21-doc-msmarco-v2.1 run.ms
   --index msmarco-v2.1-doc \
   --topics dl22-doc \
   --output run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt \
-  --hits 1000 --bm25 --k1 0.9 --b 0.4
+  --hits 1000 \
+  --bm25 --k1 0.9 --b 0.4
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl22-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt
-python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl22-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt
-python -m pyserini.eval.trec_eval -c -m recall.1000 dl22-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -M 100 -m map dl22-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 dl22-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 dl22-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl22-doc.txt
 </code></pre>
 </div>
 </div>
@@ -231,14 +245,21 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl22-doc-msmarco-v2.1 run.ms
   --index msmarco-v2.1-doc \
   --topics dl23-doc \
   --output run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt \
-  --hits 1000 --bm25 --k1 0.9 --b 0.4
+  --hits 1000 \
+  --bm25 --k1 0.9 --b 0.4
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl23-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt
-python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl23-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt
-python -m pyserini.eval.trec_eval -c -m recall.1000 dl23-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -M 100 -m map dl23-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 dl23-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 dl23-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-doc.dl23-doc.txt
 </code></pre>
 </div>
 </div>
@@ -275,14 +296,21 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl23-doc-msmarco-v2.1 run.ms
   --index msmarco-v2.1-doc-segmented \
   --topics dl21-doc \
   --output run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt \
-  --hits 10000 --bm25 --max-passage --max-passage-delimiter &#x27;#&#x27; --max-passage-hits 1000 --k1 0.9 --b 0.4
+  --hits 10000 \
+  --bm25 --max-passage --max-passage-delimiter &#x27;#&#x27; --max-passage-hits 1000 --k1 0.9 --b 0.4
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl21-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt
-python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl21-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt
-python -m pyserini.eval.trec_eval -c -m recall.1000 dl21-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -M 100 -m map dl21-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 dl21-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 dl21-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl21-doc.txt
 </code></pre>
 </div>
 </div>
@@ -296,14 +324,21 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl21-doc-msmarco-v2.1 run.ms
   --index msmarco-v2.1-doc-segmented \
   --topics dl22-doc \
   --output run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt \
-  --hits 10000 --bm25 --max-passage --max-passage-delimiter &#x27;#&#x27; --max-passage-hits 1000 --k1 0.9 --b 0.4
+  --hits 10000 \
+  --bm25 --max-passage --max-passage-delimiter &#x27;#&#x27; --max-passage-hits 1000 --k1 0.9 --b 0.4
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl22-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt
-python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl22-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt
-python -m pyserini.eval.trec_eval -c -m recall.1000 dl22-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -M 100 -m map dl22-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 dl22-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 dl22-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl22-doc.txt
 </code></pre>
 </div>
 </div>
@@ -317,14 +352,21 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl22-doc-msmarco-v2.1 run.ms
   --index msmarco-v2.1-doc-segmented \
   --topics dl23-doc \
   --output run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt \
-  --hits 10000 --bm25 --max-passage --max-passage-delimiter &#x27;#&#x27; --max-passage-hits 1000 --k1 0.9 --b 0.4
+  --hits 10000 \
+  --bm25 --max-passage --max-passage-delimiter &#x27;#&#x27; --max-passage-hits 1000 --k1 0.9 --b 0.4
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl23-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt
-python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl23-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt
-python -m pyserini.eval.trec_eval -c -m recall.1000 dl23-doc-msmarco-v2.1 run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -M 100 -m map dl23-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 dl23-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 dl23-doc-msmarco-v2.1 \
+  run.msmarco-v2.1-doc.bm25-segmented-doc.dl23-doc.txt
 </code></pre>
 </div>
 </div>

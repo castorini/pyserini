@@ -191,7 +191,7 @@ python -m pyserini.2cr.ciral --all --print-commands --dry-run
 <p>Finally, to generate this page:</p>
 
 <blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --generate-report --output docs/2cr/ciral.html --display-split test-b
+python -m pyserini.2cr.ciral --generate-report --output docs/2cr/ciral.html
 </tt></blockquote>
 
 <p>The output file <tt>ciral.html</tt> should be identical to this page.</p>
