@@ -96,7 +96,7 @@ def _get_predictions_thread(arguments):
                 logger.warning("RuntimeError: {}".format(e))
         except jnius.JavaException as e:
             if logger:
-                logger.warning("{query} jnius.JavaException: {}".format(query_element, e))
+                logger.warning("{} jnius.JavaException: {}".format(query_element, e))
             if 'maxClauseCount' in str(e):
                 query = " ".join(query.split()[:950])
                 hits = ranker.search(query, k=topk)
