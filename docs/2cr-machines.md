@@ -8,7 +8,7 @@ The hostname is actually an alias to two physical machines:
 + `ubuntu2404-102`: AMD EPYC 9554 Processor
 + `ubuntu2404-104`: AMD EPYC 9754 Processor
 
-The current list of 2CRs pinned to these machines are [listed here](../scripts/jobs.2crs-cpu.txt).
+The current list of 2CRs pinned to these machines is [listed here](../scripts/jobs.2crs-cpu.txt).
 This command will run all of them:
 
 ```bash
@@ -90,9 +90,9 @@ Faiss OpenMP max threads: 64
 
 ## GPU Machine
 
-Our main GPU machine is called `chimera`, with a NVDIA RTX 4090.
+Our main GPU machine is called `chimera`, with an NVIDIA GeForce RTX 4090.
 
-The current list of 2CRs pinned to these machines are [listed here](../scripts/jobs.2crs-gpu.txt).
+The current list of 2CRs pinned to these machines is [listed here](../scripts/jobs.2crs-gpu.txt).
 This command will run all of them:
 
 ```bash
