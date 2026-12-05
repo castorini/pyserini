@@ -9,12 +9,7 @@ You need to install vlm2vec-for-pyserini v0.3.0 or later (earlier versions pin `
 ```
 pip install "vlm2vec-for-pyserini>=0.3.0"
 ```
-Without FlashAttention-2, the models use SDPA attention and scores may differ slightly from the 2CR numbers.
-To reproduce them exactly on a GPU, install `torch` 2.9 and a matching [prebuilt `flash-attn` wheel](https://github.com/Dao-AILab/flash-attention/releases) (`pip install flash-attn` builds from source and usually fails). For example, with CUDA 12 and Python 3.12:
-```
-pip install "torch==2.9.1" "torchvision==0.24.1" \
-  "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3%2Bcu12torch2.9cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
-```
+The 2CR numbers are generated without FlashAttention-2; if `flash-attn` is installed, the models use it and scores may differ slightly.
 
 ## Data Preparation
 1. Download the visdoc datasets
