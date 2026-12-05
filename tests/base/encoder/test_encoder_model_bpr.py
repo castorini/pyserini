@@ -19,10 +19,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
-from pyserini.encode import BprQueryEncoder
+from pyserini.encode import BprQueryEncoder, DprDocumentEncoder
+from pyserini.encode.__main__ import init_encoder
 from pyserini.query_iterator import DefaultQueryIterator
 
 
@@ -75,6 +77,15 @@ def assert_bpr_query_encoder_output(testcase, topics, encoder, expected_values, 
 
 
 class TestEncodeBpr(unittest.TestCase):
+    @patch.object(DprDocumentEncoder, '__init__', return_value=None)
+    def test_document_encoder_selection(self, init_document_encoder):
+        model_name = 'castorini/bpr-nq-ctx-encoder'
+        for selection in (None, 'bpr'):
+            with self.subTest(selection=selection):
+                encoder = init_encoder(model_name, selection, 'cpu')
+                self.assertIsInstance(encoder, DprDocumentEncoder)
+                init_document_encoder.assert_called_with(model_name=model_name, device='cpu')
+
     def test_bpr_encode_query_cli(self):
         assert_bpr_encode_query_cli_output(self, 'dpr-nq-test', 'castorini/bpr-nq-question-encoder', EXPECTED_VALUES)
 

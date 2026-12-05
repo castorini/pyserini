@@ -55,6 +55,7 @@ except Exception as e:
 
 document_encoder_class_map = {
     "dpr": DprDocumentEncoder,
+    "bpr": DprDocumentEncoder,
     "tct_colbert": TctColBertDocumentEncoder,
     "aggretriever": AggretrieverDocumentEncoder,
     "ance": AnceDocumentEncoder,
