@@ -1,100 +1,44 @@
 /* Shared styles for generated two-click reproduction pages. */
 
-tr.hide-table-padding td {
+.two-click-page tr.hide-table-padding td {
   padding: 0;
 }
 
-.expand-button {
+.two-click-page .expand-button {
   position: relative;
 }
 
-:is(.atomic-page, .beir-page, .bright-page, .dse-page, .m-beir-page, .odqa-page) .accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '-';
+.two-click-page tr th.headertop {
+  border-bottom: none;
+  padding-bottom: 0rem
 }
 
-:is(.atomic-page, .beir-page, .bright-page, .dse-page, .m-beir-page, .mmeb-page, .odqa-page) .accordion-toggle.collapsed .expand-button:after {
-  content: '+';
+.two-click-page tr th.headerbottom {
+  padding-top: 0rem
 }
 
-:is(.atomic-page, .beir-page, .bright-page, .dse-page, .m-beir-page, .odqa-page) blockquote.mycode {
+.two-click-page .table>:not(caption)>*>* {
+  padding:0.75rem 0.75rem
+}
+
+.two-click-page .copy-code-button,
+.two-click-page ::before,
+.two-click-page ::after {
+  box-sizing: inherit;
+}
+
+.two-click-page .copy-code-button:focus {
+  outline: 0;
+}
+
+.two-click-page blockquote.mycode {
   border-left: 3px solid #ccc;
   margin-left: 25px;
   margin-top: 15px;
   padding-left: 15px;
 }
 
-:is(.atomic-page, .beir-page, .bright-page, .ciral-page, .dse-page, .m-beir-page, .miracl-page, .mrtydi-page, .msmarco-page, .odqa-page) tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>* {
-  padding:0.75rem 0.75rem
-}
-
-:is(.atomic-page, .beir-page, .bright-page, .dse-page, .m-beir-page, .odqa-page) .copy-code-button {
-  border-radius: 0;
-  min-width: 55px;
-  background: none repeat scroll 0 0 transparent;
-  background-color: grey;
-  color: #F1F2F3 !important;
-  cursor: pointer;
-  border-style: none;
-  font-family: 'HELVETICA',sans-serif;
-  font-size: 0.8em;
-  font-weight: normal;
-  text-align: center;
-  text-decoration: none;
-  text-indent: 0;
-  text-transform: uppercase;
-  font-weight: 500;
-  line-height: 1.42rem;
-  margin: 0;
-  padding: 3px 8px;
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-}
-
-:is(.atomic-page, .beir-page, .bright-page, .dse-page, .m-beir-page, .mmeb-page, .odqa-page) .copy-code-button > span {
-  color: #F1F2F3 !important;
-}
-
-.copy-code-button, ::before, ::after {
-  box-sizing: inherit;
-}
-
-:is(.atomic-page, .beir-page, .bright-page, .m-beir-page, .odqa-page) .copy-code-button::before {
-  content: '';
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 3px;
-  background-size: contain;
-  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-  background-repeat: no-repeat;
-  position: relative;
-  top: 3px;
-}
-
-.copy-code-button:focus {
-  outline: 0;
-}
-
-:is(.atomic-page, .beir-page, .bright-page, .dse-page, .m-beir-page, .odqa-page) pre[class*="prettyprint"] {
-  position: relative;
-  overflow: hidden;
-}
-
-:is(.beir-page, .bright-page, .ciral-page, .dse-page, .m-beir-page, .miracl-page, .mrtydi-page, .msmarco-page) blockquote.mycode2 {
+.two-click-page blockquote.mycode2 {
   border-left: 3px solid #ccc;
   margin-left: 25px;
   padding-top: 10px;
@@ -102,23 +46,23 @@ tr th.headerbottom {
   padding-left: 15px;
 }
 
-:is(.beir-page) .table {
+.two-click-page .wide-results {
   min-width: 1280px;
 }
 
-:is(.beir-page) .table th.headertop,
-:is(.beir-page) .table th.headerbottom,
-:is(.beir-page) .table tr.accordion-toggle td,
-:is(.beir-page) .table tr.average-row > * {
+.two-click-page .wide-results th.headertop,
+.two-click-page .wide-results th.headerbottom,
+.two-click-page .wide-results tr.accordion-toggle td,
+.two-click-page .wide-results tr.average-row > * {
   white-space: nowrap;
 }
 
-:is(.beir-page) .table tr.average-row > * {
+.two-click-page .wide-results tr.average-row > * {
   border-top: 2px solid #ccc;
   font-weight: bold;
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .accordion-toggle .expand-button:after {
+.two-click-page .accordion-toggle .expand-button:after {
   position: absolute;
   left:.75rem;
   top: 50%;
@@ -127,29 +71,29 @@ tr th.headerbottom {
   font-size: 0.6rem;
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .accordion-toggle.collapsed .expand-button:after {
+.two-click-page .accordion-toggle.collapsed .expand-button:after {
   content: '\25B6';
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .command-block {
+.two-click-page .command-block {
   margin: 0 0 16px;
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .command-heading {
+.two-click-page .command-heading {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0 0 6px;
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .command-block pre {
+.two-click-page .command-block pre {
   margin: 0;
   padding: 0;
   overflow-x: auto;
   white-space: pre;
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .copy-code-button {
+.two-click-page .copy-code-button {
   border-radius: 0;
   min-width: 0;
   background: none repeat scroll 0 0 transparent;
@@ -172,7 +116,7 @@ tr th.headerbottom {
   flex-shrink: 0;
 }
 
-:is(.ciral-page, .miracl-page, .mrtydi-page, .msmarco-page) .copy-code-button::before {
+.two-click-page .copy-code-button::before {
   content: '';
   display: inline-block;
   width: 12px;
@@ -185,111 +129,39 @@ tr th.headerbottom {
   top: 2px;
 }
 
-:is(.dse-page) .table.dse-results {
+.two-click-page .table.dse-results {
   table-layout: fixed;
   width: 100%;
   min-width: 700px;
 }
 
-:is(.dse-page) .dse-results .expand-column {
+.two-click-page .dse-results .expand-column {
   width: 40px;
 }
 
-:is(.dse-page) .dse-results .dataset-column {
+.two-click-page .dse-results .dataset-column {
   width: 200px;
 }
 
-:is(.dse-page) .copy-code-button::before {
-  content: '';
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 3px;
-  background-size: contain;
-  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTcuNTkwOTA5MSBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjkzMTgxODEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-  background-repeat: no-repeat;
-  position: relative;
-  top: 3px;
-}
-
-:is(.mmeb-page) .accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '-';
-}
-
-:is(.mmeb-page) blockquote.mycode {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  margin-top: 15px;
-  padding-left: 15px;
-}
-
-:is(.mmeb-page) blockquote.mycode2 {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 15px;
-}
-
-:is(.mmeb-page) tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-:is(.mmeb-page) .copy-code-button {
-  border-radius: 0;
-  min-width: 55px;
-  background: none repeat scroll 0 0 transparent;
-  background-color: grey;
-  color: #F1F2F3 !important;
-  cursor: pointer;
-  border-style: none;
-  font-family: 'HELVETICA',sans-serif;
-  font-size: 0.8em;
-  font-weight: normal;
-  text-align: center;
-  text-decoration: none;
-  text-indent: 0;
-  text-transform: uppercase;
-  font-weight: 500;
-  line-height: 1.42rem;
-  margin: 0;
-  padding: 3px 8px;
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-}
-
-:is(.mmeb-page) .copy-code-button::before {
-  content: '';
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin-right: 3px;
-  background-size: contain;
-  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-  background-repeat: no-repeat;
-  position: relative;
-  top: 3px;
-}
-
-:is(.mmeb-page) pre[class*="prettyprint"] {
-  position: relative;
-  overflow: hidden;
-}
-
-:is(.msmarco-page) tr.accordion-toggle > td:nth-child(n+4),
-:is(.msmarco-page) tr th.headerbottom[scope="col"] {
+.two-click-page .grouped-results tr.accordion-toggle > td:nth-child(n+4),
+.two-click-page .grouped-results tr th.headerbottom[scope="col"] {
   text-align: center;
 }
 
-/* Expanded panels must not contribute command widths to table sizing,
-   including during Bootstrap's expand/collapse transition. */
-tr.hide-table-padding > td > .collapse,
-tr.hide-table-padding > td > .collapsing {
+.two-click-page tr.hide-table-padding > td > .collapse,
+.two-click-page tr.hide-table-padding > td > .collapsing {
   contain: inline-size;
+}
+
+/* Legacy code blocks keep their Copy button inside the block. */
+.two-click-page pre.prettyprint {
+  position: relative;
+  overflow-x: auto;
+  padding-top: 1.5rem;
+}
+
+.two-click-page pre.prettyprint > .copy-code-button {
+  position: absolute;
+  top: 0;
+  right: 0;
 }

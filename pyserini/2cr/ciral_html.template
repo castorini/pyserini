@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="2cr.css" />
 </head>
-<body class="ciral-page">
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -36,8 +36,17 @@
 
 <div class="container my-4">
 
-<p>The two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions below provides commands for reproducing CIRAL experimental results.
-Instructions for programmatic execution are shown at the bottom of this page (scroll down).</p>
+<p>Pyserini offers what we call two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions (2CRs) that allow you to easily reproduce different experimental results on standard benchmark test collections.
+These runs take advantage of prebuilt indexes, so you don't need access to the raw corpus.
+The concept is articulated in our manifesto, <a href="https://arxiv.org/abs/2212.13534">Building a Culture of Reproducibility in Academic Research</a>.
+The experimental conditions and reference scores shown here are defined in a <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/${corpus}.yaml">YAML configuration</a>.
+Instructions for programmatic execution are provided at the bottom of this page.</p>
+
+<p>Overviews of CIRAL are presented in the following papers:</p>
+
+<p class="note note-light">Mofetoluwa Adeyemi, Akintunde Oladipo, Xinyu Zhang, David Alfonso-Hermelo, Mehdi Rezagholizadeh, Boxing Chen, Abdul-Hakeem Omotayo, Idris Abdulmumin, Naome A. Etori, Toyib Babatunde Musa, Samuel Fanijo, Oluwabusayo Olufunke Awoyomi, Saheed Abdullahi Salahudeen, Labaran Adamu Mohammed, Daud Olamide Abolade, Falalu Ibrahim Lawan, Maryam Sabo Abubakar, Ruqayya Nasir Iro, Amina Imam Abubakar, Shafie Abdi Mohamed, Hanad Mohamud Mohamed, Tunde Oluwaseyi Ajayi, and Jimmy Lin. <a href="https://dl.acm.org/doi/10.1145/3626772.3657884">CIRAL: A Test Collection for CLIR Evaluation in African Languages.</a> <i>Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2024)</i>, pages 293-302, July 2024, Washington, D.C.</p>
+
+<p class="note note-light">Mofetoluwa Adeyemi, Akintunde Oladipo, Xinyu Crystina Zhang, David Alfonso-Hermelo, Mehdi Rezagholizadeh, Boxing Chen, and Jimmy Lin. <a href="https://ceur-ws.org/Vol-3681/T2-1.pdf">Overview of the CIRAL Track at FIRE 2023: Cross-lingual Information Retrieval for African Languages.</a> <i>Working Notes of FIRE 2023 - Forum for Information Retrieval Evaluation (FIRE-WN 2023): CEUR Workshop Proceedings Vol-3681</i>, December 2023, pages 118-136, Goa, India.</p>
 
 <p>Key:</p>
 
@@ -45,60 +54,13 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 $key
 </ul>
 
-    $tables
+$tables
 
-    </ul>
+<div style="padding-top: 20px"></div>
 
-<div style="padding-top: 20px"/>
+$programmatic_execution
 
-<h4>Programmatic Execution</h4>
-
-<p>All experimental runs shown in the above table can be programmatically executed based on the instructions below.
-To list all the experimental conditions:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --list-conditions
-</tt></blockquote>
-
-<p>Run a specific condition and show commands:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --condition bm25-qt.ha --print-commands
-</tt></blockquote>
-
-
-<p>Run all conditions and show commands:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --all --print-commands
-</tt></blockquote>
-
-<p>With the above commands, run files will be placed in the current directory. Use the option <tt>--directory runs</tt> to place the runs in a sub-directory.</p>
-
-<p>For a specific condition, just show the commands and do not run:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --condition bm25-qt.ha --print-commands --dry-run
-</tt></blockquote>
-
-<p>This will generate exactly the commands for a specific condition above.</p>
-
-
-<p>For all conditions, just show the commands and do not run:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --all --print-commands --dry-run
-</tt></blockquote>
-
-<p>Finally, to generate this page:</p>
-
-<blockquote class="mycode2"><tt>
-python -m pyserini.2cr.ciral --generate-report --output docs/2cr/ciral.html
-</tt></blockquote>
-
-<p>The output file <tt>ciral.html</tt> should be identical to this page.</p>
-
-<div style="padding-top: 50px"/>
+<div style="padding-top: 20px"></div>
 
     </div>
 

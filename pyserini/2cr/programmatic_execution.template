@@ -1,0 +1,44 @@
+<h4>Programmatic Execution</h4>
+
+<p>Results shown above table can be programmatically generated based on the instructions below.
+To list all the experimental conditions:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.${corpus} --list-conditions
+</tt></blockquote>
+
+<p>Run a specific condition and show commands:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.${corpus} --condition ${example_condition} --print-commands
+</tt></blockquote>
+
+<p>Run all conditions and show commands:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.${corpus} --all --print-commands
+</tt></blockquote>
+
+<p>With the above commands, run files will be placed in the current directory. Use the option <tt>--directory runs</tt> to place the runs in a sub-directory.</p>
+
+<p>For a specific condition, just show the commands and do not run:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.${corpus} --condition ${example_condition} --print-commands --dry-run
+</tt></blockquote>
+
+<p>This will generate exactly the commands for a specific condition above.</p>
+
+<p>For all conditions, just show the commands and do not run:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.${corpus} --all --print-commands --dry-run
+</tt></blockquote>
+
+<p>Finally, to generate this page:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.${corpus} --generate-report --output ${output}
+</tt></blockquote>
+
+<p>The output file <tt>${output}</tt> should be identical to this page.</p>

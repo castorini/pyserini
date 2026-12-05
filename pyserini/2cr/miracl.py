@@ -18,7 +18,7 @@ import argparse
 import importlib.resources
 import os
 import sys
-from collections import OrderedDict, defaultdict
+from collections import defaultdict
 from html import escape
 from shlex import quote
 from string import Template
@@ -54,15 +54,38 @@ languages = [
     ['yo', 'yoruba']
 ]
 
-html_display = OrderedDict()
-html_display['bm25'] = 'BM25'
-html_display['mdpr-tied-pft-msmarco'] = 'mDPR pFT'
-html_display['bm25-mdpr-tied-pft-msmarco-hybrid'] = 'BM25+mDPR&nbsp;pFT'
-html_display['mdpr-tied-pft-msmarco-ft-all'] = 'mDPR pFT+FT1'
-html_display['mdpr-tied-pft-msmarco-ft-miracl'] = 'mDPR pFT+FT2'
-html_display['mcontriever-tied-pft-msmarco'] = 'mContriever'
-
-models = list(html_display)
+report_models = [
+    {
+        'name': 'bm25',
+        'label': 'BM25',
+        'description': 'BM25',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco',
+        'label': 'mDPR\u00a0pFT',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'bm25-mdpr-tied-pft-msmarco-hybrid',
+        'label': 'BM25+mDPR\u00a0pFT',
+        'description': 'hybrid of BM25 and mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco-ft-all',
+        'label': 'mDPR\u00a0pFT+FT1',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO then FT w/ all Mr. TyDi',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco-ft-miracl',
+        'label': 'mDPR\u00a0pFT+FT2',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO then in-lang FT w/ MIRACL',
+    },
+    {
+        'name': 'mcontriever-tied-pft-msmarco',
+        'label': 'mContriever',
+        'description': 'mContriever (tied encoders), pre-FT w/ MS MARCO',
+    },
+]
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split, metric):
@@ -70,13 +93,13 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
     html_rows = []
     command_template = Template(read_file('html_commands.template'))
 
-    for model in models:
+    for model in report_models:
         s = Template(row_template)
 
         keys = {}
         used_langs = 0
         for lang in languages:
-            keys[lang[0]] = f'{model}.{lang[0]}'
+            keys[lang[0]] = f'{model["name"]}.{lang[0]}'
             used_langs += 1 if table[keys[lang[0]]][split][metric] != 0 else 0
 
         sum = table[keys["ar"]][split][metric] + \
@@ -109,7 +132,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
                 eval_commands=escape(eval_commands[key][metric]))
         s = s.substitute(**panels, table_cnt=table_id,
                          row_cnt=row_cnt,
-                         model=html_display[model],
+                         model=escape(model['label']),
                          ar=f'{table[keys["ar"]][split][metric]:.3f}',
                          bn=f'{table[keys["bn"]][split][metric]:.3f}',
                          en=f'{table[keys["en"]][split][metric]:.3f}',
@@ -180,8 +203,14 @@ def generate_report(args):
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc=f'Recall@100, {split}&nbsp;queries', rows=all_rows))
 
+    key = '\n'.join(
+        f'  <li>{escape(model["label"])}: {escape(model["description"])}</li>'
+        for model in report_models)
+    programmatic_execution = Template(read_file('programmatic_execution.template')).substitute(
+        corpus='miracl', example_condition='bm25.ar', output='docs/2cr/miracl.html')
     with open(args.output, 'w') as out:
-        out.write(Template(html_template).substitute(title='Pyserini: MIRACL', tables=' '.join(tables_html)))
+        out.write(Template(html_template).substitute(title='Pyserini: MIRACL', corpus='miracl', key=key, tables=' '.join(tables_html),
+            programmatic_execution=programmatic_execution))
 
 
 def get_run_command(collection, condition, topic_set, directory=''):

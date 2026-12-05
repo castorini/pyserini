@@ -142,9 +142,12 @@ def generate_report(args):
     key = '\n'.join(
         f'  <li>{escape(model["label"])}: {escape(model["description"])}</li>'
         for model in report_models)
+    programmatic_execution = Template(read_file('programmatic_execution.template')).substitute(
+        corpus='ciral', example_condition='bm25-qt.ha', output='docs/2cr/ciral.html')
     with open(args.output, 'w') as out:
         out.write(Template(html_template).substitute(
-            title='Pyserini: CIRAL', key=key, tables=' '.join(tables_html)))
+            title='Pyserini: CIRAL', corpus='ciral', key=key, tables=' '.join(tables_html),
+            programmatic_execution=programmatic_execution))
 
 
 def get_run_command(collection, condition, topic_set, directory=''):

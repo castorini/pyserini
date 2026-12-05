@@ -47,15 +47,33 @@ languages = [
     ['th', 'thai']
 ]
 
-models = ['bm25', 'mdpr-split-pft-nq', 'mdpr-tied-pft-nq', 'mdpr-tied-pft-msmarco', 'mdpr-tied-pft-msmarco-ft-all']
-
-html_display = {
-    'bm25': 'BM25',
-    'mdpr-split-pft-nq': 'mDPR (split) pFT NQ',
-    'mdpr-tied-pft-nq': 'mDPR (tied) pFT NQ',
-    'mdpr-tied-pft-msmarco': 'mDPR (tied) pFT MS MARCO',
-    'mdpr-tied-pft-msmarco-ft-all': 'mDPR (tied) pFT MS MARCO + FT all'
-}
+report_models = [
+    {
+        'name': 'bm25',
+        'label': 'BM25',
+        'description': 'BM25',
+    },
+    {
+        'name': 'mdpr-split-pft-nq',
+        'label': 'mDPR (split) pFT NQ',
+        'description': 'mDPR (split encoders), pre-FT w/ NQ',
+    },
+    {
+        'name': 'mdpr-tied-pft-nq',
+        'label': 'mDPR (tied) pFT NQ',
+        'description': 'mDPR (tied encoders), pre-FT w/ NQ',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco',
+        'label': 'mDPR (tied) pFT MS MARCO',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco-ft-all',
+        'label': 'mDPR (tied) pFT MS MARCO + FT all',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO, FT w/ all',
+    },
+]
 
 
 def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split, metric):
@@ -63,12 +81,12 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
     html_rows = []
     command_template = Template(read_file('html_commands.template'))
 
-    for model in models:
+    for model in report_models:
         s = Template(row_template)
 
         keys = {}
         for lang in languages:
-            keys[lang[0]] = f'{model}.{lang[0]}'
+            keys[lang[0]] = f'{model["name"]}.{lang[0]}'
 
         sum = table[keys["ar"]][split][metric] + \
               table[keys["bn"]][split][metric] + \
@@ -93,7 +111,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
                 eval_commands=escape(eval_commands[key][metric]))
         s = s.substitute(**panels, table_cnt=table_id,
                          row_cnt=row_cnt,
-                         model=html_display[model],
+                         model=escape(model['label']),
                          ar=f'{table[keys["ar"]][split][metric]:.3f}',
                          bn=f'{table[keys["bn"]][split][metric]:.3f}',
                          en=f'{table[keys["en"]][split][metric]:.3f}',
@@ -156,8 +174,14 @@ def generate_report(args):
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc='Recall@100, test queries', rows=all_rows))
 
+    key = '\n'.join(
+        f'  <li>{escape(model["label"])}: {escape(model["description"])}</li>'
+        for model in report_models)
+    programmatic_execution = Template(read_file('programmatic_execution.template')).substitute(
+        corpus='mrtydi', example_condition='bm25.ar', output='docs/2cr/mrtydi.html')
     with open(args.output, 'w') as out:
-        out.write(Template(html_template).substitute(title='Pyserini: Mr.TyDi', tables=' '.join(tables_html)))
+        out.write(Template(html_template).substitute(title='Pyserini: Mr.TyDi', corpus='mrtydi', key=key, tables=' '.join(tables_html),
+            programmatic_execution=programmatic_execution))
 
 
 def get_run_command(collection, condition, topic_set, directory=''):

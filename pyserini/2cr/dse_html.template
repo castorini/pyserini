@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="2cr.css" />
 </head>
-<body class="dse-page">
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">

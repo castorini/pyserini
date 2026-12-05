@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="2cr.css" />
 </head>
-<body class="msmarco-page">
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -36,15 +36,14 @@
 
 <div class="container my-4">
 
-<p>The two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproduction matrix below provides commands for reproducing experimental results reported in a number of papers, denoted by the references in square brackets.
-These runs take advantage of prebuilt indexes in Pyserini, so you don't need access to the raw corpus.
-Instructions for programmatic execution are shown at the bottom of this page.</p>
-
-<p>The experimental conditions and reference scores are defined in the <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/msmarco-v1-passage.yaml">YAML configuration</a>.
-Not all experimental conditions are shown in the table below.</p>
+<p>Pyserini offers what we call two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions (2CRs) that allow you to easily reproduce different experimental results on standard benchmark test collections.
+These runs take advantage of prebuilt indexes, so you don't need access to the raw corpus.
+The concept is articulated in our manifesto, <a href="https://arxiv.org/abs/2212.13534">Building a Culture of Reproducibility in Academic Research</a>.
+The experimental conditions and reference scores shown here are defined in a <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/msmarco-v1-passage.yaml">YAML configuration</a> (note that all experimental conditions are rendered below, so check the YAML for the complete set of available conditions).
+Instructions for programmatic execution are provided at the bottom of this page.</p>
 
 <div class="table-responsive">
-  <table class="table">
+  <table class="table grouped-results">
     <thead>
 <tr><th class="headertop"></th><th class="headertop"></th><th class="headertop"></th><th class="headertop" colspan="4"><b>TREC 2019</b></th><th class="headertop" colspan="4"><b>TREC 2020</b></th><th class="headertop" colspan="2"><b>MS MARCO dev</b></th></tr>
 <tr><th class="headerbottom"></th><th class="headerbottom"></th><th class="headerbottom"></th><th class="headerbottom" scope="col">AP@1K</th><th class="headerbottom" scope="col">nDCG@10</th><th class="headerbottom" scope="col">R@1K</th><th class="headerbottom"></th><th class="headerbottom" scope="col">AP@1K</th><th class="headerbottom" scope="col">nDCG@10</th><th class="headerbottom" scope="col">R@1K</th><th class="headerbottom"></th><th class="headerbottom" scope="col">RR@10</th><th class="headerbottom" scope="col">R@1K</th></tr>

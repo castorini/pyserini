@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="2cr.css" />
 </head>
-<body class="mrtydi-page">
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -36,21 +36,27 @@
 
 <div class="container my-4">
 
-<p>This page provides two-click reproductions<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> for a number of experimental runs on the Mr. TyDi dataset. Instructions for programmatic execution are shown at the bottom of this page. The dataset is described in the following paper:</p>
+<p>Pyserini offers what we call two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions (2CRs) that allow you to easily reproduce different experimental results on standard benchmark test collections.
+These runs take advantage of prebuilt indexes, so you don't need access to the raw corpus.
+The concept is articulated in our manifesto, <a href="https://arxiv.org/abs/2212.13534">Building a Culture of Reproducibility in Academic Research</a>.
+The experimental conditions and reference scores shown here are defined in a <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/mrtydi.yaml">YAML configuration</a>.
+Instructions for programmatic execution are shown at the bottom of this page.</p>
+
+<p>An overview of Mr.TyDi is presented in the following paper:</p>
 
 <p class="note note-light">Xinyu Zhang, Xueguang Ma, Peng Shi, and Jimmy Lin. <a href="https://aclanthology.org/2021.mrl-1.12/">Mr. TyDi: A Multi-lingual Benchmark for Dense Retrieval.</a> <i>Proceedings of 1st Workshop on Multilingual Representation Learning</i>, pages 127-137, November 2021, Punta Cana, Dominican Republic.</p>
 
 <p>Key:</p>
 
 <ul>
-  <li>BM25</li>
+  <li>BM25: BM25</li>
   <li>mDPR (split) pFT NQ: mDPR (split encoders), pre-FT w/ NQ</li>
   <li>mDPR (tied) pFT NQ: mDPR (tied encoders), pre-FT w/ NQ</li>
   <li>mDPR (tied) pFT MS MARCO: mDPR (tied encoders), pre-FT w/ MS MARCO</li>
   <li>mDPR (tied) pFT MS MARCO + FT all: mDPR (tied encoders), pre-FT w/ MS MARCO, FT w/ all</li>
 </ul>
 
-    <div class="table-responsive">
+<div class="table-responsive">
   <table class="table">
     <thead>
       <tr>
@@ -3074,58 +3080,55 @@
 </div>
 
 
-  </ul>
+<div style="padding-top: 20px"></div>
 
-  <div style="padding-top: 20px"/>
+<h4>Programmatic Execution</h4>
 
-  <h4>Programmatic Execution</h4>
+<p>Results shown above table can be programmatically generated based on the instructions below.
+To list all the experimental conditions:</p>
 
-  <p>All experimental runs shown in the above table can be programmatically executed based on the instructions below.
-  To list all the experimental conditions:</p>
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.mrtydi --list-conditions
+</tt></blockquote>
 
-  <blockquote class="mycode2"><tt>
-  python -m pyserini.2cr.mrtydi --list-conditions
-  </tt></blockquote>
+<p>Run a specific condition and show commands:</p>
 
-  <p>Run a specific condition and show commands:</p>
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.mrtydi --condition bm25.ar --print-commands
+</tt></blockquote>
 
-  <blockquote class="mycode2"><tt>
-  python -m pyserini.2cr.mrtydi --condition bm25.ar --print-commands
-  </tt></blockquote>
+<p>Run all conditions and show commands:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.mrtydi --all --print-commands
+</tt></blockquote>
+
+<p>With the above commands, run files will be placed in the current directory. Use the option <tt>--directory runs</tt> to place the runs in a sub-directory.</p>
+
+<p>For a specific condition, just show the commands and do not run:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.mrtydi --condition bm25.ar --print-commands --dry-run
+</tt></blockquote>
+
+<p>This will generate exactly the commands for a specific condition above.</p>
+
+<p>For all conditions, just show the commands and do not run:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.mrtydi --all --print-commands --dry-run
+</tt></blockquote>
+
+<p>Finally, to generate this page:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.mrtydi --generate-report --output docs/2cr/mrtydi.html
+</tt></blockquote>
+
+<p>The output file <tt>docs/2cr/mrtydi.html</tt> should be identical to this page.</p>
 
 
-  <p>Run all conditions and show commands:</p>
-
-  <blockquote class="mycode2"><tt>
-  python -m pyserini.2cr.mrtydi --all --print-commands
-  </tt></blockquote>
-
-  <p>With the above commands, run files will be placed in the current directory. Use the option <tt>--directory runs</tt> to place the runs in a sub-directory.</p>
-
-  <p>For a specific condition, just show the commands and do not run:</p>
-
-  <blockquote class="mycode2"><tt>
-  python -m pyserini.2cr.mrtydi --condition bm25.ar --print-commands --dry-run
-  </tt></blockquote>
-
-  <p>This will generate exactly the commands for a specific condition above.</p>
-
-
-  <p>For all conditions, just show the commands and do not run:</p>
-
-  <blockquote class="mycode2"><tt>
-  python -m pyserini.2cr.mrtydi --all --print-commands --dry-run
-  </tt></blockquote>
-
-  <p>Finally, to generate this page:</p>
-
-  <blockquote class="mycode2"><tt>
-  python -m pyserini.2cr.mrtydi --generate-report --output docs/2cr/mrtydi.html
-  </tt></blockquote>
-
-  <p>The output file <tt>mrtydi.html</tt> should be identical to this page.</p>
-
-  <div style="padding-top: 50px"/>
+<div style="padding-top: 20px"></div>
 
     </div>
 
