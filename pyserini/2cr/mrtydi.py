@@ -19,6 +19,7 @@ import importlib.resources
 import os
 import sys
 from collections import defaultdict
+from html import escape
 from shlex import quote
 from string import Template
 
@@ -26,7 +27,6 @@ import yaml
 
 from ._base import (
     RETRIEVAL_DEFAULTS,
-    format_eval_command,
     format_run_command,
     get_condition_names,
     read_file,
@@ -58,7 +58,7 @@ html_display = {
 }
 
 
-def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
+def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split, metric):
     row_cnt = 1
     html_rows = []
 
@@ -82,7 +82,9 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
               table[keys["th"]][split][metric]
         avg = sum / 11
 
-        s = s.substitute(table_cnt=table_id,
+        headers = {f'topic_header{i}': topic_headers[keys[lang[0]]]
+                   for i, lang in enumerate(languages, 1)}
+        s = s.substitute(**headers, table_cnt=table_id,
                          row_cnt=row_cnt,
                          model=html_display[model],
                          ar=f'{table[keys["ar"]][split][metric]:.3f}',
@@ -128,6 +130,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
 
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
+    topic_headers = defaultdict(lambda: '')
     commands = defaultdict(lambda: '')
     eval_commands = defaultdict(lambda: defaultdict(lambda: ''))
 
@@ -145,6 +148,8 @@ def generate_report(args):
                 runfile, cmd = get_run_command('mrtydi', condition, topic_set, args.directory)
                 # These report tables show test queries only.
                 if split == 'test':
+                    topic_headers[name] = (f'<p>topics: <code>{escape(topic_set["topic_key"])}</code> / '
+                                           f'qrels: <code>{escape(topic_set["eval_key"])}</code></p>')
                     commands[name] = format_run_command(cmd)
 
                 for expected in topic_set['scores']:
@@ -153,17 +158,17 @@ def generate_report(args):
                         if split == 'test':
                             definitions = topic_set['metric_definitions'][metric]
                             eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
-                            eval_commands[name][metric] = format_eval_command(eval_cmd)
+                            eval_commands[name][metric] = eval_cmd
 
         tables_html = []
 
         # Build the table for MRR@100, test queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 1, 'test', 'MRR@100')
+        html_rows = generate_table_rows(table, row_template, commands, eval_commands, topic_headers, 1, 'test', 'MRR@100')
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc='MRR@100, test queries', rows=all_rows))
 
         # Build the table for R@100, test queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 2, 'test', 'R@100')
+        html_rows = generate_table_rows(table, row_template, commands, eval_commands, topic_headers, 2, 'test', 'R@100')
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc='Recall@100, test queries', rows=all_rows))
 

@@ -194,15 +194,9 @@ Not all experimental conditions are shown in the table below.</p>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -221,15 +215,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -248,12 +236,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -294,15 +278,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rm3-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rm3-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rm3-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -321,15 +299,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rm3-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rm3-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rm3-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -348,12 +320,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -394,15 +362,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rocchio-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rocchio-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rocchio-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -421,15 +383,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rocchio-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rocchio-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rocchio-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -448,12 +404,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -494,15 +446,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-tuned.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-tuned.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -520,15 +466,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-tuned.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-tuned.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -546,12 +486,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-tuned.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-tuned.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-tuned.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-tuned.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -592,15 +528,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-tuned.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rm3-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rm3-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rm3-tuned.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -619,15 +549,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-tuned.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rm3-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rm3-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rm3-tuned.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -646,12 +570,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-tuned.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-tuned.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-tuned.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-tuned.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -692,15 +612,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rocchio-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rocchio-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rocchio-tuned.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -719,15 +633,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rocchio-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rocchio-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rocchio-tuned.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -746,12 +654,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-tuned.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-tuned.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-tuned.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -792,15 +696,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.qld-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.qld-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.qld-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.qld-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.qld-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.qld-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -818,15 +716,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.qld-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.qld-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.qld-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.qld-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.qld-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.qld-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -844,12 +736,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.qld-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.qld-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.qld-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.qld-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -889,15 +777,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -915,15 +797,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -941,12 +817,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.qld-rm3-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.qld-rm3-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.qld-rm3-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.qld-rm3-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -986,15 +858,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1012,15 +878,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1038,12 +898,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.qld-rocchio-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.qld-rocchio-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.qld-rocchio-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.qld-rocchio-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1085,15 +941,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-d2q-t5-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-d2q-t5-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-d2q-t5-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1112,15 +962,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-d2q-t5-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-d2q-t5-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-d2q-t5-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1139,12 +983,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-d2q-t5-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-d2q-t5-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-d2q-t5-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1185,15 +1025,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1212,15 +1046,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1239,12 +1067,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-d2q-t5-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1285,15 +1109,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1312,15 +1130,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1339,12 +1151,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-d2q-t5-default.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1386,15 +1194,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1413,15 +1215,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-d2q-t5-tuned.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1440,12 +1236,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-d2q-t5-tuned.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-d2q-t5-tuned.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-d2q-t5-tuned.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1486,15 +1278,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1513,15 +1299,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1540,12 +1320,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rm3-d2q-t5-tuned.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1586,15 +1362,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1613,15 +1383,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1640,12 +1404,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bm25-rocchio-d2q-t5-tuned.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1689,15 +1449,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1718,15 +1472,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1747,12 +1495,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-noexp-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-noexp-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-noexp-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1795,15 +1539,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1824,15 +1562,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1853,12 +1585,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-noexp-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-noexp-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-noexp-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -1901,15 +1629,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1930,15 +1652,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -1959,12 +1675,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2007,15 +1719,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2036,15 +1742,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2065,12 +1765,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.unicoil-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.unicoil-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2114,15 +1810,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2143,15 +1833,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2172,12 +1856,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2220,15 +1900,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2249,15 +1923,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2278,12 +1946,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2326,15 +1990,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2355,15 +2013,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2384,12 +2036,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2432,15 +2080,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2461,15 +2103,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2490,12 +2126,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2538,15 +2170,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2567,15 +2193,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2596,12 +2216,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2644,15 +2260,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2673,15 +2283,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2702,12 +2306,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2750,15 +2350,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2779,15 +2373,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2808,12 +2396,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2856,15 +2440,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2885,15 +2463,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2914,12 +2486,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -2962,15 +2530,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -2991,15 +2553,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3020,12 +2576,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-v3-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-v3-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-v3-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-v3-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3068,15 +2620,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3097,15 +2643,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3126,12 +2666,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.splade-v3-rocchio-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.splade-v3-rocchio-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.splade-v3-rocchio-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3175,15 +2711,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3204,15 +2734,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3233,12 +2757,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slideon-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slideon-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.slideon-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.slideon-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3281,15 +2801,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3310,15 +2824,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3339,12 +2847,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slideon-onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slideon-onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.slideon-onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.slideon-onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3386,15 +2890,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.ance-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.ance-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.ance-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.ance-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.ance-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.ance-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3413,15 +2911,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.ance-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.ance-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.ance-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.ance-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.ance-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.ance-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3440,12 +2932,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.ance-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.ance-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.ance-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.ance-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3486,15 +2974,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3513,15 +2995,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3540,12 +3016,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.ance-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.ance-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.ance-avg-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3586,15 +3058,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3613,15 +3079,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3640,12 +3100,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.ance-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.ance-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.ance-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3687,15 +3143,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.sbert-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.sbert-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.sbert-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.sbert-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.sbert-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.sbert-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3714,15 +3164,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.sbert-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.sbert-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.sbert-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.sbert-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.sbert-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.sbert-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3741,12 +3185,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.sbert-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.sbert-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.sbert-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.sbert-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3787,15 +3227,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3814,15 +3248,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3841,12 +3269,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.sbert-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.sbert-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.sbert-avg-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3887,15 +3311,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3914,15 +3332,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -3941,12 +3353,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -3988,15 +3396,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.distilbert-kd-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.distilbert-kd-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.distilbert-kd-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4015,15 +3417,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.distilbert-kd-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.distilbert-kd-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.distilbert-kd-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4042,12 +3438,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4088,15 +3480,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4115,15 +3501,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4142,12 +3522,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-tasb-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4188,15 +3564,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4215,15 +3585,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4242,12 +3606,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4288,15 +3648,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4315,15 +3669,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4342,12 +3690,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4389,15 +3733,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4416,15 +3754,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4443,12 +3775,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4489,15 +3817,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4516,15 +3838,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4543,12 +3859,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4589,15 +3901,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4616,15 +3922,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4643,12 +3943,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4692,15 +3988,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4721,15 +4011,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4750,12 +4034,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4798,15 +4078,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4827,15 +4101,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4856,12 +4124,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -4907,15 +4171,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.slimr.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.slimr.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.slimr.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.slimr.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.slimr.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.slimr.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4938,15 +4196,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.slimr.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.slimr.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.slimr.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.slimr.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.slimr.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.slimr.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -4969,12 +4221,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slimr.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slimr.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.slimr.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.slimr.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5019,15 +4267,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.slimr-pp.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.slimr-pp.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.slimr-pp.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.slimr-pp.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.slimr-pp.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.slimr-pp.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5050,15 +4292,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.slimr-pp.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.slimr-pp.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.slimr-pp.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.slimr-pp.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.slimr-pp.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.slimr-pp.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5081,12 +4317,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slimr-pp.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.slimr-pp.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.slimr-pp.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.slimr-pp.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5128,15 +4360,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5155,15 +4381,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.aggretriever-distilbert-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5182,12 +4402,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.aggretriever-distilbert-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.aggretriever-distilbert-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.aggretriever-distilbert-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5228,15 +4444,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5255,15 +4465,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5282,12 +4486,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.aggretriever-cocondenser-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5329,15 +4529,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.openai-ada2.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.openai-ada2.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.openai-ada2.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.openai-ada2.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.openai-ada2.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.openai-ada2.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5356,15 +4550,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.openai-ada2.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.openai-ada2.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.openai-ada2.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.openai-ada2.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.openai-ada2.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.openai-ada2.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5383,12 +4571,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.openai-ada2.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.openai-ada2.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.openai-ada2.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.openai-ada2.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5429,15 +4613,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.openai-ada2-hyde.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.openai-ada2-hyde.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.openai-ada2-hyde.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.openai-ada2-hyde.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.openai-ada2-hyde.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.openai-ada2-hyde.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5456,15 +4634,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.openai-ada2-hyde.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.openai-ada2-hyde.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.openai-ada2-hyde.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.openai-ada2-hyde.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.openai-ada2-hyde.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.openai-ada2-hyde.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5506,15 +4678,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.openai-text-embedding-3-large.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.openai-text-embedding-3-large.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.openai-text-embedding-3-large.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5533,15 +4699,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.openai-text-embedding-3-large.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.openai-text-embedding-3-large.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.openai-text-embedding-3-large.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5560,12 +4720,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.openai-text-embedding-3-large.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.openai-text-embedding-3-large.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.openai-text-embedding-3-large.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5607,15 +4763,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.cohere-embed-english-v3.0.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.cohere-embed-english-v3.0.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.cohere-embed-english-v3.0.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5634,15 +4784,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.cohere-embed-english-v3.0.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.cohere-embed-english-v3.0.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.cohere-embed-english-v3.0.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5661,12 +4805,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cohere-embed-english-v3.0.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.cohere-embed-english-v3.0.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.cohere-embed-english-v3.0.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5708,15 +4848,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5735,15 +4869,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5762,12 +4890,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.cosdpr-distil.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5809,15 +4933,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5837,15 +4955,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5865,12 +4977,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -5912,15 +5020,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5940,15 +5042,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -5968,12 +5064,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.cosdpr-distil.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -6018,15 +5110,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -6048,15 +5134,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -6078,12 +5158,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -6125,15 +5201,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -6153,15 +5223,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -6181,12 +5245,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw.onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>
@@ -6228,15 +5288,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl19-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl19-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl19-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl19-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl19-passage.txt
 </code></pre>
 </div>
 </div>
@@ -6256,15 +5310,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -l 2 -M 1000 -m map dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl20-passage.txt
-python -m pyserini.eval.trec_eval \
-  -c -l 2 -m recall.1000 dl20-passage \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl20-passage.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -l 2 -M 1000 -m map dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl20-passage.txt
+python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.dl20-passage.txt
 </code></pre>
 </div>
 </div>
@@ -6284,12 +5332,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 10 -m recip_rank msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-v1-passage.dev \
-  run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 10 -m recip_rank msmarco-v1-passage.dev run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.msmarco-v1-passage.bge-base-en-v1.5.lucene-hnsw-int8.onnx.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
 </div>

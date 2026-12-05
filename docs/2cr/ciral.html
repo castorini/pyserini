@@ -13,6 +13,20 @@
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
     <style>
+.ciral-results {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.ciral-results .indicator-column,
+.ciral-results .spacer-column {
+  width: 2rem;
+}
+
+.ciral-results .score-column {
+  width: 10%;
+}
+
 tr.hide-table-padding td {
   padding: 0;
 }
@@ -26,18 +40,30 @@ tr.hide-table-padding td {
   left:.75rem;
   top: 50%;
   transform: translate(0, -50%);
-  content: '-';
+  content: '\25BC';
+  font-size: 0.6rem;
 }
 
 .accordion-toggle.collapsed .expand-button:after {
-  content: '+';
+  content: '\25B6';
 }
 
-blockquote.mycode {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  margin-top: 15px;
-  padding-left: 15px;
+.command-block {
+  margin: 0 0 16px;
+}
+
+.command-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+
+.command-block pre {
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  white-space: pre;
 }
 
 blockquote.mycode2 {
@@ -61,30 +87,25 @@ tr th.headerbottom {
 
 .copy-code-button {
 	border-radius: 0;
-	min-width: 55px;
+	min-width: 0;
 	background: none repeat scroll 0 0 transparent;
 	background-color: grey;
 	color: #F1F2F3 !important;
 	cursor: pointer;
 	border-style: none;
 	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.8em;
+	font-size: 0.7em;
 	font-weight: normal;
 	text-align: center;
 	text-decoration: none;
 	text-indent: 0;
 	text-transform: uppercase;
 	font-weight: 500;
-	line-height: 1.42rem;
+	line-height: 1rem;
 	margin: 0;
-	padding: 3px 8px;
-	position: absolute !important;
-	top: 0 !important;
-	right: 0 !important;
-}
-
-.copy-code-button > span {
-	color: #F1F2F3 !important;
+	padding: 2px 5px;
+	position: static;
+	flex-shrink: 0;
 }
 
 .copy-code-button, ::before, ::after {
@@ -94,14 +115,14 @@ tr th.headerbottom {
 .copy-code-button::before {
 	content: '';
 	display: inline-block;
-	width: 16px;
-	height: 16px;
+	width: 12px;
+	height: 12px;
 	margin-right: 3px;
 	background-size: contain;
 	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
 	background-repeat: no-repeat;
 	position: relative;
-	top: 3px;
+	top: 2px;
 }
 
 .copy-code-button:focus {
@@ -112,10 +133,6 @@ tr th.headerbottom {
 	outline: 0;
 }
 
-pre[class*="prettyprint"] {
-	position: relative;
-	overflow: hidden;
-}
     </style>
 </head>
 <body>
@@ -144,7 +161,14 @@ pre[class*="prettyprint"] {
 Instructions for programmatic execution are shown at the bottom of this page (scroll down).</p>
 
     <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
@@ -171,7 +195,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <td>0.2153</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table1-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -196,9 +221,9 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row1-content">
   <div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
@@ -207,20 +232,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.ha.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a \
-  run.ciral.bm25-qt.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.bm25-qt.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
@@ -229,20 +253,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.so.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a \
-  run.ciral.bm25-qt.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.bm25-qt.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab3" role="tabpanel" aria-labelledby="table1-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
@@ -251,20 +274,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.sw.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a \
-  run.ciral.bm25-qt.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.bm25-qt.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab4" role="tabpanel" aria-labelledby="table1-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
@@ -273,14 +295,13 @@ Command to generate run:
   --output run.ciral.bm25-qt.yo.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a \
-  run.ciral.bm25-qt.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.bm25-qt.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -301,7 +322,8 @@ Evaluation commands:
 <td>0.2377</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table1-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -326,9 +348,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row2-content">
   <div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-a \
@@ -336,20 +358,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.ha.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a \
-  run.ciral.bm25-dt.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.bm25-dt.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-a \
@@ -357,20 +378,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.so.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a \
-  run.ciral.bm25-dt.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.bm25-dt.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab3" role="tabpanel" aria-labelledby="table1-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-a \
@@ -378,20 +398,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.sw.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a \
-  run.ciral.bm25-dt.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.bm25-dt.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab4" role="tabpanel" aria-labelledby="table1-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-a \
@@ -399,14 +418,13 @@ Command to generate run:
   --output run.ciral.bm25-dt.yo.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a \
-  run.ciral.bm25-dt.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.bm25-dt.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -427,7 +445,8 @@ Evaluation commands:
 <td>0.0858</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table1-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -452,9 +471,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row3-content">
   <div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -463,20 +482,19 @@ Command to generate run:
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -485,20 +503,19 @@ Command to generate run:
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab3" role="tabpanel" aria-labelledby="table1-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -507,20 +524,19 @@ Command to generate run:
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab4" role="tabpanel" aria-labelledby="table1-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -529,14 +545,13 @@ Command to generate run:
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -557,7 +572,8 @@ Evaluation commands:
 <td>0.1835</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table1-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -582,9 +598,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row4-content">
   <div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -593,20 +609,19 @@ Command to generate run:
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -615,20 +630,19 @@ Command to generate run:
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab3" role="tabpanel" aria-labelledby="table1-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -637,20 +651,19 @@ Command to generate run:
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab4" role="tabpanel" aria-labelledby="table1-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -659,14 +672,13 @@ Command to generate run:
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -687,7 +699,8 @@ Evaluation commands:
 <td>0.3002</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table1-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -712,79 +725,75 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row5-content">
   <div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.ha.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.so.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab3" role="tabpanel" aria-labelledby="table1-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.sw.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab4" role="tabpanel" aria-labelledby="table1-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.yo.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -798,7 +807,14 @@ Evaluation commands:
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
@@ -825,7 +841,8 @@ Evaluation commands:
 <td>0.4077</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table2-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -850,9 +867,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row1-content">
   <div class="tab-pane fade show active" id="table2-row1-tab1" role="tabpanel" aria-labelledby="table2-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
@@ -861,20 +878,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.ha.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a \
-  run.ciral.bm25-qt.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-qt.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab2" role="tabpanel" aria-labelledby="table2-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
@@ -883,20 +899,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.so.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a \
-  run.ciral.bm25-qt.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-qt.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab3" role="tabpanel" aria-labelledby="table2-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
@@ -905,20 +920,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.sw.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a \
-  run.ciral.bm25-qt.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-qt.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab4" role="tabpanel" aria-labelledby="table2-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
@@ -927,14 +941,13 @@ Command to generate run:
   --output run.ciral.bm25-qt.yo.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a \
-  run.ciral.bm25-qt.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-qt.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -955,7 +968,8 @@ Evaluation commands:
 <td>0.5155</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table2-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -980,9 +994,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row2-content">
   <div class="tab-pane fade show active" id="table2-row2-tab1" role="tabpanel" aria-labelledby="table2-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-a \
@@ -990,20 +1004,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.ha.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a \
-  run.ciral.bm25-dt.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-dt.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab2" role="tabpanel" aria-labelledby="table2-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-a \
@@ -1011,20 +1024,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.so.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a \
-  run.ciral.bm25-dt.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-dt.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab3" role="tabpanel" aria-labelledby="table2-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-a \
@@ -1032,20 +1044,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.sw.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a \
-  run.ciral.bm25-dt.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-dt.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab4" role="tabpanel" aria-labelledby="table2-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-a \
@@ -1053,14 +1064,13 @@ Command to generate run:
   --output run.ciral.bm25-dt.yo.test-a.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a \
-  run.ciral.bm25-dt.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-dt.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1081,7 +1091,8 @@ Evaluation commands:
 <td>0.2157</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table2-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1106,9 +1117,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row3-content">
   <div class="tab-pane fade show active" id="table2-row3-tab1" role="tabpanel" aria-labelledby="table2-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1117,20 +1128,19 @@ Command to generate run:
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab2" role="tabpanel" aria-labelledby="table2-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1139,20 +1149,19 @@ Command to generate run:
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab3" role="tabpanel" aria-labelledby="table2-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1161,20 +1170,19 @@ Command to generate run:
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab4" role="tabpanel" aria-labelledby="table2-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1183,14 +1191,13 @@ Command to generate run:
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a \
-  run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1211,7 +1218,8 @@ Evaluation commands:
 <td>0.4202</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table2-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1236,9 +1244,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row4-content">
   <div class="tab-pane fade show active" id="table2-row4-tab1" role="tabpanel" aria-labelledby="table2-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1247,20 +1255,19 @@ Command to generate run:
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab2" role="tabpanel" aria-labelledby="table2-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1269,20 +1276,19 @@ Command to generate run:
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab3" role="tabpanel" aria-labelledby="table2-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1291,20 +1297,19 @@ Command to generate run:
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab4" role="tabpanel" aria-labelledby="table2-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1313,14 +1318,13 @@ Command to generate run:
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1341,7 +1345,8 @@ Evaluation commands:
 <td>0.6818</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table2-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1366,79 +1371,75 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row5-content">
   <div class="tab-pane fade show active" id="table2-row5-tab1" role="tabpanel" aria-labelledby="table2-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.ha.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab2" role="tabpanel" aria-labelledby="table2-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.so.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab3" role="tabpanel" aria-labelledby="table2-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.sw.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab4" role="tabpanel" aria-labelledby="table2-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.yo.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1452,7 +1453,14 @@ Evaluation commands:
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
@@ -1479,7 +1487,8 @@ Evaluation commands:
 <td>0.1753</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table3-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1504,9 +1513,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row1-content">
   <div class="tab-pane fade show active" id="table3-row1-tab1" role="tabpanel" aria-labelledby="table3-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
@@ -1515,20 +1524,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.ha.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools \
-  run.ciral.bm25-qt.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-qt.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row1-tab2" role="tabpanel" aria-labelledby="table3-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
@@ -1537,20 +1545,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.so.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools \
-  run.ciral.bm25-qt.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-qt.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row1-tab3" role="tabpanel" aria-labelledby="table3-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
@@ -1559,20 +1566,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.sw.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools \
-  run.ciral.bm25-qt.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-qt.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row1-tab4" role="tabpanel" aria-labelledby="table3-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
@@ -1581,14 +1587,13 @@ Command to generate run:
   --output run.ciral.bm25-qt.yo.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools \
-  run.ciral.bm25-qt.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-qt.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1609,7 +1614,8 @@ Evaluation commands:
 <td>0.2845</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table3-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1634,9 +1640,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row2-content">
   <div class="tab-pane fade show active" id="table3-row2-tab1" role="tabpanel" aria-labelledby="table3-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-a \
@@ -1644,20 +1650,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.ha.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools \
-  run.ciral.bm25-dt.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row2-tab2" role="tabpanel" aria-labelledby="table3-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-a \
@@ -1665,20 +1670,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.so.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools \
-  run.ciral.bm25-dt.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row2-tab3" role="tabpanel" aria-labelledby="table3-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-a \
@@ -1686,20 +1690,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.sw.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools \
-  run.ciral.bm25-dt.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row2-tab4" role="tabpanel" aria-labelledby="table3-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-a \
@@ -1707,14 +1710,13 @@ Command to generate run:
   --output run.ciral.bm25-dt.yo.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools \
-  run.ciral.bm25-dt.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1735,7 +1737,8 @@ Evaluation commands:
 <td>0.1117</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table3-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1760,9 +1763,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row3-content">
   <div class="tab-pane fade show active" id="table3-row3-tab1" role="tabpanel" aria-labelledby="table3-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1771,20 +1774,19 @@ Command to generate run:
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row3-tab2" role="tabpanel" aria-labelledby="table3-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1793,20 +1795,19 @@ Command to generate run:
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row3-tab3" role="tabpanel" aria-labelledby="table3-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1815,20 +1816,19 @@ Command to generate run:
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row3-tab4" role="tabpanel" aria-labelledby="table3-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1837,14 +1837,13 @@ Command to generate run:
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1865,7 +1864,8 @@ Evaluation commands:
 <td>0.1397</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table3-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1890,9 +1890,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row4-content">
   <div class="tab-pane fade show active" id="table3-row4-tab1" role="tabpanel" aria-labelledby="table3-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1901,20 +1901,19 @@ Command to generate run:
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row4-tab2" role="tabpanel" aria-labelledby="table3-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1923,20 +1922,19 @@ Command to generate run:
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row4-tab3" role="tabpanel" aria-labelledby="table3-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1945,20 +1943,19 @@ Command to generate run:
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row4-tab4" role="tabpanel" aria-labelledby="table3-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -1967,14 +1964,13 @@ Command to generate run:
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1995,7 +1991,8 @@ Evaluation commands:
 <td>0.3155</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table3-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2020,79 +2017,75 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row5-content">
   <div class="tab-pane fade show active" id="table3-row5-tab1" role="tabpanel" aria-labelledby="table3-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.ha.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row5-tab2" role="tabpanel" aria-labelledby="table3-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.so.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row5-tab3" role="tabpanel" aria-labelledby="table3-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.sw.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table3-row5-tab4" role="tabpanel" aria-labelledby="table3-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.yo.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2106,7 +2099,14 @@ Evaluation commands:
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
@@ -2133,7 +2133,8 @@ Evaluation commands:
 <td>0.2792</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table4-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2158,9 +2159,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table4-row1-content">
   <div class="tab-pane fade show active" id="table4-row1-tab1" role="tabpanel" aria-labelledby="table4-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
@@ -2169,20 +2170,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.ha.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a-pools \
-  run.ciral.bm25-qt.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-qt.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row1-tab2" role="tabpanel" aria-labelledby="table4-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
@@ -2191,20 +2191,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.so.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a-pools \
-  run.ciral.bm25-qt.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-qt.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row1-tab3" role="tabpanel" aria-labelledby="table4-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
@@ -2213,20 +2212,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.sw.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a-pools \
-  run.ciral.bm25-qt.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-qt.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row1-tab4" role="tabpanel" aria-labelledby="table4-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
@@ -2235,14 +2233,13 @@ Command to generate run:
   --output run.ciral.bm25-qt.yo.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a-pools \
-  run.ciral.bm25-qt.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-qt.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2263,7 +2260,8 @@ Evaluation commands:
 <td>0.4813</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table4-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2288,9 +2286,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table4-row2-content">
   <div class="tab-pane fade show active" id="table4-row2-tab1" role="tabpanel" aria-labelledby="table4-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-a \
@@ -2298,20 +2296,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.ha.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a-pools \
-  run.ciral.bm25-dt.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row2-tab2" role="tabpanel" aria-labelledby="table4-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-a \
@@ -2319,20 +2316,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.so.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a-pools \
-  run.ciral.bm25-dt.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row2-tab3" role="tabpanel" aria-labelledby="table4-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-a \
@@ -2340,20 +2336,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.sw.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a-pools \
-  run.ciral.bm25-dt.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row2-tab4" role="tabpanel" aria-labelledby="table4-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-a \
@@ -2361,14 +2356,13 @@ Command to generate run:
   --output run.ciral.bm25-dt.yo.test-a-pools.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a-pools \
-  run.ciral.bm25-dt.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2389,7 +2383,8 @@ Evaluation commands:
 <td>0.1796</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table4-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2414,9 +2409,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table4-row3-content">
   <div class="tab-pane fade show active" id="table4-row3-tab1" role="tabpanel" aria-labelledby="table4-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2425,20 +2420,19 @@ Command to generate run:
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row3-tab2" role="tabpanel" aria-labelledby="table4-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2447,20 +2441,19 @@ Command to generate run:
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row3-tab3" role="tabpanel" aria-labelledby="table4-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2469,20 +2462,19 @@ Command to generate run:
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row3-tab4" role="tabpanel" aria-labelledby="table4-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2491,14 +2483,13 @@ Command to generate run:
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a-pools \
-  run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2519,7 +2510,8 @@ Evaluation commands:
 <td>0.2266</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table4-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2544,9 +2536,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table4-row4-content">
   <div class="tab-pane fade show active" id="table4-row4-tab1" role="tabpanel" aria-labelledby="table4-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2555,20 +2547,19 @@ Command to generate run:
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row4-tab2" role="tabpanel" aria-labelledby="table4-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2577,20 +2568,19 @@ Command to generate run:
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row4-tab3" role="tabpanel" aria-labelledby="table4-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2599,20 +2589,19 @@ Command to generate run:
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row4-tab4" role="tabpanel" aria-labelledby="table4-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -2621,14 +2610,13 @@ Command to generate run:
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a-pools \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2649,7 +2637,8 @@ Evaluation commands:
 <td>0.5113</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table4-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2674,79 +2663,75 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table4-row5-content">
   <div class="tab-pane fade show active" id="table4-row5-tab1" role="tabpanel" aria-labelledby="table4-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.ha.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row5-tab2" role="tabpanel" aria-labelledby="table4-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.so.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row5-tab3" role="tabpanel" aria-labelledby="table4-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.sw.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table4-row5-tab4" role="tabpanel" aria-labelledby="table4-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.yo.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-a-pools \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2760,7 +2745,14 @@ Evaluation commands:
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
@@ -2787,7 +2779,8 @@ Evaluation commands:
 <td>0.2258</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table5-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2812,9 +2805,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table5-row1-content">
   <div class="tab-pane fade show active" id="table5-row1-tab1" role="tabpanel" aria-labelledby="table5-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b-native</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
@@ -2823,20 +2816,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.ha.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-b \
-  run.ciral.bm25-qt.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-qt.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row1-tab2" role="tabpanel" aria-labelledby="table5-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b-native</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
@@ -2845,20 +2837,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.so.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-b \
-  run.ciral.bm25-qt.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-qt.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row1-tab3" role="tabpanel" aria-labelledby="table5-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b-native</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
@@ -2867,20 +2858,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.sw.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-b \
-  run.ciral.bm25-qt.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-qt.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row1-tab4" role="tabpanel" aria-labelledby="table5-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b-native</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
@@ -2889,14 +2879,13 @@ Command to generate run:
   --output run.ciral.bm25-qt.yo.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-b \
-  run.ciral.bm25-qt.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-qt.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2917,7 +2906,8 @@ Evaluation commands:
 <td>0.2648</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table5-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2942,9 +2932,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table5-row2-content">
   <div class="tab-pane fade show active" id="table5-row2-tab1" role="tabpanel" aria-labelledby="table5-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-b \
@@ -2952,20 +2942,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.ha.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-b \
-  run.ciral.bm25-dt.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-dt.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row2-tab2" role="tabpanel" aria-labelledby="table5-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-b \
@@ -2973,20 +2962,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.so.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-b \
-  run.ciral.bm25-dt.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-dt.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row2-tab3" role="tabpanel" aria-labelledby="table5-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-b \
@@ -2994,20 +2982,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.sw.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-b \
-  run.ciral.bm25-dt.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-dt.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row2-tab4" role="tabpanel" aria-labelledby="table5-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-b \
@@ -3015,14 +3002,13 @@ Command to generate run:
   --output run.ciral.bm25-dt.yo.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-b \
-  run.ciral.bm25-dt.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-dt.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3043,7 +3029,8 @@ Evaluation commands:
 <td>0.0929</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table5-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3068,9 +3055,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table5-row3-content">
   <div class="tab-pane fade show active" id="table5-row3-tab1" role="tabpanel" aria-labelledby="table5-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3079,20 +3066,19 @@ Command to generate run:
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row3-tab2" role="tabpanel" aria-labelledby="table5-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3101,20 +3087,19 @@ Command to generate run:
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row3-tab3" role="tabpanel" aria-labelledby="table5-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3123,20 +3108,19 @@ Command to generate run:
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row3-tab4" role="tabpanel" aria-labelledby="table5-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3145,14 +3129,13 @@ Command to generate run:
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3173,7 +3156,8 @@ Evaluation commands:
 <td>0.1758</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table5-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3198,9 +3182,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table5-row4-content">
   <div class="tab-pane fade show active" id="table5-row4-tab1" role="tabpanel" aria-labelledby="table5-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3209,20 +3193,19 @@ Command to generate run:
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row4-tab2" role="tabpanel" aria-labelledby="table5-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3231,20 +3214,19 @@ Command to generate run:
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row4-tab3" role="tabpanel" aria-labelledby="table5-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3253,20 +3235,19 @@ Command to generate run:
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row4-tab4" role="tabpanel" aria-labelledby="table5-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3275,14 +3256,13 @@ Command to generate run:
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3303,7 +3283,8 @@ Evaluation commands:
 <td>0.3109</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table5-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3328,79 +3309,75 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table5-row5-content">
   <div class="tab-pane fade show active" id="table5-row5-tab1" role="tabpanel" aria-labelledby="table5-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.ha.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-ha-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row5-tab2" role="tabpanel" aria-labelledby="table5-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.so.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-so-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row5-tab3" role="tabpanel" aria-labelledby="table5-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.sw.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-sw-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table5-row5-tab4" role="tabpanel" aria-labelledby="table5-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.yo.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 ciral-v1.0-yo-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3414,7 +3391,14 @@ Evaluation commands:
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
@@ -3441,7 +3425,8 @@ Evaluation commands:
 <td>0.4470</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table6-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3466,9 +3451,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table6-row1-content">
   <div class="tab-pane fade show active" id="table6-row1-tab1" role="tabpanel" aria-labelledby="table6-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b-native</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
@@ -3477,20 +3462,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.ha.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-b \
-  run.ciral.bm25-qt.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-qt.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row1-tab2" role="tabpanel" aria-labelledby="table6-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b-native</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
@@ -3499,20 +3483,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.so.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-b \
-  run.ciral.bm25-qt.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-qt.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row1-tab3" role="tabpanel" aria-labelledby="table6-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b-native</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
@@ -3521,20 +3504,19 @@ Command to generate run:
   --output run.ciral.bm25-qt.sw.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-b \
-  run.ciral.bm25-qt.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-qt.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row1-tab4" role="tabpanel" aria-labelledby="table6-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b-native</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
@@ -3543,14 +3525,13 @@ Command to generate run:
   --output run.ciral.bm25-qt.yo.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-b \
-  run.ciral.bm25-qt.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-qt.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3571,7 +3552,8 @@ Evaluation commands:
 <td>0.5324</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table6-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3596,9 +3578,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table6-row2-content">
   <div class="tab-pane fade show active" id="table6-row2-tab1" role="tabpanel" aria-labelledby="table6-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-b \
@@ -3606,20 +3588,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.ha.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-b \
-  run.ciral.bm25-dt.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-dt.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row2-tab2" role="tabpanel" aria-labelledby="table6-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-b \
@@ -3627,20 +3608,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.so.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-b \
-  run.ciral.bm25-dt.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-dt.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row2-tab3" role="tabpanel" aria-labelledby="table6-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-b \
@@ -3648,20 +3628,19 @@ Command to generate run:
   --output run.ciral.bm25-dt.sw.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-b \
-  run.ciral.bm25-dt.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-dt.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row2-tab4" role="tabpanel" aria-labelledby="table6-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-b \
@@ -3669,14 +3648,13 @@ Command to generate run:
   --output run.ciral.bm25-dt.yo.test-b.txt \
   --hits 1000 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-b \
-  run.ciral.bm25-dt.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-dt.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3697,7 +3675,8 @@ Evaluation commands:
 <td>0.2160</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table6-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3722,9 +3701,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table6-row3-content">
   <div class="tab-pane fade show active" id="table6-row3-tab1" role="tabpanel" aria-labelledby="table6-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3733,20 +3712,19 @@ Command to generate run:
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row3-tab2" role="tabpanel" aria-labelledby="table6-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3755,20 +3733,19 @@ Command to generate run:
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row3-tab3" role="tabpanel" aria-labelledby="table6-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3777,20 +3754,19 @@ Command to generate run:
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row3-tab4" role="tabpanel" aria-labelledby="table6-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3799,14 +3775,13 @@ Command to generate run:
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
   --output run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-b \
-  run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3827,7 +3802,8 @@ Evaluation commands:
 <td>0.3743</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table6-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3852,9 +3828,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table6-row4-content">
   <div class="tab-pane fade show active" id="table6-row4-tab1" role="tabpanel" aria-labelledby="table6-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3863,20 +3839,19 @@ Command to generate run:
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row4-tab2" role="tabpanel" aria-labelledby="table6-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3885,20 +3860,19 @@ Command to generate run:
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row4-tab3" role="tabpanel" aria-labelledby="table6-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3907,20 +3881,19 @@ Command to generate run:
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row4-tab4" role="tabpanel" aria-labelledby="table6-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
@@ -3929,14 +3902,13 @@ Command to generate run:
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
   --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
   --hits 1000
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-b \
-  run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3957,7 +3929,8 @@ Evaluation commands:
 <td>0.6539</td>
 </tr>
 <tr class="hide-table-padding">
-<td colspan="22">
+<td></td>
+<td colspan="7">
 <div id="table6-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3982,79 +3955,75 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table6-row5-content">
   <div class="tab-pane fade show active" id="table6-row5-tab1" role="tabpanel" aria-labelledby="table6-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.ha.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-ha-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row5-tab2" role="tabpanel" aria-labelledby="table6-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.so.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-so-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row5-tab3" role="tabpanel" aria-labelledby="table6-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.sw.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-sw-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table6-row5-tab4" role="tabpanel" aria-labelledby="table6-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
   --runs run.ciral.bm25-dt.yo.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
   --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 ciral-v1.0-yo-test-b \
-  run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -4130,18 +4099,14 @@ python -m pyserini.2cr.ciral --generate-report --output docs/2cr/ciral.html
     <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.10/clipboard.min.js"></script>
 
 <script>
-document.querySelectorAll('pre').forEach(function (codeBlock) {
+document.querySelectorAll('.command-block').forEach(function (block) {
+    var codeBlock = block.querySelector('pre');
     var button = document.createElement('button');
     button.className = 'copy-code-button';
     button.type = 'button';
-    var s = codeBlock.innerText;
-    button.setAttribute('data-clipboard-text',s);
+    button.setAttribute('data-clipboard-text', codeBlock.innerText);
     button.innerText = 'Copy';
-
-    // var pre = codeBlock.parentNode;
-    codeBlock.classList.add('prettyprint');
-    // pre.parentNode.insertBefore(button, pre);
-    codeBlock.appendChild(button);
+    block.querySelector('.command-heading').appendChild(button);
 });
 
 var clipboard = new ClipboardJS('.copy-code-button');

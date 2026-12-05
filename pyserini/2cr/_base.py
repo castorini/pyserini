@@ -102,25 +102,26 @@ def format_run_command(raw):
 
     options = (
         '--bm25',
-        '--impact',
-        '--threads ',
-        '--topics ',
-        '--topics-format ',
-        '--index ',
-        '--onnx-encoder ',
-        '--encoder-class ',
-        '--encoder ',
         '--encoded-corpus ',
         '--encoded-queries ',
-        '--query-prefix ',
-        '--output ',
-        '--output-format ',
+        '--encoder ',
+        '--encoder-class ',
         '--hits ',
+        '--impact',
+        '--index ',
         '--lang ',
         '--language ',
+        '--method ',
+        '--onnx-encoder ',
+        '--output ',
+        '--output-format ',
+        '--pretokenized',
+        '--query-prefix ',
         '--runs ',
         '--runtag ',
-        '--method '
+        '--threads ',
+        '--topics ',
+        '--topics-format '
     )
     for option in options:
         raw = raw.replace(option, '\\\n  ' + option)

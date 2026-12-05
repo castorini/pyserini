@@ -26,18 +26,30 @@ tr.hide-table-padding td {
   left:.75rem;
   top: 50%;
   transform: translate(0, -50%);
-  content: '-';
+  content: '\25BC';
+  font-size: 0.6rem;
 }
 
 .accordion-toggle.collapsed .expand-button:after {
-  content: '+';
+  content: '\25B6';
 }
 
-blockquote.mycode {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  margin-top: 15px;
-  padding-left: 15px;
+.command-block {
+  margin: 0 0 16px;
+}
+
+.command-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+
+.command-block pre {
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  white-space: pre;
 }
 
 blockquote.mycode2 {
@@ -61,30 +73,25 @@ tr th.headerbottom {
 
 .copy-code-button {
 	border-radius: 0;
-	min-width: 55px;
+	min-width: 0;
 	background: none repeat scroll 0 0 transparent;
 	background-color: grey;
 	color: #F1F2F3 !important;
 	cursor: pointer;
 	border-style: none;
 	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.8em;
+	font-size: 0.7em;
 	font-weight: normal;
 	text-align: center;
 	text-decoration: none;
 	text-indent: 0;
 	text-transform: uppercase;
 	font-weight: 500;
-	line-height: 1.42rem;
+	line-height: 1rem;
 	margin: 0;
-	padding: 3px 8px;
-	position: absolute !important;
-	top: 0 !important;
-	right: 0 !important;
-}
-
-.copy-code-button > span {
-	color: #F1F2F3 !important;
+	padding: 2px 5px;
+	position: static;
+	flex-shrink: 0;
 }
 
 .copy-code-button, ::before, ::after {
@@ -94,14 +101,14 @@ tr th.headerbottom {
 .copy-code-button::before {
 	content: '';
 	display: inline-block;
-	width: 16px;
-	height: 16px;
+	width: 12px;
+	height: 12px;
 	margin-right: 3px;
 	background-size: contain;
 	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
 	background-repeat: no-repeat;
 	position: relative;
-	top: 3px;
+	top: 2px;
 }
 
 .copy-code-button:focus {
@@ -112,10 +119,6 @@ tr th.headerbottom {
 	outline: 0;
 }
 
-pre[class*="prettyprint"] {
-	position: relative;
-	overflow: hidden;
-}
     </style>
 </head>
 <body>
@@ -197,8 +200,7 @@ pre[class*="prettyprint"] {
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table1-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -242,9 +244,9 @@ pre[class*="prettyprint"] {
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row1-content">
   <div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ar \
@@ -253,20 +255,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ar.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test \
-  run.mrtydi.bm25.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test run.mrtydi.bm25.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language bn \
@@ -275,20 +276,19 @@ Command to generate run:
   --output run.mrtydi.bm25.bn.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test \
-  run.mrtydi.bm25.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test run.mrtydi.bm25.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab3" role="tabpanel" aria-labelledby="table1-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language en \
@@ -297,20 +297,19 @@ Command to generate run:
   --output run.mrtydi.bm25.en.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-english-test \
-  run.mrtydi.bm25.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-english-test run.mrtydi.bm25.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab4" role="tabpanel" aria-labelledby="table1-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language fi \
@@ -319,20 +318,19 @@ Command to generate run:
   --output run.mrtydi.bm25.fi.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test \
-  run.mrtydi.bm25.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test run.mrtydi.bm25.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab5" role="tabpanel" aria-labelledby="table1-row1-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language id \
@@ -341,20 +339,19 @@ Command to generate run:
   --output run.mrtydi.bm25.id.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test \
-  run.mrtydi.bm25.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test run.mrtydi.bm25.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab6" role="tabpanel" aria-labelledby="table1-row1-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ja \
@@ -363,20 +360,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ja.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test \
-  run.mrtydi.bm25.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test run.mrtydi.bm25.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab7" role="tabpanel" aria-labelledby="table1-row1-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ko \
@@ -385,20 +381,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ko.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-korean-test \
-  run.mrtydi.bm25.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-korean-test run.mrtydi.bm25.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab8" role="tabpanel" aria-labelledby="table1-row1-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ru \
@@ -407,20 +402,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ru.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-russian-test \
-  run.mrtydi.bm25.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-russian-test run.mrtydi.bm25.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab9" role="tabpanel" aria-labelledby="table1-row1-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language sw \
@@ -429,20 +423,19 @@ Command to generate run:
   --output run.mrtydi.bm25.sw.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test \
-  run.mrtydi.bm25.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test run.mrtydi.bm25.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab10" role="tabpanel" aria-labelledby="table1-row1-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language te \
@@ -451,20 +444,19 @@ Command to generate run:
   --output run.mrtydi.bm25.te.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test \
-  run.mrtydi.bm25.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test run.mrtydi.bm25.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab11" role="tabpanel" aria-labelledby="table1-row1-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language th \
@@ -473,14 +465,13 @@ Command to generate run:
   --output run.mrtydi.bm25.th.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-thai-test \
-  run.mrtydi.bm25.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-thai-test run.mrtydi.bm25.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -508,8 +499,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table1-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -553,9 +543,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row2-content">
   <div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -563,20 +553,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-split-pft-nq.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test run.mrtydi.mdpr-split-pft-nq.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -584,20 +573,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-split-pft-nq.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test run.mrtydi.mdpr-split-pft-nq.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab3" role="tabpanel" aria-labelledby="table1-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -605,20 +593,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-split-pft-nq.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-english-test run.mrtydi.mdpr-split-pft-nq.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab4" role="tabpanel" aria-labelledby="table1-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -626,20 +613,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-split-pft-nq.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test run.mrtydi.mdpr-split-pft-nq.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab5" role="tabpanel" aria-labelledby="table1-row2-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -647,20 +633,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-split-pft-nq.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-split-pft-nq.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab6" role="tabpanel" aria-labelledby="table1-row2-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -668,20 +653,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-split-pft-nq.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test run.mrtydi.mdpr-split-pft-nq.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab7" role="tabpanel" aria-labelledby="table1-row2-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -689,20 +673,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-split-pft-nq.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-korean-test run.mrtydi.mdpr-split-pft-nq.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab8" role="tabpanel" aria-labelledby="table1-row2-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -710,20 +693,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-split-pft-nq.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-russian-test run.mrtydi.mdpr-split-pft-nq.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab9" role="tabpanel" aria-labelledby="table1-row2-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -731,20 +713,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-split-pft-nq.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test run.mrtydi.mdpr-split-pft-nq.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab10" role="tabpanel" aria-labelledby="table1-row2-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -752,20 +733,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-split-pft-nq.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test run.mrtydi.mdpr-split-pft-nq.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab11" role="tabpanel" aria-labelledby="table1-row2-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -773,14 +753,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-split-pft-nq.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-thai-test run.mrtydi.mdpr-split-pft-nq.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -808,8 +787,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table1-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -853,9 +831,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row3-content">
   <div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -864,20 +842,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-tied-pft-nq.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test run.mrtydi.mdpr-tied-pft-nq.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -886,20 +863,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-tied-pft-nq.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test run.mrtydi.mdpr-tied-pft-nq.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab3" role="tabpanel" aria-labelledby="table1-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -908,20 +884,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-tied-pft-nq.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-english-test run.mrtydi.mdpr-tied-pft-nq.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab4" role="tabpanel" aria-labelledby="table1-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -930,20 +905,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-tied-pft-nq.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test run.mrtydi.mdpr-tied-pft-nq.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab5" role="tabpanel" aria-labelledby="table1-row3-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -952,20 +926,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-tied-pft-nq.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-tied-pft-nq.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab6" role="tabpanel" aria-labelledby="table1-row3-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -974,20 +947,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-tied-pft-nq.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test run.mrtydi.mdpr-tied-pft-nq.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab7" role="tabpanel" aria-labelledby="table1-row3-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -996,20 +968,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-tied-pft-nq.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-korean-test run.mrtydi.mdpr-tied-pft-nq.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab8" role="tabpanel" aria-labelledby="table1-row3-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1018,20 +989,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-tied-pft-nq.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-russian-test run.mrtydi.mdpr-tied-pft-nq.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab9" role="tabpanel" aria-labelledby="table1-row3-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1040,20 +1010,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-tied-pft-nq.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test run.mrtydi.mdpr-tied-pft-nq.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab10" role="tabpanel" aria-labelledby="table1-row3-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1062,20 +1031,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-tied-pft-nq.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test run.mrtydi.mdpr-tied-pft-nq.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row3-tab11" role="tabpanel" aria-labelledby="table1-row3-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1084,14 +1052,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-tied-pft-nq.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-thai-test run.mrtydi.mdpr-tied-pft-nq.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1119,8 +1086,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table1-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1164,9 +1130,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row4-content">
   <div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1175,20 +1141,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test run.mrtydi.mdpr-tied-pft-msmarco.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1197,20 +1162,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test run.mrtydi.mdpr-tied-pft-msmarco.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab3" role="tabpanel" aria-labelledby="table1-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1219,20 +1183,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-english-test run.mrtydi.mdpr-tied-pft-msmarco.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab4" role="tabpanel" aria-labelledby="table1-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1241,20 +1204,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test run.mrtydi.mdpr-tied-pft-msmarco.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab5" role="tabpanel" aria-labelledby="table1-row4-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1263,20 +1225,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-tied-pft-msmarco.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab6" role="tabpanel" aria-labelledby="table1-row4-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1285,20 +1246,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test run.mrtydi.mdpr-tied-pft-msmarco.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab7" role="tabpanel" aria-labelledby="table1-row4-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1307,20 +1267,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-korean-test run.mrtydi.mdpr-tied-pft-msmarco.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab8" role="tabpanel" aria-labelledby="table1-row4-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1329,20 +1288,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-russian-test run.mrtydi.mdpr-tied-pft-msmarco.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab9" role="tabpanel" aria-labelledby="table1-row4-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1351,20 +1309,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test run.mrtydi.mdpr-tied-pft-msmarco.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab10" role="tabpanel" aria-labelledby="table1-row4-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1373,20 +1330,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test run.mrtydi.mdpr-tied-pft-msmarco.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row4-tab11" role="tabpanel" aria-labelledby="table1-row4-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1395,14 +1351,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-thai-test run.mrtydi.mdpr-tied-pft-msmarco.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1430,8 +1385,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table1-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1475,9 +1429,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row5-content">
   <div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1486,20 +1440,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-arabic-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1508,20 +1461,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-bengali-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab3" role="tabpanel" aria-labelledby="table1-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1530,20 +1482,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-english-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab4" role="tabpanel" aria-labelledby="table1-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1552,20 +1503,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-finnish-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab5" role="tabpanel" aria-labelledby="table1-row5-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1574,20 +1524,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab6" role="tabpanel" aria-labelledby="table1-row5-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1596,20 +1545,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-japanese-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab7" role="tabpanel" aria-labelledby="table1-row5-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1618,20 +1566,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-korean-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab8" role="tabpanel" aria-labelledby="table1-row5-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1640,20 +1587,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-russian-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab9" role="tabpanel" aria-labelledby="table1-row5-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1662,20 +1608,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-swahili-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab10" role="tabpanel" aria-labelledby="table1-row5-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1684,20 +1629,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-telugu-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row5-tab11" role="tabpanel" aria-labelledby="table1-row5-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -1706,14 +1650,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank mrtydi-v1.1-thai-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -1768,8 +1711,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table2-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1813,9 +1755,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row1-content">
   <div class="tab-pane fade show active" id="table2-row1-tab1" role="tabpanel" aria-labelledby="table2-row1-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ar \
@@ -1824,20 +1766,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ar.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-arabic-test \
-  run.mrtydi.bm25.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-arabic-test run.mrtydi.bm25.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab2" role="tabpanel" aria-labelledby="table2-row1-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language bn \
@@ -1846,20 +1787,19 @@ Command to generate run:
   --output run.mrtydi.bm25.bn.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-bengali-test \
-  run.mrtydi.bm25.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-bengali-test run.mrtydi.bm25.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab3" role="tabpanel" aria-labelledby="table2-row1-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language en \
@@ -1868,20 +1808,19 @@ Command to generate run:
   --output run.mrtydi.bm25.en.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-english-test \
-  run.mrtydi.bm25.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-english-test run.mrtydi.bm25.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab4" role="tabpanel" aria-labelledby="table2-row1-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language fi \
@@ -1890,20 +1829,19 @@ Command to generate run:
   --output run.mrtydi.bm25.fi.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-finnish-test \
-  run.mrtydi.bm25.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-finnish-test run.mrtydi.bm25.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab5" role="tabpanel" aria-labelledby="table2-row1-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language id \
@@ -1912,20 +1850,19 @@ Command to generate run:
   --output run.mrtydi.bm25.id.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-indonesian-test \
-  run.mrtydi.bm25.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-indonesian-test run.mrtydi.bm25.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab6" role="tabpanel" aria-labelledby="table2-row1-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ja \
@@ -1934,20 +1871,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ja.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-japanese-test \
-  run.mrtydi.bm25.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-japanese-test run.mrtydi.bm25.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab7" role="tabpanel" aria-labelledby="table2-row1-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ko \
@@ -1956,20 +1892,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ko.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-korean-test \
-  run.mrtydi.bm25.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-korean-test run.mrtydi.bm25.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab8" role="tabpanel" aria-labelledby="table2-row1-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language ru \
@@ -1978,20 +1913,19 @@ Command to generate run:
   --output run.mrtydi.bm25.ru.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-russian-test \
-  run.mrtydi.bm25.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-russian-test run.mrtydi.bm25.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab9" role="tabpanel" aria-labelledby="table2-row1-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language sw \
@@ -2000,20 +1934,19 @@ Command to generate run:
   --output run.mrtydi.bm25.sw.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-swahili-test \
-  run.mrtydi.bm25.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-swahili-test run.mrtydi.bm25.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab10" role="tabpanel" aria-labelledby="table2-row1-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language te \
@@ -2022,20 +1955,19 @@ Command to generate run:
   --output run.mrtydi.bm25.te.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-telugu-test \
-  run.mrtydi.bm25.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-telugu-test run.mrtydi.bm25.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row1-tab11" role="tabpanel" aria-labelledby="table2-row1-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --language th \
@@ -2044,14 +1976,13 @@ Command to generate run:
   --output run.mrtydi.bm25.th.test.txt \
   --hits 100 \
   --bm25
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-thai-test \
-  run.mrtydi.bm25.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-thai-test run.mrtydi.bm25.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2079,8 +2010,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table2-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2124,9 +2054,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row2-content">
   <div class="tab-pane fade show active" id="table2-row2-tab1" role="tabpanel" aria-labelledby="table2-row2-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2134,20 +2064,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-split-pft-nq.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-arabic-test run.mrtydi.mdpr-split-pft-nq.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab2" role="tabpanel" aria-labelledby="table2-row2-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2155,20 +2084,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-split-pft-nq.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-bengali-test run.mrtydi.mdpr-split-pft-nq.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab3" role="tabpanel" aria-labelledby="table2-row2-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2176,20 +2104,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-split-pft-nq.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-english-test run.mrtydi.mdpr-split-pft-nq.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab4" role="tabpanel" aria-labelledby="table2-row2-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2197,20 +2124,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-split-pft-nq.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-finnish-test run.mrtydi.mdpr-split-pft-nq.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab5" role="tabpanel" aria-labelledby="table2-row2-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2218,20 +2144,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-split-pft-nq.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-split-pft-nq.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab6" role="tabpanel" aria-labelledby="table2-row2-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2239,20 +2164,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-split-pft-nq.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-japanese-test run.mrtydi.mdpr-split-pft-nq.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab7" role="tabpanel" aria-labelledby="table2-row2-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2260,20 +2184,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-split-pft-nq.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-korean-test run.mrtydi.mdpr-split-pft-nq.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab8" role="tabpanel" aria-labelledby="table2-row2-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2281,20 +2204,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-split-pft-nq.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-russian-test run.mrtydi.mdpr-split-pft-nq.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab9" role="tabpanel" aria-labelledby="table2-row2-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2302,20 +2224,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-split-pft-nq.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-swahili-test run.mrtydi.mdpr-split-pft-nq.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab10" role="tabpanel" aria-labelledby="table2-row2-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2323,20 +2244,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-split-pft-nq.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-telugu-test run.mrtydi.mdpr-split-pft-nq.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row2-tab11" role="tabpanel" aria-labelledby="table2-row2-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder castorini/mdpr-question-nq \
@@ -2344,14 +2264,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-nq \
   --output run.mrtydi.mdpr-split-pft-nq.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-split-pft-nq.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-thai-test run.mrtydi.mdpr-split-pft-nq.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2379,8 +2298,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table2-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2424,9 +2342,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row3-content">
   <div class="tab-pane fade show active" id="table2-row3-tab1" role="tabpanel" aria-labelledby="table2-row3-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2435,20 +2353,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-tied-pft-nq.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-arabic-test run.mrtydi.mdpr-tied-pft-nq.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab2" role="tabpanel" aria-labelledby="table2-row3-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2457,20 +2374,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-tied-pft-nq.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-bengali-test run.mrtydi.mdpr-tied-pft-nq.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab3" role="tabpanel" aria-labelledby="table2-row3-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2479,20 +2395,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-tied-pft-nq.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-english-test run.mrtydi.mdpr-tied-pft-nq.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab4" role="tabpanel" aria-labelledby="table2-row3-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2501,20 +2416,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-tied-pft-nq.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-finnish-test run.mrtydi.mdpr-tied-pft-nq.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab5" role="tabpanel" aria-labelledby="table2-row3-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2523,20 +2437,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-tied-pft-nq.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-tied-pft-nq.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab6" role="tabpanel" aria-labelledby="table2-row3-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2545,20 +2458,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-tied-pft-nq.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-japanese-test run.mrtydi.mdpr-tied-pft-nq.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab7" role="tabpanel" aria-labelledby="table2-row3-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2567,20 +2479,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-tied-pft-nq.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-korean-test run.mrtydi.mdpr-tied-pft-nq.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab8" role="tabpanel" aria-labelledby="table2-row3-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2589,20 +2500,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-tied-pft-nq.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-russian-test run.mrtydi.mdpr-tied-pft-nq.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab9" role="tabpanel" aria-labelledby="table2-row3-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2611,20 +2521,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-tied-pft-nq.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-swahili-test run.mrtydi.mdpr-tied-pft-nq.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab10" role="tabpanel" aria-labelledby="table2-row3-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2633,20 +2542,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-tied-pft-nq.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-telugu-test run.mrtydi.mdpr-tied-pft-nq.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row3-tab11" role="tabpanel" aria-labelledby="table2-row3-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2655,14 +2563,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-tied-pft-nq \
   --output run.mrtydi.mdpr-tied-pft-nq.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-tied-pft-nq.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-thai-test run.mrtydi.mdpr-tied-pft-nq.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -2690,8 +2597,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table2-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2735,9 +2641,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row4-content">
   <div class="tab-pane fade show active" id="table2-row4-tab1" role="tabpanel" aria-labelledby="table2-row4-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2746,20 +2652,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-arabic-test run.mrtydi.mdpr-tied-pft-msmarco.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab2" role="tabpanel" aria-labelledby="table2-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2768,20 +2673,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-bengali-test run.mrtydi.mdpr-tied-pft-msmarco.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab3" role="tabpanel" aria-labelledby="table2-row4-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2790,20 +2694,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-english-test run.mrtydi.mdpr-tied-pft-msmarco.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab4" role="tabpanel" aria-labelledby="table2-row4-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2812,20 +2715,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-finnish-test run.mrtydi.mdpr-tied-pft-msmarco.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab5" role="tabpanel" aria-labelledby="table2-row4-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2834,20 +2736,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-tied-pft-msmarco.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab6" role="tabpanel" aria-labelledby="table2-row4-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2856,20 +2757,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-japanese-test run.mrtydi.mdpr-tied-pft-msmarco.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab7" role="tabpanel" aria-labelledby="table2-row4-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2878,20 +2778,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-korean-test run.mrtydi.mdpr-tied-pft-msmarco.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab8" role="tabpanel" aria-labelledby="table2-row4-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2900,20 +2799,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-russian-test run.mrtydi.mdpr-tied-pft-msmarco.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab9" role="tabpanel" aria-labelledby="table2-row4-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2922,20 +2820,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-swahili-test run.mrtydi.mdpr-tied-pft-msmarco.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab10" role="tabpanel" aria-labelledby="table2-row4-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2944,20 +2841,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-telugu-test run.mrtydi.mdpr-tied-pft-msmarco.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row4-tab11" role="tabpanel" aria-labelledby="table2-row4-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -2966,14 +2862,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-tied-pft-msmarco \
   --output run.mrtydi.mdpr-tied-pft-msmarco.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-tied-pft-msmarco.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-thai-test run.mrtydi.mdpr-tied-pft-msmarco.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3001,8 +2896,7 @@ Evaluation commands:
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="14" style="max-width: 600px">
 <div id="table2-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -3046,9 +2940,9 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row5-content">
   <div class="tab-pane fade show active" id="table2-row5-tab1" role="tabpanel" aria-labelledby="table2-row5-tab1">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-arabic-test</code> / qrels: <code>mrtydi-v1.1-arabic-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3057,20 +2951,19 @@ Command to generate run:
   --index mrtydi-v1.1-arabic-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ar.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-arabic-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ar.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-arabic-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ar.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab2" role="tabpanel" aria-labelledby="table2-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-bengali-test</code> / qrels: <code>mrtydi-v1.1-bengali-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3079,20 +2972,19 @@ Command to generate run:
   --index mrtydi-v1.1-bengali-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.bn.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-bengali-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.bn.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-bengali-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.bn.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab3" role="tabpanel" aria-labelledby="table2-row5-tab3">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-english-test</code> / qrels: <code>mrtydi-v1.1-english-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3101,20 +2993,19 @@ Command to generate run:
   --index mrtydi-v1.1-english-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.en.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-english-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.en.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-english-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.en.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab4" role="tabpanel" aria-labelledby="table2-row5-tab4">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-finnish-test</code> / qrels: <code>mrtydi-v1.1-finnish-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3123,20 +3014,19 @@ Command to generate run:
   --index mrtydi-v1.1-finnish-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.fi.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-finnish-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.fi.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-finnish-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.fi.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab5" role="tabpanel" aria-labelledby="table2-row5-tab5">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-indonesian-test</code> / qrels: <code>mrtydi-v1.1-indonesian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3145,20 +3035,19 @@ Command to generate run:
   --index mrtydi-v1.1-indonesian-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.id.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-indonesian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.id.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-indonesian-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.id.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab6" role="tabpanel" aria-labelledby="table2-row5-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-japanese-test</code> / qrels: <code>mrtydi-v1.1-japanese-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3167,20 +3056,19 @@ Command to generate run:
   --index mrtydi-v1.1-japanese-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ja.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-japanese-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ja.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-japanese-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ja.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab7" role="tabpanel" aria-labelledby="table2-row5-tab7">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-korean-test</code> / qrels: <code>mrtydi-v1.1-korean-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3189,20 +3077,19 @@ Command to generate run:
   --index mrtydi-v1.1-korean-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ko.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-korean-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ko.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-korean-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ko.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab8" role="tabpanel" aria-labelledby="table2-row5-tab8">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-russian-test</code> / qrels: <code>mrtydi-v1.1-russian-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3211,20 +3098,19 @@ Command to generate run:
   --index mrtydi-v1.1-russian-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ru.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-russian-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ru.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-russian-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.ru.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab9" role="tabpanel" aria-labelledby="table2-row5-tab9">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-swahili-test</code> / qrels: <code>mrtydi-v1.1-swahili-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3233,20 +3119,19 @@ Command to generate run:
   --index mrtydi-v1.1-swahili-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.sw.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-swahili-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.sw.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-swahili-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.sw.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab10" role="tabpanel" aria-labelledby="table2-row5-tab10">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-telugu-test</code> / qrels: <code>mrtydi-v1.1-telugu-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3255,20 +3140,19 @@ Command to generate run:
   --index mrtydi-v1.1-telugu-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.te.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-telugu-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.te.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-telugu-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.te.test.txt
+</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table2-row5-tab11" role="tabpanel" aria-labelledby="table2-row5-tab11">
-Command to generate run:
-
-  <blockquote class="mycode">
+<p>topics: <code>mrtydi-v1.1-thai-test</code> / qrels: <code>mrtydi-v1.1-thai-test</code></p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
@@ -3277,14 +3161,13 @@ Command to generate run:
   --index mrtydi-v1.1-thai-mdpr-tied-pft-msmarco-ft-all \
   --output run.mrtydi.mdpr-tied-pft-msmarco-ft-all.th.test.txt \
   --hits 100
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m recall.100 mrtydi-v1.1-thai-test \
-  run.mrtydi.mdpr-tied-pft-msmarco-ft-all.th.test.txt</code></pre>
-  </blockquote>
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 mrtydi-v1.1-thai-test run.mrtydi.mdpr-tied-pft-msmarco-ft-all.th.test.txt
+</code></pre>
+</div>
 
   </div>
 </div>
@@ -3359,18 +3242,14 @@ Evaluation commands:
     <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.10/clipboard.min.js"></script>
 
 <script>
-document.querySelectorAll('pre').forEach(function (codeBlock) {
+document.querySelectorAll('.command-block').forEach(function (block) {
+    var codeBlock = block.querySelector('pre');
     var button = document.createElement('button');
     button.className = 'copy-code-button';
     button.type = 'button';
-    var s = codeBlock.innerText;
-    button.setAttribute('data-clipboard-text',s);
+    button.setAttribute('data-clipboard-text', codeBlock.innerText);
     button.innerText = 'Copy';
-
-    // var pre = codeBlock.parentNode;
-    codeBlock.classList.add('prettyprint');
-    // pre.parentNode.insertBefore(button, pre);
-    codeBlock.appendChild(button);
+    block.querySelector('.command-heading').appendChild(button);
 });
 
 var clipboard = new ClipboardJS('.copy-code-button');

@@ -196,12 +196,8 @@ Not all experimental conditions are shown in the table below.</p>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -221,12 +217,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.bm25.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -246,12 +238,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -271,12 +259,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.bm25.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -314,19 +298,16 @@ python -m pyserini.eval.trec_eval \
   --index msmarco-v2.1-doc-segmented.splade-v3 \
   --topics rag24.test \
   --output run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt \
-  --impact --pretokenized --remove-query \
+  --impact \
+  --pretokenized --remove-query \
   --hits 1000 \
   --onnx-encoder SpladeV3
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -340,19 +321,16 @@ python -m pyserini.eval.trec_eval \
   --index msmarco-v2.1-doc-segmented.splade-v3 \
   --topics rag24.test \
   --output run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt \
-  --impact --pretokenized --remove-query \
+  --impact \
+  --pretokenized --remove-query \
   --hits 1000 \
   --onnx-encoder SpladeV3
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -366,19 +344,16 @@ python -m pyserini.eval.trec_eval \
   --index msmarco-v2.1-doc-segmented.splade-v3 \
   --topics rag25.test \
   --output run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt \
-  --impact --pretokenized --remove-query \
+  --impact \
+  --pretokenized --remove-query \
   --hits 1000 \
   --onnx-encoder SpladeV3
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -392,19 +367,16 @@ python -m pyserini.eval.trec_eval \
   --index msmarco-v2.1-doc-segmented.splade-v3 \
   --topics rag25.test \
   --output run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt \
-  --impact --pretokenized --remove-query \
+  --impact \
+  --pretokenized --remove-query \
   --hits 1000 \
   --onnx-encoder SpladeV3
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.splade-v3.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -448,12 +420,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -473,12 +441,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -498,12 +462,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -523,12 +483,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard00.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -571,12 +527,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -596,12 +548,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -621,12 +569,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -646,12 +590,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard01.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -694,12 +634,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -719,12 +655,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -744,12 +676,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -769,12 +697,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard02.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -817,12 +741,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -842,12 +762,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -867,12 +783,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -892,12 +804,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard03.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -940,12 +848,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -965,12 +869,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -990,12 +890,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1015,12 +911,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard04.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1063,12 +955,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1088,12 +976,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1113,12 +997,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1138,12 +1018,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard05.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1186,12 +1062,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1211,12 +1083,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1236,12 +1104,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1261,12 +1125,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard06.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1309,12 +1169,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1334,12 +1190,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1359,12 +1211,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1384,12 +1232,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard07.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1432,12 +1276,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1457,12 +1297,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1482,12 +1318,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1507,12 +1339,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard08.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1555,12 +1383,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test-umbrela-all \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test-umbrela-all run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1580,12 +1404,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.20 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag24.test \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 rag24.test run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag24.test run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag24.test.txt
 </code></pre>
 </div>
 </div>
@@ -1605,12 +1425,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test-umbrela2 \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test-umbrela2 run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>
@@ -1630,12 +1446,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.30 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 rag25.test \
-  run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.30 rag25.test run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 rag25.test run.msmarco-v2.1-doc-segmented.shard09.arctic-l.hnsw-int8.onnx.rag25.test.txt
 </code></pre>
 </div>
 </div>

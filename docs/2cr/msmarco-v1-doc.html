@@ -194,15 +194,9 @@ Not all experimental conditions are shown in the table below.</p>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-doc-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -221,15 +215,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-doc-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -248,12 +236,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -295,15 +279,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -323,15 +301,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -351,12 +323,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-segmented-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-segmented-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-segmented-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -397,15 +365,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -424,15 +386,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -451,12 +407,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -498,15 +450,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -526,15 +472,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -554,12 +494,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -600,15 +536,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -627,15 +557,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -654,12 +578,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -701,15 +621,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -729,15 +643,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -757,12 +665,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -804,15 +708,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-doc-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -831,15 +729,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-doc-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -858,12 +750,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -905,15 +793,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -933,15 +815,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -961,12 +837,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-doc-segmented-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-segmented-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-doc-segmented-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1007,15 +879,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1034,15 +900,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1061,12 +921,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1108,15 +964,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1136,15 +986,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1164,12 +1008,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1210,15 +1050,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1237,15 +1071,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1264,12 +1092,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1311,15 +1135,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1339,15 +1157,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1367,12 +1179,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1414,15 +1222,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1441,15 +1243,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1468,12 +1264,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1515,15 +1307,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1543,15 +1329,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1571,12 +1351,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1617,15 +1393,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1644,15 +1414,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1671,12 +1435,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1718,15 +1478,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1746,15 +1500,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1774,12 +1522,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1821,15 +1565,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1848,15 +1586,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1875,12 +1607,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -1922,15 +1650,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -1950,15 +1672,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -1978,12 +1694,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -2024,15 +1736,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -2051,15 +1757,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -2078,12 +1778,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -2125,15 +1821,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -2153,15 +1843,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -2181,12 +1865,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -2230,15 +1910,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -2259,15 +1933,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -2288,12 +1956,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.unicoil-noexp-pytorch.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.unicoil-noexp-pytorch.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.unicoil-noexp-pytorch.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>
@@ -2336,15 +2000,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl19-doc \
-  run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl19-doc \
-  run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl19-doc \
-  run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl19-doc run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl19-doc run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt
 </code></pre>
 </div>
 </div>
@@ -2365,15 +2023,9 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m map dl20-doc \
-  run.msmarco-v1-doc.unicoil-pytorch.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 dl20-doc \
-  run.msmarco-v1-doc.unicoil-pytorch.dl20.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 dl20-doc \
-  run.msmarco-v1-doc.unicoil-pytorch.dl20.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m map dl20-doc run.msmarco-v1-doc.unicoil-pytorch.dl20.txt
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 dl20-doc run.msmarco-v1-doc.unicoil-pytorch.dl20.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.unicoil-pytorch.dl20.txt
 </code></pre>
 </div>
 </div>
@@ -2394,12 +2046,8 @@ python -m pyserini.eval.trec_eval \
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -M 100 -m recip_rank msmarco-doc-dev \
-  run.msmarco-v1-doc.unicoil-pytorch.msmarco-doc-dev.txt
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 msmarco-doc-dev \
-  run.msmarco-v1-doc.unicoil-pytorch.msmarco-doc-dev.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m recip_rank msmarco-doc-dev run.msmarco-v1-doc.unicoil-pytorch.msmarco-doc-dev.txt
+python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-v1-doc.unicoil-pytorch.msmarco-doc-dev.txt
 </code></pre>
 </div>
 </div>

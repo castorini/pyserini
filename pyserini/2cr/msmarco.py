@@ -25,7 +25,6 @@ import yaml
 
 from ._base import (
     RETRIEVAL_DEFAULTS,
-    format_eval_command,
     format_run_command,
     get_condition_names,
     read_file,
@@ -308,7 +307,7 @@ def generate_report(args):
                     tab_id=tab_id, active=' show active' if tab_num == 1 else '',
                     topics=escape(topic_set['topic_key']), qrels=escape(topic_set['eval_key']),
                     command=escape(format_run_command(command)),
-                    eval_commands=escape('\n'.join(format_eval_command(cmd) for cmd in eval_commands)))
+                    eval_commands=escape('\n'.join(eval_commands)))
             else:
                 panel = f'<div class="tab-pane fade{" show active" if tab_num == 1 else ""}" id="{tab_id}" role="tabpanel" aria-labelledby="{tab_id}-header">Not available.</div>'
             commands.append(panel)

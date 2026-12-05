@@ -1,5 +1,12 @@
 <div class="table-responsive">
-  <table class="table">
+  <table class="table ciral-results">
+    <colgroup>
+      <col class="indicator-column">
+      <col>
+      <col class="score-column" span="4">
+      <col class="spacer-column">
+      <col class="score-column">
+    </colgroup>
     <thead>
       <tr>
         <th scope="col"></th>
