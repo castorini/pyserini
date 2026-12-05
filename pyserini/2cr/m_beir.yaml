@@ -6,16 +6,16 @@ conditions:
         sub_datasets:
           - dataset: cirr_task7
             scores:
-              - R@5: 0.4378
-                R@10: 0.5637
-                S@5: 0.4384
-                S@10: 0.5640
+              - R@5: 0.4373
+                R@10: 0.5634
+                S@5: 0.4379
+                S@10: 0.5638
           - dataset: edis_task2
             scores:
               - R@5: 0.3209
-                R@10: 0.4536
+                R@10: 0.4539
                 S@5: 0.5251
-                S@10: 0.6387
+                S@10: 0.6390
           - dataset: fashion200k_task0
             scores:
               - R@5: 0.0731
@@ -24,79 +24,79 @@ conditions:
                 S@10: 0.1786
           - dataset: fashion200k_task3
             scores:
-              - R@5: 0.1264
-                R@10: 0.1806
-                S@5: 0.1264
-                S@10: 0.1806
+              - R@5: 0.1258
+                R@10: 0.1804
+                S@5: 0.1258
+                S@10: 0.1804
           - dataset: fashioniq_task7
             scores:
               - R@5: 0.1755
-                R@10: 0.2425
+                R@10: 0.2423
                 S@5: 0.1756
-                S@10: 0.2425
+                S@10: 0.2424
           - dataset: infoseek_task6
             scores:
-              - R@5: 0.1336
-                R@10: 0.2045
-                S@5: 0.2222
-                S@10: 0.2921
+              - R@5: 0.1334
+                R@10: 0.2046
+                S@5: 0.2220
+                S@10: 0.2923
           - dataset: infoseek_task8
             scores:
-              - R@5: 0.2668
+              - R@5: 0.2667
                 R@10: 0.3873
                 S@5: 0.4435
-                S@10: 0.5336
+                S@10: 0.5334
           - dataset: mscoco_task0
             scores:
-              - R@5: 0.7162
-                R@10: 0.8009
-                S@5: 0.7173
+              - R@5: 0.7161
+                R@10: 0.8008
+                S@5: 0.7172
                 S@10: 0.8022
           - dataset: mscoco_task3
             scores:
-              - R@5: 0.5227
-                R@10: 0.6717
-                S@5: 0.9160
-                S@10: 0.9580
+              - R@5: 0.5225
+                R@10: 0.6718
+                S@5: 0.9158
+                S@10: 0.9576
           - dataset: nights_task4
             scores:
-              - R@5: 0.3170
+              - R@5: 0.3165
                 R@10: 0.5231
-                S@5: 0.3170
+                S@5: 0.3165
                 S@10: 0.5231
           - dataset: oven_task6
             scores:
-              - R@5: 0.2627
-                R@10: 0.3489
-                S@5: 0.3960
-                S@10: 0.4559
+              - R@5: 0.2626
+                R@10: 0.3490
+                S@5: 0.3959
+                S@10: 0.4561
           - dataset: oven_task8
             scores:
-              - R@5: 0.2945
+              - R@5: 0.2946
                 R@10: 0.4436
-                S@5: 0.6019
+                S@5: 0.6018
                 S@10: 0.6587
           - dataset: visualnews_task0
             scores:
-              - R@5: 0.4254
-                R@10: 0.5159
-                S@5: 0.4254
-                S@10: 0.5159
+              - R@5: 0.4255
+                R@10: 0.5161
+                S@5: 0.4255
+                S@10: 0.5161
           - dataset: visualnews_task3
             scores:
-              - R@5: 0.3867
+              - R@5: 0.3872
                 R@10: 0.4916
-                S@5: 0.3867
+                S@5: 0.3872
                 S@10: 0.4916
           - dataset: webqa_task1
             scores:
-              - R@5: 0.5818
+              - R@5: 0.5820
                 R@10: 0.6801
                 S@5: 0.8342
                 S@10: 0.8969
           - dataset: webqa_task2
             scores:
-              - R@5: 0.6806
+              - R@5: 0.6808
                 R@10: 0.7744
                 S@5: 0.7762
                 S@10: 0.8534
@@ -104,99 +104,99 @@ conditions:
         sub_datasets:
           - dataset: cirr_task7
             scores:
-              - R@5: 0.4526
-                R@10: 0.5817
-                S@5: 0.4532
-                S@10: 0.5820
+              - R@5: 0.4522
+                R@10: 0.5819
+                S@5: 0.4528
+                S@10: 0.5823
           - dataset: edis_task2
             scores:
-              - R@5: 0.3291
+              - R@5: 0.3292
                 R@10: 0.4623
                 S@5: 0.5319
                 S@10: 0.6455
           - dataset: fashion200k_task0
             scores:
               - R@5: 0.0734
-                R@10: 0.1144
+                R@10: 0.1141
                 S@5: 0.1245
-                S@10: 0.1803
+                S@10: 0.1792
           - dataset: fashion200k_task3
             scores:
-              - R@5: 0.1262
-                R@10: 0.1810
-                S@5: 0.1262
-                S@10: 0.1810
+              - R@5: 0.1260
+                R@10: 0.1808
+                S@5: 0.1260
+                S@10: 0.1808
           - dataset: fashioniq_task7
             scores:
-              - R@5: 0.1772
-                R@10: 0.2455
-                S@5: 0.1772
-                S@10: 0.2455
+              - R@5: 0.1775
+                R@10: 0.2453
+                S@5: 0.1776
+                S@10: 0.2454
           - dataset: infoseek_task6
             scores:
               - R@5: 0.1312
-                R@10: 0.1991
-                S@5: 0.2723
-                S@10: 0.3485
+                R@10: 0.1992
+                S@5: 0.2725
+                S@10: 0.3486
           - dataset: infoseek_task8
             scores:
               - R@5: 0.2414
-                R@10: 0.3446
+                R@10: 0.3445
                 S@5: 0.4906
-                S@10: 0.5839
+                S@10: 0.5837
           - dataset: mscoco_task0
             scores:
-              - R@5: 0.8074
-                R@10: 0.8833
-                S@5: 0.8084
-                S@10: 0.8846
+              - R@5: 0.8073
+                R@10: 0.8832
+                S@5: 0.8083
+                S@10: 0.8845
           - dataset: mscoco_task3
             scores:
               - R@5: 0.5383
                 R@10: 0.6852
                 S@5: 0.9202
-                S@10: 0.9596
+                S@10: 0.9592
           - dataset: nights_task4
             scores:
-              - R@5: 0.3175
-                R@10: 0.5222
-                S@5: 0.3175
-                S@10: 0.5222
+              - R@5: 0.3165
+                R@10: 0.5217
+                S@5: 0.3165
+                S@10: 0.5217
           - dataset: oven_task6
             scores:
               - R@5: 0.2017
-                R@10: 0.2333
-                S@5: 0.4600
-                S@10: 0.5348
+                R@10: 0.2334
+                S@5: 0.4599
+                S@10: 0.5349
           - dataset: oven_task8
             scores:
-              - R@5: 0.1408
-                R@10: 0.1537
-                S@5: 0.6888
-                S@10: 0.7471
+              - R@5: 0.1407
+                R@10: 0.1538
+                S@5: 0.6886
+                S@10: 0.7474
           - dataset: visualnews_task0
             scores:
-              - R@5: 0.4284
-                R@10: 0.5190
-                S@5: 0.4284
-                S@10: 0.5190
+              - R@5: 0.4285
+                R@10: 0.5191
+                S@5: 0.4285
+                S@10: 0.5191
           - dataset: visualnews_task3
             scores:
-              - R@5: 0.4261
-                R@10: 0.5188
-                S@5: 0.4261
-                S@10: 0.5188
+              - R@5: 0.4262
+                R@10: 0.5189
+                S@5: 0.4262
+                S@10: 0.5189
           - dataset: webqa_task1
             scores:
               - R@5: 0.5893
-                R@10: 0.6870
+                R@10: 0.6868
                 S@5: 0.8387
-                S@10: 0.9014
+                S@10: 0.9010
           - dataset: webqa_task2
             scores:
-              - R@5: 0.6886
-                R@10: 0.7822
-                S@5: 0.7853
+              - R@5: 0.6888
+                R@10: 0.7820
+                S@5: 0.7849
                 S@10: 0.8606
   - name: blip-ff-large
     command: python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --encoder-class uniir --encoder blip_ff_large --index m-beir-${dataset}.blip-ff-large --topics-format mbeir --topics m-beir-${dataset}-test --output-format trec --output $output --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
@@ -205,63 +205,63 @@ conditions:
         sub_datasets:
           - dataset: cirr_task7
             scores:
-              - R@5: 0.4824
-                R@10: 0.5883
-                S@5: 0.4827
-                S@10: 0.5887
+              - R@5: 0.4821
+                R@10: 0.5882
+                S@5: 0.4825
+                S@10: 0.5885
           - dataset: edis_task2
             scores:
               - R@5: 0.2969
-                R@10: 0.4113
+                R@10: 0.4109
                 S@5: 0.4968
-                S@10: 0.6023
+                S@10: 0.6020
           - dataset: fashion200k_task0
             scores:
-              - R@5: 0.1194
+              - R@5: 0.1192
                 R@10: 0.1758
                 S@5: 0.1914
                 S@10: 0.2600
           - dataset: fashion200k_task3
             scores:
               - R@5: 0.1921
-                R@10: 0.2727
+                R@10: 0.2724
                 S@5: 0.1921
-                S@10: 0.2727
+                S@10: 0.2724
           - dataset: fashioniq_task7
             scores:
-              - R@5: 0.2192
-                R@10: 0.2901
-                S@5: 0.2194
-                S@10: 0.2902
+              - R@5: 0.2191
+                R@10: 0.2904
+                S@5: 0.2192
+                S@10: 0.2905
           - dataset: infoseek_task6
             scores:
-              - R@5: 0.1051
+              - R@5: 0.1052
                 R@10: 0.1582
                 S@5: 0.1999
-                S@10: 0.2677
+                S@10: 0.2674
           - dataset: infoseek_task8
             scores:
-              - R@5: 0.1271
-                R@10: 0.1961
+              - R@5: 0.1270
+                R@10: 0.1962
                 S@5: 0.2623
-                S@10: 0.3371
+                S@10: 0.3368
           - dataset: mscoco_task0
             scores:
-              - R@5: 0.6684
-                R@10: 0.7619
-                S@5: 0.6695
-                S@10: 0.7632
+              - R@5: 0.6683
+                R@10: 0.7618
+                S@5: 0.6694
+                S@10: 0.7631
           - dataset: mscoco_task3
             scores:
-              - R@5: 0.4805
+              - R@5: 0.4804
                 R@10: 0.6465
-                S@5: 0.8972
+                S@5: 0.8964
                 S@10: 0.9498
           - dataset: nights_task4
             scores:
-              - R@5: 0.3189
+              - R@5: 0.3193
                 R@10: 0.5472
-                S@5: 0.3189
+                S@5: 0.3193
                 S@10: 0.5472
           - dataset: oven_task6
             scores:
@@ -271,48 +271,48 @@ conditions:
                 S@10: 0.4542
           - dataset: oven_task8
             scores:
-              - R@5: 0.2386
+              - R@5: 0.2385
                 R@10: 0.3513
-                S@5: 0.5603
-                S@10: 0.6116
+                S@5: 0.5601
+                S@10: 0.6114
           - dataset: visualnews_task0
             scores:
               - R@5: 0.2265
-                R@10: 0.2960
+                R@10: 0.2959
                 S@5: 0.2265
-                S@10: 0.2960
+                S@10: 0.2959
           - dataset: visualnews_task3
             scores:
-              - R@5: 0.2095
+              - R@5: 0.2092
                 R@10: 0.2882
-                S@5: 0.2095
+                S@5: 0.2092
                 S@10: 0.2882
           - dataset: webqa_task1
             scores:
-              - R@5: 0.5147
+              - R@5: 0.5149
                 R@10: 0.6035
                 S@5: 0.7796
                 S@10: 0.8415
           - dataset: webqa_task2
             scores:
-              - R@5: 0.6810
+              - R@5: 0.6812
                 R@10: 0.7752
-                S@5: 0.7718
+                S@5: 0.7722
                 S@10: 0.8542
       - dataset: local
         sub_datasets:
           - dataset: cirr_task7
             scores:
-              - R@5: 0.5030
-                R@10: 0.6133
-                S@5: 0.5034
-                S@10: 0.6137
+              - R@5: 0.5025
+                R@10: 0.6135
+                S@5: 0.5029
+                S@10: 0.6139
           - dataset: edis_task2
             scores:
-              - R@5: 0.3055
-                R@10: 0.4163
-                S@5: 0.5051
-                S@10: 0.6066
+              - R@5: 0.3056
+                R@10: 0.4166
+                S@5: 0.5054
+                S@10: 0.6069
           - dataset: fashion200k_task0
             scores:
               - R@5: 0.1211
@@ -321,70 +321,70 @@ conditions:
                 S@10: 0.2612
           - dataset: fashion200k_task3
             scores:
-              - R@5: 0.2082
-                R@10: 0.2849
-                S@5: 0.2082
-                S@10: 0.2849
+              - R@5: 0.2080
+                R@10: 0.2847
+                S@5: 0.2080
+                S@10: 0.2847
           - dataset: fashioniq_task7
             scores:
-              - R@5: 0.2222
-                R@10: 0.2943
-                S@5: 0.2224
-                S@10: 0.2944
+              - R@5: 0.2221
+                R@10: 0.2944
+                S@5: 0.2222
+                S@10: 0.2945
           - dataset: infoseek_task6
             scores:
-              - R@5: 0.1028
-                R@10: 0.1478
-                S@5: 0.2354
+              - R@5: 0.1027
+                R@10: 0.1479
+                S@5: 0.2350
                 S@10: 0.3026
           - dataset: infoseek_task8
             scores:
-              - R@5: 0.1255
-                R@10: 0.1914
+              - R@5: 0.1256
+                R@10: 0.1915
                 S@5: 0.3057
-                S@10: 0.3892
+                S@10: 0.3891
           - dataset: mscoco_task0
             scores:
               - R@5: 0.7942
-                R@10: 0.8725
+                R@10: 0.8724
                 S@5: 0.7955
-                S@10: 0.8737
+                S@10: 0.8736
           - dataset: mscoco_task3
             scores:
-              - R@5: 0.5209
-                R@10: 0.6631
-                S@5: 0.9086
+              - R@5: 0.5207
+                R@10: 0.6630
+                S@5: 0.9080
                 S@10: 0.9546
           - dataset: nights_task4
             scores:
-              - R@5: 0.3189
-                R@10: 0.5472
-                S@5: 0.3189
-                S@10: 0.5472
+              - R@5: 0.3198
+                R@10: 0.5467
+                S@5: 0.3198
+                S@10: 0.5467
           - dataset: oven_task6
             scores:
               - R@5: 0.1955
-                R@10: 0.2267
-                S@5: 0.4261
+                R@10: 0.2268
+                S@5: 0.4262
                 S@10: 0.5040
           - dataset: oven_task8
             scores:
-              - R@5: 0.1256
-                R@10: 0.1382
-                S@5: 0.5625
+              - R@5: 0.1257
+                R@10: 0.1383
+                S@5: 0.5626
                 S@10: 0.6322
           - dataset: visualnews_task0
             scores:
               - R@5: 0.2305
-                R@10: 0.2996
+                R@10: 0.2995
                 S@5: 0.2305
-                S@10: 0.2996
+                S@10: 0.2995
           - dataset: visualnews_task3
             scores:
-              - R@5: 0.2291
-                R@10: 0.3016
-                S@5: 0.2291
-                S@10: 0.3016
+              - R@5: 0.2287
+                R@10: 0.3014
+                S@5: 0.2287
+                S@10: 0.3014
           - dataset: webqa_task1
             scores:
               - R@5: 0.5228
