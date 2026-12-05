@@ -12,121 +12,9 @@
     <!-- MDB -->
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
-    <style>
-tr.hide-table-padding td {
-  padding: 0;
-}
-
-.expand-button {
-  position: relative;
-}
-
-.accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '\25BC';
-  font-size: 0.6rem;
-}
-
-.accordion-toggle.collapsed .expand-button:after {
-  content: '\25B6';
-}
-
-.command-block {
-  margin: 0 0 16px;
-}
-
-.command-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-}
-
-.command-block pre {
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-blockquote.mycode2 {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 15px;
-}
-
-tr.accordion-toggle > td:nth-child(n+4),
-tr th.headerbottom[scope="col"] {
-  text-align: center;
-}
-
-tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}
-
-.copy-code-button {
-	border-radius: 0;
-	min-width: 0;
-	background: none repeat scroll 0 0 transparent;
-	background-color: grey;
-	color: #F1F2F3 !important;
-	cursor: pointer;
-	border-style: none;
-	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.7em;
-	font-weight: normal;
-	text-align: center;
-	text-decoration: none;
-	text-indent: 0;
-	text-transform: uppercase;
-	font-weight: 500;
-	line-height: 1rem;
-	margin: 0;
-	padding: 2px 5px;
-	position: static;
-	flex-shrink: 0;
-}
-
-.copy-code-button, ::before, ::after {
-	box-sizing: inherit;
-}
-
-.copy-code-button::before {
-	content: '';
-	display: inline-block;
-	width: 12px;
-	height: 12px;
-	margin-right: 3px;
-	background-size: contain;
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-	background-repeat: no-repeat;
-	position: relative;
-	top: 2px;
-}
-
-.copy-code-button:focus {
-    /* Avoid an ugly focus outline on click in Chrome,
-       but darken the button for accessibility.
-       See https://stackoverflow.com/a/25298082/1481479 */
-    /* background-color: #E6E6E6; */
-	outline: 0;
-}
-
-    </style>
+    <link rel="stylesheet" href="2cr.css" />
 </head>
-<body>
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -148,15 +36,14 @@ tr th.headerbottom {
 
 <div class="container my-4">
 
-<p>The two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproduction matrix below provides commands for reproducing experimental results reported in a number of papers, denoted by the references in square brackets.
-These runs take advantage of prebuilt indexes in Pyserini, so you don't need access to the raw corpus.
-Instructions for programmatic execution are shown at the bottom of this page.</p>
-
-<p>The experimental conditions and reference scores are defined in the <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/msmarco-v1-doc.yaml">YAML configuration</a>.
-Not all experimental conditions are shown in the table below.</p>
+<p>Pyserini offers what we call two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions (2CRs) that allow you to easily reproduce different experimental results on standard benchmark test collections.
+These runs take advantage of prebuilt indexes, so you don't need access to the raw corpus.
+The concept is articulated in our manifesto, <a href="https://arxiv.org/abs/2212.13534">Building a Culture of Reproducibility in Academic Research</a>.
+The experimental conditions and reference scores shown here are defined in a <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/msmarco-v1-doc.yaml">YAML configuration</a> (note that all experimental conditions are rendered below, so check the YAML for the complete set of available conditions).
+Instructions for programmatic execution are provided at the bottom of this page.</p>
 
 <div class="table-responsive">
-  <table class="table">
+  <table class="table grouped-results">
     <thead>
 <tr><th class="headertop"></th><th class="headertop"></th><th class="headertop"></th><th class="headertop" colspan="4"><b>TREC 2019</b></th><th class="headertop" colspan="4"><b>TREC 2020</b></th><th class="headertop" colspan="2"><b>MS MARCO dev</b></th></tr>
 <tr><th class="headerbottom"></th><th class="headerbottom"></th><th class="headerbottom"></th><th class="headerbottom" scope="col">AP@100</th><th class="headerbottom" scope="col">nDCG@10</th><th class="headerbottom" scope="col">R@1K</th><th class="headerbottom"></th><th class="headerbottom" scope="col">AP@100</th><th class="headerbottom" scope="col">nDCG@10</th><th class="headerbottom" scope="col">R@1K</th><th class="headerbottom"></th><th class="headerbottom" scope="col">RR@100</th><th class="headerbottom" scope="col">R@1K</th></tr>
@@ -273,7 +160,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-doc-segmented-default.dl19-doc.txt \
-  --bm25 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -294,7 +182,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-doc-segmented-default.dl20.txt \
-  --bm25 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -315,7 +204,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-doc-segmented-default.msmarco-doc-dev.txt \
-  --bm25 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -441,7 +331,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl19-doc.txt \
-  --bm25 --rm3 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -462,7 +353,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.dl20.txt \
-  --bm25 --rm3 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -483,7 +375,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-rm3-doc-segmented-default.msmarco-doc-dev.txt \
-  --bm25 --rm3 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -609,7 +502,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl19-doc.txt \
-  --bm25 --rocchio --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rocchio --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -630,7 +524,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.dl20.txt \
-  --bm25 --rocchio --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rocchio --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -651,7 +546,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-rocchio-doc-segmented-default.msmarco-doc-dev.txt \
-  --bm25 --rocchio --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rocchio --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -778,7 +674,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl19-doc.txt \
-  --bm25 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -799,7 +696,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-doc-segmented-tuned.dl20.txt \
-  --bm25 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -820,7 +718,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-doc-segmented-tuned.msmarco-doc-dev.txt \
-  --bm25 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -946,7 +845,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl19-doc.txt \
-  --bm25 --rm3 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -967,7 +867,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.dl20.txt \
-  --bm25 --rm3 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -988,7 +889,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-rm3-doc-segmented-tuned.msmarco-doc-dev.txt \
-  --bm25 --rm3 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1114,7 +1016,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl19-doc.txt \
-  --bm25 --rocchio --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rocchio \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1135,7 +1038,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.dl20.txt \
-  --bm25 --rocchio --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rocchio \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1156,7 +1060,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-rocchio-doc-segmented-tuned.msmarco-doc-dev.txt \
-  --bm25 --rocchio --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rocchio \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1283,7 +1188,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented.d2q-t5 \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl19-doc.txt \
-  --bm25 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1304,7 +1210,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5 \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.dl20.txt \
-  --bm25 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1325,7 +1232,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5 \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt \
-  --bm25 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1451,7 +1359,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented.d2q-t5-docvectors \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl19-doc.txt \
-  --bm25 --rm3 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1472,7 +1381,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5-docvectors \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.dl20.txt \
-  --bm25 --rm3 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1493,7 +1403,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5-docvectors \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-default.msmarco-doc-dev.txt \
-  --bm25 --rm3 --k1 0.9 --b 0.4 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 --k1 0.9 --b 0.4 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1620,7 +1531,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented.d2q-t5 \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl19-doc.txt \
-  --bm25 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1641,7 +1553,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5 \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.dl20.txt \
-  --bm25 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1662,7 +1575,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5 \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt \
-  --bm25 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1788,7 +1702,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --index msmarco-v1-doc-segmented.d2q-t5-docvectors \
   --topics dl19-doc \
   --output run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl19-doc.txt \
-  --bm25 --rm3 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1809,7 +1724,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5-docvectors \
   --topics dl20 \
   --output run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.dl20.txt \
-  --bm25 --rm3 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1830,7 +1746,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --index msmarco-v1-doc-segmented.d2q-t5-docvectors \
   --topics msmarco-doc-dev \
   --output run.msmarco-v1-doc.bm25-rm3-d2q-t5-doc-segmented-tuned.msmarco-doc-dev.txt \
-  --bm25 --rm3 --hits 10000 --max-passage-hits 1000 --max-passage
+  --bm25 --rm3 \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1874,7 +1791,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --topics dl19-doc \
   --encoder castorini/unicoil-noexp-msmarco-passage \
   --output run.msmarco-v1-doc.unicoil-noexp-pytorch.dl19-doc.txt \
-  --impact --hits 10000 --max-passage-hits 1000 --max-passage
+  --impact \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1896,7 +1814,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --topics dl20 \
   --encoder castorini/unicoil-noexp-msmarco-passage \
   --output run.msmarco-v1-doc.unicoil-noexp-pytorch.dl20.txt \
-  --impact --hits 10000 --max-passage-hits 1000 --max-passage
+  --impact \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1918,7 +1837,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --topics msmarco-doc-dev \
   --encoder castorini/unicoil-noexp-msmarco-passage \
   --output run.msmarco-v1-doc.unicoil-noexp-pytorch.msmarco-doc-dev.txt \
-  --impact --hits 10000 --max-passage-hits 1000 --max-passage
+  --impact \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1961,7 +1881,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-doc-dev run.msmarco-
   --topics dl19-doc \
   --encoder castorini/unicoil-msmarco-passage \
   --output run.msmarco-v1-doc.unicoil-pytorch.dl19-doc.txt \
-  --impact --hits 10000 --max-passage-hits 1000 --max-passage
+  --impact \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -1983,7 +1904,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl19-doc run.msmarco-v1-doc.
   --topics dl20 \
   --encoder castorini/unicoil-msmarco-passage \
   --output run.msmarco-v1-doc.unicoil-pytorch.dl20.txt \
-  --impact --hits 10000 --max-passage-hits 1000 --max-passage
+  --impact \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">
@@ -2005,7 +1927,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 dl20-doc run.msmarco-v1-doc.
   --topics msmarco-doc-dev \
   --encoder castorini/unicoil-msmarco-passage \
   --output run.msmarco-v1-doc.unicoil-pytorch.msmarco-doc-dev.txt \
-  --impact --hits 10000 --max-passage-hits 1000 --max-passage
+  --impact \
+  --hits 10000 --max-passage-hits 1000 --max-passage
 </code></pre>
 </div>
 <div class="command-block">

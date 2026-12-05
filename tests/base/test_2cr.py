@@ -85,71 +85,42 @@ class TestScoreClassification(unittest.TestCase):
 
 class TestRunnerScoreClassification(unittest.TestCase):
     def test_runner_score_labels(self):
-        runners = ['dse', 'm_beir', 'mmeb', 'msmarco', 'odqa']
         args = Namespace(all=True, condition=None, directory='unused', print_commands=False,
-                         dry_run=False, full_topk=False, collection='msmarco-v1-passage',
-                         language=None, dataset=None, model=None)
-        for name in runners:
-            runner = importlib.import_module(f'pyserini.2cr.{name}')
-            execution = base if name == 'msmarco' else runner
-            filename = {'msmarco': 'msmarco-v1-passage', 'odqa': 'odqa_nq'}.get(name, name)
-            config = yaml.safe_load(base.read_file(f'{filename}.yaml'))
-            config['conditions'] = config['conditions'][:1]
-            self.keep_first_topic(config['conditions'][0])
-            cases = [(0.5, base.ok_str), (0.5001, base.okish_str), (0.5002, base.fail_str)]
-            if execution is not base:
-                cases = [(0.5002, base.fail_str)]
-            for expected, label in cases:
-                with self.subTest(runner=name, expected=expected):
-                    self.set_scores(config, expected)
-                    output = StringIO()
-                    with ExitStack() as stack:
-                        stack.enter_context(redirect_stdout(output))
-                        stack.enter_context(patch.object(runner.yaml, 'safe_load', return_value=config))
-                        stack.enter_context(patch.object(runner.os.path, 'exists', return_value=True))
-                        command = stack.enter_context(patch.object(execution, 'run_command'))
-                        command.return_value.stdout = 'Top-k Accuracy: 0.5\n'
-                        if name == 'odqa':
-                            stack.enter_context(patch.object(
-                                runner, 'run_dpr_retrieval_eval_and_return_metric',
-                                return_value={f'Top{k}': 50.0 for k in (5, 20, 100, 500, 1000)}
-                            ))
-                            runner.run_topic_conditions(args, *runner.topic_configs()[1])
-                        else:
-                            stack.enter_context(patch.object(execution, 'run_eval_and_return_metric', return_value=0.5))
-                            if name == 'msmarco':
-                                base.run_conditions(args.collection, runner.get_run_command, runner.format_command,
-                                                    condition=None, directory=args.directory)
-                            else:
-                                runner.run_conditions(args)
-                    if name != 'dse':
-                        command.assert_not_called()
-                    self.assertIn(f'0.5000 {label}', output.getvalue())
-                    if label == base.ok_str:
-                        self.assertNotIn(' expected ', output.getvalue())
+                         dry_run=False, full_topk=False, dataset=None)
+        # These runners still have independent execution paths. The shared runner
+        # covers all three status labels in test_2cr_shared.py.
+        for name in ('dse', 'm_beir', 'mmeb', 'odqa'):
+            with self.subTest(runner=name):
+                runner = importlib.import_module(f'pyserini.2cr.{name}')
+                filename = 'odqa_nq' if name == 'odqa' else name
+                config = yaml.safe_load(base.read_file(f'{filename}.yaml'))
+                config['conditions'] = config['conditions'][:1]
+                topic = config['conditions'][0]
+                if name != 'odqa':
+                    topic['datasets'] = topic['datasets'][:1]
+                    topic = topic['datasets'][0]
+                if name == 'm_beir':
+                    topic['sub_datasets'] = topic['sub_datasets'][:1]
+                    topic = topic['sub_datasets'][0]
+                topic['scores'] = [{metric: 0.5002 for metric in topic['scores'][0]}]
+
+                with ExitStack() as stack:
+                    output = stack.enter_context(redirect_stdout(StringIO()))
+                    stack.enter_context(patch.object(runner.yaml, 'safe_load', return_value=config))
+                    stack.enter_context(patch.object(runner.os.path, 'exists', return_value=True))
+                    command = stack.enter_context(patch.object(runner, 'run_command'))
+                    command.return_value.stdout = 'Top-k Accuracy: 0.5\n'
+                    if name == 'odqa':
+                        stack.enter_context(patch.object(
+                            runner, 'run_dpr_retrieval_eval_and_return_metric',
+                            return_value={f'Top{k}': 50.0 for k in (5, 20, 100, 500, 1000)}))
+                        runner.run_topic_conditions(args, *runner.topic_configs()[1])
                     else:
-                        self.assertIn(f'{label} expected {expected:.4f}', output.getvalue())
-
-    @classmethod
-    def keep_first_topic(cls, node):
-        for key in ('models', 'datasets', 'topics', 'sub_datasets'):
-            if key in node:
-                node[key] = node[key][:1]
-                cls.keep_first_topic(node[key][0])
-
-    @classmethod
-    def set_scores(cls, node, value):
-        if isinstance(node, dict):
-            for key, child in node.items():
-                if key == 'scores':
-                    for scores in child:
-                        for metric in scores:
-                            scores[metric] = value
-                else:
-                    cls.set_scores(child, value)
-        elif isinstance(node, list):
-            for child in node:
-                cls.set_scores(child, value)
+                        stack.enter_context(patch.object(runner, 'run_eval_and_return_metric', return_value=0.5))
+                        runner.run_conditions(args)
+                if name != 'dse':
+                    command.assert_not_called()
+                self.assertIn(f'0.5000 {base.fail_str} expected 0.5002', output.getvalue())
 
 
 class TestFractionalScoreReports(unittest.TestCase):

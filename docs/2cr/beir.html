@@ -12,129 +12,9 @@
     <!-- MDB -->
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
-    <style>
-tr.hide-table-padding td {
-  padding: 0;
-}
-
-.expand-button {
-  position: relative;
-}
-
-.accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '-';
-}
-
-.accordion-toggle.collapsed .expand-button:after {
-  content: '+';
-}
-
-blockquote.mycode {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  margin-top: 15px;
-  padding-left: 15px;
-}
-
-blockquote.mycode2 {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 15px;
-}
-
-tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}
-
-.table {
-  min-width: 1280px;
-}
-
-.table th.headertop,
-.table th.headerbottom,
-.table tr.accordion-toggle td,
-.table tr.average-row > * {
-  white-space: nowrap;
-}
-
-.table tr.average-row > * {
-  border-top: 2px solid #ccc;
-  font-weight: bold;
-}
-
-.copy-code-button {
-	border-radius: 0;
-	min-width: 55px;
-	background: none repeat scroll 0 0 transparent;
-	background-color: grey;
-	color: #F1F2F3 !important;
-	cursor: pointer;
-	border-style: none;
-	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.8em;
-	font-weight: normal;
-	text-align: center;
-	text-decoration: none;
-	text-indent: 0;
-	text-transform: uppercase;
-	font-weight: 500;
-	line-height: 1.42rem;
-	margin: 0;
-	padding: 3px 8px;
-	position: absolute !important;
-	top: 0 !important;
-	right: 0 !important;
-}
-
-.copy-code-button > span {
-	color: #F1F2F3 !important;
-}
-
-.copy-code-button, ::before, ::after {
-	box-sizing: inherit;
-}
-
-.copy-code-button::before {
-	content: '';
-	display: inline-block;
-	width: 16px;
-	height: 16px;
-	margin-right: 3px;
-	background-size: contain;
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-	background-repeat: no-repeat;
-	position: relative;
-	top: 3px;
-}
-
-.copy-code-button:focus {
-    /* Avoid an ugly focus outline on click in Chrome,
-       but darken the button for accessibility.
-       See https://stackoverflow.com/a/25298082/1481479 */
-    /* background-color: #E6E6E6; */
-	outline: 0;
-}
-
-pre[class*="prettyprint"] {
-	position: relative;
-	overflow: hidden;
-}
-    </style>
+    <link rel="stylesheet" href="2cr.css" />
 </head>
-<body>
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -179,7 +59,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div style="padding-top: 20px"/>
 
 <div class="table-responsive">
-  <table class="table">
+  <table class="table wide-results">
     <thead>
       <tr>
         <th class="headertop"></th>
@@ -267,7 +147,8 @@ Command to generate run:
   --topics beir-v1.0.0-trec-covid-test \
   --output run.beir.bm25-flat.trec-covid.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -296,7 +177,8 @@ Command to generate run:
   --topics beir-v1.0.0-trec-covid-test \
   --output run.beir.bm25-multifield.trec-covid.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -326,7 +208,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.trec-covid.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -356,7 +239,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.trec-covid.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -468,7 +352,8 @@ Command to generate run:
   --topics beir-v1.0.0-bioasq-test \
   --output run.beir.bm25-flat.bioasq.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -497,7 +382,8 @@ Command to generate run:
   --topics beir-v1.0.0-bioasq-test \
   --output run.beir.bm25-multifield.bioasq.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -527,7 +413,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.bioasq.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -557,7 +444,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.bioasq.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -669,7 +557,8 @@ Command to generate run:
   --topics beir-v1.0.0-nfcorpus-test \
   --output run.beir.bm25-flat.nfcorpus.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -698,7 +587,8 @@ Command to generate run:
   --topics beir-v1.0.0-nfcorpus-test \
   --output run.beir.bm25-multifield.nfcorpus.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -728,7 +618,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.nfcorpus.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -758,7 +649,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.nfcorpus.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -870,7 +762,8 @@ Command to generate run:
   --topics beir-v1.0.0-nq-test \
   --output run.beir.bm25-flat.nq.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -899,7 +792,8 @@ Command to generate run:
   --topics beir-v1.0.0-nq-test \
   --output run.beir.bm25-multifield.nq.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -929,7 +823,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.nq.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -959,7 +854,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.nq.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1071,7 +967,8 @@ Command to generate run:
   --topics beir-v1.0.0-hotpotqa-test \
   --output run.beir.bm25-flat.hotpotqa.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1100,7 +997,8 @@ Command to generate run:
   --topics beir-v1.0.0-hotpotqa-test \
   --output run.beir.bm25-multifield.hotpotqa.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1130,7 +1028,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.hotpotqa.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1160,7 +1059,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.hotpotqa.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1272,7 +1172,8 @@ Command to generate run:
   --topics beir-v1.0.0-fiqa-test \
   --output run.beir.bm25-flat.fiqa.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1301,7 +1202,8 @@ Command to generate run:
   --topics beir-v1.0.0-fiqa-test \
   --output run.beir.bm25-multifield.fiqa.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1331,7 +1233,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.fiqa.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1361,7 +1264,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.fiqa.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1473,7 +1377,8 @@ Command to generate run:
   --topics beir-v1.0.0-signal1m-test \
   --output run.beir.bm25-flat.signal1m.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1502,7 +1407,8 @@ Command to generate run:
   --topics beir-v1.0.0-signal1m-test \
   --output run.beir.bm25-multifield.signal1m.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1532,7 +1438,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.signal1m.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1562,7 +1469,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.signal1m.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1674,7 +1582,8 @@ Command to generate run:
   --topics beir-v1.0.0-trec-news-test \
   --output run.beir.bm25-flat.trec-news.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1703,7 +1612,8 @@ Command to generate run:
   --topics beir-v1.0.0-trec-news-test \
   --output run.beir.bm25-multifield.trec-news.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1733,7 +1643,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.trec-news.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1763,7 +1674,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.trec-news.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1875,7 +1787,8 @@ Command to generate run:
   --topics beir-v1.0.0-robust04-test \
   --output run.beir.bm25-flat.robust04.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1904,7 +1817,8 @@ Command to generate run:
   --topics beir-v1.0.0-robust04-test \
   --output run.beir.bm25-multifield.robust04.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1934,7 +1848,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.robust04.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -1964,7 +1879,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.robust04.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2076,7 +1992,8 @@ Command to generate run:
   --topics beir-v1.0.0-arguana-test \
   --output run.beir.bm25-flat.arguana.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2105,7 +2022,8 @@ Command to generate run:
   --topics beir-v1.0.0-arguana-test \
   --output run.beir.bm25-multifield.arguana.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2135,7 +2053,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.arguana.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2165,7 +2084,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.arguana.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2277,7 +2197,8 @@ Command to generate run:
   --topics beir-v1.0.0-webis-touche2020-test \
   --output run.beir.bm25-flat.webis-touche2020.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2306,7 +2227,8 @@ Command to generate run:
   --topics beir-v1.0.0-webis-touche2020-test \
   --output run.beir.bm25-multifield.webis-touche2020.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2336,7 +2258,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.webis-touche2020.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2366,7 +2289,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.webis-touche2020.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -2478,7 +2402,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-android-test \
   --output run.beir.bm25-flat.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2486,7 +2411,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-english-test \
   --output run.beir.bm25-flat.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2494,7 +2420,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-gaming-test \
   --output run.beir.bm25-flat.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2502,7 +2429,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-gis-test \
   --output run.beir.bm25-flat.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2510,7 +2438,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-mathematica-test \
   --output run.beir.bm25-flat.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2518,7 +2447,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-physics-test \
   --output run.beir.bm25-flat.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2526,7 +2456,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-programmers-test \
   --output run.beir.bm25-flat.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2534,7 +2465,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-stats-test \
   --output run.beir.bm25-flat.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2542,7 +2474,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-tex-test \
   --output run.beir.bm25-flat.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2550,7 +2483,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-unix-test \
   --output run.beir.bm25-flat.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2558,7 +2492,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-webmasters-test \
   --output run.beir.bm25-flat.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2566,7 +2501,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-wordpress-test \
   --output run.beir.bm25-flat.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 
 
 </code></pre></blockquote>
@@ -2873,7 +2809,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-android-test \
   --output run.beir.bm25-multifield.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2881,7 +2818,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-english-test \
   --output run.beir.bm25-multifield.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2889,7 +2827,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-gaming-test \
   --output run.beir.bm25-multifield.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2897,7 +2836,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-gis-test \
   --output run.beir.bm25-multifield.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2905,7 +2845,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-mathematica-test \
   --output run.beir.bm25-multifield.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2913,7 +2854,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-physics-test \
   --output run.beir.bm25-multifield.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2921,7 +2863,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-programmers-test \
   --output run.beir.bm25-multifield.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2929,7 +2872,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-stats-test \
   --output run.beir.bm25-multifield.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2937,7 +2881,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-tex-test \
   --output run.beir.bm25-multifield.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2945,7 +2890,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-unix-test \
   --output run.beir.bm25-multifield.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2953,7 +2899,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-webmasters-test \
   --output run.beir.bm25-multifield.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -2961,7 +2908,8 @@ python -m pyserini.search.lucene \
   --topics beir-v1.0.0-cqadupstack-wordpress-test \
   --output run.beir.bm25-multifield.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 
 
 </code></pre></blockquote>
@@ -3269,7 +3217,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3278,7 +3227,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3287,7 +3237,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3296,7 +3247,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3305,7 +3257,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3314,7 +3267,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3323,7 +3277,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3332,7 +3287,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3341,7 +3297,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3350,7 +3307,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3359,7 +3317,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3368,7 +3327,8 @@ python -m pyserini.search.lucene \
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 
 </code></pre></blockquote>
@@ -3676,7 +3636,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3685,7 +3646,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3694,7 +3656,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3703,7 +3666,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3712,7 +3676,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3721,7 +3686,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3730,7 +3696,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3739,7 +3706,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3748,7 +3716,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3757,7 +3726,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3766,7 +3736,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
@@ -3775,7 +3746,8 @@ python -m pyserini.search.lucene \
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 
 
 </code></pre></blockquote>
@@ -4553,7 +4525,8 @@ Command to generate run:
   --topics beir-v1.0.0-quora-test \
   --output run.beir.bm25-flat.quora.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4582,7 +4555,8 @@ Command to generate run:
   --topics beir-v1.0.0-quora-test \
   --output run.beir.bm25-multifield.quora.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4612,7 +4586,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.quora.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4642,7 +4617,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.quora.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4754,7 +4730,8 @@ Command to generate run:
   --topics beir-v1.0.0-dbpedia-entity-test \
   --output run.beir.bm25-flat.dbpedia-entity.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4783,7 +4760,8 @@ Command to generate run:
   --topics beir-v1.0.0-dbpedia-entity-test \
   --output run.beir.bm25-multifield.dbpedia-entity.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4813,7 +4791,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.dbpedia-entity.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4843,7 +4822,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.dbpedia-entity.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4955,7 +4935,8 @@ Command to generate run:
   --topics beir-v1.0.0-scidocs-test \
   --output run.beir.bm25-flat.scidocs.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -4984,7 +4965,8 @@ Command to generate run:
   --topics beir-v1.0.0-scidocs-test \
   --output run.beir.bm25-multifield.scidocs.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5014,7 +4996,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.scidocs.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5044,7 +5027,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.scidocs.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5156,7 +5140,8 @@ Command to generate run:
   --topics beir-v1.0.0-fever-test \
   --output run.beir.bm25-flat.fever.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5185,7 +5170,8 @@ Command to generate run:
   --topics beir-v1.0.0-fever-test \
   --output run.beir.bm25-multifield.fever.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5215,7 +5201,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.fever.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5245,7 +5232,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.fever.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5357,7 +5345,8 @@ Command to generate run:
   --topics beir-v1.0.0-climate-fever-test \
   --output run.beir.bm25-flat.climate-fever.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5386,7 +5375,8 @@ Command to generate run:
   --topics beir-v1.0.0-climate-fever-test \
   --output run.beir.bm25-multifield.climate-fever.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5416,7 +5406,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.climate-fever.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5446,7 +5437,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.climate-fever.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5558,7 +5550,8 @@ Command to generate run:
   --topics beir-v1.0.0-scifact-test \
   --output run.beir.bm25-flat.scifact.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5587,7 +5580,8 @@ Command to generate run:
   --topics beir-v1.0.0-scifact-test \
   --output run.beir.bm25-multifield.scifact.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5617,7 +5611,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.scifact.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5647,7 +5642,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.scifact.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5735,7 +5731,7 @@ python -m pyserini.eval.trec_eval \
 
 <div style="padding-top: 20px"/>
 <div class="table-responsive">
-  <table class="table">
+  <table class="table wide-results">
     <thead>
       <tr>
         <th class="headertop"></th>
@@ -5823,7 +5819,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-android-test \
   --output run.beir.bm25-flat.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5852,7 +5849,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-android-test \
   --output run.beir.bm25-multifield.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5882,7 +5880,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -5912,7 +5911,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-android.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6024,7 +6024,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-english-test \
   --output run.beir.bm25-flat.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6053,7 +6054,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-english-test \
   --output run.beir.bm25-multifield.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6083,7 +6085,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6113,7 +6116,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-english.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6225,7 +6229,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-gaming-test \
   --output run.beir.bm25-flat.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6254,7 +6259,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-gaming-test \
   --output run.beir.bm25-multifield.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6284,7 +6290,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6314,7 +6321,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-gaming.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6426,7 +6434,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-gis-test \
   --output run.beir.bm25-flat.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6455,7 +6464,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-gis-test \
   --output run.beir.bm25-multifield.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6485,7 +6495,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6515,7 +6526,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-gis.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6627,7 +6639,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-mathematica-test \
   --output run.beir.bm25-flat.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6656,7 +6669,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-mathematica-test \
   --output run.beir.bm25-multifield.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6686,7 +6700,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6716,7 +6731,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-mathematica.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6828,7 +6844,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-physics-test \
   --output run.beir.bm25-flat.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6857,7 +6874,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-physics-test \
   --output run.beir.bm25-multifield.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6887,7 +6905,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -6917,7 +6936,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-physics.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7029,7 +7049,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-programmers-test \
   --output run.beir.bm25-flat.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7058,7 +7079,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-programmers-test \
   --output run.beir.bm25-multifield.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7088,7 +7110,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7118,7 +7141,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-programmers.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7230,7 +7254,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-stats-test \
   --output run.beir.bm25-flat.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7259,7 +7284,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-stats-test \
   --output run.beir.bm25-multifield.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7289,7 +7315,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7319,7 +7346,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-stats.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7431,7 +7459,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-tex-test \
   --output run.beir.bm25-flat.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7460,7 +7489,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-tex-test \
   --output run.beir.bm25-multifield.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7490,7 +7520,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7520,7 +7551,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-tex.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7632,7 +7664,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-unix-test \
   --output run.beir.bm25-flat.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7661,7 +7694,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-unix-test \
   --output run.beir.bm25-multifield.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7691,7 +7725,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7721,7 +7756,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-unix.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7833,7 +7869,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-webmasters-test \
   --output run.beir.bm25-flat.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7862,7 +7899,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-webmasters-test \
   --output run.beir.bm25-multifield.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7892,7 +7930,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -7922,7 +7961,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-webmasters.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -8034,7 +8074,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-wordpress-test \
   --output run.beir.bm25-flat.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query
+  --hits 1000 \
+  --bm25 --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -8063,7 +8104,8 @@ Command to generate run:
   --topics beir-v1.0.0-cqadupstack-wordpress-test \
   --output run.beir.bm25-multifield.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --bm25 --remove-query --fields contents=1.0 title=1.0
+  --hits 1000 \
+  --bm25 --remove-query --fields contents=1.0 title=1.0
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -8093,7 +8135,8 @@ Command to generate run:
   --encoder naver/splade-v3 \
   --output run.beir.splade-v3.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 
@@ -8123,7 +8166,8 @@ Command to generate run:
   --encoder lightonai/SlideOn \
   --output run.beir.slideon-pytorch.cqadupstack-wordpress.txt \
   --output-format trec \
-  --hits 1000 --impact --remove-query
+  --hits 1000 \
+  --impact --remove-query
 </code></pre></blockquote>
 Evaluation commands:
 

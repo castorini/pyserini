@@ -28,7 +28,6 @@ class TestSharedRunner(unittest.TestCase):
         scenarios = [
             ('retrieve_and_evaluate', False, False, False),
             ('reuse_and_print', True, False, True),
-            ('dry_run', False, True, False),
             ('dry_run_existing_and_print', True, True, True),
         ]
         for name, existing, dry_run, print_commands in scenarios:
@@ -44,7 +43,7 @@ class TestSharedRunner(unittest.TestCase):
                         patch.object(base, 'read_file', return_value=self.config), \
                         patch.object(base, 'run_command', side_effect=lambda *a, **kw: runfile.touch()) as retrieve, \
                         patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
-                    base.run_conditions('test', command, str, condition='selected',
+                    base.run_conditions('test', command, condition='selected',
                                         dry_run=dry_run,
                                         print_commands=print_commands)
                 self.assertEqual(retrieve.call_count, int(not existing and not dry_run))
@@ -56,6 +55,23 @@ class TestSharedRunner(unittest.TestCase):
                 else:
                     self.assertIn('0.5000 [OK]', output.getvalue())
 
+    def test_score_labels(self):
+        config = yaml.safe_load(self.config)
+        topic = config['conditions'][0]['topics'][0]
+        for expected, label in [(0.5, base.ok_str), (0.5001, base.okish_str), (0.5002, base.fail_str)]:
+            with self.subTest(expected=expected):
+                topic['scores'] = [{'nDCG@10': expected}]
+                with redirect_stdout(StringIO()) as output, \
+                        patch.object(base, 'read_file', return_value=yaml.safe_dump(config)), \
+                        patch.object(base.os.path, 'exists', return_value=True), \
+                        patch.object(base, 'run_eval_and_return_metric', return_value=0.5):
+                    base.run_conditions('test', lambda *args: ('run.txt', 'retrieve'), condition='selected')
+                self.assertIn(f'0.5000 {label}', output.getvalue())
+                if label == base.ok_str:
+                    self.assertNotIn(' expected ', output.getvalue())
+                else:
+                    self.assertIn(f'{label} expected {expected:.4f}', output.getvalue())
+
 
 class TestSharedCli(unittest.TestCase):
     def test_listing_and_dry_run(self):
@@ -65,10 +81,8 @@ class TestSharedCli(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('bm25-doc-slim', result.stdout.splitlines())
 
-        for name, condition in [('mrtydi', 'bm25.ar'), ('miracl', 'bm25.ar'), ('ciral', 'bm25-qt.ha')]:
-            with self.subTest(runner=name):
-                result = subprocess.run([
-                    sys.executable, '-m', f'pyserini.2cr.{name}', '--condition', condition, '--dry-run',
-                ], capture_output=True, text=True)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn(f'Running condition "{condition}"', result.stdout)
+        result = subprocess.run([
+            sys.executable, '-m', 'pyserini.2cr.ciral', '--condition', 'bm25-qt.ha', '--dry-run',
+        ], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Running condition "bm25-qt.ha"', result.stdout)

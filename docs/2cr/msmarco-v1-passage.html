@@ -12,121 +12,9 @@
     <!-- MDB -->
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
-    <style>
-tr.hide-table-padding td {
-  padding: 0;
-}
-
-.expand-button {
-  position: relative;
-}
-
-.accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '\25BC';
-  font-size: 0.6rem;
-}
-
-.accordion-toggle.collapsed .expand-button:after {
-  content: '\25B6';
-}
-
-.command-block {
-  margin: 0 0 16px;
-}
-
-.command-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-}
-
-.command-block pre {
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-blockquote.mycode2 {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 15px;
-}
-
-tr.accordion-toggle > td:nth-child(n+4),
-tr th.headerbottom[scope="col"] {
-  text-align: center;
-}
-
-tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}
-
-.copy-code-button {
-	border-radius: 0;
-	min-width: 0;
-	background: none repeat scroll 0 0 transparent;
-	background-color: grey;
-	color: #F1F2F3 !important;
-	cursor: pointer;
-	border-style: none;
-	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.7em;
-	font-weight: normal;
-	text-align: center;
-	text-decoration: none;
-	text-indent: 0;
-	text-transform: uppercase;
-	font-weight: 500;
-	line-height: 1rem;
-	margin: 0;
-	padding: 2px 5px;
-	position: static;
-	flex-shrink: 0;
-}
-
-.copy-code-button, ::before, ::after {
-	box-sizing: inherit;
-}
-
-.copy-code-button::before {
-	content: '';
-	display: inline-block;
-	width: 12px;
-	height: 12px;
-	margin-right: 3px;
-	background-size: contain;
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-	background-repeat: no-repeat;
-	position: relative;
-	top: 2px;
-}
-
-.copy-code-button:focus {
-    /* Avoid an ugly focus outline on click in Chrome,
-       but darken the button for accessibility.
-       See https://stackoverflow.com/a/25298082/1481479 */
-    /* background-color: #E6E6E6; */
-	outline: 0;
-}
-
-    </style>
+    <link rel="stylesheet" href="2cr.css" />
 </head>
-<body>
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -148,15 +36,14 @@ tr th.headerbottom {
 
 <div class="container my-4">
 
-<p>The two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproduction matrix below provides commands for reproducing experimental results reported in a number of papers, denoted by the references in square brackets.
-These runs take advantage of prebuilt indexes in Pyserini, so you don't need access to the raw corpus.
-Instructions for programmatic execution are shown at the bottom of this page.</p>
-
-<p>The experimental conditions and reference scores are defined in the <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/msmarco-v1-passage.yaml">YAML configuration</a>.
-Not all experimental conditions are shown in the table below.</p>
+<p>Pyserini offers what we call two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions (2CRs) that allow you to easily reproduce different experimental results on standard benchmark test collections.
+These runs take advantage of prebuilt indexes, so you don't need access to the raw corpus.
+The concept is articulated in our manifesto, <a href="https://arxiv.org/abs/2212.13534">Building a Culture of Reproducibility in Academic Research</a>.
+The experimental conditions and reference scores shown here are defined in a <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/msmarco-v1-passage.yaml">YAML configuration</a> (note that all experimental conditions are rendered below, so check the YAML for the complete set of available conditions).
+Instructions for programmatic execution are provided at the bottom of this page.</p>
 
 <div class="table-responsive">
-  <table class="table">
+  <table class="table grouped-results">
     <thead>
 <tr><th class="headertop"></th><th class="headertop"></th><th class="headertop"></th><th class="headertop" colspan="4"><b>TREC 2019</b></th><th class="headertop" colspan="4"><b>TREC 2020</b></th><th class="headertop" colspan="2"><b>MS MARCO dev</b></th></tr>
 <tr><th class="headerbottom"></th><th class="headerbottom"></th><th class="headerbottom"></th><th class="headerbottom" scope="col">AP@1K</th><th class="headerbottom" scope="col">nDCG@10</th><th class="headerbottom" scope="col">R@1K</th><th class="headerbottom"></th><th class="headerbottom" scope="col">AP@1K</th><th class="headerbottom" scope="col">nDCG@10</th><th class="headerbottom" scope="col">R@1K</th><th class="headerbottom"></th><th class="headerbottom" scope="col">RR@10</th><th class="headerbottom" scope="col">R@1K</th></tr>
@@ -691,8 +578,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics dl19-passage \
-  --output run.msmarco-v1-passage.qld-default.dl19-passage.txt \
-  --qld
+  --output run.msmarco-v1-passage.qld-default.dl19-passage.txt --qld
 </code></pre>
 </div>
 <div class="command-block">
@@ -712,8 +598,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics dl20-passage \
-  --output run.msmarco-v1-passage.qld-default.dl20-passage.txt \
-  --qld
+  --output run.msmarco-v1-passage.qld-default.dl20-passage.txt --qld
 </code></pre>
 </div>
 <div class="command-block">
@@ -733,8 +618,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics msmarco-v1-passage.dev \
-  --output run.msmarco-v1-passage.qld-default.msmarco-v1-passage.dev.txt \
-  --qld
+  --output run.msmarco-v1-passage.qld-default.msmarco-v1-passage.dev.txt --qld
 </code></pre>
 </div>
 <div class="command-block">
@@ -775,8 +659,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics dl19-passage \
-  --output run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt \
-  --qld --rm3
+  --output run.msmarco-v1-passage.qld-rm3-default.dl19-passage.txt --qld --rm3
 </code></pre>
 </div>
 <div class="command-block">
@@ -796,8 +679,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics dl20-passage \
-  --output run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt \
-  --qld --rm3
+  --output run.msmarco-v1-passage.qld-rm3-default.dl20-passage.txt --qld --rm3
 </code></pre>
 </div>
 <div class="command-block">
@@ -817,8 +699,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics msmarco-v1-passage.dev \
-  --output run.msmarco-v1-passage.qld-rm3-default.msmarco-v1-passage.dev.txt \
-  --qld --rm3
+  --output run.msmarco-v1-passage.qld-rm3-default.msmarco-v1-passage.dev.txt --qld --rm3
 </code></pre>
 </div>
 <div class="command-block">
@@ -859,8 +740,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics dl19-passage \
-  --output run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt \
-  --qld --rocchio
+  --output run.msmarco-v1-passage.qld-rocchio-default.dl19-passage.txt --qld --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -880,8 +760,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics dl20-passage \
-  --output run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt \
-  --qld --rocchio
+  --output run.msmarco-v1-passage.qld-rocchio-default.dl20-passage.txt --qld --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -901,8 +780,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --threads 16 --batch-size 128 \
   --index msmarco-v1-passage \
   --topics msmarco-v1-passage.dev \
-  --output run.msmarco-v1-passage.qld-rocchio-default.msmarco-v1-passage.dev.txt \
-  --qld --rocchio
+  --output run.msmarco-v1-passage.qld-rocchio-default.msmarco-v1-passage.dev.txt --qld --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -1452,7 +1330,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder castorini/unicoil-noexp-msmarco-passage \
   --output run.msmarco-v1-passage.unicoil-noexp-pytorch.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1474,7 +1353,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder castorini/unicoil-noexp-msmarco-passage \
   --output run.msmarco-v1-passage.unicoil-noexp-pytorch.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1496,7 +1376,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder castorini/unicoil-noexp-msmarco-passage \
   --output run.msmarco-v1-passage.unicoil-noexp-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1539,7 +1420,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder UniCoil \
   --output run.msmarco-v1-passage.unicoil-noexp-onnx.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1561,7 +1443,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder UniCoil \
   --output run.msmarco-v1-passage.unicoil-noexp-onnx.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1583,7 +1466,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder UniCoil \
   --output run.msmarco-v1-passage.unicoil-noexp-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1626,7 +1510,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder castorini/unicoil-msmarco-passage \
   --output run.msmarco-v1-passage.unicoil-pytorch.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1648,7 +1533,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder castorini/unicoil-msmarco-passage \
   --output run.msmarco-v1-passage.unicoil-pytorch.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1670,7 +1556,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder castorini/unicoil-msmarco-passage \
   --output run.msmarco-v1-passage.unicoil-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1713,7 +1600,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder UniCoil \
   --output run.msmarco-v1-passage.unicoil-onnx.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1735,7 +1623,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder UniCoil \
   --output run.msmarco-v1-passage.unicoil-onnx.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1757,7 +1646,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder UniCoil \
   --output run.msmarco-v1-passage.unicoil-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1801,7 +1691,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder naver/splade-cocondenser-ensembledistil \
   --output run.msmarco-v1-passage.splade-pp-ed-pytorch.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1823,7 +1714,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder naver/splade-cocondenser-ensembledistil \
   --output run.msmarco-v1-passage.splade-pp-ed-pytorch.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1845,7 +1737,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder naver/splade-cocondenser-ensembledistil \
   --output run.msmarco-v1-passage.splade-pp-ed-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1888,7 +1781,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder SpladePlusPlusEnsembleDistil \
   --output run.msmarco-v1-passage.splade-pp-ed-onnx.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1910,7 +1804,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder SpladePlusPlusEnsembleDistil \
   --output run.msmarco-v1-passage.splade-pp-ed-onnx.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1932,7 +1827,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder SpladePlusPlusEnsembleDistil \
   --output run.msmarco-v1-passage.splade-pp-ed-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -1975,7 +1871,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder naver/splade-cocondenser-ensembledistil \
   --output run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl19-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -1997,7 +1894,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder naver/splade-cocondenser-ensembledistil \
   --output run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.dl20-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2019,7 +1917,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder naver/splade-cocondenser-ensembledistil \
   --output run.msmarco-v1-passage.splade-pp-ed-rocchio-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2062,7 +1961,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder SpladePlusPlusEnsembleDistil \
   --output run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl19-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2084,7 +1984,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder SpladePlusPlusEnsembleDistil \
   --output run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.dl20-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2106,7 +2007,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder SpladePlusPlusEnsembleDistil \
   --output run.msmarco-v1-passage.splade-pp-ed-rocchio-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2149,7 +2051,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder naver/splade-cocondenser-selfdistil \
   --output run.msmarco-v1-passage.splade-pp-sd-pytorch.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2171,7 +2074,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder naver/splade-cocondenser-selfdistil \
   --output run.msmarco-v1-passage.splade-pp-sd-pytorch.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2193,7 +2097,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder naver/splade-cocondenser-selfdistil \
   --output run.msmarco-v1-passage.splade-pp-sd-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2236,7 +2141,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder SpladePlusPlusSelfDistil \
   --output run.msmarco-v1-passage.splade-pp-sd-onnx.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2258,7 +2164,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder SpladePlusPlusSelfDistil \
   --output run.msmarco-v1-passage.splade-pp-sd-onnx.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2280,7 +2187,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder SpladePlusPlusSelfDistil \
   --output run.msmarco-v1-passage.splade-pp-sd-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2323,7 +2231,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder naver/splade-cocondenser-selfdistil \
   --output run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl19-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2345,7 +2254,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder naver/splade-cocondenser-selfdistil \
   --output run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.dl20-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2367,7 +2277,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder naver/splade-cocondenser-selfdistil \
   --output run.msmarco-v1-passage.splade-pp-sd-rocchio-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2410,7 +2321,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder SpladePlusPlusSelfDistil \
   --output run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl19-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2432,7 +2344,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder SpladePlusPlusSelfDistil \
   --output run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.dl20-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2454,7 +2367,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder SpladePlusPlusSelfDistil \
   --output run.msmarco-v1-passage.splade-pp-sd-rocchio-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2497,7 +2411,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder naver/splade-v3 \
   --output run.msmarco-v1-passage.splade-v3-pytorch.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2519,7 +2434,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder naver/splade-v3 \
   --output run.msmarco-v1-passage.splade-v3-pytorch.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2541,7 +2457,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder naver/splade-v3 \
   --output run.msmarco-v1-passage.splade-v3-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2584,7 +2501,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder naver/splade-v3 \
   --output run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl19-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2606,7 +2524,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder naver/splade-v3 \
   --output run.msmarco-v1-passage.splade-v3-rocchio-pytorch.dl20-passage.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2628,7 +2547,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder naver/splade-v3 \
   --output run.msmarco-v1-passage.splade-v3-rocchio-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact --rocchio
+  --hits 1000 \
+  --impact --rocchio
 </code></pre>
 </div>
 <div class="command-block">
@@ -2672,7 +2592,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --encoder lightonai/SlideOn \
   --output run.msmarco-v1-passage.slideon-pytorch.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2694,7 +2615,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --encoder lightonai/SlideOn \
   --output run.msmarco-v1-passage.slideon-pytorch.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2716,7 +2638,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --encoder lightonai/SlideOn \
   --output run.msmarco-v1-passage.slideon-pytorch.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2759,7 +2682,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --topics dl19-passage \
   --onnx-encoder SlideOn \
   --output run.msmarco-v1-passage.slideon-onnx.dl19-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2781,7 +2705,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --topics dl20-passage \
   --onnx-encoder SlideOn \
   --output run.msmarco-v1-passage.slideon-onnx.dl20-passage.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2803,7 +2728,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --topics msmarco-v1-passage.dev \
   --onnx-encoder SlideOn \
   --output run.msmarco-v1-passage.slideon-onnx.msmarco-v1-passage.dev.txt \
-  --hits 1000 --impact
+  --hits 1000 \
+  --impact
 </code></pre>
 </div>
 <div class="command-block">
@@ -2930,8 +2856,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.ance \
   --topics dl19-passage \
   --encoder castorini/ance-msmarco-passage \
-  --output run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.ance-avg-prf-pytorch.dl19-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -2952,8 +2877,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.ance \
   --topics dl20-passage \
   --encoder castorini/ance-msmarco-passage \
-  --output run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.ance-avg-prf-pytorch.dl20-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -2974,8 +2898,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.ance \
   --topics msmarco-v1-passage.dev \
   --encoder castorini/ance-msmarco-passage \
-  --output run.msmarco-v1-passage.ance-avg-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.ance-avg-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3017,8 +2940,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.ance \
   --topics dl19-passage \
   --encoder castorini/ance-msmarco-passage \
-  --output run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl19-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3039,8 +2961,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.ance \
   --topics dl20-passage \
   --encoder castorini/ance-msmarco-passage \
-  --output run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.ance-rocchio-prf-pytorch.dl20-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3061,8 +2982,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.ance \
   --topics msmarco-v1-passage.dev \
   --encoder castorini/ance-msmarco-passage \
-  --output run.msmarco-v1-passage.ance-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.ance-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3189,8 +3109,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.sbert \
   --topics dl19-passage \
   --encoder sentence-transformers/msmarco-distilbert-base-v3 \
-  --output run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl19-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3211,8 +3130,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.sbert \
   --topics dl20-passage \
   --encoder sentence-transformers/msmarco-distilbert-base-v3 \
-  --output run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.sbert-avg-prf-pytorch.dl20-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3233,8 +3151,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.sbert \
   --topics msmarco-v1-passage.dev \
   --encoder sentence-transformers/msmarco-distilbert-base-v3 \
-  --output run.msmarco-v1-passage.sbert-avg-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.sbert-avg-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3276,8 +3193,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.sbert \
   --topics dl19-passage \
   --encoder sentence-transformers/msmarco-distilbert-base-v3 \
-  --output run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl19-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3298,8 +3214,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.sbert \
   --topics dl20-passage \
   --encoder sentence-transformers/msmarco-distilbert-base-v3 \
-  --output run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.dl20-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3320,8 +3235,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.sbert \
   --topics msmarco-v1-passage.dev \
   --encoder sentence-transformers/msmarco-distilbert-base-v3 \
-  --output run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.sbert-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3532,8 +3446,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.distilbert-dot-tas_b-b256 \
   --topics dl19-passage \
   --encoder sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco \
-  --output run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl19-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3554,8 +3467,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.distilbert-dot-tas_b-b256 \
   --topics dl20-passage \
   --encoder sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco \
-  --output run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.dl20-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3576,8 +3488,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.distilbert-dot-tas_b-b256 \
   --topics msmarco-v1-passage.dev \
   --encoder sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco \
-  --output run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.distilbert-kd-tasb-avg-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3619,8 +3530,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.distilbert-dot-tas_b-b256 \
   --topics dl19-passage \
   --encoder sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco \
-  --output run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl19-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3641,8 +3551,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.distilbert-dot-tas_b-b256 \
   --topics dl20-passage \
   --encoder sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco \
-  --output run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.dl20-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3663,8 +3572,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.distilbert-dot-tas_b-b256 \
   --topics msmarco-v1-passage.dev \
   --encoder sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco \
-  --output run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.distilbert-kd-tasb-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3791,8 +3699,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.tct_colbert-v2-hnp \
   --topics dl19-passage \
   --encoder castorini/tct_colbert-v2-hnp-msmarco \
-  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl19-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3813,8 +3720,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.tct_colbert-v2-hnp \
   --topics dl20-passage \
   --encoder castorini/tct_colbert-v2-hnp-msmarco \
-  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.dl20-passage.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3835,8 +3741,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.tct_colbert-v2-hnp \
   --topics msmarco-v1-passage.dev \
   --encoder castorini/tct_colbert-v2-hnp-msmarco \
-  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method avg --prf-depth 3
+  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-avg-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method avg --prf-depth 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -3878,8 +3783,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --index msmarco-v1-passage.tct_colbert-v2-hnp \
   --topics dl19-passage \
   --encoder castorini/tct_colbert-v2-hnp-msmarco \
-  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl19-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3900,8 +3804,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --index msmarco-v1-passage.tct_colbert-v2-hnp \
   --topics dl20-passage \
   --encoder castorini/tct_colbert-v2-hnp-msmarco \
-  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.dl20-passage.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -3922,8 +3825,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --index msmarco-v1-passage.tct_colbert-v2-hnp \
   --topics msmarco-v1-passage.dev \
   --encoder castorini/tct_colbert-v2-hnp-msmarco \
-  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt \
-  --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
+  --output run.msmarco-v1-passage.tct_colbert-v2-hnp-rocchio-prf-pytorch.msmarco-v1-passage.dev.txt --prf-method rocchio --prf-depth 5 --rocchio-alpha 0.4 --rocchio-beta 0.6 --rocchio-topk 5
 </code></pre>
 </div>
 <div class="command-block">
@@ -4149,7 +4051,9 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --encoder castorini/slimr-msmarco-passage \
   --encoded-corpus scipy-sparse-vectors.msmarco-v1-passage-slimr \
   --output run.msmarco-v1-passage.slimr.dl19-passage.txt \
-  --output-format msmarco --hits 1000 --impact --min-idf 3
+  --output-format msmarco \
+  --hits 1000 \
+  --impact --min-idf 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -4172,7 +4076,9 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --encoder castorini/slimr-msmarco-passage \
   --encoded-corpus scipy-sparse-vectors.msmarco-v1-passage-slimr \
   --output run.msmarco-v1-passage.slimr.dl20-passage.txt \
-  --output-format msmarco --hits 1000 --impact --min-idf 3
+  --output-format msmarco \
+  --hits 1000 \
+  --impact --min-idf 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -4195,7 +4101,9 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --encoder castorini/slimr-msmarco-passage \
   --encoded-corpus scipy-sparse-vectors.msmarco-v1-passage-slimr \
   --output run.msmarco-v1-passage.slimr.msmarco-v1-passage.dev.txt \
-  --output-format msmarco --hits 1000 --impact --min-idf 3
+  --output-format msmarco \
+  --hits 1000 \
+  --impact --min-idf 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -4239,7 +4147,9 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
   --encoder castorini/slimr-pp-msmarco-passage \
   --encoded-corpus scipy-sparse-vectors.msmarco-v1-passage-slimr-pp \
   --output run.msmarco-v1-passage.slimr-pp.dl19-passage.txt \
-  --output-format msmarco --hits 1000 --impact --min-idf 3
+  --output-format msmarco \
+  --hits 1000 \
+  --impact --min-idf 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -4262,7 +4172,9 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
   --encoder castorini/slimr-pp-msmarco-passage \
   --encoded-corpus scipy-sparse-vectors.msmarco-v1-passage-slimr-pp \
   --output run.msmarco-v1-passage.slimr-pp.dl20-passage.txt \
-  --output-format msmarco --hits 1000 --impact --min-idf 3
+  --output-format msmarco \
+  --hits 1000 \
+  --impact --min-idf 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -4285,7 +4197,9 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
   --encoder castorini/slimr-pp-msmarco-passage \
   --encoded-corpus scipy-sparse-vectors.msmarco-v1-passage-slimr-pp \
   --output run.msmarco-v1-passage.slimr-pp.msmarco-v1-passage.dev.txt \
-  --output-format msmarco --hits 1000 --impact --min-idf 3
+  --output-format msmarco \
+  --hits 1000 \
+  --impact --min-idf 3
 </code></pre>
 </div>
 <div class="command-block">
@@ -5073,7 +4987,8 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
-  --encoder BAAI/bge-base-en-v1.5 --l2-norm --query-prefix &quot;Represent this sentence for searching relevant passages:&quot; \
+  --encoder BAAI/bge-base-en-v1.5 --l2-norm \
+  --query-prefix &quot;Represent this sentence for searching relevant passages:&quot; \
   --index msmarco-v1-passage.bge-base-en-v1.5 \
   --topics dl19-passage \
   --output run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl19-passage.txt \
@@ -5096,7 +5011,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
-  --encoder BAAI/bge-base-en-v1.5 --l2-norm --query-prefix &quot;Represent this sentence for searching relevant passages:&quot; \
+  --encoder BAAI/bge-base-en-v1.5 --l2-norm \
+  --query-prefix &quot;Represent this sentence for searching relevant passages:&quot; \
   --index msmarco-v1-passage.bge-base-en-v1.5 \
   --topics dl20-passage \
   --output run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.dl20-passage.txt \
@@ -5119,7 +5035,8 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --encoder-class auto \
-  --encoder BAAI/bge-base-en-v1.5 --l2-norm --query-prefix &quot;Represent this sentence for searching relevant passages:&quot; \
+  --encoder BAAI/bge-base-en-v1.5 --l2-norm \
+  --query-prefix &quot;Represent this sentence for searching relevant passages:&quot; \
   --index msmarco-v1-passage.bge-base-en-v1.5 \
   --topics msmarco-v1-passage.dev \
   --output run.msmarco-v1-passage.bge-base-en-v1.5.faiss-flat.pytorch.msmarco-v1-passage.dev.txt \

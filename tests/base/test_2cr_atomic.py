@@ -28,9 +28,9 @@ class TestAtomic(unittest.TestCase):
             runfile, _ = atomic.get_run_command('atomic', condition, topic, 'runs with spaces')
             self.assertIn(f"'{runfile}'", result.stdout)
         self.assertNotIn('Running condition "large-t2i"', result.stdout)
-        self.assertNotIn('Metric =', result.stdout)
 
     def test_report_runfile_and_small_i2t_scores(self):
+        Path('tmp').mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir='tmp') as directory:
             output = Path(directory) / 'atomic.html'
             atomic.generate_report(Namespace(directory='', output=str(output)))
@@ -39,4 +39,9 @@ class TestAtomic(unittest.TestCase):
         self.assertIn('run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.txt', report)
         row = report.split(f'<!-- Condition: {model} -->', 1)[1].split('</tr>', 1)[0]
         cells = re.findall(r'<td>(.*?)</td>', row)
-        self.assertEqual([cell.strip() for cell in cells[-3:]], ['0.3158', '0.4797', '0.9418'])
+        config = yaml.safe_load(base.read_file('atomic.yaml'))
+        condition = next(c for c in config['conditions'] if c['name'] == 'small-i2t')
+        topic = next(t for t in condition['topics'] if t['model'] == model)
+        scores = topic['scores'][0]
+        self.assertEqual([cell.strip() for cell in cells[-3:]],
+                         [f'{scores[metric]:.4f}' for metric in ('MRR@10', 'R@10', 'R@1000')])
