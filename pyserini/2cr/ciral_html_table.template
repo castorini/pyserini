@@ -1,22 +1,27 @@
 <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
+  <table class="table">
     <thead>
       <tr>
-        <th scope="col"></th>
-        <th scope="col">$desc</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="col" rowspan="2">$desc</th>
+        <th scope="colgroup" colspan="2">Hausa</th>
+        <th scope="colgroup" colspan="2">Somali</th>
+        <th scope="colgroup" colspan="2">Swahili</th>
+        <th scope="colgroup" colspan="2">Yoruba</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="colgroup" colspan="2">Avg</th>
+      </tr>
+      <tr>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
       </tr>
     </thead>
     <tbody>

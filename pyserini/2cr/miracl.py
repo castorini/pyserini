@@ -68,6 +68,7 @@ models = list(html_display)
 def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split, metric):
     row_cnt = 1
     html_rows = []
+    command_template = Template(read_file('html_commands.template'))
 
     for model in models:
         s = Template(row_template)
@@ -98,9 +99,15 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
               table[keys["yo"]][split][metric]
         avg = sum / used_langs
 
-        headers = {f'topic_header{i}': topic_headers[keys[lang[0]]]
-                   for i, lang in enumerate(languages, 1)}
-        s = s.substitute(**headers, table_cnt=table_id,
+        panels = {}
+        for i, (lang, _) in enumerate(languages, 1):
+            key = keys[lang]
+            topics, qrels = topic_headers[key]
+            panels[f'panel{i}'] = command_template.substitute(
+                tab_id=f'table{table_id}-row{row_cnt}-tab{i}', active=' show active' if i == 1 else '',
+                topics=escape(topics), qrels=escape(qrels), command=escape(commands[key]),
+                eval_commands=escape(eval_commands[key][metric]))
+        s = s.substitute(**panels, table_cnt=table_id,
                          row_cnt=row_cnt,
                          model=html_display[model],
                          ar=f'{table[keys["ar"]][split][metric]:.3f}',
@@ -121,43 +128,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
                          zh=f'{table[keys["zh"]][split][metric]:.3f}',
                          de=f'{table[keys["de"]][split][metric]:.3f}',
                          yo=f'{table[keys["yo"]][split][metric]:.3f}',
-                         avg=f'{avg:.3f}',
-                         cmd1=f'{commands[keys["ar"]]}',
-                         cmd2=f'{commands[keys["bn"]]}',
-                         cmd3=f'{commands[keys["en"]]}',
-                         cmd4=f'{commands[keys["es"]]}',
-                         cmd5=f'{commands[keys["fa"]]}',
-                         cmd6=f'{commands[keys["fi"]]}',
-                         cmd7=f'{commands[keys["fr"]]}',
-                         cmd8=f'{commands[keys["hi"]]}',
-                         cmd9=f'{commands[keys["id"]]}',
-                         cmd10=f'{commands[keys["ja"]]}',
-                         cmd11=f'{commands[keys["ko"]]}',
-                         cmd12=f'{commands[keys["ru"]]}',
-                         cmd13=f'{commands[keys["sw"]]}',
-                         cmd14=f'{commands[keys["te"]]}',
-                         cmd15=f'{commands[keys["th"]]}',
-                         cmd16=f'{commands[keys["zh"]]}',
-                         cmd17=f'{commands[keys["de"]]}',
-                         cmd18=f'{commands[keys["yo"]]}',
-                         eval_cmd1=f'{eval_commands[keys["ar"]][metric]}',
-                         eval_cmd2=f'{eval_commands[keys["bn"]][metric]}',
-                         eval_cmd3=f'{eval_commands[keys["en"]][metric]}',
-                         eval_cmd4=f'{eval_commands[keys["es"]][metric]}',
-                         eval_cmd5=f'{eval_commands[keys["fa"]][metric]}',
-                         eval_cmd6=f'{eval_commands[keys["fi"]][metric]}',
-                         eval_cmd7=f'{eval_commands[keys["fr"]][metric]}',
-                         eval_cmd8=f'{eval_commands[keys["hi"]][metric]}',
-                         eval_cmd9=f'{eval_commands[keys["id"]][metric]}',
-                         eval_cmd10=f'{eval_commands[keys["ja"]][metric]}',
-                         eval_cmd11=f'{eval_commands[keys["ko"]][metric]}',
-                         eval_cmd12=f'{eval_commands[keys["ru"]][metric]}',
-                         eval_cmd13=f'{eval_commands[keys["sw"]][metric]}',
-                         eval_cmd14=f'{eval_commands[keys["te"]][metric]}',
-                         eval_cmd15=f'{eval_commands[keys["th"]][metric]}',
-                         eval_cmd16=f'{eval_commands[keys["zh"]][metric]}',
-                         eval_cmd17=f'{eval_commands[keys["de"]][metric]}',
-                         eval_cmd18=f'{eval_commands[keys["yo"]][metric]}')
+                         avg=f'{avg:.3f}')
 
         s = s.replace("0.000", "--")
         html_rows.append(s)
@@ -168,7 +139,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, topic_head
 
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-    topic_headers = defaultdict(lambda: '')
+    topic_headers = defaultdict(lambda: ('', ''))
     commands = defaultdict(lambda: '')
     eval_commands = defaultdict(lambda: defaultdict(lambda: ''))
 
@@ -184,8 +155,7 @@ def generate_report(args):
                 split = topic_set['split']
                 runfile, cmd = get_run_command('miracl', condition, topic_set, args.directory)
                 if split == 'dev':
-                    topic_headers[name] = (f'<p>topics: <code>{escape(topic_set["topic_key"])}</code> / '
-                                           f'qrels: <code>{escape(topic_set["eval_key"])}</code></p>')
+                    topic_headers[name] = (topic_set["topic_key"], topic_set["eval_key"])
                     commands[name] = format_run_command(cmd)
                 for expected in topic_set['scores']:
                     for metric, score in expected.items():

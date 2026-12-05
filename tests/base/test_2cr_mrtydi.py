@@ -2,6 +2,7 @@ import importlib
 import tempfile
 import unittest
 from argparse import Namespace
+from html import unescape
 from pathlib import Path
 
 
@@ -13,7 +14,7 @@ class TestMrtydi(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'report.html'
             mrtydi.generate_report(Namespace(output=str(output), directory='runs with spaces'))
-            html = output.read_text()
+            html = unescape(output.read_text())
             self.assertIn('mrtydi-v1.1-arabic-test', html)
             self.assertIn("'runs with spaces/run.mrtydi.bm25.ar.test.txt'", html)
             self.assertNotIn('$topics', html)

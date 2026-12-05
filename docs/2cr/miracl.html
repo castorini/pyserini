@@ -12,116 +12,9 @@
     <!-- MDB -->
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
-    <style>
-tr.hide-table-padding td {
-  padding: 0;
-}
-
-.expand-button {
-  position: relative;
-}
-
-.accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '\25BC';
-  font-size: 0.6rem;
-}
-
-.accordion-toggle.collapsed .expand-button:after {
-  content: '\25B6';
-}
-
-.command-block {
-  margin: 0 0 16px;
-}
-
-.command-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-}
-
-.command-block pre {
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-blockquote.mycode2 {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 15px;
-}
-
-tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}
-
-.copy-code-button {
-	border-radius: 0;
-	min-width: 0;
-	background: none repeat scroll 0 0 transparent;
-	background-color: grey;
-	color: #F1F2F3 !important;
-	cursor: pointer;
-	border-style: none;
-	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.7em;
-	font-weight: normal;
-	text-align: center;
-	text-decoration: none;
-	text-indent: 0;
-	text-transform: uppercase;
-	font-weight: 500;
-	line-height: 1rem;
-	margin: 0;
-	padding: 2px 5px;
-	position: static;
-	flex-shrink: 0;
-}
-
-.copy-code-button, ::before, ::after {
-	box-sizing: inherit;
-}
-
-.copy-code-button::before {
-	content: '';
-	display: inline-block;
-	width: 12px;
-	height: 12px;
-	margin-right: 3px;
-	background-size: contain;
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-	background-repeat: no-repeat;
-	position: relative;
-	top: 2px;
-}
-
-.copy-code-button:focus {
-    /* Avoid an ugly focus outline on click in Chrome,
-       but darken the button for accessibility.
-       See https://stackoverflow.com/a/25298082/1481479 */
-    /* background-color: #E6E6E6; */
-	outline: 0;
-}
-
-    </style>
+    <link rel="stylesheet" href="2cr.css" />
 </head>
-<body>
+<body class="miracl-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -284,7 +177,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row1-content">
-  <div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1">
+<div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -303,9 +196,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ar-dev run.miracl.bm25.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2">
+<div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -324,9 +217,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-bn-dev run.miracl.bm25.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab3" role="tabpanel" aria-labelledby="table1-row1-tab3">
+<div class="tab-pane fade" id="table1-row1-tab3" role="tabpanel" aria-labelledby="table1-row1-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -345,9 +238,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-en-dev run.miracl.bm25.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab4" role="tabpanel" aria-labelledby="table1-row1-tab4">
+<div class="tab-pane fade" id="table1-row1-tab4" role="tabpanel" aria-labelledby="table1-row1-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -366,9 +259,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-es-dev run.miracl.bm25.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab5" role="tabpanel" aria-labelledby="table1-row1-tab5">
+<div class="tab-pane fade" id="table1-row1-tab5" role="tabpanel" aria-labelledby="table1-row1-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -387,9 +280,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fa-dev run.miracl.bm25.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab6" role="tabpanel" aria-labelledby="table1-row1-tab6">
+<div class="tab-pane fade" id="table1-row1-tab6" role="tabpanel" aria-labelledby="table1-row1-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -408,9 +301,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fi-dev run.miracl.bm25.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab7" role="tabpanel" aria-labelledby="table1-row1-tab7">
+<div class="tab-pane fade" id="table1-row1-tab7" role="tabpanel" aria-labelledby="table1-row1-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -429,9 +322,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fr-dev run.miracl.bm25.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab8" role="tabpanel" aria-labelledby="table1-row1-tab8">
+<div class="tab-pane fade" id="table1-row1-tab8" role="tabpanel" aria-labelledby="table1-row1-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -450,9 +343,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-hi-dev run.miracl.bm25.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab9" role="tabpanel" aria-labelledby="table1-row1-tab9">
+<div class="tab-pane fade" id="table1-row1-tab9" role="tabpanel" aria-labelledby="table1-row1-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -471,9 +364,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-id-dev run.miracl.bm25.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab10" role="tabpanel" aria-labelledby="table1-row1-tab10">
+<div class="tab-pane fade" id="table1-row1-tab10" role="tabpanel" aria-labelledby="table1-row1-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -492,9 +385,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ja-dev run.miracl.bm25.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab11" role="tabpanel" aria-labelledby="table1-row1-tab11">
+<div class="tab-pane fade" id="table1-row1-tab11" role="tabpanel" aria-labelledby="table1-row1-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -513,9 +406,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ko-dev run.miracl.bm25.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab12" role="tabpanel" aria-labelledby="table1-row1-tab12">
+<div class="tab-pane fade" id="table1-row1-tab12" role="tabpanel" aria-labelledby="table1-row1-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -534,9 +427,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ru-dev run.miracl.bm25.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab13" role="tabpanel" aria-labelledby="table1-row1-tab13">
+<div class="tab-pane fade" id="table1-row1-tab13" role="tabpanel" aria-labelledby="table1-row1-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -555,11 +448,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-sw-dev run.miracl.bm25.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab14" role="tabpanel" aria-labelledby="table1-row1-tab14">
+<div class="tab-pane fade" id="table1-row1-tab14" role="tabpanel" aria-labelledby="table1-row1-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -577,11 +469,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-te-dev run.miracl.bm25.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab15" role="tabpanel" aria-labelledby="table1-row1-tab15">
+<div class="tab-pane fade" id="table1-row1-tab15" role="tabpanel" aria-labelledby="table1-row1-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -599,10 +490,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-th-dev run.miracl.bm25.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row1-tab16" role="tabpanel" aria-labelledby="table1-row1-tab16">
+<div class="tab-pane fade" id="table1-row1-tab16" role="tabpanel" aria-labelledby="table1-row1-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -621,10 +511,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-zh-dev run.miracl.bm25.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table1-row1-tab17" role="tabpanel" aria-labelledby="table1-row1-tab17">
+<div class="tab-pane fade" id="table1-row1-tab17" role="tabpanel" aria-labelledby="table1-row1-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -643,10 +532,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-de-dev run.miracl.bm25.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row1-tab18" role="tabpanel" aria-labelledby="table1-row1-tab18">
+<div class="tab-pane fade" id="table1-row1-tab18" role="tabpanel" aria-labelledby="table1-row1-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -665,9 +553,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-yo-dev run.miracl.bm25.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -766,7 +653,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row2-content">
-  <div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1">
+<div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -785,9 +672,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ar-dev run.miracl.mdpr-tied-pft-msmarco.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2">
+<div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -806,9 +693,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-bn-dev run.miracl.mdpr-tied-pft-msmarco.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab3" role="tabpanel" aria-labelledby="table1-row2-tab3">
+<div class="tab-pane fade" id="table1-row2-tab3" role="tabpanel" aria-labelledby="table1-row2-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -827,9 +714,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-en-dev run.miracl.mdpr-tied-pft-msmarco.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab4" role="tabpanel" aria-labelledby="table1-row2-tab4">
+<div class="tab-pane fade" id="table1-row2-tab4" role="tabpanel" aria-labelledby="table1-row2-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -848,9 +735,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-es-dev run.miracl.mdpr-tied-pft-msmarco.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab5" role="tabpanel" aria-labelledby="table1-row2-tab5">
+<div class="tab-pane fade" id="table1-row2-tab5" role="tabpanel" aria-labelledby="table1-row2-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -869,9 +756,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fa-dev run.miracl.mdpr-tied-pft-msmarco.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab6" role="tabpanel" aria-labelledby="table1-row2-tab6">
+<div class="tab-pane fade" id="table1-row2-tab6" role="tabpanel" aria-labelledby="table1-row2-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -890,9 +777,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fi-dev run.miracl.mdpr-tied-pft-msmarco.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab7" role="tabpanel" aria-labelledby="table1-row2-tab7">
+<div class="tab-pane fade" id="table1-row2-tab7" role="tabpanel" aria-labelledby="table1-row2-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -911,9 +798,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fr-dev run.miracl.mdpr-tied-pft-msmarco.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab8" role="tabpanel" aria-labelledby="table1-row2-tab8">
+<div class="tab-pane fade" id="table1-row2-tab8" role="tabpanel" aria-labelledby="table1-row2-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -932,9 +819,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-hi-dev run.miracl.mdpr-tied-pft-msmarco.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab9" role="tabpanel" aria-labelledby="table1-row2-tab9">
+<div class="tab-pane fade" id="table1-row2-tab9" role="tabpanel" aria-labelledby="table1-row2-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -953,9 +840,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-id-dev run.miracl.mdpr-tied-pft-msmarco.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab10" role="tabpanel" aria-labelledby="table1-row2-tab10">
+<div class="tab-pane fade" id="table1-row2-tab10" role="tabpanel" aria-labelledby="table1-row2-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -974,9 +861,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ja-dev run.miracl.mdpr-tied-pft-msmarco.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab11" role="tabpanel" aria-labelledby="table1-row2-tab11">
+<div class="tab-pane fade" id="table1-row2-tab11" role="tabpanel" aria-labelledby="table1-row2-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -995,9 +882,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ko-dev run.miracl.mdpr-tied-pft-msmarco.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab12" role="tabpanel" aria-labelledby="table1-row2-tab12">
+<div class="tab-pane fade" id="table1-row2-tab12" role="tabpanel" aria-labelledby="table1-row2-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1016,9 +903,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ru-dev run.miracl.mdpr-tied-pft-msmarco.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab13" role="tabpanel" aria-labelledby="table1-row2-tab13">
+<div class="tab-pane fade" id="table1-row2-tab13" role="tabpanel" aria-labelledby="table1-row2-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1037,11 +924,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-sw-dev run.miracl.mdpr-tied-pft-msmarco.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab14" role="tabpanel" aria-labelledby="table1-row2-tab14">
+<div class="tab-pane fade" id="table1-row2-tab14" role="tabpanel" aria-labelledby="table1-row2-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1059,11 +945,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-te-dev run.miracl.mdpr-tied-pft-msmarco.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab15" role="tabpanel" aria-labelledby="table1-row2-tab15">
+<div class="tab-pane fade" id="table1-row2-tab15" role="tabpanel" aria-labelledby="table1-row2-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1081,10 +966,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-th-dev run.miracl.mdpr-tied-pft-msmarco.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row2-tab16" role="tabpanel" aria-labelledby="table1-row2-tab16">
+<div class="tab-pane fade" id="table1-row2-tab16" role="tabpanel" aria-labelledby="table1-row2-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1103,10 +987,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-zh-dev run.miracl.mdpr-tied-pft-msmarco.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table1-row2-tab17" role="tabpanel" aria-labelledby="table1-row2-tab17">
+<div class="tab-pane fade" id="table1-row2-tab17" role="tabpanel" aria-labelledby="table1-row2-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1125,10 +1008,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-de-dev run.miracl.mdpr-tied-pft-msmarco.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row2-tab18" role="tabpanel" aria-labelledby="table1-row2-tab18">
+<div class="tab-pane fade" id="table1-row2-tab18" role="tabpanel" aria-labelledby="table1-row2-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1147,9 +1029,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-yo-dev run.miracl.mdpr-tied-pft-msmarco.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -1248,7 +1129,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row3-content">
-  <div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1">
+<div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1263,9 +1144,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ar-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2">
+<div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1280,9 +1161,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-bn-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab3" role="tabpanel" aria-labelledby="table1-row3-tab3">
+<div class="tab-pane fade" id="table1-row3-tab3" role="tabpanel" aria-labelledby="table1-row3-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1297,9 +1178,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-en-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab4" role="tabpanel" aria-labelledby="table1-row3-tab4">
+<div class="tab-pane fade" id="table1-row3-tab4" role="tabpanel" aria-labelledby="table1-row3-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1314,9 +1195,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-es-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab5" role="tabpanel" aria-labelledby="table1-row3-tab5">
+<div class="tab-pane fade" id="table1-row3-tab5" role="tabpanel" aria-labelledby="table1-row3-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1331,9 +1212,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fa-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab6" role="tabpanel" aria-labelledby="table1-row3-tab6">
+<div class="tab-pane fade" id="table1-row3-tab6" role="tabpanel" aria-labelledby="table1-row3-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1348,9 +1229,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fi-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab7" role="tabpanel" aria-labelledby="table1-row3-tab7">
+<div class="tab-pane fade" id="table1-row3-tab7" role="tabpanel" aria-labelledby="table1-row3-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1365,9 +1246,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fr-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab8" role="tabpanel" aria-labelledby="table1-row3-tab8">
+<div class="tab-pane fade" id="table1-row3-tab8" role="tabpanel" aria-labelledby="table1-row3-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1382,9 +1263,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-hi-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab9" role="tabpanel" aria-labelledby="table1-row3-tab9">
+<div class="tab-pane fade" id="table1-row3-tab9" role="tabpanel" aria-labelledby="table1-row3-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1399,9 +1280,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-id-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab10" role="tabpanel" aria-labelledby="table1-row3-tab10">
+<div class="tab-pane fade" id="table1-row3-tab10" role="tabpanel" aria-labelledby="table1-row3-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1416,9 +1297,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ja-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab11" role="tabpanel" aria-labelledby="table1-row3-tab11">
+<div class="tab-pane fade" id="table1-row3-tab11" role="tabpanel" aria-labelledby="table1-row3-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1433,9 +1314,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ko-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab12" role="tabpanel" aria-labelledby="table1-row3-tab12">
+<div class="tab-pane fade" id="table1-row3-tab12" role="tabpanel" aria-labelledby="table1-row3-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1450,9 +1331,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ru-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab13" role="tabpanel" aria-labelledby="table1-row3-tab13">
+<div class="tab-pane fade" id="table1-row3-tab13" role="tabpanel" aria-labelledby="table1-row3-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1467,11 +1348,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-sw-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab14" role="tabpanel" aria-labelledby="table1-row3-tab14">
+<div class="tab-pane fade" id="table1-row3-tab14" role="tabpanel" aria-labelledby="table1-row3-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
@@ -1485,11 +1365,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-te-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab15" role="tabpanel" aria-labelledby="table1-row3-tab15">
+<div class="tab-pane fade" id="table1-row3-tab15" role="tabpanel" aria-labelledby="table1-row3-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
@@ -1503,10 +1382,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-th-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row3-tab16" role="tabpanel" aria-labelledby="table1-row3-tab16">
+<div class="tab-pane fade" id="table1-row3-tab16" role="tabpanel" aria-labelledby="table1-row3-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1521,10 +1399,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-zh-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table1-row3-tab17" role="tabpanel" aria-labelledby="table1-row3-tab17">
+<div class="tab-pane fade" id="table1-row3-tab17" role="tabpanel" aria-labelledby="table1-row3-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1539,10 +1416,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-de-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row3-tab18" role="tabpanel" aria-labelledby="table1-row3-tab18">
+<div class="tab-pane fade" id="table1-row3-tab18" role="tabpanel" aria-labelledby="table1-row3-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1557,9 +1433,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-yo-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -1658,7 +1533,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row4-content">
-  <div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1">
+<div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1677,9 +1552,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ar-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2">
+<div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1698,9 +1573,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-bn-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab3" role="tabpanel" aria-labelledby="table1-row4-tab3">
+<div class="tab-pane fade" id="table1-row4-tab3" role="tabpanel" aria-labelledby="table1-row4-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1719,9 +1594,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-en-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab4" role="tabpanel" aria-labelledby="table1-row4-tab4">
+<div class="tab-pane fade" id="table1-row4-tab4" role="tabpanel" aria-labelledby="table1-row4-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1740,9 +1615,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-es-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab5" role="tabpanel" aria-labelledby="table1-row4-tab5">
+<div class="tab-pane fade" id="table1-row4-tab5" role="tabpanel" aria-labelledby="table1-row4-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1761,9 +1636,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fa-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab6" role="tabpanel" aria-labelledby="table1-row4-tab6">
+<div class="tab-pane fade" id="table1-row4-tab6" role="tabpanel" aria-labelledby="table1-row4-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1782,9 +1657,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fi-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab7" role="tabpanel" aria-labelledby="table1-row4-tab7">
+<div class="tab-pane fade" id="table1-row4-tab7" role="tabpanel" aria-labelledby="table1-row4-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1803,9 +1678,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fr-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab8" role="tabpanel" aria-labelledby="table1-row4-tab8">
+<div class="tab-pane fade" id="table1-row4-tab8" role="tabpanel" aria-labelledby="table1-row4-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1824,9 +1699,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-hi-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab9" role="tabpanel" aria-labelledby="table1-row4-tab9">
+<div class="tab-pane fade" id="table1-row4-tab9" role="tabpanel" aria-labelledby="table1-row4-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1845,9 +1720,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-id-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab10" role="tabpanel" aria-labelledby="table1-row4-tab10">
+<div class="tab-pane fade" id="table1-row4-tab10" role="tabpanel" aria-labelledby="table1-row4-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1866,9 +1741,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ja-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab11" role="tabpanel" aria-labelledby="table1-row4-tab11">
+<div class="tab-pane fade" id="table1-row4-tab11" role="tabpanel" aria-labelledby="table1-row4-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1887,9 +1762,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ko-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab12" role="tabpanel" aria-labelledby="table1-row4-tab12">
+<div class="tab-pane fade" id="table1-row4-tab12" role="tabpanel" aria-labelledby="table1-row4-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1908,9 +1783,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ru-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab13" role="tabpanel" aria-labelledby="table1-row4-tab13">
+<div class="tab-pane fade" id="table1-row4-tab13" role="tabpanel" aria-labelledby="table1-row4-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1929,11 +1804,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-sw-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab14" role="tabpanel" aria-labelledby="table1-row4-tab14">
+<div class="tab-pane fade" id="table1-row4-tab14" role="tabpanel" aria-labelledby="table1-row4-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1951,11 +1825,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-te-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab15" role="tabpanel" aria-labelledby="table1-row4-tab15">
+<div class="tab-pane fade" id="table1-row4-tab15" role="tabpanel" aria-labelledby="table1-row4-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1973,10 +1846,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-th-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row4-tab16" role="tabpanel" aria-labelledby="table1-row4-tab16">
+<div class="tab-pane fade" id="table1-row4-tab16" role="tabpanel" aria-labelledby="table1-row4-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -1995,10 +1867,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-zh-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table1-row4-tab17" role="tabpanel" aria-labelledby="table1-row4-tab17">
+<div class="tab-pane fade" id="table1-row4-tab17" role="tabpanel" aria-labelledby="table1-row4-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2017,10 +1888,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-de-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row4-tab18" role="tabpanel" aria-labelledby="table1-row4-tab18">
+<div class="tab-pane fade" id="table1-row4-tab18" role="tabpanel" aria-labelledby="table1-row4-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2039,9 +1909,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-yo-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -2140,7 +2009,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row5-content">
-  <div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1">
+<div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2159,9 +2028,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ar-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2">
+<div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2180,9 +2049,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-bn-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab3" role="tabpanel" aria-labelledby="table1-row5-tab3">
+<div class="tab-pane fade" id="table1-row5-tab3" role="tabpanel" aria-labelledby="table1-row5-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2201,9 +2070,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-en-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab4" role="tabpanel" aria-labelledby="table1-row5-tab4">
+<div class="tab-pane fade" id="table1-row5-tab4" role="tabpanel" aria-labelledby="table1-row5-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2222,9 +2091,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-es-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab5" role="tabpanel" aria-labelledby="table1-row5-tab5">
+<div class="tab-pane fade" id="table1-row5-tab5" role="tabpanel" aria-labelledby="table1-row5-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2243,9 +2112,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fa-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab6" role="tabpanel" aria-labelledby="table1-row5-tab6">
+<div class="tab-pane fade" id="table1-row5-tab6" role="tabpanel" aria-labelledby="table1-row5-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2264,9 +2133,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fi-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab7" role="tabpanel" aria-labelledby="table1-row5-tab7">
+<div class="tab-pane fade" id="table1-row5-tab7" role="tabpanel" aria-labelledby="table1-row5-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2285,9 +2154,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fr-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab8" role="tabpanel" aria-labelledby="table1-row5-tab8">
+<div class="tab-pane fade" id="table1-row5-tab8" role="tabpanel" aria-labelledby="table1-row5-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2306,9 +2175,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-hi-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab9" role="tabpanel" aria-labelledby="table1-row5-tab9">
+<div class="tab-pane fade" id="table1-row5-tab9" role="tabpanel" aria-labelledby="table1-row5-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2327,9 +2196,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-id-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab10" role="tabpanel" aria-labelledby="table1-row5-tab10">
+<div class="tab-pane fade" id="table1-row5-tab10" role="tabpanel" aria-labelledby="table1-row5-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2348,9 +2217,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ja-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab11" role="tabpanel" aria-labelledby="table1-row5-tab11">
+<div class="tab-pane fade" id="table1-row5-tab11" role="tabpanel" aria-labelledby="table1-row5-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2369,9 +2238,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ko-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab12" role="tabpanel" aria-labelledby="table1-row5-tab12">
+<div class="tab-pane fade" id="table1-row5-tab12" role="tabpanel" aria-labelledby="table1-row5-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2390,9 +2259,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ru-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab13" role="tabpanel" aria-labelledby="table1-row5-tab13">
+<div class="tab-pane fade" id="table1-row5-tab13" role="tabpanel" aria-labelledby="table1-row5-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2411,11 +2280,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-sw-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab14" role="tabpanel" aria-labelledby="table1-row5-tab14">
+<div class="tab-pane fade" id="table1-row5-tab14" role="tabpanel" aria-labelledby="table1-row5-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -2433,11 +2301,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-te-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab15" role="tabpanel" aria-labelledby="table1-row5-tab15">
+<div class="tab-pane fade" id="table1-row5-tab15" role="tabpanel" aria-labelledby="table1-row5-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -2455,10 +2322,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-th-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row5-tab16" role="tabpanel" aria-labelledby="table1-row5-tab16">
+<div class="tab-pane fade" id="table1-row5-tab16" role="tabpanel" aria-labelledby="table1-row5-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2477,11 +2343,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-zh-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table1-row5-tab17" role="tabpanel" aria-labelledby="table1-row5-tab17">
-
+<div class="tab-pane fade" id="table1-row5-tab17" role="tabpanel" aria-labelledby="table1-row5-tab17-header">
+<p>topics: <code></code> / qrels: <code></code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>
@@ -2492,11 +2357,10 @@ tr th.headerbottom {
 <pre><code>
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row5-tab18" role="tabpanel" aria-labelledby="table1-row5-tab18">
-
+<div class="tab-pane fade" id="table1-row5-tab18" role="tabpanel" aria-labelledby="table1-row5-tab18-header">
+<p>topics: <code></code> / qrels: <code></code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>
@@ -2507,9 +2371,8 @@ tr th.headerbottom {
 <pre><code>
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -2608,7 +2471,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row6-content">
-  <div class="tab-pane fade show active" id="table1-row6-tab1" role="tabpanel" aria-labelledby="table1-row6-tab1">
+<div class="tab-pane fade show active" id="table1-row6-tab1" role="tabpanel" aria-labelledby="table1-row6-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2627,9 +2490,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ar-dev run.miracl.mcontriever-tied-pft-msmarco.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab2" role="tabpanel" aria-labelledby="table1-row6-tab2">
+<div class="tab-pane fade" id="table1-row6-tab2" role="tabpanel" aria-labelledby="table1-row6-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2648,9 +2511,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-bn-dev run.miracl.mcontriever-tied-pft-msmarco.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab3" role="tabpanel" aria-labelledby="table1-row6-tab3">
+<div class="tab-pane fade" id="table1-row6-tab3" role="tabpanel" aria-labelledby="table1-row6-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2669,9 +2532,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-en-dev run.miracl.mcontriever-tied-pft-msmarco.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab4" role="tabpanel" aria-labelledby="table1-row6-tab4">
+<div class="tab-pane fade" id="table1-row6-tab4" role="tabpanel" aria-labelledby="table1-row6-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2690,9 +2553,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-es-dev run.miracl.mcontriever-tied-pft-msmarco.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab5" role="tabpanel" aria-labelledby="table1-row6-tab5">
+<div class="tab-pane fade" id="table1-row6-tab5" role="tabpanel" aria-labelledby="table1-row6-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2711,9 +2574,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fa-dev run.miracl.mcontriever-tied-pft-msmarco.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab6" role="tabpanel" aria-labelledby="table1-row6-tab6">
+<div class="tab-pane fade" id="table1-row6-tab6" role="tabpanel" aria-labelledby="table1-row6-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2732,9 +2595,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fi-dev run.miracl.mcontriever-tied-pft-msmarco.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab7" role="tabpanel" aria-labelledby="table1-row6-tab7">
+<div class="tab-pane fade" id="table1-row6-tab7" role="tabpanel" aria-labelledby="table1-row6-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2753,9 +2616,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-fr-dev run.miracl.mcontriever-tied-pft-msmarco.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab8" role="tabpanel" aria-labelledby="table1-row6-tab8">
+<div class="tab-pane fade" id="table1-row6-tab8" role="tabpanel" aria-labelledby="table1-row6-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2774,9 +2637,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-hi-dev run.miracl.mcontriever-tied-pft-msmarco.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab9" role="tabpanel" aria-labelledby="table1-row6-tab9">
+<div class="tab-pane fade" id="table1-row6-tab9" role="tabpanel" aria-labelledby="table1-row6-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2795,9 +2658,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-id-dev run.miracl.mcontriever-tied-pft-msmarco.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab10" role="tabpanel" aria-labelledby="table1-row6-tab10">
+<div class="tab-pane fade" id="table1-row6-tab10" role="tabpanel" aria-labelledby="table1-row6-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2816,9 +2679,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ja-dev run.miracl.mcontriever-tied-pft-msmarco.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab11" role="tabpanel" aria-labelledby="table1-row6-tab11">
+<div class="tab-pane fade" id="table1-row6-tab11" role="tabpanel" aria-labelledby="table1-row6-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2837,9 +2700,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ko-dev run.miracl.mcontriever-tied-pft-msmarco.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab12" role="tabpanel" aria-labelledby="table1-row6-tab12">
+<div class="tab-pane fade" id="table1-row6-tab12" role="tabpanel" aria-labelledby="table1-row6-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2858,9 +2721,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-ru-dev run.miracl.mcontriever-tied-pft-msmarco.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab13" role="tabpanel" aria-labelledby="table1-row6-tab13">
+<div class="tab-pane fade" id="table1-row6-tab13" role="tabpanel" aria-labelledby="table1-row6-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2879,11 +2742,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-sw-dev run.miracl.mcontriever-tied-pft-msmarco.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab14" role="tabpanel" aria-labelledby="table1-row6-tab14">
+<div class="tab-pane fade" id="table1-row6-tab14" role="tabpanel" aria-labelledby="table1-row6-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -2901,11 +2763,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-te-dev run.miracl.mcontriever-tied-pft-msmarco.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row6-tab15" role="tabpanel" aria-labelledby="table1-row6-tab15">
+<div class="tab-pane fade" id="table1-row6-tab15" role="tabpanel" aria-labelledby="table1-row6-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -2923,10 +2784,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-th-dev run.miracl.mcontriever-tied-pft-msmarco.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row6-tab16" role="tabpanel" aria-labelledby="table1-row6-tab16">
+<div class="tab-pane fade" id="table1-row6-tab16" role="tabpanel" aria-labelledby="table1-row6-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2945,10 +2805,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-zh-dev run.miracl.mcontriever-tied-pft-msmarco.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table1-row6-tab17" role="tabpanel" aria-labelledby="table1-row6-tab17">
+<div class="tab-pane fade" id="table1-row6-tab17" role="tabpanel" aria-labelledby="table1-row6-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2967,10 +2826,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-de-dev run.miracl.mcontriever-tied-pft-msmarco.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table1-row6-tab18" role="tabpanel" aria-labelledby="table1-row6-tab18">
+<div class="tab-pane fade" id="table1-row6-tab18" role="tabpanel" aria-labelledby="table1-row6-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -2989,9 +2847,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -M 100 -m ndcg_cut.10 miracl-v1.0-yo-dev run.miracl.mcontriever-tied-pft-msmarco.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -3124,7 +2981,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row1-content">
-  <div class="tab-pane fade show active" id="table2-row1-tab1" role="tabpanel" aria-labelledby="table2-row1-tab1">
+<div class="tab-pane fade show active" id="table2-row1-tab1" role="tabpanel" aria-labelledby="table2-row1-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3143,9 +3000,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ar-dev run.miracl.bm25.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab2" role="tabpanel" aria-labelledby="table2-row1-tab2">
+<div class="tab-pane fade" id="table2-row1-tab2" role="tabpanel" aria-labelledby="table2-row1-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3164,9 +3021,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-bn-dev run.miracl.bm25.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab3" role="tabpanel" aria-labelledby="table2-row1-tab3">
+<div class="tab-pane fade" id="table2-row1-tab3" role="tabpanel" aria-labelledby="table2-row1-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3185,9 +3042,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-en-dev run.miracl.bm25.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab4" role="tabpanel" aria-labelledby="table2-row1-tab4">
+<div class="tab-pane fade" id="table2-row1-tab4" role="tabpanel" aria-labelledby="table2-row1-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3206,9 +3063,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-es-dev run.miracl.bm25.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab5" role="tabpanel" aria-labelledby="table2-row1-tab5">
+<div class="tab-pane fade" id="table2-row1-tab5" role="tabpanel" aria-labelledby="table2-row1-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3227,9 +3084,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fa-dev run.miracl.bm25.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab6" role="tabpanel" aria-labelledby="table2-row1-tab6">
+<div class="tab-pane fade" id="table2-row1-tab6" role="tabpanel" aria-labelledby="table2-row1-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3248,9 +3105,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fi-dev run.miracl.bm25.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab7" role="tabpanel" aria-labelledby="table2-row1-tab7">
+<div class="tab-pane fade" id="table2-row1-tab7" role="tabpanel" aria-labelledby="table2-row1-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3269,9 +3126,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fr-dev run.miracl.bm25.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab8" role="tabpanel" aria-labelledby="table2-row1-tab8">
+<div class="tab-pane fade" id="table2-row1-tab8" role="tabpanel" aria-labelledby="table2-row1-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3290,9 +3147,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-hi-dev run.miracl.bm25.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab9" role="tabpanel" aria-labelledby="table2-row1-tab9">
+<div class="tab-pane fade" id="table2-row1-tab9" role="tabpanel" aria-labelledby="table2-row1-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3311,9 +3168,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-id-dev run.miracl.bm25.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab10" role="tabpanel" aria-labelledby="table2-row1-tab10">
+<div class="tab-pane fade" id="table2-row1-tab10" role="tabpanel" aria-labelledby="table2-row1-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3332,9 +3189,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ja-dev run.miracl.bm25.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab11" role="tabpanel" aria-labelledby="table2-row1-tab11">
+<div class="tab-pane fade" id="table2-row1-tab11" role="tabpanel" aria-labelledby="table2-row1-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3353,9 +3210,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ko-dev run.miracl.bm25.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab12" role="tabpanel" aria-labelledby="table2-row1-tab12">
+<div class="tab-pane fade" id="table2-row1-tab12" role="tabpanel" aria-labelledby="table2-row1-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3374,9 +3231,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ru-dev run.miracl.bm25.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab13" role="tabpanel" aria-labelledby="table2-row1-tab13">
+<div class="tab-pane fade" id="table2-row1-tab13" role="tabpanel" aria-labelledby="table2-row1-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3395,11 +3252,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-sw-dev run.miracl.bm25.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab14" role="tabpanel" aria-labelledby="table2-row1-tab14">
+<div class="tab-pane fade" id="table2-row1-tab14" role="tabpanel" aria-labelledby="table2-row1-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -3417,11 +3273,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-te-dev run.miracl.bm25.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab15" role="tabpanel" aria-labelledby="table2-row1-tab15">
+<div class="tab-pane fade" id="table2-row1-tab15" role="tabpanel" aria-labelledby="table2-row1-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -3439,10 +3294,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-th-dev run.miracl.bm25.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row1-tab16" role="tabpanel" aria-labelledby="table2-row1-tab16">
+<div class="tab-pane fade" id="table2-row1-tab16" role="tabpanel" aria-labelledby="table2-row1-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3461,10 +3315,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-zh-dev run.miracl.bm25.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table2-row1-tab17" role="tabpanel" aria-labelledby="table2-row1-tab17">
+<div class="tab-pane fade" id="table2-row1-tab17" role="tabpanel" aria-labelledby="table2-row1-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3483,10 +3336,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-de-dev run.miracl.bm25.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row1-tab18" role="tabpanel" aria-labelledby="table2-row1-tab18">
+<div class="tab-pane fade" id="table2-row1-tab18" role="tabpanel" aria-labelledby="table2-row1-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3505,9 +3357,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-yo-dev run.miracl.bm25.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -3606,7 +3457,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row2-content">
-  <div class="tab-pane fade show active" id="table2-row2-tab1" role="tabpanel" aria-labelledby="table2-row2-tab1">
+<div class="tab-pane fade show active" id="table2-row2-tab1" role="tabpanel" aria-labelledby="table2-row2-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3625,9 +3476,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ar-dev run.miracl.mdpr-tied-pft-msmarco.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab2" role="tabpanel" aria-labelledby="table2-row2-tab2">
+<div class="tab-pane fade" id="table2-row2-tab2" role="tabpanel" aria-labelledby="table2-row2-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3646,9 +3497,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-bn-dev run.miracl.mdpr-tied-pft-msmarco.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab3" role="tabpanel" aria-labelledby="table2-row2-tab3">
+<div class="tab-pane fade" id="table2-row2-tab3" role="tabpanel" aria-labelledby="table2-row2-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3667,9 +3518,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-en-dev run.miracl.mdpr-tied-pft-msmarco.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab4" role="tabpanel" aria-labelledby="table2-row2-tab4">
+<div class="tab-pane fade" id="table2-row2-tab4" role="tabpanel" aria-labelledby="table2-row2-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3688,9 +3539,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-es-dev run.miracl.mdpr-tied-pft-msmarco.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab5" role="tabpanel" aria-labelledby="table2-row2-tab5">
+<div class="tab-pane fade" id="table2-row2-tab5" role="tabpanel" aria-labelledby="table2-row2-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3709,9 +3560,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fa-dev run.miracl.mdpr-tied-pft-msmarco.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab6" role="tabpanel" aria-labelledby="table2-row2-tab6">
+<div class="tab-pane fade" id="table2-row2-tab6" role="tabpanel" aria-labelledby="table2-row2-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3730,9 +3581,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fi-dev run.miracl.mdpr-tied-pft-msmarco.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab7" role="tabpanel" aria-labelledby="table2-row2-tab7">
+<div class="tab-pane fade" id="table2-row2-tab7" role="tabpanel" aria-labelledby="table2-row2-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3751,9 +3602,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fr-dev run.miracl.mdpr-tied-pft-msmarco.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab8" role="tabpanel" aria-labelledby="table2-row2-tab8">
+<div class="tab-pane fade" id="table2-row2-tab8" role="tabpanel" aria-labelledby="table2-row2-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3772,9 +3623,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-hi-dev run.miracl.mdpr-tied-pft-msmarco.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab9" role="tabpanel" aria-labelledby="table2-row2-tab9">
+<div class="tab-pane fade" id="table2-row2-tab9" role="tabpanel" aria-labelledby="table2-row2-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3793,9 +3644,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-id-dev run.miracl.mdpr-tied-pft-msmarco.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab10" role="tabpanel" aria-labelledby="table2-row2-tab10">
+<div class="tab-pane fade" id="table2-row2-tab10" role="tabpanel" aria-labelledby="table2-row2-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3814,9 +3665,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ja-dev run.miracl.mdpr-tied-pft-msmarco.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab11" role="tabpanel" aria-labelledby="table2-row2-tab11">
+<div class="tab-pane fade" id="table2-row2-tab11" role="tabpanel" aria-labelledby="table2-row2-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3835,9 +3686,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ko-dev run.miracl.mdpr-tied-pft-msmarco.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab12" role="tabpanel" aria-labelledby="table2-row2-tab12">
+<div class="tab-pane fade" id="table2-row2-tab12" role="tabpanel" aria-labelledby="table2-row2-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3856,9 +3707,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ru-dev run.miracl.mdpr-tied-pft-msmarco.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab13" role="tabpanel" aria-labelledby="table2-row2-tab13">
+<div class="tab-pane fade" id="table2-row2-tab13" role="tabpanel" aria-labelledby="table2-row2-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3877,11 +3728,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-sw-dev run.miracl.mdpr-tied-pft-msmarco.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab14" role="tabpanel" aria-labelledby="table2-row2-tab14">
+<div class="tab-pane fade" id="table2-row2-tab14" role="tabpanel" aria-labelledby="table2-row2-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -3899,11 +3749,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-te-dev run.miracl.mdpr-tied-pft-msmarco.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab15" role="tabpanel" aria-labelledby="table2-row2-tab15">
+<div class="tab-pane fade" id="table2-row2-tab15" role="tabpanel" aria-labelledby="table2-row2-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -3921,10 +3770,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-th-dev run.miracl.mdpr-tied-pft-msmarco.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row2-tab16" role="tabpanel" aria-labelledby="table2-row2-tab16">
+<div class="tab-pane fade" id="table2-row2-tab16" role="tabpanel" aria-labelledby="table2-row2-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3943,10 +3791,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-zh-dev run.miracl.mdpr-tied-pft-msmarco.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table2-row2-tab17" role="tabpanel" aria-labelledby="table2-row2-tab17">
+<div class="tab-pane fade" id="table2-row2-tab17" role="tabpanel" aria-labelledby="table2-row2-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3965,10 +3812,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-de-dev run.miracl.mdpr-tied-pft-msmarco.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row2-tab18" role="tabpanel" aria-labelledby="table2-row2-tab18">
+<div class="tab-pane fade" id="table2-row2-tab18" role="tabpanel" aria-labelledby="table2-row2-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3987,9 +3833,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-yo-dev run.miracl.mdpr-tied-pft-msmarco.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -4088,7 +3933,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row3-content">
-  <div class="tab-pane fade show active" id="table2-row3-tab1" role="tabpanel" aria-labelledby="table2-row3-tab1">
+<div class="tab-pane fade show active" id="table2-row3-tab1" role="tabpanel" aria-labelledby="table2-row3-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4103,9 +3948,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ar-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab2" role="tabpanel" aria-labelledby="table2-row3-tab2">
+<div class="tab-pane fade" id="table2-row3-tab2" role="tabpanel" aria-labelledby="table2-row3-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4120,9 +3965,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-bn-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab3" role="tabpanel" aria-labelledby="table2-row3-tab3">
+<div class="tab-pane fade" id="table2-row3-tab3" role="tabpanel" aria-labelledby="table2-row3-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4137,9 +3982,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-en-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab4" role="tabpanel" aria-labelledby="table2-row3-tab4">
+<div class="tab-pane fade" id="table2-row3-tab4" role="tabpanel" aria-labelledby="table2-row3-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4154,9 +3999,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-es-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab5" role="tabpanel" aria-labelledby="table2-row3-tab5">
+<div class="tab-pane fade" id="table2-row3-tab5" role="tabpanel" aria-labelledby="table2-row3-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4171,9 +4016,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fa-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab6" role="tabpanel" aria-labelledby="table2-row3-tab6">
+<div class="tab-pane fade" id="table2-row3-tab6" role="tabpanel" aria-labelledby="table2-row3-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4188,9 +4033,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fi-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab7" role="tabpanel" aria-labelledby="table2-row3-tab7">
+<div class="tab-pane fade" id="table2-row3-tab7" role="tabpanel" aria-labelledby="table2-row3-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4205,9 +4050,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fr-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab8" role="tabpanel" aria-labelledby="table2-row3-tab8">
+<div class="tab-pane fade" id="table2-row3-tab8" role="tabpanel" aria-labelledby="table2-row3-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4222,9 +4067,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-hi-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab9" role="tabpanel" aria-labelledby="table2-row3-tab9">
+<div class="tab-pane fade" id="table2-row3-tab9" role="tabpanel" aria-labelledby="table2-row3-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4239,9 +4084,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-id-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab10" role="tabpanel" aria-labelledby="table2-row3-tab10">
+<div class="tab-pane fade" id="table2-row3-tab10" role="tabpanel" aria-labelledby="table2-row3-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4256,9 +4101,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ja-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab11" role="tabpanel" aria-labelledby="table2-row3-tab11">
+<div class="tab-pane fade" id="table2-row3-tab11" role="tabpanel" aria-labelledby="table2-row3-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4273,9 +4118,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ko-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab12" role="tabpanel" aria-labelledby="table2-row3-tab12">
+<div class="tab-pane fade" id="table2-row3-tab12" role="tabpanel" aria-labelledby="table2-row3-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4290,9 +4135,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ru-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab13" role="tabpanel" aria-labelledby="table2-row3-tab13">
+<div class="tab-pane fade" id="table2-row3-tab13" role="tabpanel" aria-labelledby="table2-row3-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4307,11 +4152,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-sw-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab14" role="tabpanel" aria-labelledby="table2-row3-tab14">
+<div class="tab-pane fade" id="table2-row3-tab14" role="tabpanel" aria-labelledby="table2-row3-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
@@ -4325,11 +4169,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-te-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab15" role="tabpanel" aria-labelledby="table2-row3-tab15">
+<div class="tab-pane fade" id="table2-row3-tab15" role="tabpanel" aria-labelledby="table2-row3-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
@@ -4343,10 +4186,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-th-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row3-tab16" role="tabpanel" aria-labelledby="table2-row3-tab16">
+<div class="tab-pane fade" id="table2-row3-tab16" role="tabpanel" aria-labelledby="table2-row3-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4361,10 +4203,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-zh-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table2-row3-tab17" role="tabpanel" aria-labelledby="table2-row3-tab17">
+<div class="tab-pane fade" id="table2-row3-tab17" role="tabpanel" aria-labelledby="table2-row3-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4379,10 +4220,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-de-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row3-tab18" role="tabpanel" aria-labelledby="table2-row3-tab18">
+<div class="tab-pane fade" id="table2-row3-tab18" role="tabpanel" aria-labelledby="table2-row3-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4397,9 +4237,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-yo-dev run.miracl.bm25-mdpr-tied-pft-msmarco-hybrid.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -4498,7 +4337,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row4-content">
-  <div class="tab-pane fade show active" id="table2-row4-tab1" role="tabpanel" aria-labelledby="table2-row4-tab1">
+<div class="tab-pane fade show active" id="table2-row4-tab1" role="tabpanel" aria-labelledby="table2-row4-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4517,9 +4356,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ar-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab2" role="tabpanel" aria-labelledby="table2-row4-tab2">
+<div class="tab-pane fade" id="table2-row4-tab2" role="tabpanel" aria-labelledby="table2-row4-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4538,9 +4377,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-bn-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab3" role="tabpanel" aria-labelledby="table2-row4-tab3">
+<div class="tab-pane fade" id="table2-row4-tab3" role="tabpanel" aria-labelledby="table2-row4-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4559,9 +4398,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-en-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab4" role="tabpanel" aria-labelledby="table2-row4-tab4">
+<div class="tab-pane fade" id="table2-row4-tab4" role="tabpanel" aria-labelledby="table2-row4-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4580,9 +4419,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-es-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab5" role="tabpanel" aria-labelledby="table2-row4-tab5">
+<div class="tab-pane fade" id="table2-row4-tab5" role="tabpanel" aria-labelledby="table2-row4-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4601,9 +4440,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fa-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab6" role="tabpanel" aria-labelledby="table2-row4-tab6">
+<div class="tab-pane fade" id="table2-row4-tab6" role="tabpanel" aria-labelledby="table2-row4-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4622,9 +4461,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fi-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab7" role="tabpanel" aria-labelledby="table2-row4-tab7">
+<div class="tab-pane fade" id="table2-row4-tab7" role="tabpanel" aria-labelledby="table2-row4-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4643,9 +4482,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fr-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab8" role="tabpanel" aria-labelledby="table2-row4-tab8">
+<div class="tab-pane fade" id="table2-row4-tab8" role="tabpanel" aria-labelledby="table2-row4-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4664,9 +4503,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-hi-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab9" role="tabpanel" aria-labelledby="table2-row4-tab9">
+<div class="tab-pane fade" id="table2-row4-tab9" role="tabpanel" aria-labelledby="table2-row4-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4685,9 +4524,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-id-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab10" role="tabpanel" aria-labelledby="table2-row4-tab10">
+<div class="tab-pane fade" id="table2-row4-tab10" role="tabpanel" aria-labelledby="table2-row4-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4706,9 +4545,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ja-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab11" role="tabpanel" aria-labelledby="table2-row4-tab11">
+<div class="tab-pane fade" id="table2-row4-tab11" role="tabpanel" aria-labelledby="table2-row4-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4727,9 +4566,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ko-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab12" role="tabpanel" aria-labelledby="table2-row4-tab12">
+<div class="tab-pane fade" id="table2-row4-tab12" role="tabpanel" aria-labelledby="table2-row4-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4748,9 +4587,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ru-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab13" role="tabpanel" aria-labelledby="table2-row4-tab13">
+<div class="tab-pane fade" id="table2-row4-tab13" role="tabpanel" aria-labelledby="table2-row4-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4769,11 +4608,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-sw-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab14" role="tabpanel" aria-labelledby="table2-row4-tab14">
+<div class="tab-pane fade" id="table2-row4-tab14" role="tabpanel" aria-labelledby="table2-row4-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -4791,11 +4629,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-te-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab15" role="tabpanel" aria-labelledby="table2-row4-tab15">
+<div class="tab-pane fade" id="table2-row4-tab15" role="tabpanel" aria-labelledby="table2-row4-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -4813,10 +4650,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-th-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row4-tab16" role="tabpanel" aria-labelledby="table2-row4-tab16">
+<div class="tab-pane fade" id="table2-row4-tab16" role="tabpanel" aria-labelledby="table2-row4-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4835,10 +4671,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-zh-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table2-row4-tab17" role="tabpanel" aria-labelledby="table2-row4-tab17">
+<div class="tab-pane fade" id="table2-row4-tab17" role="tabpanel" aria-labelledby="table2-row4-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4857,10 +4692,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-de-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row4-tab18" role="tabpanel" aria-labelledby="table2-row4-tab18">
+<div class="tab-pane fade" id="table2-row4-tab18" role="tabpanel" aria-labelledby="table2-row4-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4879,9 +4713,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-yo-dev run.miracl.mdpr-tied-pft-msmarco-ft-all.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -4980,7 +4813,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row5-content">
-  <div class="tab-pane fade show active" id="table2-row5-tab1" role="tabpanel" aria-labelledby="table2-row5-tab1">
+<div class="tab-pane fade show active" id="table2-row5-tab1" role="tabpanel" aria-labelledby="table2-row5-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -4999,9 +4832,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ar-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab2" role="tabpanel" aria-labelledby="table2-row5-tab2">
+<div class="tab-pane fade" id="table2-row5-tab2" role="tabpanel" aria-labelledby="table2-row5-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5020,9 +4853,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-bn-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab3" role="tabpanel" aria-labelledby="table2-row5-tab3">
+<div class="tab-pane fade" id="table2-row5-tab3" role="tabpanel" aria-labelledby="table2-row5-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5041,9 +4874,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-en-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab4" role="tabpanel" aria-labelledby="table2-row5-tab4">
+<div class="tab-pane fade" id="table2-row5-tab4" role="tabpanel" aria-labelledby="table2-row5-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5062,9 +4895,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-es-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab5" role="tabpanel" aria-labelledby="table2-row5-tab5">
+<div class="tab-pane fade" id="table2-row5-tab5" role="tabpanel" aria-labelledby="table2-row5-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5083,9 +4916,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fa-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab6" role="tabpanel" aria-labelledby="table2-row5-tab6">
+<div class="tab-pane fade" id="table2-row5-tab6" role="tabpanel" aria-labelledby="table2-row5-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5104,9 +4937,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fi-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab7" role="tabpanel" aria-labelledby="table2-row5-tab7">
+<div class="tab-pane fade" id="table2-row5-tab7" role="tabpanel" aria-labelledby="table2-row5-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5125,9 +4958,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fr-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab8" role="tabpanel" aria-labelledby="table2-row5-tab8">
+<div class="tab-pane fade" id="table2-row5-tab8" role="tabpanel" aria-labelledby="table2-row5-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5146,9 +4979,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-hi-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab9" role="tabpanel" aria-labelledby="table2-row5-tab9">
+<div class="tab-pane fade" id="table2-row5-tab9" role="tabpanel" aria-labelledby="table2-row5-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5167,9 +5000,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-id-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab10" role="tabpanel" aria-labelledby="table2-row5-tab10">
+<div class="tab-pane fade" id="table2-row5-tab10" role="tabpanel" aria-labelledby="table2-row5-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5188,9 +5021,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ja-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab11" role="tabpanel" aria-labelledby="table2-row5-tab11">
+<div class="tab-pane fade" id="table2-row5-tab11" role="tabpanel" aria-labelledby="table2-row5-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5209,9 +5042,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ko-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab12" role="tabpanel" aria-labelledby="table2-row5-tab12">
+<div class="tab-pane fade" id="table2-row5-tab12" role="tabpanel" aria-labelledby="table2-row5-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5230,9 +5063,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ru-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab13" role="tabpanel" aria-labelledby="table2-row5-tab13">
+<div class="tab-pane fade" id="table2-row5-tab13" role="tabpanel" aria-labelledby="table2-row5-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5251,11 +5084,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-sw-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab14" role="tabpanel" aria-labelledby="table2-row5-tab14">
+<div class="tab-pane fade" id="table2-row5-tab14" role="tabpanel" aria-labelledby="table2-row5-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -5273,11 +5105,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-te-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab15" role="tabpanel" aria-labelledby="table2-row5-tab15">
+<div class="tab-pane fade" id="table2-row5-tab15" role="tabpanel" aria-labelledby="table2-row5-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -5295,10 +5126,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-th-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row5-tab16" role="tabpanel" aria-labelledby="table2-row5-tab16">
+<div class="tab-pane fade" id="table2-row5-tab16" role="tabpanel" aria-labelledby="table2-row5-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5317,11 +5147,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-zh-dev run.miracl.mdpr-tied-pft-msmarco-ft-miracl.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table2-row5-tab17" role="tabpanel" aria-labelledby="table2-row5-tab17">
-
+<div class="tab-pane fade" id="table2-row5-tab17" role="tabpanel" aria-labelledby="table2-row5-tab17-header">
+<p>topics: <code></code> / qrels: <code></code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>
@@ -5332,11 +5161,10 @@ tr th.headerbottom {
 <pre><code>
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row5-tab18" role="tabpanel" aria-labelledby="table2-row5-tab18">
-
+<div class="tab-pane fade" id="table2-row5-tab18" role="tabpanel" aria-labelledby="table2-row5-tab18-header">
+<p>topics: <code></code> / qrels: <code></code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>
@@ -5347,9 +5175,8 @@ tr th.headerbottom {
 <pre><code>
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 
@@ -5448,7 +5275,7 @@ tr th.headerbottom {
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row6-content">
-  <div class="tab-pane fade show active" id="table2-row6-tab1" role="tabpanel" aria-labelledby="table2-row6-tab1">
+<div class="tab-pane fade show active" id="table2-row6-tab1" role="tabpanel" aria-labelledby="table2-row6-tab1-header">
 <p>topics: <code>miracl-v1.0-ar-dev</code> / qrels: <code>miracl-v1.0-ar-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5467,9 +5294,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ar-dev run.miracl.mcontriever-tied-pft-msmarco.ar.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab2" role="tabpanel" aria-labelledby="table2-row6-tab2">
+<div class="tab-pane fade" id="table2-row6-tab2" role="tabpanel" aria-labelledby="table2-row6-tab2-header">
 <p>topics: <code>miracl-v1.0-bn-dev</code> / qrels: <code>miracl-v1.0-bn-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5488,9 +5315,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-bn-dev run.miracl.mcontriever-tied-pft-msmarco.bn.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab3" role="tabpanel" aria-labelledby="table2-row6-tab3">
+<div class="tab-pane fade" id="table2-row6-tab3" role="tabpanel" aria-labelledby="table2-row6-tab3-header">
 <p>topics: <code>miracl-v1.0-en-dev</code> / qrels: <code>miracl-v1.0-en-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5509,9 +5336,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-en-dev run.miracl.mcontriever-tied-pft-msmarco.en.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab4" role="tabpanel" aria-labelledby="table2-row6-tab4">
+<div class="tab-pane fade" id="table2-row6-tab4" role="tabpanel" aria-labelledby="table2-row6-tab4-header">
 <p>topics: <code>miracl-v1.0-es-dev</code> / qrels: <code>miracl-v1.0-es-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5530,9 +5357,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-es-dev run.miracl.mcontriever-tied-pft-msmarco.es.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab5" role="tabpanel" aria-labelledby="table2-row6-tab5">
+<div class="tab-pane fade" id="table2-row6-tab5" role="tabpanel" aria-labelledby="table2-row6-tab5-header">
 <p>topics: <code>miracl-v1.0-fa-dev</code> / qrels: <code>miracl-v1.0-fa-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5551,9 +5378,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fa-dev run.miracl.mcontriever-tied-pft-msmarco.fa.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab6" role="tabpanel" aria-labelledby="table2-row6-tab6">
+<div class="tab-pane fade" id="table2-row6-tab6" role="tabpanel" aria-labelledby="table2-row6-tab6-header">
 <p>topics: <code>miracl-v1.0-fi-dev</code> / qrels: <code>miracl-v1.0-fi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5572,9 +5399,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fi-dev run.miracl.mcontriever-tied-pft-msmarco.fi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab7" role="tabpanel" aria-labelledby="table2-row6-tab7">
+<div class="tab-pane fade" id="table2-row6-tab7" role="tabpanel" aria-labelledby="table2-row6-tab7-header">
 <p>topics: <code>miracl-v1.0-fr-dev</code> / qrels: <code>miracl-v1.0-fr-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5593,9 +5420,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-fr-dev run.miracl.mcontriever-tied-pft-msmarco.fr.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab8" role="tabpanel" aria-labelledby="table2-row6-tab8">
+<div class="tab-pane fade" id="table2-row6-tab8" role="tabpanel" aria-labelledby="table2-row6-tab8-header">
 <p>topics: <code>miracl-v1.0-hi-dev</code> / qrels: <code>miracl-v1.0-hi-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5614,9 +5441,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-hi-dev run.miracl.mcontriever-tied-pft-msmarco.hi.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab9" role="tabpanel" aria-labelledby="table2-row6-tab9">
+<div class="tab-pane fade" id="table2-row6-tab9" role="tabpanel" aria-labelledby="table2-row6-tab9-header">
 <p>topics: <code>miracl-v1.0-id-dev</code> / qrels: <code>miracl-v1.0-id-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5635,9 +5462,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-id-dev run.miracl.mcontriever-tied-pft-msmarco.id.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab10" role="tabpanel" aria-labelledby="table2-row6-tab10">
+<div class="tab-pane fade" id="table2-row6-tab10" role="tabpanel" aria-labelledby="table2-row6-tab10-header">
 <p>topics: <code>miracl-v1.0-ja-dev</code> / qrels: <code>miracl-v1.0-ja-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5656,9 +5483,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ja-dev run.miracl.mcontriever-tied-pft-msmarco.ja.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab11" role="tabpanel" aria-labelledby="table2-row6-tab11">
+<div class="tab-pane fade" id="table2-row6-tab11" role="tabpanel" aria-labelledby="table2-row6-tab11-header">
 <p>topics: <code>miracl-v1.0-ko-dev</code> / qrels: <code>miracl-v1.0-ko-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5677,9 +5504,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ko-dev run.miracl.mcontriever-tied-pft-msmarco.ko.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab12" role="tabpanel" aria-labelledby="table2-row6-tab12">
+<div class="tab-pane fade" id="table2-row6-tab12" role="tabpanel" aria-labelledby="table2-row6-tab12-header">
 <p>topics: <code>miracl-v1.0-ru-dev</code> / qrels: <code>miracl-v1.0-ru-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5698,9 +5525,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-ru-dev run.miracl.mcontriever-tied-pft-msmarco.ru.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab13" role="tabpanel" aria-labelledby="table2-row6-tab13">
+<div class="tab-pane fade" id="table2-row6-tab13" role="tabpanel" aria-labelledby="table2-row6-tab13-header">
 <p>topics: <code>miracl-v1.0-sw-dev</code> / qrels: <code>miracl-v1.0-sw-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5719,11 +5546,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-sw-dev run.miracl.mcontriever-tied-pft-msmarco.sw.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab14" role="tabpanel" aria-labelledby="table2-row6-tab14">
+<div class="tab-pane fade" id="table2-row6-tab14" role="tabpanel" aria-labelledby="table2-row6-tab14-header">
 <p>topics: <code>miracl-v1.0-te-dev</code> / qrels: <code>miracl-v1.0-te-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -5741,11 +5567,10 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-te-dev run.miracl.mcontriever-tied-pft-msmarco.te.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row6-tab15" role="tabpanel" aria-labelledby="table2-row6-tab15">
+<div class="tab-pane fade" id="table2-row6-tab15" role="tabpanel" aria-labelledby="table2-row6-tab15-header">
 <p>topics: <code>miracl-v1.0-th-dev</code> / qrels: <code>miracl-v1.0-th-dev</code></p>
-
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -5763,10 +5588,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-th-dev run.miracl.mcontriever-tied-pft-msmarco.th.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row6-tab16" role="tabpanel" aria-labelledby="table2-row6-tab16">
+<div class="tab-pane fade" id="table2-row6-tab16" role="tabpanel" aria-labelledby="table2-row6-tab16-header">
 <p>topics: <code>miracl-v1.0-zh-dev</code> / qrels: <code>miracl-v1.0-zh-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5785,10 +5609,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-zh-dev run.miracl.mcontriever-tied-pft-msmarco.zh.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-   <div class="tab-pane fade" id="table2-row6-tab17" role="tabpanel" aria-labelledby="table2-row6-tab17">
+<div class="tab-pane fade" id="table2-row6-tab17" role="tabpanel" aria-labelledby="table2-row6-tab17-header">
 <p>topics: <code>miracl-v1.0-de-dev</code> / qrels: <code>miracl-v1.0-de-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5807,10 +5630,9 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-de-dev run.miracl.mcontriever-tied-pft-msmarco.de.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-
-  <div class="tab-pane fade" id="table2-row6-tab18" role="tabpanel" aria-labelledby="table2-row6-tab18">
+<div class="tab-pane fade" id="table2-row6-tab18" role="tabpanel" aria-labelledby="table2-row6-tab18-header">
 <p>topics: <code>miracl-v1.0-yo-dev</code> / qrels: <code>miracl-v1.0-yo-dev</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -5829,9 +5651,8 @@ tr th.headerbottom {
 <pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 miracl-v1.0-yo-dev run.miracl.mcontriever-tied-pft-msmarco.yo.dev.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-   
 </div>
 <!-- Tabs content -->
 

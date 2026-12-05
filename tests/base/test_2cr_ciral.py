@@ -36,11 +36,18 @@ class TestCiral(unittest.TestCase):
             self.assertIn('ciral-v1.0-ha-test-a-pools', html)
             self.assertIn('--topics ciral-v1.0-ha-test-a-native', html)
             self.assertNotIn('--topics ciral-v1.0-ha-test-a-pools', html)
-            for split_name in ciral.all_splits.values():
-                self.assertIn(f'nDCG@20, {split_name}', html)
-                self.assertIn(f'Recall@100, {split_name}', html)
-            for split in ciral.all_splits:
+            for split_info in ciral.splits:
+                self.assertIn(f'>{split_info["label"]}</th>', html)
+            for split_info in ciral.splits:
+                split = split_info['name']
                 self.assertIn(f'run.ciral.bm25-qt.ha.{split}.txt', html)
                 self.assertIn(f'ciral-v1.0-ha-{split}', html)
+            self.assertEqual(html.count('<table class="table">'), 3)
+            panels = re.findall(r'<p class="command-heading">Evaluation commands</p>\s*<pre><code>(.*?)</code></pre>', html, re.S)
+            self.assertTrue(panels)
+            for panel in panels:
+                self.assertEqual(panel.count('python -m pyserini.eval.trec_eval'), 2)
+                self.assertIn('-m ndcg_cut.20', panel)
+                self.assertIn('-m recall.100', panel)
             ids = re.findall(r'\bid="([^"]+)"', html)
             self.assertEqual(len(ids), len(set(ids)))

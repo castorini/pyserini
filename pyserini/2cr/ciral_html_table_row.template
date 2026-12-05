@@ -2,16 +2,11 @@
 <tr class="accordion-toggle collapsed" id="table${table_cnt}-row${row_cnt}" data-toggle="collapse" data-parent="#table${table_cnt}-row${row_cnt}" href="#table${table_cnt}-collapse${row_cnt}">
 <td class="expand-button"></td>
 <td>$model</td>
-<td>$Hausa</td>
-<td>$Somali</td>
-<td>$Swahili</td>
-<td>$Yoruba</td>
-<td></td>
-<td>$Avg</td>
+${score_cells}
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table${table_cnt}-collapse${row_cnt}" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -35,62 +30,10 @@
 
 <!-- Tabs content -->
 <div class="tab-content" id="table${table_cnt}-row${row_cnt}-content">
-  <div class="tab-pane fade show active" id="table${table_cnt}-row${row_cnt}-tab1" role="tabpanel" aria-labelledby="table${table_cnt}-row${row_cnt}-tab1">
-${topic_header1}
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>$cmd1
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>${eval_cmd1}
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table${table_cnt}-row${row_cnt}-tab2" role="tabpanel" aria-labelledby="table${table_cnt}-row${row_cnt}-tab2">
-${topic_header2}
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>$cmd2
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>${eval_cmd2}
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table${table_cnt}-row${row_cnt}-tab3" role="tabpanel" aria-labelledby="table${table_cnt}-row${row_cnt}-tab3">
-${topic_header3}
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>$cmd3
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>${eval_cmd3}
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table${table_cnt}-row${row_cnt}-tab4" role="tabpanel" aria-labelledby="table${table_cnt}-row${row_cnt}-tab4">
-${topic_header4}
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>$cmd4
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>${eval_cmd4}
-</code></pre>
-</div>
-
-  </div>
+${panel1}
+${panel2}
+${panel3}
+${panel4}
 </div>
 <!-- Tabs content -->
 

@@ -12,130 +12,9 @@
     <!-- MDB -->
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
-    <style>
-.ciral-results {
-  table-layout: fixed;
-  width: 100%;
-}
-
-.ciral-results .indicator-column,
-.ciral-results .spacer-column {
-  width: 2rem;
-}
-
-.ciral-results .score-column {
-  width: 10%;
-}
-
-tr.hide-table-padding td {
-  padding: 0;
-}
-
-.expand-button {
-  position: relative;
-}
-
-.accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '\25BC';
-  font-size: 0.6rem;
-}
-
-.accordion-toggle.collapsed .expand-button:after {
-  content: '\25B6';
-}
-
-.command-block {
-  margin: 0 0 16px;
-}
-
-.command-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-}
-
-.command-block pre {
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-blockquote.mycode2 {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 15px;
-}
-
-tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}
-
-.copy-code-button {
-	border-radius: 0;
-	min-width: 0;
-	background: none repeat scroll 0 0 transparent;
-	background-color: grey;
-	color: #F1F2F3 !important;
-	cursor: pointer;
-	border-style: none;
-	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.7em;
-	font-weight: normal;
-	text-align: center;
-	text-decoration: none;
-	text-indent: 0;
-	text-transform: uppercase;
-	font-weight: 500;
-	line-height: 1rem;
-	margin: 0;
-	padding: 2px 5px;
-	position: static;
-	flex-shrink: 0;
-}
-
-.copy-code-button, ::before, ::after {
-	box-sizing: inherit;
-}
-
-.copy-code-button::before {
-	content: '';
-	display: inline-block;
-	width: 12px;
-	height: 12px;
-	margin-right: 3px;
-	background-size: contain;
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-	background-repeat: no-repeat;
-	position: relative;
-	top: 2px;
-}
-
-.copy-code-button:focus {
-    /* Avoid an ugly focus outline on click in Chrome,
-       but darken the button for accessibility.
-       See https://stackoverflow.com/a/25298082/1481479 */
-    /* background-color: #E6E6E6; */
-	outline: 0;
-}
-
-    </style>
+    <link rel="stylesheet" href="2cr.css" />
 </head>
-<body>
+<body class="ciral-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -160,25 +39,40 @@ tr th.headerbottom {
 <p>The two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions below provides commands for reproducing CIRAL experimental results.
 Instructions for programmatic execution are shown at the bottom of this page (scroll down).</p>
 
+<p>Key:</p>
+
+<ul>
+  <li>BM25 Human QT: BM25 human query translation</li>
+  <li>BM25 Machine DT: BM25 machine document translation</li>
+  <li>mDPR pFT: mDPR (tied encoders), pre-FT w/ MS MARCO</li>
+  <li>AfriBERTa-DPR: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</li>
+  <li>RRF (BM25 DT + AfriBERTa-DPR): RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</li>
+</ul>
+
     <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
+  <table class="table">
     <thead>
       <tr>
-        <th scope="col"></th>
-        <th scope="col">nDCG@20, Test Set A</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="col" rowspan="2">Test Set A</th>
+        <th scope="colgroup" colspan="2">Hausa</th>
+        <th scope="colgroup" colspan="2">Somali</th>
+        <th scope="colgroup" colspan="2">Swahili</th>
+        <th scope="colgroup" colspan="2">Yoruba</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="colgroup" colspan="2">Avg</th>
+      </tr>
+      <tr>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
       </tr>
     </thead>
     <tbody>
@@ -188,15 +82,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <td class="expand-button"></td>
 <td>BM25 Human QT</td>
 <td>0.1656</td>
+<td>0.2874</td>
 <td>0.1214</td>
+<td>0.2615</td>
 <td>0.1720</td>
+<td>0.4161</td>
 <td>0.4023</td>
+<td>0.6659</td>
 <td></td>
 <td>0.2153</td>
+<td>0.4077</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table1-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -220,7 +119,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row1-content">
-  <div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1">
+<div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1-header">
 <p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -237,11 +136,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.bm25-qt.ha.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-qt.ha.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2">
+<div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2-header">
 <p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -258,11 +158,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.bm25-qt.so.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-qt.so.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab3" role="tabpanel" aria-labelledby="table1-row1-tab3">
+<div class="tab-pane fade" id="table1-row1-tab3" role="tabpanel" aria-labelledby="table1-row1-tab3-header">
 <p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -279,11 +180,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.bm25-qt.sw.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-qt.sw.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row1-tab4" role="tabpanel" aria-labelledby="table1-row1-tab4">
+<div class="tab-pane fade" id="table1-row1-tab4" role="tabpanel" aria-labelledby="table1-row1-tab4-header">
 <p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -300,10 +202,11 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.bm25-qt.yo.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-qt.yo.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -315,15 +218,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <td class="expand-button"></td>
 <td>BM25 Machine DT</td>
 <td>0.1619</td>
+<td>0.4099</td>
 <td>0.1590</td>
+<td>0.3904</td>
 <td>0.2033</td>
+<td>0.4786</td>
 <td>0.4265</td>
+<td>0.7832</td>
 <td></td>
 <td>0.2377</td>
+<td>0.5155</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table1-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -347,7 +255,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row2-content">
-  <div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1">
+<div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1-header">
 <p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -363,11 +271,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.bm25-dt.ha.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-dt.ha.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2">
+<div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2-header">
 <p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -383,11 +292,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.bm25-dt.so.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-dt.so.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab3" role="tabpanel" aria-labelledby="table1-row2-tab3">
+<div class="tab-pane fade" id="table1-row2-tab3" role="tabpanel" aria-labelledby="table1-row2-tab3-header">
 <p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -403,11 +313,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.bm25-dt.sw.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-dt.sw.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row2-tab4" role="tabpanel" aria-labelledby="table1-row2-tab4">
+<div class="tab-pane fade" id="table1-row2-tab4" role="tabpanel" aria-labelledby="table1-row2-tab4-header">
 <p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -423,30 +334,36 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.bm25-dt.yo.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-dt.yo.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: mDPR (tied encoders), pre-FT w/ MS MARCO -->
+<!-- Condition: mDPR pFT -->
 <tr class="accordion-toggle collapsed" id="table1-row3" data-toggle="collapse" data-parent="#table1-row3" href="#table1-collapse3">
 <td class="expand-button"></td>
-<td>mDPR (tied encoders), pre-FT w/ MS MARCO</td>
+<td>mDPR pFT</td>
 <td>0.0150</td>
+<td>0.0845</td>
 <td>0.0563</td>
+<td>0.1253</td>
 <td>0.0942</td>
+<td>0.2655</td>
 <td>0.1776</td>
+<td>0.3877</td>
 <td></td>
 <td>0.0858</td>
+<td>0.2157</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table1-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -470,7 +387,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row3-content">
-  <div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1">
+<div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1-header">
 <p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -487,11 +404,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2">
+<div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2-header">
 <p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -508,11 +426,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab3" role="tabpanel" aria-labelledby="table1-row3-tab3">
+<div class="tab-pane fade" id="table1-row3-tab3" role="tabpanel" aria-labelledby="table1-row3-tab3-header">
 <p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -529,11 +448,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab4" role="tabpanel" aria-labelledby="table1-row3-tab4">
+<div class="tab-pane fade" id="table1-row3-tab4" role="tabpanel" aria-labelledby="table1-row3-tab4-header">
 <p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -550,30 +470,36 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi -->
+<!-- Condition: AfriBERTa-DPR -->
 <tr class="accordion-toggle collapsed" id="table1-row4" data-toggle="collapse" data-parent="#table1-row4" href="#table1-collapse4">
 <td class="expand-button"></td>
-<td>AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</td>
+<td>AfriBERTa-DPR</td>
 <td>0.1864</td>
+<td>0.4379</td>
 <td>0.1878</td>
+<td>0.4029</td>
 <td>0.2311</td>
+<td>0.4977</td>
 <td>0.1288</td>
+<td>0.3421</td>
 <td></td>
 <td>0.1835</td>
+<td>0.4202</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table1-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -597,7 +523,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row4-content">
-  <div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1">
+<div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1-header">
 <p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -614,11 +540,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2">
+<div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2-header">
 <p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -635,11 +562,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab3" role="tabpanel" aria-labelledby="table1-row4-tab3">
+<div class="tab-pane fade" id="table1-row4-tab3" role="tabpanel" aria-labelledby="table1-row4-tab3-header">
 <p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -656,11 +584,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab4" role="tabpanel" aria-labelledby="table1-row4-tab4">
+<div class="tab-pane fade" id="table1-row4-tab4" role="tabpanel" aria-labelledby="table1-row4-tab4-header">
 <p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -677,30 +606,36 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: RRF Fusion of BM25 Machine DT and AfriBERTa-DPR -->
+<!-- Condition: RRF (BM25 DT + AfriBERTa-DPR) -->
 <tr class="accordion-toggle collapsed" id="table1-row5" data-toggle="collapse" data-parent="#table1-row5" href="#table1-collapse5">
 <td class="expand-button"></td>
-<td>RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</td>
+<td>RRF (BM25 DT + AfriBERTa-DPR)</td>
 <td>0.2842</td>
+<td>0.6107</td>
 <td>0.2608</td>
+<td>0.5512</td>
 <td>0.2716</td>
+<td>0.7456</td>
 <td>0.3843</td>
+<td>0.8195</td>
 <td></td>
 <td>0.3002</td>
+<td>0.6818</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table1-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -724,7 +659,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row5-content">
-  <div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1">
+<div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1-header">
 <p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -738,11 +673,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2">
+<div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2-header">
 <p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -756,11 +692,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab3" role="tabpanel" aria-labelledby="table1-row5-tab3">
+<div class="tab-pane fade" id="table1-row5-tab3" role="tabpanel" aria-labelledby="table1-row5-tab3-header">
 <p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -774,11 +711,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab4" role="tabpanel" aria-labelledby="table1-row5-tab4">
+<div class="tab-pane fade" id="table1-row5-tab4" role="tabpanel" aria-labelledby="table1-row5-tab4-header">
 <p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -792,10 +730,11 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -807,24 +746,29 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
+  <table class="table">
     <thead>
       <tr>
-        <th scope="col"></th>
-        <th scope="col">Recall@100, Test Set A</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="col" rowspan="2">Test Set A (Pools)</th>
+        <th scope="colgroup" colspan="2">Hausa</th>
+        <th scope="colgroup" colspan="2">Somali</th>
+        <th scope="colgroup" colspan="2">Swahili</th>
+        <th scope="colgroup" colspan="2">Yoruba</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="colgroup" colspan="2">Avg</th>
+      </tr>
+      <tr>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
       </tr>
     </thead>
     <tbody>
@@ -833,16 +777,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <tr class="accordion-toggle collapsed" id="table2-row1" data-toggle="collapse" data-parent="#table2-row1" href="#table2-collapse1">
 <td class="expand-button"></td>
 <td>BM25 Human QT</td>
-<td>0.2874</td>
-<td>0.2615</td>
-<td>0.4161</td>
-<td>0.6659</td>
+<td>0.1161</td>
+<td>0.1916</td>
+<td>0.1232</td>
+<td>0.1923</td>
+<td>0.1500</td>
+<td>0.2430</td>
+<td>0.3118</td>
+<td>0.4899</td>
 <td></td>
-<td>0.4077</td>
+<td>0.1753</td>
+<td>0.2792</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table2-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -866,8 +815,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row1-content">
-  <div class="tab-pane fade show active" id="table2-row1-tab1" role="tabpanel" aria-labelledby="table2-row1-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="tab-pane fade show active" id="table2-row1-tab1" role="tabpanel" aria-labelledby="table2-row1-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -875,20 +824,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --language ha \
   --topics ciral-v1.0-ha-test-a-native \
   --index ciral-v1.0-ha \
-  --output run.ciral.bm25-qt.ha.test-a.txt \
+  --output run.ciral.bm25-qt.ha.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-qt.ha.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-qt.ha.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-qt.ha.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab2" role="tabpanel" aria-labelledby="table2-row1-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="tab-pane fade" id="table2-row1-tab2" role="tabpanel" aria-labelledby="table2-row1-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -896,20 +846,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --language so \
   --topics ciral-v1.0-so-test-a-native \
   --index ciral-v1.0-so \
-  --output run.ciral.bm25-qt.so.test-a.txt \
+  --output run.ciral.bm25-qt.so.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-qt.so.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-qt.so.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-qt.so.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab3" role="tabpanel" aria-labelledby="table2-row1-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="tab-pane fade" id="table2-row1-tab3" role="tabpanel" aria-labelledby="table2-row1-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -917,20 +868,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --language sw \
   --topics ciral-v1.0-sw-test-a-native \
   --index ciral-v1.0-sw \
-  --output run.ciral.bm25-qt.sw.test-a.txt \
+  --output run.ciral.bm25-qt.sw.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-qt.sw.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-qt.sw.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-qt.sw.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row1-tab4" role="tabpanel" aria-labelledby="table2-row1-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="tab-pane fade" id="table2-row1-tab4" role="tabpanel" aria-labelledby="table2-row1-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
@@ -938,18 +890,19 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --language yo \
   --topics ciral-v1.0-yo-test-a-native \
   --index ciral-v1.0-yo \
-  --output run.ciral.bm25-qt.yo.test-a.txt \
+  --output run.ciral.bm25-qt.yo.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-qt.yo.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-qt.yo.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-qt.yo.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -960,16 +913,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <tr class="accordion-toggle collapsed" id="table2-row2" data-toggle="collapse" data-parent="#table2-row2" href="#table2-collapse2">
 <td class="expand-button"></td>
 <td>BM25 Machine DT</td>
-<td>0.4099</td>
-<td>0.3904</td>
-<td>0.4786</td>
-<td>0.7832</td>
+<td>0.2142</td>
+<td>0.4039</td>
+<td>0.2461</td>
+<td>0.4379</td>
+<td>0.2327</td>
+<td>0.3636</td>
+<td>0.4451</td>
+<td>0.7199</td>
 <td></td>
-<td>0.5155</td>
+<td>0.2845</td>
+<td>0.4813</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table2-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -993,106 +951,115 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row2-content">
-  <div class="tab-pane fade show active" id="table2-row2-tab1" role="tabpanel" aria-labelledby="table2-row2-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="tab-pane fade show active" id="table2-row2-tab1" role="tabpanel" aria-labelledby="table2-row2-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-ha-test-a \
   --index ciral-v1.0-ha-en \
-  --output run.ciral.bm25-dt.ha.test-a.txt \
+  --output run.ciral.bm25-dt.ha.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-dt.ha.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt.ha.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt.ha.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab2" role="tabpanel" aria-labelledby="table2-row2-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="tab-pane fade" id="table2-row2-tab2" role="tabpanel" aria-labelledby="table2-row2-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-so-test-a \
   --index ciral-v1.0-so-en \
-  --output run.ciral.bm25-dt.so.test-a.txt \
+  --output run.ciral.bm25-dt.so.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-dt.so.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt.so.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt.so.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab3" role="tabpanel" aria-labelledby="table2-row2-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="tab-pane fade" id="table2-row2-tab3" role="tabpanel" aria-labelledby="table2-row2-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-sw-test-a \
   --index ciral-v1.0-sw-en \
-  --output run.ciral.bm25-dt.sw.test-a.txt \
+  --output run.ciral.bm25-dt.sw.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-dt.sw.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt.sw.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt.sw.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row2-tab4" role="tabpanel" aria-labelledby="table2-row2-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="tab-pane fade" id="table2-row2-tab4" role="tabpanel" aria-labelledby="table2-row2-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --topics ciral-v1.0-yo-test-a \
   --index ciral-v1.0-yo-en \
-  --output run.ciral.bm25-dt.yo.test-a.txt \
+  --output run.ciral.bm25-dt.yo.test-a-pools.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-dt.yo.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt.yo.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt.yo.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: mDPR (tied encoders), pre-FT w/ MS MARCO -->
+<!-- Condition: mDPR pFT -->
 <tr class="accordion-toggle collapsed" id="table2-row3" data-toggle="collapse" data-parent="#table2-row3" href="#table2-collapse3">
 <td class="expand-button"></td>
-<td>mDPR (tied encoders), pre-FT w/ MS MARCO</td>
-<td>0.0845</td>
-<td>0.1253</td>
-<td>0.2655</td>
-<td>0.3877</td>
+<td>mDPR pFT</td>
+<td>0.0472</td>
+<td>0.0947</td>
+<td>0.0621</td>
+<td>0.0988</td>
+<td>0.1556</td>
+<td>0.2117</td>
+<td>0.1819</td>
+<td>0.3132</td>
 <td></td>
-<td>0.2157</td>
+<td>0.1117</td>
+<td>0.1796</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table2-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1116,8 +1083,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row3-content">
-  <div class="tab-pane fade show active" id="table2-row3-tab1" role="tabpanel" aria-labelledby="table2-row3-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="tab-pane fade show active" id="table2-row3-tab1" role="tabpanel" aria-labelledby="table2-row3-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1126,19 +1093,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/mdpr-tied-pft-msmarco \
   --topics ciral-v1.0-ha-test-a \
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.mdpr-tied-pft-msmarco.ha.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab2" role="tabpanel" aria-labelledby="table2-row3-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="tab-pane fade" id="table2-row3-tab2" role="tabpanel" aria-labelledby="table2-row3-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1147,19 +1115,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/mdpr-tied-pft-msmarco \
   --topics ciral-v1.0-so-test-a \
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.mdpr-tied-pft-msmarco.so.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab3" role="tabpanel" aria-labelledby="table2-row3-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="tab-pane fade" id="table2-row3-tab3" role="tabpanel" aria-labelledby="table2-row3-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1168,19 +1137,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/mdpr-tied-pft-msmarco \
   --topics ciral-v1.0-sw-test-a \
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.mdpr-tied-pft-msmarco.sw.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row3-tab4" role="tabpanel" aria-labelledby="table2-row3-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="tab-pane fade" id="table2-row3-tab4" role="tabpanel" aria-labelledby="table2-row3-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1189,37 +1159,43 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/mdpr-tied-pft-msmarco \
   --topics ciral-v1.0-yo-test-a \
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.mdpr-tied-pft-msmarco.yo.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi -->
+<!-- Condition: AfriBERTa-DPR -->
 <tr class="accordion-toggle collapsed" id="table2-row4" data-toggle="collapse" data-parent="#table2-row4" href="#table2-collapse4">
 <td class="expand-button"></td>
-<td>AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</td>
-<td>0.4379</td>
-<td>0.4029</td>
-<td>0.4977</td>
-<td>0.3421</td>
+<td>AfriBERTa-DPR</td>
+<td>0.1726</td>
+<td>0.2692</td>
+<td>0.1345</td>
+<td>0.2017</td>
+<td>0.1602</td>
+<td>0.2093</td>
+<td>0.0916</td>
+<td>0.2262</td>
 <td></td>
-<td>0.4202</td>
+<td>0.1397</td>
+<td>0.2266</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table2-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1243,8 +1219,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row4-content">
-  <div class="tab-pane fade show active" id="table2-row4-tab1" role="tabpanel" aria-labelledby="table2-row4-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="tab-pane fade show active" id="table2-row4-tab1" role="tabpanel" aria-labelledby="table2-row4-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1253,19 +1229,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
   --topics ciral-v1.0-ha-test-a \
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab2" role="tabpanel" aria-labelledby="table2-row4-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="tab-pane fade" id="table2-row4-tab2" role="tabpanel" aria-labelledby="table2-row4-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1274,19 +1251,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
   --topics ciral-v1.0-so-test-a \
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab3" role="tabpanel" aria-labelledby="table2-row4-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="tab-pane fade" id="table2-row4-tab3" role="tabpanel" aria-labelledby="table2-row4-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1295,19 +1273,20 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
   --topics ciral-v1.0-sw-test-a \
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row4-tab4" role="tabpanel" aria-labelledby="table2-row4-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="tab-pane fade" id="table2-row4-tab4" role="tabpanel" aria-labelledby="table2-row4-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
@@ -1316,37 +1295,43 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
   --topics ciral-v1.0-yo-test-a \
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: RRF Fusion of BM25 Machine DT and AfriBERTa-DPR -->
+<!-- Condition: RRF (BM25 DT + AfriBERTa-DPR) -->
 <tr class="accordion-toggle collapsed" id="table2-row5" data-toggle="collapse" data-parent="#table2-row5" href="#table2-collapse5">
 <td class="expand-button"></td>
-<td>RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</td>
-<td>0.6107</td>
-<td>0.5512</td>
-<td>0.7456</td>
-<td>0.8195</td>
+<td>RRF (BM25 DT + AfriBERTa-DPR)</td>
+<td>0.3108</td>
+<td>0.4638</td>
+<td>0.2860</td>
+<td>0.4565</td>
+<td>0.2821</td>
+<td>0.4290</td>
+<td>0.3832</td>
+<td>0.6960</td>
 <td></td>
-<td>0.6818</td>
+<td>0.3155</td>
+<td>0.5113</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table2-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1370,78 +1355,82 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table2-row5-content">
-  <div class="tab-pane fade show active" id="table2-row5-tab1" role="tabpanel" aria-labelledby="table2-row5-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a</code></p>
+<div class="tab-pane fade show active" id="table2-row5-tab1" role="tabpanel" aria-labelledby="table2-row5-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.ha.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a.txt \
+  --runs run.ciral.bm25-dt.ha.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
+  --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab2" role="tabpanel" aria-labelledby="table2-row5-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a</code></p>
+<div class="tab-pane fade" id="table2-row5-tab2" role="tabpanel" aria-labelledby="table2-row5-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.so.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a.txt \
+  --runs run.ciral.bm25-dt.so.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
+  --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab3" role="tabpanel" aria-labelledby="table2-row5-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a</code></p>
+<div class="tab-pane fade" id="table2-row5-tab3" role="tabpanel" aria-labelledby="table2-row5-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.sw.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a.txt \
+  --runs run.ciral.bm25-dt.sw.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
+  --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table2-row5-tab4" role="tabpanel" aria-labelledby="table2-row5-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a</code></p>
+<div class="tab-pane fade" id="table2-row5-tab4" role="tabpanel" aria-labelledby="table2-row5-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.yo.test-a.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a.txt \
+  --runs run.ciral.bm25-dt.yo.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
   --runtag rrf-afridpr-bmdt \
   --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
+  --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -1453,24 +1442,29 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   </table>
 </div>
  <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
+  <table class="table">
     <thead>
       <tr>
-        <th scope="col"></th>
-        <th scope="col">nDCG@20, Test Set A (Pools)</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="col" rowspan="2">Test Set B</th>
+        <th scope="colgroup" colspan="2">Hausa</th>
+        <th scope="colgroup" colspan="2">Somali</th>
+        <th scope="colgroup" colspan="2">Swahili</th>
+        <th scope="colgroup" colspan="2">Yoruba</th>
+        <th scope="col" rowspan="2"></th>
+        <th scope="colgroup" colspan="2">Avg</th>
+      </tr>
+      <tr>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
+        <th scope="col">nDCG@20</th>
+        <th scope="col">R@100</th>
       </tr>
     </thead>
     <tbody>
@@ -1479,16 +1473,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <tr class="accordion-toggle collapsed" id="table3-row1" data-toggle="collapse" data-parent="#table3-row1" href="#table3-collapse1">
 <td class="expand-button"></td>
 <td>BM25 Human QT</td>
-<td>0.1161</td>
-<td>0.1232</td>
-<td>0.1500</td>
-<td>0.3118</td>
+<td>0.2121</td>
+<td>0.3800</td>
+<td>0.1725</td>
+<td>0.3479</td>
+<td>0.1727</td>
+<td>0.4166</td>
+<td>0.3459</td>
+<td>0.6434</td>
 <td></td>
-<td>0.1753</td>
+<td>0.2258</td>
+<td>0.4470</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table3-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1512,90 +1511,94 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row1-content">
-  <div class="tab-pane fade show active" id="table3-row1-tab1" role="tabpanel" aria-labelledby="table3-row1-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="tab-pane fade show active" id="table3-row1-tab1" role="tabpanel" aria-labelledby="table3-row1-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-b-native</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language ha \
-  --topics ciral-v1.0-ha-test-a-native \
+  --topics ciral-v1.0-ha-test-b-native \
   --index ciral-v1.0-ha \
-  --output run.ciral.bm25-qt.ha.test-a-pools.txt \
+  --output run.ciral.bm25-qt.ha.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-qt.ha.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-qt.ha.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-qt.ha.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row1-tab2" role="tabpanel" aria-labelledby="table3-row1-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row1-tab2" role="tabpanel" aria-labelledby="table3-row1-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-b-native</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language so \
-  --topics ciral-v1.0-so-test-a-native \
+  --topics ciral-v1.0-so-test-b-native \
   --index ciral-v1.0-so \
-  --output run.ciral.bm25-qt.so.test-a-pools.txt \
+  --output run.ciral.bm25-qt.so.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-qt.so.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-qt.so.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-qt.so.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row1-tab3" role="tabpanel" aria-labelledby="table3-row1-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row1-tab3" role="tabpanel" aria-labelledby="table3-row1-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-b-native</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language sw \
-  --topics ciral-v1.0-sw-test-a-native \
+  --topics ciral-v1.0-sw-test-b-native \
   --index ciral-v1.0-sw \
-  --output run.ciral.bm25-qt.sw.test-a-pools.txt \
+  --output run.ciral.bm25-qt.sw.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-qt.sw.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-qt.sw.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-qt.sw.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row1-tab4" role="tabpanel" aria-labelledby="table3-row1-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row1-tab4" role="tabpanel" aria-labelledby="table3-row1-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-b-native</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
   --language yo \
-  --topics ciral-v1.0-yo-test-a-native \
+  --topics ciral-v1.0-yo-test-b-native \
   --index ciral-v1.0-yo \
-  --output run.ciral.bm25-qt.yo.test-a-pools.txt \
+  --output run.ciral.bm25-qt.yo.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-qt.yo.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-qt.yo.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-qt.yo.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -1606,16 +1609,21 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <tr class="accordion-toggle collapsed" id="table3-row2" data-toggle="collapse" data-parent="#table3-row2" href="#table3-collapse2">
 <td class="expand-button"></td>
 <td>BM25 Machine DT</td>
-<td>0.2142</td>
-<td>0.2461</td>
-<td>0.2327</td>
-<td>0.4451</td>
+<td>0.2124</td>
+<td>0.4394</td>
+<td>0.2186</td>
+<td>0.4637</td>
+<td>0.2582</td>
+<td>0.4918</td>
+<td>0.3700</td>
+<td>0.7348</td>
 <td></td>
-<td>0.2845</td>
+<td>0.2648</td>
+<td>0.5324</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table3-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1639,106 +1647,115 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row2-content">
-  <div class="tab-pane fade show active" id="table3-row2-tab1" role="tabpanel" aria-labelledby="table3-row2-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="tab-pane fade show active" id="table3-row2-tab1" role="tabpanel" aria-labelledby="table3-row2-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
-  --topics ciral-v1.0-ha-test-a \
+  --topics ciral-v1.0-ha-test-b \
   --index ciral-v1.0-ha-en \
-  --output run.ciral.bm25-dt.ha.test-a-pools.txt \
+  --output run.ciral.bm25-dt.ha.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt.ha.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-dt.ha.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-dt.ha.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row2-tab2" role="tabpanel" aria-labelledby="table3-row2-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row2-tab2" role="tabpanel" aria-labelledby="table3-row2-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
-  --topics ciral-v1.0-so-test-a \
+  --topics ciral-v1.0-so-test-b \
   --index ciral-v1.0-so-en \
-  --output run.ciral.bm25-dt.so.test-a-pools.txt \
+  --output run.ciral.bm25-dt.so.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt.so.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-dt.so.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-dt.so.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row2-tab3" role="tabpanel" aria-labelledby="table3-row2-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row2-tab3" role="tabpanel" aria-labelledby="table3-row2-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
-  --topics ciral-v1.0-sw-test-a \
+  --topics ciral-v1.0-sw-test-b \
   --index ciral-v1.0-sw-en \
-  --output run.ciral.bm25-dt.sw.test-a-pools.txt \
+  --output run.ciral.bm25-dt.sw.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt.sw.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-dt.sw.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-dt.sw.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row2-tab4" role="tabpanel" aria-labelledby="table3-row2-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row2-tab4" role="tabpanel" aria-labelledby="table3-row2-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch 128 \
-  --topics ciral-v1.0-yo-test-a \
+  --topics ciral-v1.0-yo-test-b \
   --index ciral-v1.0-yo-en \
-  --output run.ciral.bm25-dt.yo.test-a-pools.txt \
+  --output run.ciral.bm25-dt.yo.test-b.txt \
   --hits 1000 \
   --bm25
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt.yo.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-dt.yo.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-dt.yo.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: mDPR (tied encoders), pre-FT w/ MS MARCO -->
+<!-- Condition: mDPR pFT -->
 <tr class="accordion-toggle collapsed" id="table3-row3" data-toggle="collapse" data-parent="#table3-row3" href="#table3-collapse3">
 <td class="expand-button"></td>
-<td>mDPR (tied encoders), pre-FT w/ MS MARCO</td>
-<td>0.0472</td>
-<td>0.0621</td>
-<td>0.1556</td>
-<td>0.1819</td>
+<td>mDPR pFT</td>
+<td>0.0397</td>
+<td>0.1027</td>
+<td>0.0635</td>
+<td>0.1345</td>
+<td>0.1227</td>
+<td>0.3019</td>
+<td>0.1458</td>
+<td>0.3249</td>
 <td></td>
-<td>0.1117</td>
+<td>0.0929</td>
+<td>0.2160</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table3-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1762,110 +1779,119 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row3-content">
-  <div class="tab-pane fade show active" id="table3-row3-tab1" role="tabpanel" aria-labelledby="table3-row3-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="tab-pane fade show active" id="table3-row3-tab1" role="tabpanel" aria-labelledby="table3-row3-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-ha-test-a \
+  --topics ciral-v1.0-ha-test-b \
   --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row3-tab2" role="tabpanel" aria-labelledby="table3-row3-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row3-tab2" role="tabpanel" aria-labelledby="table3-row3-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-so-test-a \
+  --topics ciral-v1.0-so-test-b \
   --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row3-tab3" role="tabpanel" aria-labelledby="table3-row3-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row3-tab3" role="tabpanel" aria-labelledby="table3-row3-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-sw-test-a \
+  --topics ciral-v1.0-sw-test-b \
   --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row3-tab4" role="tabpanel" aria-labelledby="table3-row3-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row3-tab4" role="tabpanel" aria-labelledby="table3-row3-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-yo-test-a \
+  --topics ciral-v1.0-yo-test-b \
   --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt \
+  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi -->
+<!-- Condition: AfriBERTa-DPR -->
 <tr class="accordion-toggle collapsed" id="table3-row4" data-toggle="collapse" data-parent="#table3-row4" href="#table3-collapse4">
 <td class="expand-button"></td>
-<td>AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</td>
-<td>0.1726</td>
-<td>0.1345</td>
-<td>0.1602</td>
-<td>0.0916</td>
+<td>AfriBERTa-DPR</td>
+<td>0.2028</td>
+<td>0.3900</td>
+<td>0.1682</td>
+<td>0.3558</td>
+<td>0.2166</td>
+<td>0.4608</td>
+<td>0.1157</td>
+<td>0.2907</td>
 <td></td>
-<td>0.1397</td>
+<td>0.1758</td>
+<td>0.3743</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table3-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -1889,110 +1915,119 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row4-content">
-  <div class="tab-pane fade show active" id="table3-row4-tab1" role="tabpanel" aria-labelledby="table3-row4-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
+<div class="tab-pane fade show active" id="table3-row4-tab1" role="tabpanel" aria-labelledby="table3-row4-tab1-header">
+<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-ha-test-a \
+  --topics ciral-v1.0-ha-test-b \
   --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row4-tab2" role="tabpanel" aria-labelledby="table3-row4-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row4-tab2" role="tabpanel" aria-labelledby="table3-row4-tab2-header">
+<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-so-test-a \
+  --topics ciral-v1.0-so-test-b \
   --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row4-tab3" role="tabpanel" aria-labelledby="table3-row4-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row4-tab3" role="tabpanel" aria-labelledby="table3-row4-tab3-header">
+<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-sw-test-a \
+  --topics ciral-v1.0-sw-test-b \
   --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table3-row4-tab4" role="tabpanel" aria-labelledby="table3-row4-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
+<div class="tab-pane fade" id="table3-row4-tab4" role="tabpanel" aria-labelledby="table3-row4-tab4-header">
+<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch 128 \
   --encoder-class auto \
   --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-yo-test-a \
+  --topics ciral-v1.0-yo-test-b \
   --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
+  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
   --hits 1000
 </code></pre>
 </div>
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt
+<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
 </div>
 <!-- Tabs content -->
 
 </div></td>
 </tr>
 
-<!-- Condition: RRF Fusion of BM25 Machine DT and AfriBERTa-DPR -->
+<!-- Condition: RRF (BM25 DT + AfriBERTa-DPR) -->
 <tr class="accordion-toggle collapsed" id="table3-row5" data-toggle="collapse" data-parent="#table3-row5" href="#table3-collapse5">
 <td class="expand-button"></td>
-<td>RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</td>
-<td>0.3108</td>
-<td>0.2860</td>
-<td>0.2821</td>
-<td>0.3832</td>
+<td>RRF (BM25 DT + AfriBERTa-DPR)</td>
+<td>0.2935</td>
+<td>0.6007</td>
+<td>0.2878</td>
+<td>0.5618</td>
+<td>0.3187</td>
+<td>0.7007</td>
+<td>0.3435</td>
+<td>0.7525</td>
 <td></td>
-<td>0.3155</td>
+<td>0.3109</td>
+<td>0.6539</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td colspan="7">
+<td colspan="12">
 <div id="table3-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -2016,1299 +2051,7 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 
 <!-- Tabs content -->
 <div class="tab-content" id="table3-row5-content">
-  <div class="tab-pane fade show active" id="table3-row5-tab1" role="tabpanel" aria-labelledby="table3-row5-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.ha.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table3-row5-tab2" role="tabpanel" aria-labelledby="table3-row5-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.so.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table3-row5-tab3" role="tabpanel" aria-labelledby="table3-row5-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.sw.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table3-row5-tab4" role="tabpanel" aria-labelledby="table3-row5-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.yo.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-
-    </tbody>
-  </table>
-</div>
- <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
-    <thead>
-      <tr>
-        <th scope="col"></th>
-        <th scope="col">Recall@100, Test Set A (Pools)</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
-      </tr>
-    </thead>
-    <tbody>
-
-<!-- Condition: BM25 Human QT -->
-<tr class="accordion-toggle collapsed" id="table4-row1" data-toggle="collapse" data-parent="#table4-row1" href="#table4-collapse1">
-<td class="expand-button"></td>
-<td>BM25 Human QT</td>
-<td>0.1916</td>
-<td>0.1923</td>
-<td>0.2430</td>
-<td>0.4899</td>
-<td></td>
-<td>0.2792</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table4-collapse1" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table4-row1-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table4-row1-tab1-header" data-mdb-toggle="tab" href="#table4-row1-tab1" role="tab" aria-controls="table4-row1-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row1-tab2-header" data-mdb-toggle="tab" href="#table4-row1-tab2" role="tab" aria-controls="table4-row1-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row1-tab3-header" data-mdb-toggle="tab" href="#table4-row1-tab3" role="tab" aria-controls="table4-row1-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row1-tab4-header" data-mdb-toggle="tab" href="#table4-row1-tab4" role="tab" aria-controls="table4-row1-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table4-row1-content">
-  <div class="tab-pane fade show active" id="table4-row1-tab1" role="tabpanel" aria-labelledby="table4-row1-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a-native</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language ha \
-  --topics ciral-v1.0-ha-test-a-native \
-  --index ciral-v1.0-ha \
-  --output run.ciral.bm25-qt.ha.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-qt.ha.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row1-tab2" role="tabpanel" aria-labelledby="table4-row1-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a-native</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language so \
-  --topics ciral-v1.0-so-test-a-native \
-  --index ciral-v1.0-so \
-  --output run.ciral.bm25-qt.so.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-qt.so.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row1-tab3" role="tabpanel" aria-labelledby="table4-row1-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a-native</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language sw \
-  --topics ciral-v1.0-sw-test-a-native \
-  --index ciral-v1.0-sw \
-  --output run.ciral.bm25-qt.sw.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-qt.sw.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row1-tab4" role="tabpanel" aria-labelledby="table4-row1-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a-native</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language yo \
-  --topics ciral-v1.0-yo-test-a-native \
-  --index ciral-v1.0-yo \
-  --output run.ciral.bm25-qt.yo.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-qt.yo.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: BM25 Machine DT -->
-<tr class="accordion-toggle collapsed" id="table4-row2" data-toggle="collapse" data-parent="#table4-row2" href="#table4-collapse2">
-<td class="expand-button"></td>
-<td>BM25 Machine DT</td>
-<td>0.4039</td>
-<td>0.4379</td>
-<td>0.3636</td>
-<td>0.7199</td>
-<td></td>
-<td>0.4813</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table4-collapse2" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table4-row2-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table4-row2-tab1-header" data-mdb-toggle="tab" href="#table4-row2-tab1" role="tab" aria-controls="table4-row2-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row2-tab2-header" data-mdb-toggle="tab" href="#table4-row2-tab2" role="tab" aria-controls="table4-row2-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row2-tab3-header" data-mdb-toggle="tab" href="#table4-row2-tab3" role="tab" aria-controls="table4-row2-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row2-tab4-header" data-mdb-toggle="tab" href="#table4-row2-tab4" role="tab" aria-controls="table4-row2-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table4-row2-content">
-  <div class="tab-pane fade show active" id="table4-row2-tab1" role="tabpanel" aria-labelledby="table4-row2-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-ha-test-a \
-  --index ciral-v1.0-ha-en \
-  --output run.ciral.bm25-dt.ha.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt.ha.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row2-tab2" role="tabpanel" aria-labelledby="table4-row2-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-so-test-a \
-  --index ciral-v1.0-so-en \
-  --output run.ciral.bm25-dt.so.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt.so.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row2-tab3" role="tabpanel" aria-labelledby="table4-row2-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-sw-test-a \
-  --index ciral-v1.0-sw-en \
-  --output run.ciral.bm25-dt.sw.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt.sw.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row2-tab4" role="tabpanel" aria-labelledby="table4-row2-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-yo-test-a \
-  --index ciral-v1.0-yo-en \
-  --output run.ciral.bm25-dt.yo.test-a-pools.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt.yo.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: mDPR (tied encoders), pre-FT w/ MS MARCO -->
-<tr class="accordion-toggle collapsed" id="table4-row3" data-toggle="collapse" data-parent="#table4-row3" href="#table4-collapse3">
-<td class="expand-button"></td>
-<td>mDPR (tied encoders), pre-FT w/ MS MARCO</td>
-<td>0.0947</td>
-<td>0.0988</td>
-<td>0.2117</td>
-<td>0.3132</td>
-<td></td>
-<td>0.1796</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table4-collapse3" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table4-row3-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table4-row3-tab1-header" data-mdb-toggle="tab" href="#table4-row3-tab1" role="tab" aria-controls="table4-row3-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row3-tab2-header" data-mdb-toggle="tab" href="#table4-row3-tab2" role="tab" aria-controls="table4-row3-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row3-tab3-header" data-mdb-toggle="tab" href="#table4-row3-tab3" role="tab" aria-controls="table4-row3-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row3-tab4-header" data-mdb-toggle="tab" href="#table4-row3-tab4" role="tab" aria-controls="table4-row3-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table4-row3-content">
-  <div class="tab-pane fade show active" id="table4-row3-tab1" role="tabpanel" aria-labelledby="table4-row3-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-ha-test-a \
-  --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.mdpr-tied-pft-msmarco.ha.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row3-tab2" role="tabpanel" aria-labelledby="table4-row3-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-so-test-a \
-  --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.mdpr-tied-pft-msmarco.so.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row3-tab3" role="tabpanel" aria-labelledby="table4-row3-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-sw-test-a \
-  --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.mdpr-tied-pft-msmarco.sw.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row3-tab4" role="tabpanel" aria-labelledby="table4-row3-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-yo-test-a \
-  --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.mdpr-tied-pft-msmarco.yo.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi -->
-<tr class="accordion-toggle collapsed" id="table4-row4" data-toggle="collapse" data-parent="#table4-row4" href="#table4-collapse4">
-<td class="expand-button"></td>
-<td>AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</td>
-<td>0.2692</td>
-<td>0.2017</td>
-<td>0.2093</td>
-<td>0.2262</td>
-<td></td>
-<td>0.2266</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table4-collapse4" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table4-row4-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table4-row4-tab1-header" data-mdb-toggle="tab" href="#table4-row4-tab1" role="tab" aria-controls="table4-row4-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row4-tab2-header" data-mdb-toggle="tab" href="#table4-row4-tab2" role="tab" aria-controls="table4-row4-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row4-tab3-header" data-mdb-toggle="tab" href="#table4-row4-tab3" role="tab" aria-controls="table4-row4-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row4-tab4-header" data-mdb-toggle="tab" href="#table4-row4-tab4" role="tab" aria-controls="table4-row4-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table4-row4-content">
-  <div class="tab-pane fade show active" id="table4-row4-tab1" role="tabpanel" aria-labelledby="table4-row4-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-ha-test-a \
-  --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row4-tab2" role="tabpanel" aria-labelledby="table4-row4-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-so-test-a \
-  --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row4-tab3" role="tabpanel" aria-labelledby="table4-row4-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-sw-test-a \
-  --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row4-tab4" role="tabpanel" aria-labelledby="table4-row4-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-yo-test-a \
-  --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: RRF Fusion of BM25 Machine DT and AfriBERTa-DPR -->
-<tr class="accordion-toggle collapsed" id="table4-row5" data-toggle="collapse" data-parent="#table4-row5" href="#table4-collapse5">
-<td class="expand-button"></td>
-<td>RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</td>
-<td>0.4638</td>
-<td>0.4565</td>
-<td>0.4290</td>
-<td>0.6960</td>
-<td></td>
-<td>0.5113</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table4-collapse5" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table4-row5-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table4-row5-tab1-header" data-mdb-toggle="tab" href="#table4-row5-tab1" role="tab" aria-controls="table4-row5-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row5-tab2-header" data-mdb-toggle="tab" href="#table4-row5-tab2" role="tab" aria-controls="table4-row5-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row5-tab3-header" data-mdb-toggle="tab" href="#table4-row5-tab3" role="tab" aria-controls="table4-row5-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table4-row5-tab4-header" data-mdb-toggle="tab" href="#table4-row5-tab4" role="tab" aria-controls="table4-row5-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table4-row5-content">
-  <div class="tab-pane fade show active" id="table4-row5-tab1" role="tabpanel" aria-labelledby="table4-row5-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-a</code> / qrels: <code>ciral-v1.0-ha-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.ha.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row5-tab2" role="tabpanel" aria-labelledby="table4-row5-tab2">
-<p>topics: <code>ciral-v1.0-so-test-a</code> / qrels: <code>ciral-v1.0-so-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.so.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row5-tab3" role="tabpanel" aria-labelledby="table4-row5-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-a</code> / qrels: <code>ciral-v1.0-sw-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.sw.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table4-row5-tab4" role="tabpanel" aria-labelledby="table4-row5-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-a</code> / qrels: <code>ciral-v1.0-yo-test-a-pools</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.yo.test-a-pools.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-a-pools.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-a-pools run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-a-pools.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-
-    </tbody>
-  </table>
-</div>
- <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
-    <thead>
-      <tr>
-        <th scope="col"></th>
-        <th scope="col">nDCG@20, Test Set B</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
-      </tr>
-    </thead>
-    <tbody>
-
-<!-- Condition: BM25 Human QT -->
-<tr class="accordion-toggle collapsed" id="table5-row1" data-toggle="collapse" data-parent="#table5-row1" href="#table5-collapse1">
-<td class="expand-button"></td>
-<td>BM25 Human QT</td>
-<td>0.2121</td>
-<td>0.1725</td>
-<td>0.1727</td>
-<td>0.3459</td>
-<td></td>
-<td>0.2258</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table5-collapse1" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table5-row1-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table5-row1-tab1-header" data-mdb-toggle="tab" href="#table5-row1-tab1" role="tab" aria-controls="table5-row1-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row1-tab2-header" data-mdb-toggle="tab" href="#table5-row1-tab2" role="tab" aria-controls="table5-row1-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row1-tab3-header" data-mdb-toggle="tab" href="#table5-row1-tab3" role="tab" aria-controls="table5-row1-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row1-tab4-header" data-mdb-toggle="tab" href="#table5-row1-tab4" role="tab" aria-controls="table5-row1-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table5-row1-content">
-  <div class="tab-pane fade show active" id="table5-row1-tab1" role="tabpanel" aria-labelledby="table5-row1-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b-native</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language ha \
-  --topics ciral-v1.0-ha-test-b-native \
-  --index ciral-v1.0-ha \
-  --output run.ciral.bm25-qt.ha.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-qt.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row1-tab2" role="tabpanel" aria-labelledby="table5-row1-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b-native</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language so \
-  --topics ciral-v1.0-so-test-b-native \
-  --index ciral-v1.0-so \
-  --output run.ciral.bm25-qt.so.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-qt.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row1-tab3" role="tabpanel" aria-labelledby="table5-row1-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b-native</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language sw \
-  --topics ciral-v1.0-sw-test-b-native \
-  --index ciral-v1.0-sw \
-  --output run.ciral.bm25-qt.sw.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-qt.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row1-tab4" role="tabpanel" aria-labelledby="table5-row1-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b-native</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language yo \
-  --topics ciral-v1.0-yo-test-b-native \
-  --index ciral-v1.0-yo \
-  --output run.ciral.bm25-qt.yo.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-qt.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: BM25 Machine DT -->
-<tr class="accordion-toggle collapsed" id="table5-row2" data-toggle="collapse" data-parent="#table5-row2" href="#table5-collapse2">
-<td class="expand-button"></td>
-<td>BM25 Machine DT</td>
-<td>0.2124</td>
-<td>0.2186</td>
-<td>0.2582</td>
-<td>0.3700</td>
-<td></td>
-<td>0.2648</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table5-collapse2" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table5-row2-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table5-row2-tab1-header" data-mdb-toggle="tab" href="#table5-row2-tab1" role="tab" aria-controls="table5-row2-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row2-tab2-header" data-mdb-toggle="tab" href="#table5-row2-tab2" role="tab" aria-controls="table5-row2-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row2-tab3-header" data-mdb-toggle="tab" href="#table5-row2-tab3" role="tab" aria-controls="table5-row2-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row2-tab4-header" data-mdb-toggle="tab" href="#table5-row2-tab4" role="tab" aria-controls="table5-row2-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table5-row2-content">
-  <div class="tab-pane fade show active" id="table5-row2-tab1" role="tabpanel" aria-labelledby="table5-row2-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-ha-test-b \
-  --index ciral-v1.0-ha-en \
-  --output run.ciral.bm25-dt.ha.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-dt.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row2-tab2" role="tabpanel" aria-labelledby="table5-row2-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-so-test-b \
-  --index ciral-v1.0-so-en \
-  --output run.ciral.bm25-dt.so.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-dt.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row2-tab3" role="tabpanel" aria-labelledby="table5-row2-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-sw-test-b \
-  --index ciral-v1.0-sw-en \
-  --output run.ciral.bm25-dt.sw.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-dt.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row2-tab4" role="tabpanel" aria-labelledby="table5-row2-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-yo-test-b \
-  --index ciral-v1.0-yo-en \
-  --output run.ciral.bm25-dt.yo.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-dt.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: mDPR (tied encoders), pre-FT w/ MS MARCO -->
-<tr class="accordion-toggle collapsed" id="table5-row3" data-toggle="collapse" data-parent="#table5-row3" href="#table5-collapse3">
-<td class="expand-button"></td>
-<td>mDPR (tied encoders), pre-FT w/ MS MARCO</td>
-<td>0.0397</td>
-<td>0.0635</td>
-<td>0.1227</td>
-<td>0.1458</td>
-<td></td>
-<td>0.0929</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table5-collapse3" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table5-row3-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table5-row3-tab1-header" data-mdb-toggle="tab" href="#table5-row3-tab1" role="tab" aria-controls="table5-row3-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row3-tab2-header" data-mdb-toggle="tab" href="#table5-row3-tab2" role="tab" aria-controls="table5-row3-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row3-tab3-header" data-mdb-toggle="tab" href="#table5-row3-tab3" role="tab" aria-controls="table5-row3-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row3-tab4-header" data-mdb-toggle="tab" href="#table5-row3-tab4" role="tab" aria-controls="table5-row3-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table5-row3-content">
-  <div class="tab-pane fade show active" id="table5-row3-tab1" role="tabpanel" aria-labelledby="table5-row3-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-ha-test-b \
-  --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row3-tab2" role="tabpanel" aria-labelledby="table5-row3-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-so-test-b \
-  --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row3-tab3" role="tabpanel" aria-labelledby="table5-row3-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-sw-test-b \
-  --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row3-tab4" role="tabpanel" aria-labelledby="table5-row3-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-yo-test-b \
-  --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi -->
-<tr class="accordion-toggle collapsed" id="table5-row4" data-toggle="collapse" data-parent="#table5-row4" href="#table5-collapse4">
-<td class="expand-button"></td>
-<td>AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</td>
-<td>0.2028</td>
-<td>0.1682</td>
-<td>0.2166</td>
-<td>0.1157</td>
-<td></td>
-<td>0.1758</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table5-collapse4" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table5-row4-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table5-row4-tab1-header" data-mdb-toggle="tab" href="#table5-row4-tab1" role="tab" aria-controls="table5-row4-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row4-tab2-header" data-mdb-toggle="tab" href="#table5-row4-tab2" role="tab" aria-controls="table5-row4-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row4-tab3-header" data-mdb-toggle="tab" href="#table5-row4-tab3" role="tab" aria-controls="table5-row4-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row4-tab4-header" data-mdb-toggle="tab" href="#table5-row4-tab4" role="tab" aria-controls="table5-row4-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table5-row4-content">
-  <div class="tab-pane fade show active" id="table5-row4-tab1" role="tabpanel" aria-labelledby="table5-row4-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-ha-test-b \
-  --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row4-tab2" role="tabpanel" aria-labelledby="table5-row4-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-so-test-b \
-  --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row4-tab3" role="tabpanel" aria-labelledby="table5-row4-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-sw-test-b \
-  --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table5-row4-tab4" role="tabpanel" aria-labelledby="table5-row4-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-yo-test-b \
-  --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: RRF Fusion of BM25 Machine DT and AfriBERTa-DPR -->
-<tr class="accordion-toggle collapsed" id="table5-row5" data-toggle="collapse" data-parent="#table5-row5" href="#table5-collapse5">
-<td class="expand-button"></td>
-<td>RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</td>
-<td>0.2935</td>
-<td>0.2878</td>
-<td>0.3187</td>
-<td>0.3435</td>
-<td></td>
-<td>0.3109</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table5-collapse5" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table5-row5-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table5-row5-tab1-header" data-mdb-toggle="tab" href="#table5-row5-tab1" role="tab" aria-controls="table5-row5-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row5-tab2-header" data-mdb-toggle="tab" href="#table5-row5-tab2" role="tab" aria-controls="table5-row5-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row5-tab3-header" data-mdb-toggle="tab" href="#table5-row5-tab3" role="tab" aria-controls="table5-row5-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table5-row5-tab4-header" data-mdb-toggle="tab" href="#table5-row5-tab4" role="tab" aria-controls="table5-row5-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table5-row5-content">
-  <div class="tab-pane fade show active" id="table5-row5-tab1" role="tabpanel" aria-labelledby="table5-row5-tab1">
+<div class="tab-pane fade show active" id="table3-row5-tab1" role="tabpanel" aria-labelledby="table3-row5-tab1-header">
 <p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3322,11 +2065,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-ha-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table5-row5-tab2" role="tabpanel" aria-labelledby="table5-row5-tab2">
+<div class="tab-pane fade" id="table3-row5-tab2" role="tabpanel" aria-labelledby="table3-row5-tab2-header">
 <p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3340,11 +2084,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-so-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table5-row5-tab3" role="tabpanel" aria-labelledby="table5-row5-tab3">
+<div class="tab-pane fade" id="table3-row5-tab3" role="tabpanel" aria-labelledby="table3-row5-tab3-header">
 <p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3358,11 +2103,12 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-sw-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
 </code></pre>
 </div>
+</div>
 
-  </div>
-  <div class="tab-pane fade" id="table5-row5-tab4" role="tabpanel" aria-labelledby="table5-row5-tab4">
+<div class="tab-pane fade" id="table3-row5-tab4" role="tabpanel" aria-labelledby="table3-row5-tab4-header">
 <p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
 <div class="command-block">
 <p class="command-heading">Retrieval command</p>
@@ -3376,656 +2122,11 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div class="command-block">
 <p class="command-heading">Evaluation commands</p>
 <pre><code>python -m pyserini.eval.trec_eval -c -m ndcg_cut.20 ciral-v1.0-yo-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
+python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
 </code></pre>
 </div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-
-    </tbody>
-  </table>
-</div>
- <div class="table-responsive">
-  <table class="table ciral-results">
-    <colgroup>
-      <col class="indicator-column">
-      <col>
-      <col class="score-column" span="4">
-      <col class="spacer-column">
-      <col class="score-column">
-    </colgroup>
-    <thead>
-      <tr>
-        <th scope="col"></th>
-        <th scope="col">Recall@100, Test Set B</th>
-        <th scope="col">Hausa</th>
-        <th scope="col">Somali</th>
-        <th scope="col">Swahili</th>
-        <th scope="col">Yoruba</th>
-        <th scope="col"></th>
-        <th scope="col">Avg</th>
-      </tr>
-    </thead>
-    <tbody>
-
-<!-- Condition: BM25 Human QT -->
-<tr class="accordion-toggle collapsed" id="table6-row1" data-toggle="collapse" data-parent="#table6-row1" href="#table6-collapse1">
-<td class="expand-button"></td>
-<td>BM25 Human QT</td>
-<td>0.3800</td>
-<td>0.3479</td>
-<td>0.4166</td>
-<td>0.6434</td>
-<td></td>
-<td>0.4470</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table6-collapse1" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table6-row1-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table6-row1-tab1-header" data-mdb-toggle="tab" href="#table6-row1-tab1" role="tab" aria-controls="table6-row1-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row1-tab2-header" data-mdb-toggle="tab" href="#table6-row1-tab2" role="tab" aria-controls="table6-row1-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row1-tab3-header" data-mdb-toggle="tab" href="#table6-row1-tab3" role="tab" aria-controls="table6-row1-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row1-tab4-header" data-mdb-toggle="tab" href="#table6-row1-tab4" role="tab" aria-controls="table6-row1-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table6-row1-content">
-  <div class="tab-pane fade show active" id="table6-row1-tab1" role="tabpanel" aria-labelledby="table6-row1-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b-native</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language ha \
-  --topics ciral-v1.0-ha-test-b-native \
-  --index ciral-v1.0-ha \
-  --output run.ciral.bm25-qt.ha.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-qt.ha.test-b.txt
-</code></pre>
 </div>
 
-  </div>
-  <div class="tab-pane fade" id="table6-row1-tab2" role="tabpanel" aria-labelledby="table6-row1-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b-native</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language so \
-  --topics ciral-v1.0-so-test-b-native \
-  --index ciral-v1.0-so \
-  --output run.ciral.bm25-qt.so.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-qt.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row1-tab3" role="tabpanel" aria-labelledby="table6-row1-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b-native</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language sw \
-  --topics ciral-v1.0-sw-test-b-native \
-  --index ciral-v1.0-sw \
-  --output run.ciral.bm25-qt.sw.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-qt.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row1-tab4" role="tabpanel" aria-labelledby="table6-row1-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b-native</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --language yo \
-  --topics ciral-v1.0-yo-test-b-native \
-  --index ciral-v1.0-yo \
-  --output run.ciral.bm25-qt.yo.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-qt.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: BM25 Machine DT -->
-<tr class="accordion-toggle collapsed" id="table6-row2" data-toggle="collapse" data-parent="#table6-row2" href="#table6-collapse2">
-<td class="expand-button"></td>
-<td>BM25 Machine DT</td>
-<td>0.4394</td>
-<td>0.4637</td>
-<td>0.4918</td>
-<td>0.7348</td>
-<td></td>
-<td>0.5324</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table6-collapse2" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table6-row2-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table6-row2-tab1-header" data-mdb-toggle="tab" href="#table6-row2-tab1" role="tab" aria-controls="table6-row2-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row2-tab2-header" data-mdb-toggle="tab" href="#table6-row2-tab2" role="tab" aria-controls="table6-row2-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row2-tab3-header" data-mdb-toggle="tab" href="#table6-row2-tab3" role="tab" aria-controls="table6-row2-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row2-tab4-header" data-mdb-toggle="tab" href="#table6-row2-tab4" role="tab" aria-controls="table6-row2-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table6-row2-content">
-  <div class="tab-pane fade show active" id="table6-row2-tab1" role="tabpanel" aria-labelledby="table6-row2-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-ha-test-b \
-  --index ciral-v1.0-ha-en \
-  --output run.ciral.bm25-dt.ha.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-dt.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row2-tab2" role="tabpanel" aria-labelledby="table6-row2-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-so-test-b \
-  --index ciral-v1.0-so-en \
-  --output run.ciral.bm25-dt.so.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-dt.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row2-tab3" role="tabpanel" aria-labelledby="table6-row2-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-sw-test-b \
-  --index ciral-v1.0-sw-en \
-  --output run.ciral.bm25-dt.sw.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-dt.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row2-tab4" role="tabpanel" aria-labelledby="table6-row2-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch 128 \
-  --topics ciral-v1.0-yo-test-b \
-  --index ciral-v1.0-yo-en \
-  --output run.ciral.bm25-dt.yo.test-b.txt \
-  --hits 1000 \
-  --bm25
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-dt.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: mDPR (tied encoders), pre-FT w/ MS MARCO -->
-<tr class="accordion-toggle collapsed" id="table6-row3" data-toggle="collapse" data-parent="#table6-row3" href="#table6-collapse3">
-<td class="expand-button"></td>
-<td>mDPR (tied encoders), pre-FT w/ MS MARCO</td>
-<td>0.1027</td>
-<td>0.1345</td>
-<td>0.3019</td>
-<td>0.3249</td>
-<td></td>
-<td>0.2160</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table6-collapse3" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table6-row3-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table6-row3-tab1-header" data-mdb-toggle="tab" href="#table6-row3-tab1" role="tab" aria-controls="table6-row3-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row3-tab2-header" data-mdb-toggle="tab" href="#table6-row3-tab2" role="tab" aria-controls="table6-row3-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row3-tab3-header" data-mdb-toggle="tab" href="#table6-row3-tab3" role="tab" aria-controls="table6-row3-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row3-tab4-header" data-mdb-toggle="tab" href="#table6-row3-tab4" role="tab" aria-controls="table6-row3-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table6-row3-content">
-  <div class="tab-pane fade show active" id="table6-row3-tab1" role="tabpanel" aria-labelledby="table6-row3-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-ha-test-b \
-  --index ciral-v1.0-ha-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.mdpr-tied-pft-msmarco.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row3-tab2" role="tabpanel" aria-labelledby="table6-row3-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-so-test-b \
-  --index ciral-v1.0-so-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.mdpr-tied-pft-msmarco.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row3-tab3" role="tabpanel" aria-labelledby="table6-row3-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-sw-test-b \
-  --index ciral-v1.0-sw-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.mdpr-tied-pft-msmarco.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row3-tab4" role="tabpanel" aria-labelledby="table6-row3-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/mdpr-tied-pft-msmarco \
-  --topics ciral-v1.0-yo-test-b \
-  --index ciral-v1.0-yo-mdpr-tied-pft-msmarco \
-  --output run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.mdpr-tied-pft-msmarco.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi -->
-<tr class="accordion-toggle collapsed" id="table6-row4" data-toggle="collapse" data-parent="#table6-row4" href="#table6-collapse4">
-<td class="expand-button"></td>
-<td>AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi</td>
-<td>0.3900</td>
-<td>0.3558</td>
-<td>0.4608</td>
-<td>0.2907</td>
-<td></td>
-<td>0.3743</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table6-collapse4" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table6-row4-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table6-row4-tab1-header" data-mdb-toggle="tab" href="#table6-row4-tab1" role="tab" aria-controls="table6-row4-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row4-tab2-header" data-mdb-toggle="tab" href="#table6-row4-tab2" role="tab" aria-controls="table6-row4-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row4-tab3-header" data-mdb-toggle="tab" href="#table6-row4-tab3" role="tab" aria-controls="table6-row4-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row4-tab4-header" data-mdb-toggle="tab" href="#table6-row4-tab4" role="tab" aria-controls="table6-row4-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table6-row4-content">
-  <div class="tab-pane fade show active" id="table6-row4-tab1" role="tabpanel" aria-labelledby="table6-row4-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-ha-test-b \
-  --index ciral-v1.0-ha-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row4-tab2" role="tabpanel" aria-labelledby="table6-row4-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-so-test-b \
-  --index ciral-v1.0-so-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row4-tab3" role="tabpanel" aria-labelledby="table6-row4-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-sw-test-b \
-  --index ciral-v1.0-sw-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row4-tab4" role="tabpanel" aria-labelledby="table6-row4-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch 128 \
-  --encoder-class auto \
-  --encoder castorini/afriberta-dpr-pft-msmarco-ft-latin-mrtydi \
-  --topics ciral-v1.0-yo-test-b \
-  --index ciral-v1.0-yo-afriberta-dpr-ptf-msmarco-ft-latin-mrtydi \
-  --output run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
-  --hits 1000
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-</div>
-<!-- Tabs content -->
-
-</div></td>
-</tr>
-
-<!-- Condition: RRF Fusion of BM25 Machine DT and AfriBERTa-DPR -->
-<tr class="accordion-toggle collapsed" id="table6-row5" data-toggle="collapse" data-parent="#table6-row5" href="#table6-collapse5">
-<td class="expand-button"></td>
-<td>RRF Fusion of BM25 Machine DT and AfriBERTa-DPR</td>
-<td>0.6007</td>
-<td>0.5618</td>
-<td>0.7007</td>
-<td>0.7525</td>
-<td></td>
-<td>0.6539</td>
-</tr>
-<tr class="hide-table-padding">
-<td></td>
-<td colspan="7">
-<div id="table6-collapse5" class="collapse in p-3">
-
-<!-- Tabs navs -->
-<ul class="nav nav-tabs mb-3" id="table6-row5-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table6-row5-tab1-header" data-mdb-toggle="tab" href="#table6-row5-tab1" role="tab" aria-controls="table6-row5-tab1" aria-selected="true" style="text-transform:none">Hausa</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row5-tab2-header" data-mdb-toggle="tab" href="#table6-row5-tab2" role="tab" aria-controls="table6-row5-tab2" aria-selected="false" style="text-transform:none">Somali</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row5-tab3-header" data-mdb-toggle="tab" href="#table6-row5-tab3" role="tab" aria-controls="table6-row5-tab3" aria-selected="false" style="text-transform:none">Swahili</a>
-  </li>
-  <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table6-row5-tab4-header" data-mdb-toggle="tab" href="#table6-row5-tab4" role="tab" aria-controls="table6-row5-tab4" aria-selected="false" style="text-transform:none">Yoruba</a>
-  </li> 
-   
-    
-</ul>
-<!-- Tabs navs -->
-
-<!-- Tabs content -->
-<div class="tab-content" id="table6-row5-content">
-  <div class="tab-pane fade show active" id="table6-row5-tab1" role="tabpanel" aria-labelledby="table6-row5-tab1">
-<p>topics: <code>ciral-v1.0-ha-test-b</code> / qrels: <code>ciral-v1.0-ha-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.ha.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.ha.test-b.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-ha-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.ha.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row5-tab2" role="tabpanel" aria-labelledby="table6-row5-tab2">
-<p>topics: <code>ciral-v1.0-so-test-b</code> / qrels: <code>ciral-v1.0-so-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.so.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.so.test-b.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-so-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.so.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row5-tab3" role="tabpanel" aria-labelledby="table6-row5-tab3">
-<p>topics: <code>ciral-v1.0-sw-test-b</code> / qrels: <code>ciral-v1.0-sw-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.sw.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.sw.test-b.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-sw-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.sw.test-b.txt
-</code></pre>
-</div>
-
-  </div>
-  <div class="tab-pane fade" id="table6-row5-tab4" role="tabpanel" aria-labelledby="table6-row5-tab4">
-<p>topics: <code>ciral-v1.0-yo-test-b</code> / qrels: <code>ciral-v1.0-yo-test-b</code></p>
-<div class="command-block">
-<p class="command-heading">Retrieval command</p>
-<pre><code>python -m pyserini.fusion \
-  --runs run.ciral.bm25-dt.yo.test-b.txt run.ciral.afriberta-pft-msmarco-ft-mrtydi.yo.test-b.txt \
-  --runtag rrf-afridpr-bmdt \
-  --method rrf --rrf.k 60 \
-  --output run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
-</code></pre>
-</div>
-<div class="command-block">
-<p class="command-heading">Evaluation commands</p>
-<pre><code>python -m pyserini.eval.trec_eval -c -m recall.100 ciral-v1.0-yo-test-b run.ciral.bm25-dt-afriberta-dpr-fusion.yo.test-b.txt
-</code></pre>
-</div>
-
-  </div>
 </div>
 <!-- Tabs content -->
 

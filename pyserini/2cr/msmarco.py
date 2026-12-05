@@ -273,7 +273,7 @@ def generate_report(args):
     headers = ('<tr>' + '<th class="headertop"></th>' * 3 + ''.join(group_headers) + '</tr>\n<tr>'
                + '<th class="headerbottom"></th>' * 3 + ''.join(metric_headers) + '</tr>')
 
-    command_template = Template(read_file('msmarco_html_commands.template'))
+    command_template = Template(read_file('html_commands.template'))
     row_template = Template(read_file('msmarco_html_row.template'))
     rows = []
     row_num = 0
