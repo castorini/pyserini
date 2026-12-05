@@ -81,14 +81,14 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <tr class="accordion-toggle collapsed" id="row1" data-toggle="collapse" data-parent="#row1" href="#collapse1">        
 <td class="expand-button"></td>        
 <td width="200">MMLongBench-page</td>        
-<td>0.1173</td>        
-<td>0.1486</td>        
-<td>0.1757</td>        
-<td>0.2620</td>        
-<td>0.1549</td>        
-<td>0.1918</td>        
-<td>0.2189</td>        
-<td>0.3204</td>        
+<td>0.4431</td>        
+<td>0.4723</td>        
+<td>0.5039</td>        
+<td>0.5830</td>        
+<td>0.5154</td>        
+<td>0.5412</td>        
+<td>0.5757</td>        
+<td>0.6488</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -126,19 +126,19 @@ Evaluation commands:
       
   <blockquote class="mycode">        
 <pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.5 mmeb-visdoc-MMLongBench-page-test \
+  -c -m ndcg_cut.5 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.vlm2vec-v2.0.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 mmeb-visdoc-MMLongBench-page-test \
+  -c -m ndcg_cut.10 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.vlm2vec-v2.0.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.5 mmeb-visdoc-MMLongBench-page-test \
+  -c -m recall.5 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.vlm2vec-v2.0.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.10 mmeb-visdoc-MMLongBench-page-test \
+  -c -m recall.10 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.vlm2vec-v2.0.txt</code></pre>        
   </blockquote>        
       
@@ -161,19 +161,19 @@ Evaluation commands:
       
   <blockquote class="mycode">        
 <pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.5 mmeb-visdoc-MMLongBench-page-test \
+  -c -m ndcg_cut.5 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.gme-qwen2-vl-2b-instruct.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 mmeb-visdoc-MMLongBench-page-test \
+  -c -m ndcg_cut.10 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.gme-qwen2-vl-2b-instruct.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.5 mmeb-visdoc-MMLongBench-page-test \
+  -c -m recall.5 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.gme-qwen2-vl-2b-instruct.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.10 mmeb-visdoc-MMLongBench-page-test \
+  -c -m recall.10 mmeb-visdoc-MMLongBench-page-fixed-test \
   run.mmeb-visdoc-MMLongBench-page.gme-qwen2-vl-2b-instruct.txt</code></pre>        
   </blockquote>        
       
@@ -1701,14 +1701,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row16" data-toggle="collapse" data-parent="#row16" href="#collapse16">        
 <td class="expand-button"></td>        
 <td width="200">ViDoSeek-page</td>        
-<td>0.2204</td>        
-<td>0.2760</td>        
-<td>0.3984</td>        
-<td>0.5683</td>        
-<td>0.2165</td>        
-<td>0.2895</td>        
-<td>0.4089</td>        
-<td>0.6349</td>        
+<td>0.8010</td>        
+<td>0.8165</td>        
+<td>0.9221</td>        
+<td>0.9694</td>        
+<td>0.7941</td>        
+<td>0.8110</td>        
+<td>0.9212</td>        
+<td>0.9729</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -1746,19 +1746,19 @@ Evaluation commands:
       
   <blockquote class="mycode">        
 <pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.5 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m ndcg_cut.5 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.vlm2vec-v2.0.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m ndcg_cut.10 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.vlm2vec-v2.0.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.5 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m recall.5 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.vlm2vec-v2.0.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.10 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m recall.10 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.vlm2vec-v2.0.txt</code></pre>        
   </blockquote>        
       
@@ -1781,19 +1781,19 @@ Evaluation commands:
       
   <blockquote class="mycode">        
 <pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.5 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m ndcg_cut.5 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.gme-qwen2-vl-2b-instruct.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m ndcg_cut.10 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.gme-qwen2-vl-2b-instruct.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.5 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m recall.5 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.gme-qwen2-vl-2b-instruct.txt
 
 python -m pyserini.eval.trec_eval \
-  -c -m recall.10 mmeb-visdoc-ViDoSeek-page-test \
+  -c -m recall.10 mmeb-visdoc-ViDoSeek-page-fixed-test \
   run.mmeb-visdoc-ViDoSeek-page.gme-qwen2-vl-2b-instruct.txt</code></pre>        
   </blockquote>        
       

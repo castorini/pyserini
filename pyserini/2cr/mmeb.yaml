@@ -3,11 +3,12 @@ conditions:
     command: python -m pyserini.search.faiss --encoder-class mmeb --encoder VLM2Vec/VLM2Vec-V2.0 --index mmeb-visdoc-${dataset}.VLM2Vec-V2.0 --topics-format raw_jsonl --topics mmeb-visdoc-${dataset}-${split} --output-format trec --output $output --fp16 --pooling eos --l2-norm --hits 1000 --threads ${dense_threads} --batch-size ${dense_batch_size} --device cuda:0
     datasets:
       - dataset: MMLongBench-page
+        qrels: mmeb-visdoc-MMLongBench-page-fixed-test
         scores:
-          - nDCG@5: 0.1173
-            nDCG@10: 0.1486
-            R@5: 0.1757
-            R@10: 0.2620
+          - nDCG@5: 0.4431
+            nDCG@10: 0.4723
+            R@5: 0.5039
+            R@10: 0.5830
       - dataset: ViDoRe_arxivqa
         scores:
           - nDCG@5: 0.8016
@@ -93,11 +94,12 @@ conditions:
             R@5: 0.5523
             R@10: 0.6428
       - dataset: ViDoSeek-page
+        qrels: mmeb-visdoc-ViDoSeek-page-fixed-test
         scores:
-          - nDCG@5: 0.2204
-            nDCG@10: 0.2760
-            R@5: 0.3984
-            R@10: 0.5683
+          - nDCG@5: 0.8010
+            nDCG@10: 0.8165
+            R@5: 0.9221
+            R@10: 0.9694
       - dataset: VisRAG_ArxivQA
         scores:
           - nDCG@5: 0.7655
@@ -138,11 +140,12 @@ conditions:
     command: python -m pyserini.search.faiss --encoder-class mmeb --encoder Alibaba-NLP/gme-Qwen2-VL-2B-Instruct --index mmeb-visdoc-${dataset}.gme-Qwen2-VL-2B-Instruct --topics-format raw_jsonl --topics mmeb-visdoc-${dataset}-${split} --output-format trec --output $output --fp16 --pooling eos --l2-norm --hits 1000 --threads ${dense_threads} --batch-size ${dense_batch_size} --device cuda:0
     datasets:
       - dataset: MMLongBench-page
+        qrels: mmeb-visdoc-MMLongBench-page-fixed-test
         scores:
-          - nDCG@5: 0.1549
-            nDCG@10: 0.1918
-            R@5: 0.2189
-            R@10: 0.3204
+          - nDCG@5: 0.5154
+            nDCG@10: 0.5412
+            R@5: 0.5757
+            R@10: 0.6488
       - dataset: ViDoRe_arxivqa
         scores:
           - nDCG@5: 0.8272
@@ -228,11 +231,12 @@ conditions:
             R@5: 0.8193
             R@10: 0.8922
       - dataset: ViDoSeek-page
+        qrels: mmeb-visdoc-ViDoSeek-page-fixed-test
         scores:
-          - nDCG@5: 0.2165
-            nDCG@10: 0.2895
-            R@5: 0.4089
-            R@10: 0.6349
+          - nDCG@5: 0.7941
+            nDCG@10: 0.8110
+            R@5: 0.9212
+            R@10: 0.9729
       - dataset: VisRAG_ArxivQA
         scores:
           - nDCG@5: 0.8201
