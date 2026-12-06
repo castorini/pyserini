@@ -18,27 +18,20 @@ import argparse
 import importlib.resources
 import os
 import sys
-import time
-from collections import OrderedDict, defaultdict
-from datetime import UTC, datetime
+from collections import defaultdict
+from html import escape
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
-    format_eval_command,
-    format_reproduction_status,
+    RETRIEVAL_DEFAULTS,
     format_run_command,
+    get_condition_names,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
-
-dense_threads = 16
-dense_batch_size = 512
-sparse_threads = 16
-sparse_batch_size = 128
 
 languages = [
     ['ar', 'arabic'],
@@ -61,42 +54,52 @@ languages = [
     ['yo', 'yoruba']
 ]
 
-html_display = OrderedDict()
-html_display['bm25'] = 'BM25'
-html_display['mdpr-tied-pft-msmarco'] = 'mDPR pFT'
-html_display['bm25-mdpr-tied-pft-msmarco-hybrid'] = 'BM25+mDPR&nbsp;pFT'
-html_display['mdpr-tied-pft-msmarco-ft-all'] = 'mDPR pFT+FT1'
-html_display['mdpr-tied-pft-msmarco-ft-miracl'] = 'mDPR pFT+FT2'
-html_display['mcontriever-tied-pft-msmarco'] = 'mContriever'
+report_models = [
+    {
+        'name': 'bm25',
+        'label': 'BM25',
+        'description': 'BM25',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco',
+        'label': 'mDPR\u00a0pFT',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'bm25-mdpr-tied-pft-msmarco-hybrid',
+        'label': 'BM25+mDPR\u00a0pFT',
+        'description': 'hybrid of BM25 and mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco-ft-all',
+        'label': 'mDPR\u00a0pFT+FT1',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO then FT w/ all Mr. TyDi',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco-ft-miracl',
+        'label': 'mDPR\u00a0pFT+FT2',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO then in-lang FT w/ MIRACL',
+    },
+    {
+        'name': 'mcontriever-tied-pft-msmarco',
+        'label': 'mContriever',
+        'description': 'mContriever (tied encoders), pre-FT w/ MS MARCO',
+    },
+]
 
-models = list(html_display)
 
-trec_eval_metric_definitions = {
-    'nDCG@10': '-c -M 100 -m ndcg_cut.10',
-    'R@100': '-c -m recall.100',
-}
-
-
-def list_conditions():
-    print('Conditions:\n-----------')
-    for condition in html_display:
-        print(condition)
-    print('\nLanguages\n---------')
-    for language in languages:
-        print(language[0])
-
-
-def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
+def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split, metric):
     row_cnt = 1
     html_rows = []
+    command_template = Template(read_file('html_commands.template'))
 
-    for model in models:
+    for model in report_models:
         s = Template(row_template)
 
         keys = {}
         used_langs = 0
         for lang in languages:
-            keys[lang[0]] = f'{model}.{lang[0]}'
+            keys[lang[0]] = f'{model["name"]}.{lang[0]}'
             used_langs += 1 if table[keys[lang[0]]][split][metric] != 0 else 0
 
         sum = table[keys["ar"]][split][metric] + \
@@ -119,9 +122,17 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
               table[keys["yo"]][split][metric]
         avg = sum / used_langs
 
-        s = s.substitute(table_cnt=table_id,
+        panels = {}
+        for i, (lang, _) in enumerate(languages, 1):
+            key = keys[lang]
+            topics, qrels = topic_headers[key]
+            panels[f'panel{i}'] = command_template.substitute(
+                tab_id=f'table{table_id}-row{row_cnt}-tab{i}', active=' show active' if i == 1 else '',
+                topics=escape(topics), qrels=escape(qrels), command=escape(commands[key]),
+                eval_commands=escape(eval_commands[key][metric]))
+        s = s.substitute(**panels, table_cnt=table_id,
                          row_cnt=row_cnt,
-                         model=html_display[model],
+                         model=escape(model['label']),
                          ar=f'{table[keys["ar"]][split][metric]:.3f}',
                          bn=f'{table[keys["bn"]][split][metric]:.3f}',
                          en=f'{table[keys["en"]][split][metric]:.3f}',
@@ -140,43 +151,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
                          zh=f'{table[keys["zh"]][split][metric]:.3f}',
                          de=f'{table[keys["de"]][split][metric]:.3f}',
                          yo=f'{table[keys["yo"]][split][metric]:.3f}',
-                         avg=f'{avg:.3f}',
-                         cmd1=f'{commands[keys["ar"]]}',
-                         cmd2=f'{commands[keys["bn"]]}',
-                         cmd3=f'{commands[keys["en"]]}',
-                         cmd4=f'{commands[keys["es"]]}',
-                         cmd5=f'{commands[keys["fa"]]}',
-                         cmd6=f'{commands[keys["fi"]]}',
-                         cmd7=f'{commands[keys["fr"]]}',
-                         cmd8=f'{commands[keys["hi"]]}',
-                         cmd9=f'{commands[keys["id"]]}',
-                         cmd10=f'{commands[keys["ja"]]}',
-                         cmd11=f'{commands[keys["ko"]]}',
-                         cmd12=f'{commands[keys["ru"]]}',
-                         cmd13=f'{commands[keys["sw"]]}',
-                         cmd14=f'{commands[keys["te"]]}',
-                         cmd15=f'{commands[keys["th"]]}',
-                         cmd16=f'{commands[keys["zh"]]}',
-                         cmd17=f'{commands[keys["de"]]}',
-                         cmd18=f'{commands[keys["yo"]]}',
-                         eval_cmd1=f'{eval_commands[keys["ar"]][metric]}',
-                         eval_cmd2=f'{eval_commands[keys["bn"]][metric]}',
-                         eval_cmd3=f'{eval_commands[keys["en"]][metric]}',
-                         eval_cmd4=f'{eval_commands[keys["es"]][metric]}',
-                         eval_cmd5=f'{eval_commands[keys["fa"]][metric]}',
-                         eval_cmd6=f'{eval_commands[keys["fi"]][metric]}',
-                         eval_cmd7=f'{eval_commands[keys["fr"]][metric]}',
-                         eval_cmd8=f'{eval_commands[keys["hi"]][metric]}',
-                         eval_cmd9=f'{eval_commands[keys["id"]][metric]}',
-                         eval_cmd10=f'{eval_commands[keys["ja"]][metric]}',
-                         eval_cmd11=f'{eval_commands[keys["ko"]][metric]}',
-                         eval_cmd12=f'{eval_commands[keys["ru"]][metric]}',
-                         eval_cmd13=f'{eval_commands[keys["sw"]][metric]}',
-                         eval_cmd14=f'{eval_commands[keys["te"]][metric]}',
-                         eval_cmd15=f'{eval_commands[keys["th"]][metric]}',
-                         eval_cmd16=f'{eval_commands[keys["zh"]][metric]}',
-                         eval_cmd17=f'{eval_commands[keys["de"]][metric]}',
-                         eval_cmd18=f'{eval_commands[keys["yo"]][metric]}')
+                         avg=f'{avg:.3f}')
 
         s = s.replace("0.000", "--")
         html_rows.append(s)
@@ -185,32 +160,9 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
     return html_rows
 
 
-def print_results(table, metric, split):
-    print(f'Metric = {metric}, Split = {split}')
-    print(' ' * 35, end='')
-    for lang in languages:
-        print(f'{lang[0]:3}    ', end='')
-
-    print()
-
-    for model in models:
-        print(f'{model:33}', end='')
-        for lang in languages:
-            key = f'{model}.{lang[0]}'
-            print(f'{table[key][split][metric]:7.3f}', end='')
-        print()
-
-    print()
-
-
-def extract_topic_fn_from_cmd(cmd):
-    cmd = cmd.split()
-    topic_idx = cmd.index('--topics')
-    return cmd[topic_idx + 1]
-
-
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
+    topic_headers = defaultdict(lambda: ('', ''))
     commands = defaultdict(lambda: '')
     eval_commands = defaultdict(lambda: defaultdict(lambda: ''))
 
@@ -222,191 +174,94 @@ def generate_report(args):
         yaml_data = yaml.safe_load(f)
         for condition in yaml_data['conditions']:
             name = condition['name']
-            eval_key = condition['eval_key']
-            cmd_template = condition['command']
-            cmd_lst = cmd_template.split()
-            lang = name.split('.')[-1]
-            is_hybrid_run = 'hybrid' in name
-
-            for splits in condition['splits']:
-                split = splits['split']
-                if is_hybrid_run:
-                    hits = int(cmd_lst[cmd_lst.index('--k') + 1])
-                else:
-                    hits = int(cmd_lst[cmd_lst.index('--hits') + 1])
-
-                runfile = os.path.join(args.directory, f'run.miracl.{name}.{split}.txt')
-                if is_hybrid_run:
-                    bm25_output = os.path.join(args.directory, f'run.miracl.bm25.{lang}.{split}.top{hits}.txt')
-                    mdpr_output = os.path.join(args.directory, f'run.miracl.mdpr-tied-pft-msmarco.{lang}.{split}.top{hits}.txt')
-                    expected_args = dict(output=runfile, bm25_output=bm25_output, mdpr_output=mdpr_output)
-                else:
-                    expected_args = dict(split=split, output=runfile,
-                                         sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                         dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-
-                cmd = Template(cmd_template).substitute(**expected_args)
-                commands[name] = format_run_command(cmd)
-
-                for expected in splits['scores']:
-                    for metric in expected:
-                        if str(expected[metric])[-1] == "5":
-                            # without adding epsilon, there is a chance that f-string would round 0.5 to 0 rather than 1
-                            # e.g., 0.8885 -> 0.888 rather than 0.889
-                            # add an epsilon to the expected score to avoid rounding error
-                            expected[metric] += 1e-5
-                        table[name][split][metric] = expected[metric]
-
-                        eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {eval_key}-{split} {runfile}'
-                        eval_commands[name][metric] = format_eval_command(eval_cmd)
+            for topic_set in condition['topics']:
+                split = topic_set['split']
+                runfile, cmd = get_run_command('miracl', condition, topic_set, args.directory)
+                if split == 'dev':
+                    topic_headers[name] = (topic_set["topic_key"], topic_set["eval_key"])
+                    commands[name] = format_run_command(cmd)
+                for expected in topic_set['scores']:
+                    for metric, score in expected.items():
+                        # Preserve the report's existing three-decimal rounding.
+                        table[name][split][metric] = score + (1e-5 if str(score).endswith('5') else 0)
+                        if split == 'dev':
+                            definitions = topic_set['metric_definitions'][metric]
+                            eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
+                            eval_commands[name][metric] = eval_cmd
 
         tables_html = []
 
         split = 'dev'
 
         # Build the table for MRR@100, test queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 1, split, 'nDCG@10')
+        html_rows = generate_table_rows(table, row_template, commands, eval_commands, topic_headers, 1, split, 'nDCG@10')
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc=f'nDCG@10, {split}&nbsp;queries', rows=all_rows))
 
         # Build the table for R@100, test queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 2, split, 'R@100')
+        html_rows = generate_table_rows(table, row_template, commands, eval_commands, topic_headers, 2, split, 'R@100')
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc=f'Recall@100, {split}&nbsp;queries', rows=all_rows))
 
+    key = '\n'.join(
+        f'  <li>{escape(model["label"])}: {escape(model["description"])}</li>'
+        for model in report_models)
+    programmatic_execution = Template(read_file('programmatic_execution.template')).substitute(
+        corpus='miracl', example_condition='bm25.ar', output='docs/2cr/miracl.html')
     with open(args.output, 'w') as out:
-        out.write(Template(html_template).substitute(title='Pyserini: MIRACL', tables=' '.join(tables_html)))
+        out.write(Template(html_template).substitute(title='Pyserini: MIRACL', corpus='miracl', key=key, tables=' '.join(tables_html),
+            programmatic_execution=programmatic_execution))
 
 
-def run_conditions(args):
-    if args.condition == 'mdpr-tied-pft-msmarco-ft-miracl' and args.language in ['de', 'yo']:
-        print('MIRACL de and yo datasets do not have train splits to finetune with')
-        return
+def get_run_command(collection, condition, topic_set, directory=''):
+    split = topic_set['split']
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{split}.txt')
+    values = {'topics': quote(topic_set['topic_key']), 'output': quote(runfile)}
 
-    start = time.time()
+    if 'hybrid' in condition['name']:
+        lang = condition['language']
+        bm25 = f'run.miracl.bm25.{lang}.{split}.txt'
+        mdpr = f'run.miracl.mdpr-tied-pft-msmarco.{lang}.{split}.txt'
+        values['bm25_output'] = quote(os.path.join(directory, bm25))
+        values['mdpr_output'] = quote(os.path.join(directory, mdpr))
 
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-
-    with importlib.resources.files('pyserini.2cr').joinpath('miracl.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name']
-            encoder = name.split('.')[0]
-            lang = name.split('.')[-1]
-            if args.all:
-                pass
-            elif args.condition != encoder or args.language and args.language != lang:
-                continue
-            eval_key = condition['eval_key']
-            cmd_template = condition['command']
-            cmd_lst = cmd_template.split()
-
-            print(f'condition {name}:')
-            is_hybrid_run = 'hybrid' in name
-
-            for splits in condition['splits']:
-                split = splits['split']
-                if is_hybrid_run:
-                    hits = int(cmd_lst[cmd_lst.index('--k') + 1])
-                else:
-                    hits = int(cmd_lst[cmd_lst.index('--hits') + 1])
-
-                print(f'  - split: {split}')
-
-                runfile = os.path.join(args.directory, f'run.miracl.{name}.{split}.top{hits}.txt')
-                if is_hybrid_run:
-                    bm25_output = os.path.join(args.directory, f'run.miracl.bm25.{lang}.{split}.top{hits}.txt')
-                    mdpr_output = os.path.join(args.directory, f'run.miracl.mdpr-tied-pft-msmarco.{lang}.{split}.top{hits}.txt')
-                    if not os.path.exists(bm25_output):
-                        print(f'Missing BM25 file: {bm25_output}')
-                        continue
-                    if not os.path.exists(mdpr_output):
-                        print(f'Missing mDPR file: {mdpr_output}')
-                        continue
-                    cmd = Template(cmd_template).substitute(split=split, output=runfile, bm25_output=bm25_output,
-                                                            mdpr_output=mdpr_output)
-                else:
-                    cmd = Template(cmd_template).substitute(split=split, output=runfile,
-                                                            sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-                                                            dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-
-                if args.display_commands:
-                    print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
-
-                if not os.path.exists(runfile) and not args.dry_run:
-                    result = run_command(cmd)
-                    stderr = result.stderr
-                    if '--topics' in cmd:
-                        topic_fn = extract_topic_fn_from_cmd(cmd)
-                        if f'ValueError: Topic {topic_fn} Not Found' in stderr:
-                            print(f'Skipping {topic_fn}: file not found.')
-                            continue
-
-                for expected in splits['scores']:
-                    for metric in expected:
-                        if not args.skip_eval:
-                            if not os.path.exists(runfile):
-                                continue
-                            qrels = f'{eval_key}-{split}'
-
-                            score = float(run_eval_and_return_metric(metric, qrels,
-                                trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
-
-                            expected_score = float(expected[metric])
-                            status = compare_reproduction_score(score, expected_score)
-                            result_str = format_reproduction_status(status, expected_score)
-                            print(f'      {metric:7}: {score:.4f} {result_str}')
-                            table[name][split][metric] = score
-                        else:
-                            table[name][split][metric] = expected[metric]
-
-            print()
-
-    for metric in ['nDCG@10', 'R@100']:
-        for split in ['dev', 'train']:
-            print_results(table, metric, split)
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+    return runfile, Template(condition['command']).substitute(RETRIEVAL_DEFAULTS, **values)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate regression matrix for MIRACL.')
-    parser.add_argument('--condition', type=str, help='Condition to run', required=False)
-    # To list all conditions
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    # For generating reports
+    parser = argparse.ArgumentParser(description='Run reproductions for MIRACL.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    # For actually running the experimental conditions
-    parser.add_argument('--all', action='store_true', default=False, help='Run using all languages.')
-    parser.add_argument('--language', type=str, help='Language to run.', required=False)
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
+    parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
+    parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
-
-    if args.list_conditions:
-        list_conditions()
-        sys.exit()
 
     if args.generate_report:
         if not args.output:
-            print('Must specify report filename with --output.')
-            sys.exit()
+            parser.error('Must specify report filename with --output.')
 
         generate_report(args)
         sys.exit()
 
-    if args.all and (args.condition or args.language):
-        print('Specifying --all will run all conditions and languages')
+    condition_names = get_condition_names('miracl.yaml')
+
+    if args.list_conditions:
+        print('\n'.join(condition_names))
         sys.exit()
 
-    run_conditions(args)
+    if not args.all and not args.condition:
+        parser.error('Must specify --condition or --all.')
+
+    if args.condition and args.condition not in condition_names:
+        parser.error(f'Unknown condition: {args.condition}')
+
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
+
+    run_conditions('miracl', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

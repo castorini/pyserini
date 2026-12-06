@@ -1,271 +1,625 @@
 conditions:
   - name: vlm2vec-v2.0
-    command: python -m pyserini.search.faiss --encoder-class mmeb --encoder VLM2Vec/VLM2Vec-V2.0 --index mmeb-visdoc-${dataset}.VLM2Vec-V2.0 --topics-format raw_jsonl --topics mmeb-visdoc-${dataset}-${split} --output-format trec --output $output --fp16 --pooling eos --l2-norm --hits 1000 --threads ${dense_threads} --batch-size ${dense_batch_size} --device cuda:0
-    datasets:
-      - dataset: MMLongBench-page
+    display: vlm2vec-v2.0
+    command: python -m pyserini.search.faiss --encoder-class mmeb --encoder VLM2Vec/VLM2Vec-V2.0 --index mmeb-visdoc-${dataset}.VLM2Vec-V2.0 --topics-format raw_jsonl --topics $topics --output-format trec --output $output --fp16 --pooling eos --l2-norm --hits 1000 --threads ${dense_threads} --batch-size ${dense_batch_size} --device cuda:0
+    topics:
+      - display: MMLongBench-page
+        dataset: MMLongBench-page
+        topic_key: mmeb-visdoc-MMLongBench-page-test
+        eval_key: mmeb-visdoc-MMLongBench-page-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.1173
-            nDCG@10: 0.1478
-            R@5: 0.1763
-            R@10: 0.2595
-      - dataset: ViDoRe_arxivqa
+          - nDCG@5: 0.4430
+            nDCG@10: 0.4731
+            R@5: 0.5034
+            R@10: 0.5858
+      - display: ViDoRe_arxivqa
+        dataset: ViDoRe_arxivqa
+        topic_key: mmeb-visdoc-ViDoRe_arxivqa-test
+        eval_key: mmeb-visdoc-ViDoRe_arxivqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.7987
-            nDCG@10: 0.8146
-            R@5: 0.8600
-            R@10: 0.9080
-      - dataset: ViDoRe_biomedical_lectures_v2_multilingual
+          - nDCG@5: 0.8016
+            nDCG@10: 0.8148
+            R@5: 0.8640
+            R@10: 0.9040
+      - display: ViDoRe_biomedical_lectures_v2_multilingual
+        dataset: ViDoRe_biomedical_lectures_v2_multilingual
+        topic_key: mmeb-visdoc-ViDoRe_biomedical_lectures_v2_multilingual-test
+        eval_key: mmeb-visdoc-ViDoRe_biomedical_lectures_v2_multilingual-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.4720
-            nDCG@10: 0.5205
-            R@5: 0.5158
-            R@10: 0.6524
-      - dataset: ViDoRe_docvqa
+          - nDCG@5: 0.4719
+            nDCG@10: 0.5204
+            R@5: 0.5150
+            R@10: 0.6512
+      - display: ViDoRe_docvqa
+        dataset: ViDoRe_docvqa
+        topic_key: mmeb-visdoc-ViDoRe_docvqa-test
+        eval_key: mmeb-visdoc-ViDoRe_docvqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.4501
-            nDCG@10: 0.4728
-            R@5: 0.5369
-            R@10: 0.6051
-      - dataset: ViDoRe_economics_reports_v2_multilingual
+          - nDCG@5: 0.4505
+            nDCG@10: 0.4750
+            R@5: 0.5347
+            R@10: 0.6095
+      - display: ViDoRe_economics_reports_v2_multilingual
+        dataset: ViDoRe_economics_reports_v2_multilingual
+        topic_key: mmeb-visdoc-ViDoRe_economics_reports_v2_multilingual-test
+        eval_key: mmeb-visdoc-ViDoRe_economics_reports_v2_multilingual-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.4939
+          - nDCG@5: 0.4929
             nDCG@10: 0.4770
-            R@5: 0.2505
-            R@10: 0.3618
-      - dataset: ViDoRe_esg_reports_human_labeled_v2
+            R@5: 0.2501
+            R@10: 0.3619
+      - display: ViDoRe_esg_reports_human_labeled_v2
+        dataset: ViDoRe_esg_reports_human_labeled_v2
+        topic_key: mmeb-visdoc-ViDoRe_esg_reports_human_labeled_v2-test
+        eval_key: mmeb-visdoc-ViDoRe_esg_reports_human_labeled_v2-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.5326
-            nDCG@10: 0.5628
+          - nDCG@5: 0.5397
+            nDCG@10: 0.5700
             R@5: 0.5926
             R@10: 0.6869
-      - dataset: ViDoRe_esg_reports_v2_multilingual
+      - display: ViDoRe_esg_reports_v2_multilingual
+        dataset: ViDoRe_esg_reports_v2_multilingual
+        topic_key: mmeb-visdoc-ViDoRe_esg_reports_v2_multilingual-test
+        eval_key: mmeb-visdoc-ViDoRe_esg_reports_v2_multilingual-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.3944
-            nDCG@10: 0.4313
-            R@5: 0.4160
-            R@10: 0.5343
-      - dataset: ViDoRe_infovqa
+          - nDCG@5: 0.3924
+            nDCG@10: 0.4331
+            R@5: 0.4126
+            R@10: 0.5401
+      - display: ViDoRe_infovqa
+        dataset: ViDoRe_infovqa
+        topic_key: mmeb-visdoc-ViDoRe_infovqa-test
+        eval_key: mmeb-visdoc-ViDoRe_infovqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.8387
+          - nDCG@5: 0.8408
             nDCG@10: 0.8563
-            R@5: 0.8937
-            R@10: 0.9474
-      - dataset: ViDoRe_shiftproject
+            R@5: 0.8978
+            R@10: 0.9453
+      - display: ViDoRe_shiftproject
+        dataset: ViDoRe_shiftproject
+        topic_key: mmeb-visdoc-ViDoRe_shiftproject-test
+        eval_key: mmeb-visdoc-ViDoRe_shiftproject-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.6014
             nDCG@10: 0.6477
             R@5: 0.7200
             R@10: 0.8600
-      - dataset: ViDoRe_syntheticDocQA_artificial_intelligence
+      - display: ViDoRe_syntheticDocQA_artificial_intelligence
+        dataset: ViDoRe_syntheticDocQA_artificial_intelligence
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_artificial_intelligence-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_artificial_intelligence-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.8839
-            nDCG@10: 0.8871
+            nDCG@10: 0.8870
             R@5: 0.9700
             R@10: 0.9800
-      - dataset: ViDoRe_syntheticDocQA_energy
+      - display: ViDoRe_syntheticDocQA_energy
+        dataset: ViDoRe_syntheticDocQA_energy
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_energy-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_energy-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.8578
-            nDCG@10: 0.8716
+            nDCG@10: 0.8718
             R@5: 0.9200
             R@10: 0.9600
-      - dataset: ViDoRe_syntheticDocQA_government_reports
+      - display: ViDoRe_syntheticDocQA_government_reports
+        dataset: ViDoRe_syntheticDocQA_government_reports
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_government_reports-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_government_reports-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.8568
-            nDCG@10: 0.8694
+            nDCG@10: 0.8697
             R@5: 0.9400
             R@10: 0.9800
-      - dataset: ViDoRe_syntheticDocQA_healthcare_industry
+      - display: ViDoRe_syntheticDocQA_healthcare_industry
+        dataset: ViDoRe_syntheticDocQA_healthcare_industry
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_healthcare_industry-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_healthcare_industry-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.9200
-            nDCG@10: 0.9236
+          - nDCG@5: 0.9180
+            nDCG@10: 0.9216
             R@5: 0.9800
             R@10: 0.9900
-      - dataset: ViDoRe_tabfquad
+      - display: ViDoRe_tabfquad
+        dataset: ViDoRe_tabfquad
+        topic_key: mmeb-visdoc-ViDoRe_tabfquad-test
+        eval_key: mmeb-visdoc-ViDoRe_tabfquad-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.8852
-            nDCG@10: 0.8926
+          - nDCG@5: 0.8866
+            nDCG@10: 0.8940
             R@5: 0.9536
             R@10: 0.9750
-      - dataset: ViDoRe_tatdqa
+      - display: ViDoRe_tatdqa
+        dataset: ViDoRe_tatdqa
+        topic_key: mmeb-visdoc-ViDoRe_tatdqa-test
+        eval_key: mmeb-visdoc-ViDoRe_tatdqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.4387
-            nDCG@10: 0.4671
-            R@5: 0.5541
-            R@10: 0.6416
-      - dataset: ViDoSeek-page
+          - nDCG@5: 0.4384
+            nDCG@10: 0.4677
+            R@5: 0.5523
+            R@10: 0.6428
+      - display: ViDoSeek-page
+        dataset: ViDoSeek-page
+        topic_key: mmeb-visdoc-ViDoSeek-page-test
+        eval_key: mmeb-visdoc-ViDoSeek-page-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.2199
-            nDCG@10: 0.2763
-            R@5: 0.3967
-            R@10: 0.5692
-      - dataset: VisRAG_ArxivQA
+          - nDCG@5: 0.8001
+            nDCG@10: 0.8156
+            R@5: 0.9221
+            R@10: 0.9694
+      - display: VisRAG_ArxivQA
+        dataset: VisRAG_ArxivQA
+        topic_key: mmeb-visdoc-VisRAG_ArxivQA-train
+        eval_key: mmeb-visdoc-VisRAG_ArxivQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.7654
-            nDCG@10: 0.7769
-            R@5: 0.8235
+          - nDCG@5: 0.7655
+            nDCG@10: 0.7766
+            R@5: 0.8248
             R@10: 0.8591
-      - dataset: VisRAG_ChartQA
+      - display: VisRAG_ChartQA
+        dataset: VisRAG_ChartQA
+        topic_key: mmeb-visdoc-VisRAG_ChartQA-train
+        eval_key: mmeb-visdoc-VisRAG_ChartQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.8419
             nDCG@10: 0.8472
             R@5: 0.9206
             R@10: 0.9365
-      - dataset: VisRAG_InfoVQA
+      - display: VisRAG_InfoVQA
+        dataset: VisRAG_InfoVQA
+        topic_key: mmeb-visdoc-VisRAG_InfoVQA-train
+        eval_key: mmeb-visdoc-VisRAG_InfoVQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.8538
-            nDCG@10: 0.8615
+          - nDCG@5: 0.8529
+            nDCG@10: 0.8603
             R@5: 0.9387
-            R@10: 0.9624
-      - dataset: VisRAG_MP-DocVQA
+            R@10: 0.9610
+      - display: VisRAG_MP-DocVQA
+        dataset: VisRAG_MP-DocVQA
+        topic_key: mmeb-visdoc-VisRAG_MP-DocVQA-train
+        eval_key: mmeb-visdoc-VisRAG_MP-DocVQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.7128
-            nDCG@10: 0.7311
-            R@5: 0.8173
+          - nDCG@5: 0.7118
+            nDCG@10: 0.7307
+            R@5: 0.8156
             R@10: 0.8731
-      - dataset: VisRAG_PlotQA
+      - display: VisRAG_PlotQA
+        dataset: VisRAG_PlotQA
+        topic_key: mmeb-visdoc-VisRAG_PlotQA-train
+        eval_key: mmeb-visdoc-VisRAG_PlotQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.6624
-            nDCG@10: 0.6927
-            R@5: 0.7961
+          - nDCG@5: 0.6626
+            nDCG@10: 0.6924
+            R@5: 0.7972
             R@10: 0.8888
-      - dataset: VisRAG_SlideVQA
+      - display: VisRAG_SlideVQA
+        dataset: VisRAG_SlideVQA
+        topic_key: mmeb-visdoc-VisRAG_SlideVQA-train
+        eval_key: mmeb-visdoc-VisRAG_SlideVQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.9177
-            nDCG@10: 0.9239
+          - nDCG@5: 0.9170
+            nDCG@10: 0.9230
             R@5: 0.9541
-            R@10: 0.9712
+            R@10: 0.9703
   - name: gme-qwen2-vl-2b-instruct
-    command: python -m pyserini.search.faiss --encoder-class mmeb --encoder Alibaba-NLP/gme-Qwen2-VL-2B-Instruct --index mmeb-visdoc-${dataset}.gme-Qwen2-VL-2B-Instruct --topics-format raw_jsonl --topics mmeb-visdoc-${dataset}-${split} --output-format trec --output $output --fp16 --pooling eos --l2-norm --hits 1000 --threads ${dense_threads} --batch-size ${dense_batch_size} --device cuda:0
-    datasets:
-      - dataset: MMLongBench-page
+    display: gme-qwen2-vl-2b-instruct
+    command: python -m pyserini.search.faiss --encoder-class mmeb --encoder Alibaba-NLP/gme-Qwen2-VL-2B-Instruct --index mmeb-visdoc-${dataset}.gme-Qwen2-VL-2B-Instruct --topics-format raw_jsonl --topics $topics --output-format trec --output $output --fp16 --pooling eos --l2-norm --hits 1000 --threads ${dense_threads} --batch-size ${dense_batch_size} --device cuda:0
+    topics:
+      - display: MMLongBench-page
+        dataset: MMLongBench-page
+        topic_key: mmeb-visdoc-MMLongBench-page-test
+        eval_key: mmeb-visdoc-MMLongBench-page-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.1554
-            nDCG@10: 0.1920
-            R@5: 0.2203
-            R@10: 0.3213
-      - dataset: ViDoRe_arxivqa
+          - nDCG@5: 0.5154
+            nDCG@10: 0.5408
+            R@5: 0.5773
+            R@10: 0.6496
+      - display: ViDoRe_arxivqa
+        dataset: ViDoRe_arxivqa
+        topic_key: mmeb-visdoc-ViDoRe_arxivqa-test
+        eval_key: mmeb-visdoc-ViDoRe_arxivqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.8237
-            nDCG@10: 0.8349
-            R@5: 0.8740
-            R@10: 0.9080
-      - dataset: ViDoRe_biomedical_lectures_v2_multilingual
+          - nDCG@5: 0.8272
+            nDCG@10: 0.8375
+            R@5: 0.8780
+            R@10: 0.9100
+      - display: ViDoRe_biomedical_lectures_v2_multilingual
+        dataset: ViDoRe_biomedical_lectures_v2_multilingual
+        topic_key: mmeb-visdoc-ViDoRe_biomedical_lectures_v2_multilingual-test
+        eval_key: mmeb-visdoc-ViDoRe_biomedical_lectures_v2_multilingual-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.5391
-            nDCG@10: 0.5702
-            R@5: 0.5799
-            R@10: 0.6786
-      - dataset: ViDoRe_docvqa
+          - nDCG@5: 0.5371
+            nDCG@10: 0.5680
+            R@5: 0.5768
+            R@10: 0.6755
+      - display: ViDoRe_docvqa
+        dataset: ViDoRe_docvqa
+        topic_key: mmeb-visdoc-ViDoRe_docvqa-test
+        eval_key: mmeb-visdoc-ViDoRe_docvqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.5269
-            nDCG@10: 0.5450
+          - nDCG@5: 0.5272
+            nDCG@10: 0.5452
             R@5: 0.6023
             R@10: 0.6581
-      - dataset: ViDoRe_economics_reports_v2_multilingual
+      - display: ViDoRe_economics_reports_v2_multilingual
+        dataset: ViDoRe_economics_reports_v2_multilingual
+        topic_key: mmeb-visdoc-ViDoRe_economics_reports_v2_multilingual-test
+        eval_key: mmeb-visdoc-ViDoRe_economics_reports_v2_multilingual-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.5222
-            nDCG@10: 0.4985
-            R@5: 0.2578
-            R@10: 0.3669
-      - dataset: ViDoRe_esg_reports_human_labeled_v2
+          - nDCG@5: 0.5197
+            nDCG@10: 0.4974
+            R@5: 0.2574
+            R@10: 0.3666
+      - display: ViDoRe_esg_reports_human_labeled_v2
+        dataset: ViDoRe_esg_reports_human_labeled_v2
+        topic_key: mmeb-visdoc-ViDoRe_esg_reports_human_labeled_v2-test
+        eval_key: mmeb-visdoc-ViDoRe_esg_reports_human_labeled_v2-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.5032
-            nDCG@10: 0.5354
+            nDCG@10: 0.5353
             R@5: 0.5925
-            R@10: 0.6893
-      - dataset: ViDoRe_esg_reports_v2_multilingual
+            R@10: 0.6693
+      - display: ViDoRe_esg_reports_v2_multilingual
+        dataset: ViDoRe_esg_reports_v2_multilingual
+        topic_key: mmeb-visdoc-ViDoRe_esg_reports_v2_multilingual-test
+        eval_key: mmeb-visdoc-ViDoRe_esg_reports_v2_multilingual-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.4854
-            nDCG@10: 0.5175
-            R@5: 0.5590
-            R@10: 0.6624
-      - dataset: ViDoRe_infovqa
+          - nDCG@5: 0.4867
+            nDCG@10: 0.5183
+            R@5: 0.5568
+            R@10: 0.6591
+      - display: ViDoRe_infovqa
+        dataset: ViDoRe_infovqa
+        topic_key: mmeb-visdoc-ViDoRe_infovqa-test
+        eval_key: mmeb-visdoc-ViDoRe_infovqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.9007
-            nDCG@10: 0.9065
-            R@5: 0.9427
+          - nDCG@5: 0.9019
+            nDCG@10: 0.9069
+            R@5: 0.9447
             R@10: 0.9599
-      - dataset: ViDoRe_shiftproject
+      - display: ViDoRe_shiftproject
+        dataset: ViDoRe_shiftproject
+        topic_key: mmeb-visdoc-ViDoRe_shiftproject-test
+        eval_key: mmeb-visdoc-ViDoRe_shiftproject-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.8917
-            nDCG@10: 0.8950
+          - nDCG@5: 0.8924
+            nDCG@10: 0.8957
             R@5: 0.9700
             R@10: 0.9800
-      - dataset: ViDoRe_syntheticDocQA_artificial_intelligence
+      - display: ViDoRe_syntheticDocQA_artificial_intelligence
+        dataset: ViDoRe_syntheticDocQA_artificial_intelligence
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_artificial_intelligence-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_artificial_intelligence-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.9715
             nDCG@10: 0.9750
             R@5: 0.9900
             R@10: 1.0000
-      - dataset: ViDoRe_syntheticDocQA_energy
+      - display: ViDoRe_syntheticDocQA_energy
+        dataset: ViDoRe_syntheticDocQA_energy
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_energy-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_energy-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.9191
             nDCG@10: 0.9191
             R@5: 0.9500
             R@10: 0.9500
-      - dataset: ViDoRe_syntheticDocQA_government_reports
+      - display: ViDoRe_syntheticDocQA_government_reports
+        dataset: ViDoRe_syntheticDocQA_government_reports
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_government_reports-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_government_reports-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.9395
-            nDCG@10: 0.9426
+            nDCG@10: 0.9424
             R@5: 0.9700
             R@10: 0.9800
-      - dataset: ViDoRe_syntheticDocQA_healthcare_industry
+      - display: ViDoRe_syntheticDocQA_healthcare_industry
+        dataset: ViDoRe_syntheticDocQA_healthcare_industry
+        topic_key: mmeb-visdoc-ViDoRe_syntheticDocQA_healthcare_industry-test
+        eval_key: mmeb-visdoc-ViDoRe_syntheticDocQA_healthcare_industry-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.9795
-            nDCG@10: 0.9795
+          - nDCG@5: 0.9869
+            nDCG@10: 0.9869
             R@5: 1.0000
             R@10: 1.0000
-      - dataset: ViDoRe_tabfquad
+      - display: ViDoRe_tabfquad
+        dataset: ViDoRe_tabfquad
+        topic_key: mmeb-visdoc-ViDoRe_tabfquad-test
+        eval_key: mmeb-visdoc-ViDoRe_tabfquad-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.9368
             nDCG@10: 0.9390
             R@5: 0.9679
             R@10: 0.9750
-      - dataset: ViDoRe_tatdqa
+      - display: ViDoRe_tatdqa
+        dataset: ViDoRe_tatdqa
+        topic_key: mmeb-visdoc-ViDoRe_tatdqa-test
+        eval_key: mmeb-visdoc-ViDoRe_tatdqa-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.6992
-            nDCG@10: 0.7232
-            R@5: 0.8199
-            R@10: 0.8935
-      - dataset: ViDoSeek-page
+          - nDCG@5: 0.6994
+            nDCG@10: 0.7231
+            R@5: 0.8193
+            R@10: 0.8922
+      - display: ViDoSeek-page
+        dataset: ViDoSeek-page
+        topic_key: mmeb-visdoc-ViDoSeek-page-test
+        eval_key: mmeb-visdoc-ViDoSeek-page-test
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.2176
-            nDCG@10: 0.2897
-            R@5: 0.4116
-            R@10: 0.6349
-      - dataset: VisRAG_ArxivQA
+          - nDCG@5: 0.7946
+            nDCG@10: 0.8115
+            R@5: 0.9212
+            R@10: 0.9729
+      - display: VisRAG_ArxivQA
+        dataset: VisRAG_ArxivQA
+        topic_key: mmeb-visdoc-VisRAG_ArxivQA-train
+        eval_key: mmeb-visdoc-VisRAG_ArxivQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
           - nDCG@5: 0.8201
-            nDCG@10: 0.8299
+            nDCG@10: 0.8300
             R@5: 0.8725
             R@10: 0.9032
-      - dataset: VisRAG_ChartQA
+      - display: VisRAG_ChartQA
+        dataset: VisRAG_ChartQA
+        topic_key: mmeb-visdoc-VisRAG_ChartQA-train
+        eval_key: mmeb-visdoc-VisRAG_ChartQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.7923
-            nDCG@10: 0.8027
+          - nDCG@5: 0.7916
+            nDCG@10: 0.8020
             R@5: 0.8889
             R@10: 0.9206
-      - dataset: VisRAG_InfoVQA
+      - display: VisRAG_InfoVQA
+        dataset: VisRAG_InfoVQA
+        topic_key: mmeb-visdoc-VisRAG_InfoVQA-train
+        eval_key: mmeb-visdoc-VisRAG_InfoVQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.9124
-            nDCG@10: 0.9193
+          - nDCG@5: 0.9119
+            nDCG@10: 0.9188
             R@5: 0.9666
             R@10: 0.9875
-      - dataset: VisRAG_MP-DocVQA
+      - display: VisRAG_MP-DocVQA
+        dataset: VisRAG_MP-DocVQA
+        topic_key: mmeb-visdoc-VisRAG_MP-DocVQA-train
+        eval_key: mmeb-visdoc-VisRAG_MP-DocVQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.8471
-            nDCG@10: 0.8554
+          - nDCG@5: 0.8482
+            nDCG@10: 0.8566
             R@5: 0.9103
             R@10: 0.9357
-      - dataset: VisRAG_PlotQA
+      - display: VisRAG_PlotQA
+        dataset: VisRAG_PlotQA
+        topic_key: mmeb-visdoc-VisRAG_PlotQA-train
+        eval_key: mmeb-visdoc-VisRAG_PlotQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.6426
-            nDCG@10: 0.6721
-            R@5: 0.7659
-            R@10: 0.8563
-      - dataset: VisRAG_SlideVQA
+          - nDCG@5: 0.6424
+            nDCG@10: 0.6709
+            R@5: 0.7671
+            R@10: 0.8540
+      - display: VisRAG_SlideVQA
+        dataset: VisRAG_SlideVQA
+        topic_key: mmeb-visdoc-VisRAG_SlideVQA-train
+        eval_key: mmeb-visdoc-VisRAG_SlideVQA-train
+        metric_definitions:
+          nDCG@5: -c -m ndcg_cut.5
+          nDCG@10: -c -m ndcg_cut.10
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
         scores:
-          - nDCG@5: 0.9302
-            nDCG@10: 0.9356
-            R@5: 0.9631
+          - nDCG@5: 0.9310
+            nDCG@10: 0.9357
+            R@5: 0.9649
             R@10: 0.9775

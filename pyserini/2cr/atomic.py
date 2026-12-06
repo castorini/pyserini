@@ -18,82 +18,23 @@ import argparse
 import importlib.resources
 import os
 import sys
-import time
 from collections import defaultdict
-from datetime import UTC, datetime
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
     format_eval_command,
-    format_reproduction_status,
     format_run_command,
+    get_condition_names,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
-
-atomic_models = [
-    'ViT-L-14.laion2b_s32b_b82k',
-    'ViT-H-14.laion2b_s32b_b79k', 
-    'ViT-bigG-14.laion2b_s39b_b160k', 
-    'ViT-B-32.laion2b_e16', 
-    'ViT-B-32.laion400m_e32', 
-    'openai.clip-vit-base-patch32', 
-    'openai.clip-vit-large-patch14', 
-    'Salesforce.blip-itm-base-coco', 
-    'Salesforce.blip-itm-large-coco', 
-    'facebook.flava-full',
-]
-
-trec_eval_metric_definitions = {
-    'MRR@10': '-c -m recip_rank -M 10',
-    'R@10': '-c -m recall.10',
-    'R@1000': '-c -m recall.1000'
-}
-
-
-def list_models():
-    for model in atomic_models:
-        print(model)
-
-
-def get_conditions():
-    with importlib.resources.files('pyserini.2cr').joinpath('atomic.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-    
-    return [condition['name'] for condition in yaml_data['conditions']]
-
-
-def list_conditions():
-    with importlib.resources.files('pyserini.2cr').joinpath('atomic.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            print(condition['name'])
-    
-
-def print_results(table, metric):
-    print(f'Metric = {metric}')
-    print(' ' * 35, end='')
-
-    conditions = get_conditions()
-    for condition in conditions:
-        print(f'{condition}' + ' ' * 5, end='')
-
-    print()
-
-    for model in atomic_models:
-        print(f'{model:35}', end='')
-        for condition in conditions:
-            print(f'{table[model][condition][metric]:.3f}' + ' ' * len(condition), end='')
-        print()
-
-    print()
 
 
 def generate_report(args):
+    atomic_models = []
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
     commands = defaultdict(lambda: defaultdict(lambda: ''))
     eval_commands = defaultdict(lambda: defaultdict(lambda: ''))
@@ -105,19 +46,18 @@ def generate_report(args):
         yaml_data = yaml.safe_load(f)
         for condition in yaml_data['conditions']:
             name = condition['name']
-            retrieval_type = name.split('-')[1] # t2i or i2t
-            cmd_template = condition['command']
 
-            for models in condition['models']:
-                model = models['model']
+            for topic_set in condition['topics']:
+                model = topic_set['model']
+                if model not in atomic_models:
+                    atomic_models.append(model)
 
-                runfile = os.path.join(args.directory, f'run.atomic.{model}.{name}.trec')
-                cmd = Template(cmd_template).substitute(model=model, output=runfile)
+                runfile, cmd = get_run_command('atomic', condition, topic_set, args.directory)
                 commands[model][name] = format_run_command(cmd)
 
-                for expected in models['scores']:
+                for expected in topic_set['scores']:
                     for metric in expected:
-                        eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} atomic.validation.{retrieval_type} {runfile}'
+                        eval_cmd = f'python -m pyserini.eval.trec_eval {topic_set["metric_definitions"][metric]} {topic_set["eval_key"]} {quote(runfile)}'
                         eval_commands[model][name] += format_eval_command(eval_cmd) + '\n\n'
 
                         table[model][name][metric] = expected[metric]
@@ -144,7 +84,7 @@ def generate_report(args):
                              s14=f'{table[model]["small-t2i"]["R@10"]:8.4f}',
                              s15=f'{table[model]["small-t2i"]["R@1000"]:8.4f}',
                              s16=f'{table[model]["small-i2t"]["MRR@10"]:8.4f}',
-                             s17=f'{table[model]["small-i2t"]["MRR@10"]:8.4f}',
+                             s17=f'{table[model]["small-i2t"]["R@10"]:8.4f}',
                              s18=f'{table[model]["small-i2t"]["R@1000"]:8.4f}',
                              cmd1=commands[model]['large-t2i'],
                              cmd2=commands[model]['large-i2t'],
@@ -169,116 +109,48 @@ def generate_report(args):
             out.write(Template(html_template).substitute(title='Pyserini: AToMiC', rows=all_rows))
 
 
-def run_conditions(args):
-    start = time.time()
+def get_run_command(collection, condition, topic_set, directory=''):
+    model = topic_set['model']
+    runfile = os.path.join(directory, f'run.{collection}.{model}.{condition["name"]}.txt')
+    command = Template(condition['command']).substitute(model=model, output=quote(runfile))
 
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-
-    with importlib.resources.files('pyserini.2cr').joinpath('atomic.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name']
-            retrieval_type = name.split('-')[1] # t2i or i2t
-            cmd_template = condition['command']
-
-            if args.all or args.condition == name:
-                print(f'condition {name}:')
-            else:
-                continue
-
-            for models in condition['models']:
-                model = models['model']
-                
-                if args.all:
-                    pass
-                elif args.condition != name or args.model and args.model != model:
-                    continue
-
-                print(f'  - Model: {model}')
-
-                runfile = os.path.join(args.directory, f'run.atomic.{model}.{name}.txt')
-                cmd = Template(cmd_template).substitute(model=model, output=runfile)
-                
-                if args.display_commands:
-                    print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
-
-                if not os.path.exists(runfile) and not args.dry_run:
-                    run_command(cmd, capture_output=False)
-
-                for expected in models['scores']:
-                    for metric in expected:
-                        if not args.skip_eval:
-                            if not os.path.exists(runfile):
-                                continue
-                            
-                            score = float(run_eval_and_return_metric(metric,f'atomic.validation.{retrieval_type}',
-                                trec_eval_metric_definitions[metric], runfile, display_command=args.display_commands))
-
-                            expected_score = float(expected[metric])
-                            status = compare_reproduction_score(score, expected_score)
-                            result = format_reproduction_status(status, expected_score)
-                            print(f'      {metric:7}: {score:.4f} {result}')
-
-                            table[model][name][metric] = score
-                        else:
-                            table[model][name][metric] = expected[metric]
-
-            print()
-
-    for metric in trec_eval_metric_definitions:
-        print_results(table, metric)
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+    return runfile, command
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate regression matrix for AToMiC.')
-    # To list all conditions/models
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--list-models', action='store_true', default=False, help='List available datasets.')
-    # For generating reports
+    parser = argparse.ArgumentParser(description='Run reproductions for AToMiC.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    # For actually running the experimental conditions
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
-    parser.add_argument('--model', type=str, help='Model to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
 
-    if args.list_conditions:
-        list_conditions()
-        sys.exit()
-    
-    if args.list_models:
-        list_models()
-        sys.exit()
-    
     if args.generate_report:
         if not args.output:
-            print('Must specify report filename with --output.')
-            sys.exit()
+            parser.error('Must specify report filename with --output.')
 
         generate_report(args)
         sys.exit()
+
+    condition_names = get_condition_names('atomic.yaml')
+
+    if args.list_conditions:
+        print('\n'.join(condition_names))
+        sys.exit()
     
     if not args.all and not args.condition:
-        print('Must specify a specific condition using --condition or use --all to run all conditions.')
-        sys.exit()
+        parser.error('Must specify --condition or --all.')
         
-    if args.all and (args.condition or args.model):
-        print('Specifying --all will run all conditions and models')
-        sys.exit()
+    if args.condition and args.condition not in condition_names:
+        parser.error(f'Unknown condition: {args.condition}')
 
-    run_conditions(args)
-        
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
+
+    run_conditions('atomic', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

@@ -12,105 +12,9 @@
     <!-- MDB -->
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />
 
-    <style>
-tr.hide-table-padding td {
-  padding: 0;
-}
-
-.expand-button {
-  position: relative;
-}
-
-.accordion-toggle .expand-button:after {
-  position: absolute;
-  left:.75rem;
-  top: 50%;
-  transform: translate(0, -50%);
-  content: '-';
-}
-
-.accordion-toggle.collapsed .expand-button:after {
-  content: '+';
-}
-
-blockquote.mycode {
-  border-left: 3px solid #ccc;
-  margin-left: 25px;
-  margin-top: 15px;
-  padding-left: 15px;
-}
-
-tr th.headertop {
-  border-bottom: none;
-  padding-bottom: 0rem
-}
-
-tr th.headerbottom {
-  padding-top: 0rem
-}
-
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}
-
-.copy-code-button {
-	border-radius: 0;
-	min-width: 55px;
-	background: none repeat scroll 0 0 transparent;
-	background-color: grey;
-	color: #F1F2F3 !important;
-	cursor: pointer;
-	border-style: none;
-	font-family: 'HELVETICA',sans-serif;
-	font-size: 0.8em;
-	font-weight: normal;
-	text-align: center;
-	text-decoration: none;
-	text-indent: 0;
-	text-transform: uppercase;
-	font-weight: 500;
-	line-height: 1.42rem;
-	margin: 0;
-	padding: 3px 8px;
-	position: absolute !important;
-	top: 0 !important;
-	right: 0 !important;
-}
-
-.copy-code-button > span {
-	color: #F1F2F3 !important;
-}
-
-.copy-code-button, ::before, ::after {
-	box-sizing: inherit;
-}
-
-.copy-code-button::before {
-	content: '';
-	display: inline-block;
-	width: 16px;
-	height: 16px;
-	margin-right: 3px;
-	background-size: contain;
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMDAwMDAwLCA0MDUuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA4LjAwMDAwMCwgMzQyLjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMy45NzcyNzI3LDYgTDMuNDA5MDkwOTEsNiBDMi44NDQ1NDU0NSw2IDIuMzg2MzYzNjQsNi40NTgxODE4MiAyLjM4NjM2MzY0LDcuMDIyNzI3MjcgTDIuMzg2MzYzNjQsMTcuNTkwOTA5MSBDMi4zODYzNjM2NCwxOC4xNTU0NTQ1IDIuODQ0NTQ1NDUsMTguNjEzNjM2NCAzLjQwOTA5MDkxLDE4LjYxMzYzNjQgTDEzLjk3NzI3MjcsMTguNjEzNjM2NCBDMTQuNTQxODE4MiwxOC42MTM2MzY0IDE1LDE4LjE1NTQ1NDUgMTUsMTcuNTkwOTA5MSBMMTUsNy4wMjI3MjcyNyBDMTUsNi40NTgxODE4MiAxNC41NDE4MTgyLDYgMTMuOTc3MjcyNyw2IFogTTE0LjMxODE4MTgsMTcuNTkwOTA5MSBDMTQuMzE4MTgxOCwxNy43NzkwOTA5IDE0LjE2NTQ1NDUsMTcuOTMxODE4MiAxMy45NzcyNzI3LDE3LjkzMTgxODIgTDMuNDA5MDkwOTEsMTcuOTMxODE4MiBDMy4yMjA5MDkwOSwxNy45MzE4MTgyIDMuMDY4MTgxODIsMTcuNzc5MDkwOSAzLjA2ODE4MTgyLDE3LjU5MDkwOTEgTDMuMDY4MTgxODIsNy4wMjI3MjcyNyBDMy4wNjgxODE4Miw2LjgzNDU0NTQ1IDMuMjIwOTA5MDksNi42ODE4MTgxOCAzLjQwOTA5MDkxLDYuNjgxODE4MTggTDEzLjk3NzI3MjcsNi42ODE4MTgxOCBDMTQuMTY1NDU0NSw2LjY4MTgxODE4IDE0LjMxODE4MTgsNi44MzQ1NDU0NSAxNC4zMTgxODE4LDcuMDIyNzI3MjcgTDE0LjMxODE4MTgsMTcuNTkwOTA5MSBaIE0xMS45MzE4MTgyLDE5Ljk3NzI3MjcgQzExLjkzMTgxODIsMjAuMTY1NDU0NSAxMS43NzkwOTA5LDIwLjMxODE4MTggMTEuNTkwOTA5MSwyMC4zMTgxODE4IEwxLjAyMjcyNzI3LDIwLjMxODE4MTggQzAuODM0NTQ1NDU1LDIwLjMxODE4MTggMC42ODE4MTgxODIsMjAuMTY1NDU0NSAwLjY4MTgxODE4MiwxOS45NzcyNzI3IEwwLjY4MTgxODE4Miw5LjQwOTA5MDkxIEMwLjY4MTgxODE4Miw5LjIyMDkwOTA5IDAuODM0NTQ1NDU1LDkuMDY4MTgxODIgMS4wMjI3MjcyNyw5LjA2ODE4MTgyIEwxLjM2MzYzNjM2LDkuMDY4MTgxODIgTDEuMzYzNjM2MzYsOC4zODYzNjM2NCBMMS4wMjI3MjcyNyw4LjM4NjM2MzY0IEMwLjQ1ODE4MTgxOCw4LjM4NjM2MzY0IDAsOC44NDQ1NDU0NSAwLDkuNDA5MDkwOTEgTDAsMTkuOTc3MjcyNyBDMCwyMC41NDE4MTgyIDAuNDU4MTgxODE4LDIxIDEuMDIyNzI3MjcsMjEgTDExLjU5MDkwOTEsMjEgQzEyLjE1NTQ1NDUsMjEgMTIuNjEzNjM2NCwyMC41NDE4MTgyIDEyLjYxMzYzNjQsMTkuOTc3MjcyNyBMMTIuNjEzNjM2NCwxOS42MzYzNjM2IEwxMS45MzE4MTgyLDE5LjYzNjM2MzYgTDExLjkzMTgxODIsMTkuOTc3MjcyNyBaIiBpZD0iUGFnZS0xIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==");
-	background-repeat: no-repeat;
-	position: relative;
-	top: 3px;
-}
-
-.copy-code-button:focus {
-    /* Avoid an ugly focus outline on click in Chrome,
-       but darken the button for accessibility.
-       See https://stackoverflow.com/a/25298082/1481479 */
-    /* background-color: #E6E6E6; */
-	outline: 0;
-}
-
-pre[class*="prettyprint"] {
-	position: relative;
-	overflow: hidden;
-}
-    </style>
+    <link rel="stylesheet" href="2cr.css" />
 </head>
-<body>
+<body class="two-click-page">
 
     <!-- Background image -->
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">
@@ -208,7 +112,7 @@ pre[class*="prettyprint"] {
 <td>  0.9451</td>
 <td></td>
 <td>  0.3158</td>
-<td>  0.3158</td>
+<td>  0.4797</td>
 <td>  0.9418</td>
 </tr>
 <tr class="hide-table-padding">
@@ -250,7 +154,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-L-14.laion2b_s32b_b82k-text-validation \
   --index atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.large \
   --encoded-queries atomic-v0.2.1-text-ViT-L-14.laion2b_s32b_b82k-validation \
-  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.trec \
+  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -258,15 +162,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.trec</code></pre>
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -279,7 +183,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-L-14.laion2b_s32b_b82k-image-validation \
   --index atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.large \
   --encoded-queries atomic-v0.2-image-ViT-L-14.laion2b_s32b_b82k-validation \
-  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.trec \
+  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -287,15 +191,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.trec</code></pre>
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -308,7 +212,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-L-14.laion2b_s32b_b82k-text-validation \
   --index atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.base \
   --encoded-queries atomic-v0.2.1-text-ViT-L-14.laion2b_s32b_b82k-validation \
-  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.trec \
+  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -316,15 +220,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.trec</code></pre>
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -337,7 +241,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-L-14.laion2b_s32b_b82k-image-validation \
   --index atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.base \
   --encoded-queries atomic-v0.2-image-ViT-L-14.laion2b_s32b_b82k-validation \
-  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.trec \
+  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -345,15 +249,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.trec</code></pre>
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.base-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -366,7 +270,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-L-14.laion2b_s32b_b82k-text-validation \
   --index atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.validation \
   --encoded-queries atomic-v0.2.1-text-ViT-L-14.laion2b_s32b_b82k-validation \
-  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.trec \
+  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -374,15 +278,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.trec</code></pre>
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -395,7 +299,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-L-14.laion2b_s32b_b82k-image-validation \
   --index atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.validation \
   --encoded-queries atomic-v0.2-image-ViT-L-14.laion2b_s32b_b82k-validation \
-  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.trec \
+  --output run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -403,15 +307,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.trec
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.trec</code></pre>
+  run.atomic.ViT-L-14.laion2b_s32b_b82k.small-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -487,7 +391,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-H-14.laion2b_s32b_b79k-text-validation \
   --index atomic-v0.2.ViT-H-14.laion2b_s32b_b79k.image.large \
   --encoded-queries atomic-v0.2.1-text-ViT-H-14.laion2b_s32b_b79k-validation \
-  --output run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.trec \
+  --output run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -495,15 +399,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.trec
+  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.trec
+  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.trec</code></pre>
+  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -516,7 +420,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-H-14.laion2b_s32b_b79k-image-validation \
   --index atomic-v0.2.1.ViT-H-14.laion2b_s32b_b79k.text.large \
   --encoded-queries atomic-v0.2-image-ViT-H-14.laion2b_s32b_b79k-validation \
-  --output run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.trec \
+  --output run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -524,15 +428,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.trec
+  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.trec
+  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.trec</code></pre>
+  run.atomic.ViT-H-14.laion2b_s32b_b79k.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -660,7 +564,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-bigG-14.laion2b_s39b_b160k-text-validation \
   --index atomic-v0.2.ViT-bigG-14.laion2b_s39b_b160k.image.large \
   --encoded-queries atomic-v0.2.1-text-ViT-bigG-14.laion2b_s39b_b160k-validation \
-  --output run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.trec \
+  --output run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -668,15 +572,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.trec
+  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.trec
+  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.trec</code></pre>
+  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -689,7 +593,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-bigG-14.laion2b_s39b_b160k-image-validation \
   --index atomic-v0.2.1.ViT-bigG-14.laion2b_s39b_b160k.text.large \
   --encoded-queries atomic-v0.2-image-ViT-bigG-14.laion2b_s39b_b160k-validation \
-  --output run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.trec \
+  --output run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -697,15 +601,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.trec
+  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.trec
+  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.trec</code></pre>
+  run.atomic.ViT-bigG-14.laion2b_s39b_b160k.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -833,7 +737,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-B-32.laion2b_e16-text-validation \
   --index atomic-v0.2.ViT-B-32.laion2b_e16.image.large \
   --encoded-queries atomic-v0.2.1-text-ViT-B-32.laion2b_e16-validation \
-  --output run.atomic.ViT-B-32.laion2b_e16.large-t2i.trec \
+  --output run.atomic.ViT-B-32.laion2b_e16.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -841,15 +745,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-B-32.laion2b_e16.large-t2i.trec
+  run.atomic.ViT-B-32.laion2b_e16.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-B-32.laion2b_e16.large-t2i.trec
+  run.atomic.ViT-B-32.laion2b_e16.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-B-32.laion2b_e16.large-t2i.trec</code></pre>
+  run.atomic.ViT-B-32.laion2b_e16.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -862,7 +766,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-B-32.laion2b_e16-image-validation \
   --index atomic-v0.2.1.ViT-B-32.laion2b_e16.text.large \
   --encoded-queries atomic-v0.2-image-ViT-B-32.laion2b_e16-validation \
-  --output run.atomic.ViT-B-32.laion2b_e16.large-i2t.trec \
+  --output run.atomic.ViT-B-32.laion2b_e16.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -870,15 +774,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-B-32.laion2b_e16.large-i2t.trec
+  run.atomic.ViT-B-32.laion2b_e16.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-B-32.laion2b_e16.large-i2t.trec
+  run.atomic.ViT-B-32.laion2b_e16.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-B-32.laion2b_e16.large-i2t.trec</code></pre>
+  run.atomic.ViT-B-32.laion2b_e16.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1006,7 +910,7 @@ Command to generate run:
   --topics atomic-v0.2.1-ViT-B-32.laion400m_e32-text-validation \
   --index atomic-v0.2.ViT-B-32.laion400m_e32.image.large \
   --encoded-queries atomic-v0.2.1-text-ViT-B-32.laion400m_e32-validation \
-  --output run.atomic.ViT-B-32.laion400m_e32.large-t2i.trec \
+  --output run.atomic.ViT-B-32.laion400m_e32.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1014,15 +918,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.ViT-B-32.laion400m_e32.large-t2i.trec
+  run.atomic.ViT-B-32.laion400m_e32.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.ViT-B-32.laion400m_e32.large-t2i.trec
+  run.atomic.ViT-B-32.laion400m_e32.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.ViT-B-32.laion400m_e32.large-t2i.trec</code></pre>
+  run.atomic.ViT-B-32.laion400m_e32.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1035,7 +939,7 @@ Command to generate run:
   --topics atomic-v0.2-ViT-B-32.laion400m_e32-image-validation \
   --index atomic-v0.2.1.ViT-B-32.laion400m_e32.text.large \
   --encoded-queries atomic-v0.2-image-ViT-B-32.laion400m_e32-validation \
-  --output run.atomic.ViT-B-32.laion400m_e32.large-i2t.trec \
+  --output run.atomic.ViT-B-32.laion400m_e32.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1043,15 +947,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.ViT-B-32.laion400m_e32.large-i2t.trec
+  run.atomic.ViT-B-32.laion400m_e32.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.ViT-B-32.laion400m_e32.large-i2t.trec
+  run.atomic.ViT-B-32.laion400m_e32.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.ViT-B-32.laion400m_e32.large-i2t.trec</code></pre>
+  run.atomic.ViT-B-32.laion400m_e32.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1179,7 +1083,7 @@ Command to generate run:
   --topics atomic-v0.2.1-openai.clip-vit-base-patch32-text-validation \
   --index atomic-v0.2.openai.clip-vit-base-patch32.image.large \
   --encoded-queries atomic-v0.2.1-text-openai.clip-vit-base-patch32-validation \
-  --output run.atomic.openai.clip-vit-base-patch32.large-t2i.trec \
+  --output run.atomic.openai.clip-vit-base-patch32.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1187,15 +1091,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.openai.clip-vit-base-patch32.large-t2i.trec
+  run.atomic.openai.clip-vit-base-patch32.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.openai.clip-vit-base-patch32.large-t2i.trec
+  run.atomic.openai.clip-vit-base-patch32.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.openai.clip-vit-base-patch32.large-t2i.trec</code></pre>
+  run.atomic.openai.clip-vit-base-patch32.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1208,7 +1112,7 @@ Command to generate run:
   --topics atomic-v0.2-openai.clip-vit-base-patch32-image-validation \
   --index atomic-v0.2.1.openai.clip-vit-base-patch32.text.large \
   --encoded-queries atomic-v0.2-image-openai.clip-vit-base-patch32-validation \
-  --output run.atomic.openai.clip-vit-base-patch32.large-i2t.trec \
+  --output run.atomic.openai.clip-vit-base-patch32.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1216,15 +1120,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.openai.clip-vit-base-patch32.large-i2t.trec
+  run.atomic.openai.clip-vit-base-patch32.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.openai.clip-vit-base-patch32.large-i2t.trec
+  run.atomic.openai.clip-vit-base-patch32.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.openai.clip-vit-base-patch32.large-i2t.trec</code></pre>
+  run.atomic.openai.clip-vit-base-patch32.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1352,7 +1256,7 @@ Command to generate run:
   --topics atomic-v0.2.1-openai.clip-vit-large-patch14-text-validation \
   --index atomic-v0.2.openai.clip-vit-large-patch14.image.large \
   --encoded-queries atomic-v0.2.1-text-openai.clip-vit-large-patch14-validation \
-  --output run.atomic.openai.clip-vit-large-patch14.large-t2i.trec \
+  --output run.atomic.openai.clip-vit-large-patch14.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1360,15 +1264,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.openai.clip-vit-large-patch14.large-t2i.trec
+  run.atomic.openai.clip-vit-large-patch14.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.openai.clip-vit-large-patch14.large-t2i.trec
+  run.atomic.openai.clip-vit-large-patch14.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.openai.clip-vit-large-patch14.large-t2i.trec</code></pre>
+  run.atomic.openai.clip-vit-large-patch14.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1381,7 +1285,7 @@ Command to generate run:
   --topics atomic-v0.2-openai.clip-vit-large-patch14-image-validation \
   --index atomic-v0.2.1.openai.clip-vit-large-patch14.text.large \
   --encoded-queries atomic-v0.2-image-openai.clip-vit-large-patch14-validation \
-  --output run.atomic.openai.clip-vit-large-patch14.large-i2t.trec \
+  --output run.atomic.openai.clip-vit-large-patch14.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1389,15 +1293,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.openai.clip-vit-large-patch14.large-i2t.trec
+  run.atomic.openai.clip-vit-large-patch14.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.openai.clip-vit-large-patch14.large-i2t.trec
+  run.atomic.openai.clip-vit-large-patch14.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.openai.clip-vit-large-patch14.large-i2t.trec</code></pre>
+  run.atomic.openai.clip-vit-large-patch14.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1525,7 +1429,7 @@ Command to generate run:
   --topics atomic-v0.2.1-Salesforce.blip-itm-base-coco-text-validation \
   --index atomic-v0.2.Salesforce.blip-itm-base-coco.image.large \
   --encoded-queries atomic-v0.2.1-text-Salesforce.blip-itm-base-coco-validation \
-  --output run.atomic.Salesforce.blip-itm-base-coco.large-t2i.trec \
+  --output run.atomic.Salesforce.blip-itm-base-coco.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1533,15 +1437,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.Salesforce.blip-itm-base-coco.large-t2i.trec
+  run.atomic.Salesforce.blip-itm-base-coco.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.Salesforce.blip-itm-base-coco.large-t2i.trec
+  run.atomic.Salesforce.blip-itm-base-coco.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.Salesforce.blip-itm-base-coco.large-t2i.trec</code></pre>
+  run.atomic.Salesforce.blip-itm-base-coco.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1554,7 +1458,7 @@ Command to generate run:
   --topics atomic-v0.2-Salesforce.blip-itm-base-coco-image-validation \
   --index atomic-v0.2.1.Salesforce.blip-itm-base-coco.text.large \
   --encoded-queries atomic-v0.2-image-Salesforce.blip-itm-base-coco-validation \
-  --output run.atomic.Salesforce.blip-itm-base-coco.large-i2t.trec \
+  --output run.atomic.Salesforce.blip-itm-base-coco.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1562,15 +1466,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.Salesforce.blip-itm-base-coco.large-i2t.trec
+  run.atomic.Salesforce.blip-itm-base-coco.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.Salesforce.blip-itm-base-coco.large-i2t.trec
+  run.atomic.Salesforce.blip-itm-base-coco.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.Salesforce.blip-itm-base-coco.large-i2t.trec</code></pre>
+  run.atomic.Salesforce.blip-itm-base-coco.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1698,7 +1602,7 @@ Command to generate run:
   --topics atomic-v0.2.1-Salesforce.blip-itm-large-coco-text-validation \
   --index atomic-v0.2.Salesforce.blip-itm-large-coco.image.large \
   --encoded-queries atomic-v0.2.1-text-Salesforce.blip-itm-large-coco-validation \
-  --output run.atomic.Salesforce.blip-itm-large-coco.large-t2i.trec \
+  --output run.atomic.Salesforce.blip-itm-large-coco.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1706,15 +1610,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.Salesforce.blip-itm-large-coco.large-t2i.trec
+  run.atomic.Salesforce.blip-itm-large-coco.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.Salesforce.blip-itm-large-coco.large-t2i.trec
+  run.atomic.Salesforce.blip-itm-large-coco.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.Salesforce.blip-itm-large-coco.large-t2i.trec</code></pre>
+  run.atomic.Salesforce.blip-itm-large-coco.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1727,7 +1631,7 @@ Command to generate run:
   --topics atomic-v0.2-Salesforce.blip-itm-large-coco-image-validation \
   --index atomic-v0.2.1.Salesforce.blip-itm-large-coco.text.large \
   --encoded-queries atomic-v0.2-image-Salesforce.blip-itm-large-coco-validation \
-  --output run.atomic.Salesforce.blip-itm-large-coco.large-i2t.trec \
+  --output run.atomic.Salesforce.blip-itm-large-coco.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1735,15 +1639,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.Salesforce.blip-itm-large-coco.large-i2t.trec
+  run.atomic.Salesforce.blip-itm-large-coco.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.Salesforce.blip-itm-large-coco.large-i2t.trec
+  run.atomic.Salesforce.blip-itm-large-coco.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.Salesforce.blip-itm-large-coco.large-i2t.trec</code></pre>
+  run.atomic.Salesforce.blip-itm-large-coco.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1871,7 +1775,7 @@ Command to generate run:
   --topics atomic-v0.2.1-facebook.flava-full-text-validation \
   --index atomic-v0.2.facebook.flava-full.image.large \
   --encoded-queries atomic-v0.2.1-text-facebook.flava-full-validation \
-  --output run.atomic.facebook.flava-full.large-t2i.trec \
+  --output run.atomic.facebook.flava-full.large-t2i.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1879,15 +1783,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.t2i \
-  run.atomic.facebook.flava-full.large-t2i.trec
+  run.atomic.facebook.flava-full.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.t2i \
-  run.atomic.facebook.flava-full.large-t2i.trec
+  run.atomic.facebook.flava-full.large-t2i.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.t2i \
-  run.atomic.facebook.flava-full.large-t2i.trec</code></pre>
+  run.atomic.facebook.flava-full.large-t2i.txt</code></pre>
   </blockquote>
 
   </div>
@@ -1900,7 +1804,7 @@ Command to generate run:
   --topics atomic-v0.2-facebook.flava-full-image-validation \
   --index atomic-v0.2.1.facebook.flava-full.text.large \
   --encoded-queries atomic-v0.2-image-facebook.flava-full-validation \
-  --output run.atomic.facebook.flava-full.large-i2t.trec \
+  --output run.atomic.facebook.flava-full.large-i2t.txt \
   --hits 1000
 </code></pre></blockquote>
 Evaluation commands:
@@ -1908,15 +1812,15 @@ Evaluation commands:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recip_rank -M 10 atomic.validation.i2t \
-  run.atomic.facebook.flava-full.large-i2t.trec
+  run.atomic.facebook.flava-full.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 atomic.validation.i2t \
-  run.atomic.facebook.flava-full.large-i2t.trec
+  run.atomic.facebook.flava-full.large-i2t.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.1000 atomic.validation.i2t \
-  run.atomic.facebook.flava-full.large-i2t.trec</code></pre>
+  run.atomic.facebook.flava-full.large-i2t.txt</code></pre>
   </blockquote>
 
   </div>

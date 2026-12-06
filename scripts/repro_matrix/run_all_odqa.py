@@ -19,9 +19,8 @@ import os
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     parser.add_argument('--full-topk', action='store_true', default=False, help='Run topk 5-1000, default is topk 5-100')
     args = parser.parse_args()
 
@@ -30,11 +29,9 @@ if __name__ == '__main__':
 
     if args.dry_run:
         cmd += f'--dry-run '
-    if args.display_commands:
-        cmd += f'--display-commands '
+    if args.print_commands:
+        cmd += f'--print-commands '
     if args.full_topk:
         cmd += f'--full-topk '
-    if args.skip_eval:
-        cmd += f'--skip-eval '
 
     os.system(cmd)

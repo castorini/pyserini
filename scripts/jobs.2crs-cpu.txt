@@ -1,0 +1,13 @@
+python -m pyserini.2cr.msmarco --collection v1-passage         --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v1-passage.txt 2>&1
+python -m pyserini.2cr.msmarco --collection v1-doc             --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v1-doc.txt 2>&1
+python -m pyserini.2cr.msmarco --collection v2-passage         --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2-passage.txt 2>&1
+python -m pyserini.2cr.msmarco --collection v2-doc             --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2-doc.txt 2>&1
+python -m pyserini.2cr.msmarco --collection v2.1-doc-segmented --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2.1-doc-segmented.txt 2>&1
+python -m pyserini.2cr.msmarco --collection v2.1-doc           --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2.1-doc.txt 2>&1
+python -m pyserini.2cr.atomic --all --directory runs/ --print-commands > logs/log.2cr.atomic.txt 2>&1
+python -m pyserini.2cr.dse    --all --directory runs/ --print-commands > logs/log.2cr.dse.txt 2>&1
+python -m pyserini.2cr.beir   --all --directory runs/ --print-commands > logs/log.2cr.beir.txt 2>&1
+python -m pyserini.2cr.miracl --all --directory runs/ --print-commands > logs/log.2cr.miracl.txt 2>&1
+python -m pyserini.2cr.mrtydi --all --directory runs/ --print-commands > logs/log.2cr.mrtydi.txt 2>&1
+python -m pyserini.2cr.ciral  --all --directory runs/ --print-commands > logs/log.2cr.ciral.txt 2>&1
+python -m pyserini.2cr.odqa   --all --directory runs/ --print-commands > logs/log.2cr.odqa.txt 2>&1

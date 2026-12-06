@@ -137,9 +137,9 @@ Run and evaluate both MS MARCO conditions with the existing reproduction driver:
 
 ```bash
 python -m pyserini.2cr.msmarco --collection v1-passage \
-  --condition slideon-pytorch --directory runs --display-commands
+  --condition slideon-pytorch --directory runs --print-commands
 python -m pyserini.2cr.msmarco --collection v1-passage \
-  --condition slideon-onnx --directory runs --display-commands
+  --condition slideon-onnx --directory runs --print-commands
 ```
 
 Neural inference can vary across hardware and runtime versions; PyTorch and ONNX results need not be identical. See the [reproducibility notes](reproducibility.md).

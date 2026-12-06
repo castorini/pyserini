@@ -5,13 +5,11 @@ The benchmark along with `VLM2Vec-V2.0` are introduced in the following paper:
 Rui Meng and Ziyan Jiang and Ye Liu and Mingyi Su and Xinyi Yang and Yuepeng Fu and Can Qin and Zeyuan Chen and Ran Xu and Caiming Xiong and Yingbo Zhou and Wenhu Chen and Semih Yavuz. [VLM2Vec-V2: Advancing Multimodal Embedding for Videos, Images, and Visual Documents](https://arxiv.org/abs/2507.04590) _arXiv:2507.04590_
 
 ## Setup
-You need to install vlm2vec-for-pyserini:
+You need to install vlm2vec-for-pyserini v0.3.0 or later (earlier versions pin `transformers` 4 and can't be installed alongside Pyserini):
 ```
-pip install vlm2vec-for-pyserini
+pip install "vlm2vec-for-pyserini>=0.3.0"
 ```
-Its requirements.txt have `torch`, and `flash-attn` pinned so that they are compatible with each other without the need to rebuild flash attention.
-The `transformers` version is also pinned since the codebase doesn't work with versions >=5.0.0
-and some of the models used here require even older versions. 
+The 2CR numbers are generated without FlashAttention-2; if `flash-attn` is installed, the models use it and scores may differ slightly.
 
 ## Data Preparation
 1. Download the visdoc datasets

@@ -12,109 +12,9 @@
     <!-- MDB -->          
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />          
           
-    <style>          
-tr.hide-table-padding td {          
-  padding: 0;          
-}          
-          
-.expand-button {          
-  position: relative;          
-}          
-          
-.accordion-toggle .expand-button:after {          
-  position: absolute;          
-  left:.75rem;          
-  top: 50%;          
-  transform: translate(0, -50%);          
-  content: '-';          
-}          
-          
-.accordion-toggle.collapsed .expand-button:after {          
-  content: '+';          
-}          
-          
-blockquote.mycode {          
-  border-left: 3px solid #ccc;          
-  margin-left: 25px;          
-  margin-top: 15px;          
-  padding-left: 15px;          
-}          
-          
-blockquote.mycode2 {          
-  border-left: 3px solid #ccc;          
-  margin-left: 25px;          
-  padding-top: 10px;          
-  padding-bottom: 10px;          
-  padding-left: 15px;          
-}          
-          
-tr th.headertop {          
-  border-bottom: none;          
-  padding-bottom: 0rem          
-}          
-          
-tr th.headerbottom {          
-  padding-top: 0rem          
-}          
-          
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}          
-          
-.copy-code-button {          
-	border-radius: 0;          
-	min-width: 55px;          
-	background: none repeat scroll 0 0 transparent;          
-	background-color: grey;          
-	color: #F1F2F3 !important;          
-	cursor: pointer;          
-	border-style: none;          
-	font-family: 'HELVETICA',sans-serif;          
-	font-size: 0.8em;          
-	font-weight: normal;          
-	text-align: center;          
-	text-decoration: none;          
-	text-indent: 0;          
-	text-transform: uppercase;          
-	font-weight: 500;          
-	line-height: 1.42rem;          
-	margin: 0;          
-	padding: 3px 8px;          
-	position: absolute !important;          
-	top: 0 !important;          
-	right: 0 !important;          
-}          
-          
-.copy-code-button > span {          
-	color: #F1F2F3 !important;          
-}          
-          
-.copy-code-button, ::before, ::after {          
-	box-sizing: inherit;          
-}          
-          
-.copy-code-button::before {          
-	content: '';          
-	display: inline-block;          
-	width: 16px;          
-	height: 16px;          
-	margin-right: 3px;          
-	background-size: contain;          
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg... (truncated)          
-	background-repeat: no-repeat;          
-	position: relative;          
-	top: 3px;          
-}          
-          
-.copy-code-button:focus {          
-    outline: 0;          
-}          
-          
-pre[class*="prettyprint"] {          
-	position: relative;          
-	overflow: hidden;          
-}          
-    </style>          
+    <link rel="stylesheet" href="2cr.css" />          
 </head>          
-<body>          
+<body class="two-click-page">          
           
     <!-- Background image -->          
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">          
@@ -142,6 +42,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div style="padding-top: 20px"/>          
 <h4>Main Results</h4>          
           
+<p>The scores for MMLongBench-page and ViDoSeek-page were computed using the <a href="https://github.com/castorini/eval/pull/131">corrected qrels</a>.</p>
+
 <p>The main results table provides commands for reproducing runs using the following models:</p>          
           
 <ul>          
@@ -181,14 +83,14 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <tr class="accordion-toggle collapsed" id="row1" data-toggle="collapse" data-parent="#row1" href="#collapse1">        
 <td class="expand-button"></td>        
 <td width="200">MMLongBench-page</td>        
-<td>0.1173</td>        
-<td>0.1478</td>        
-<td>0.1763</td>        
-<td>0.2595</td>        
-<td>0.1554</td>        
-<td>0.1920</td>        
-<td>0.2203</td>        
-<td>0.3213</td>        
+<td>0.4430</td>        
+<td>0.4731</td>        
+<td>0.5034</td>        
+<td>0.5858</td>        
+<td>0.5154</td>        
+<td>0.5408</td>        
+<td>0.5773</td>        
+<td>0.6496</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -289,14 +191,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row2" data-toggle="collapse" data-parent="#row2" href="#collapse2">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_arxivqa</td>        
-<td>0.7987</td>        
-<td>0.8146</td>        
-<td>0.8600</td>        
-<td>0.9080</td>        
-<td>0.8237</td>        
-<td>0.8349</td>        
-<td>0.8740</td>        
-<td>0.9080</td>        
+<td>0.8016</td>        
+<td>0.8148</td>        
+<td>0.8640</td>        
+<td>0.9040</td>        
+<td>0.8272</td>        
+<td>0.8375</td>        
+<td>0.8780</td>        
+<td>0.9100</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -397,14 +299,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row3" data-toggle="collapse" data-parent="#row3" href="#collapse3">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_biomedical_lectures_v2_multilingual</td>        
-<td>0.4720</td>        
-<td>0.5205</td>        
-<td>0.5158</td>        
-<td>0.6524</td>        
-<td>0.5391</td>        
-<td>0.5702</td>        
-<td>0.5799</td>        
-<td>0.6786</td>        
+<td>0.4719</td>        
+<td>0.5204</td>        
+<td>0.5150</td>        
+<td>0.6512</td>        
+<td>0.5371</td>        
+<td>0.5680</td>        
+<td>0.5768</td>        
+<td>0.6755</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -505,12 +407,12 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row4" data-toggle="collapse" data-parent="#row4" href="#collapse4">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_docvqa</td>        
-<td>0.4501</td>        
-<td>0.4728</td>        
-<td>0.5369</td>        
-<td>0.6051</td>        
-<td>0.5269</td>        
-<td>0.5450</td>        
+<td>0.4505</td>        
+<td>0.4750</td>        
+<td>0.5347</td>        
+<td>0.6095</td>        
+<td>0.5272</td>        
+<td>0.5452</td>        
 <td>0.6023</td>        
 <td>0.6581</td>        
 </tr>        
@@ -613,14 +515,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row5" data-toggle="collapse" data-parent="#row5" href="#collapse5">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_economics_reports_v2_multilingual</td>        
-<td>0.4939</td>        
+<td>0.4929</td>        
 <td>0.4770</td>        
-<td>0.2505</td>        
-<td>0.3618</td>        
-<td>0.5222</td>        
-<td>0.4985</td>        
-<td>0.2578</td>        
-<td>0.3669</td>        
+<td>0.2501</td>        
+<td>0.3619</td>        
+<td>0.5197</td>        
+<td>0.4974</td>        
+<td>0.2574</td>        
+<td>0.3666</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -721,14 +623,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row6" data-toggle="collapse" data-parent="#row6" href="#collapse6">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_esg_reports_human_labeled_v2</td>        
-<td>0.5326</td>        
-<td>0.5628</td>        
+<td>0.5397</td>        
+<td>0.5700</td>        
 <td>0.5926</td>        
 <td>0.6869</td>        
 <td>0.5032</td>        
-<td>0.5354</td>        
+<td>0.5353</td>        
 <td>0.5925</td>        
-<td>0.6893</td>        
+<td>0.6693</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -829,14 +731,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row7" data-toggle="collapse" data-parent="#row7" href="#collapse7">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_esg_reports_v2_multilingual</td>        
-<td>0.3944</td>        
-<td>0.4313</td>        
-<td>0.4160</td>        
-<td>0.5343</td>        
-<td>0.4854</td>        
-<td>0.5175</td>        
-<td>0.5590</td>        
-<td>0.6624</td>        
+<td>0.3924</td>        
+<td>0.4331</td>        
+<td>0.4126</td>        
+<td>0.5401</td>        
+<td>0.4867</td>        
+<td>0.5183</td>        
+<td>0.5568</td>        
+<td>0.6591</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -937,13 +839,13 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row8" data-toggle="collapse" data-parent="#row8" href="#collapse8">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_infovqa</td>        
-<td>0.8387</td>        
+<td>0.8408</td>        
 <td>0.8563</td>        
-<td>0.8937</td>        
-<td>0.9474</td>        
-<td>0.9007</td>        
-<td>0.9065</td>        
-<td>0.9427</td>        
+<td>0.8978</td>        
+<td>0.9453</td>        
+<td>0.9019</td>        
+<td>0.9069</td>        
+<td>0.9447</td>        
 <td>0.9599</td>        
 </tr>        
 <tr class="hide-table-padding">        
@@ -1049,8 +951,8 @@ python -m pyserini.eval.trec_eval \
 <td>0.6477</td>        
 <td>0.7200</td>        
 <td>0.8600</td>        
-<td>0.8917</td>        
-<td>0.8950</td>        
+<td>0.8924</td>        
+<td>0.8957</td>        
 <td>0.9700</td>        
 <td>0.9800</td>        
 </tr>        
@@ -1154,7 +1056,7 @@ python -m pyserini.eval.trec_eval \
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_syntheticDocQA_artificial_intelligence</td>        
 <td>0.8839</td>        
-<td>0.8871</td>        
+<td>0.8870</td>        
 <td>0.9700</td>        
 <td>0.9800</td>        
 <td>0.9715</td>        
@@ -1262,7 +1164,7 @@ python -m pyserini.eval.trec_eval \
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_syntheticDocQA_energy</td>        
 <td>0.8578</td>        
-<td>0.8716</td>        
+<td>0.8718</td>        
 <td>0.9200</td>        
 <td>0.9600</td>        
 <td>0.9191</td>        
@@ -1370,11 +1272,11 @@ python -m pyserini.eval.trec_eval \
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_syntheticDocQA_government_reports</td>        
 <td>0.8568</td>        
-<td>0.8694</td>        
+<td>0.8697</td>        
 <td>0.9400</td>        
 <td>0.9800</td>        
 <td>0.9395</td>        
-<td>0.9426</td>        
+<td>0.9424</td>        
 <td>0.9700</td>        
 <td>0.9800</td>        
 </tr>        
@@ -1477,12 +1379,12 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row13" data-toggle="collapse" data-parent="#row13" href="#collapse13">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_syntheticDocQA_healthcare_industry</td>        
-<td>0.9200</td>        
-<td>0.9236</td>        
+<td>0.9180</td>        
+<td>0.9216</td>        
 <td>0.9800</td>        
 <td>0.9900</td>        
-<td>0.9795</td>        
-<td>0.9795</td>        
+<td>0.9869</td>        
+<td>0.9869</td>        
 <td>1.0000</td>        
 <td>1.0000</td>        
 </tr>        
@@ -1585,8 +1487,8 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row14" data-toggle="collapse" data-parent="#row14" href="#collapse14">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_tabfquad</td>        
-<td>0.8852</td>        
-<td>0.8926</td>        
+<td>0.8866</td>        
+<td>0.8940</td>        
 <td>0.9536</td>        
 <td>0.9750</td>        
 <td>0.9368</td>        
@@ -1693,14 +1595,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row15" data-toggle="collapse" data-parent="#row15" href="#collapse15">        
 <td class="expand-button"></td>        
 <td width="200">ViDoRe_tatdqa</td>        
-<td>0.4387</td>        
-<td>0.4671</td>        
-<td>0.5541</td>        
-<td>0.6416</td>        
-<td>0.6992</td>        
-<td>0.7232</td>        
-<td>0.8199</td>        
-<td>0.8935</td>        
+<td>0.4384</td>        
+<td>0.4677</td>        
+<td>0.5523</td>        
+<td>0.6428</td>        
+<td>0.6994</td>        
+<td>0.7231</td>        
+<td>0.8193</td>        
+<td>0.8922</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -1801,14 +1703,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row16" data-toggle="collapse" data-parent="#row16" href="#collapse16">        
 <td class="expand-button"></td>        
 <td width="200">ViDoSeek-page</td>        
-<td>0.2199</td>        
-<td>0.2763</td>        
-<td>0.3967</td>        
-<td>0.5692</td>        
-<td>0.2176</td>        
-<td>0.2897</td>        
-<td>0.4116</td>        
-<td>0.6349</td>        
+<td>0.8001</td>        
+<td>0.8156</td>        
+<td>0.9221</td>        
+<td>0.9694</td>        
+<td>0.7946</td>        
+<td>0.8115</td>        
+<td>0.9212</td>        
+<td>0.9729</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -1909,12 +1811,12 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row17" data-toggle="collapse" data-parent="#row17" href="#collapse17">        
 <td class="expand-button"></td>        
 <td width="200">VisRAG_ArxivQA</td>        
-<td>0.7654</td>        
-<td>0.7769</td>        
-<td>0.8235</td>        
+<td>0.7655</td>        
+<td>0.7766</td>        
+<td>0.8248</td>        
 <td>0.8591</td>        
 <td>0.8201</td>        
-<td>0.8299</td>        
+<td>0.8300</td>        
 <td>0.8725</td>        
 <td>0.9032</td>        
 </tr>        
@@ -2021,8 +1923,8 @@ python -m pyserini.eval.trec_eval \
 <td>0.8472</td>        
 <td>0.9206</td>        
 <td>0.9365</td>        
-<td>0.7923</td>        
-<td>0.8027</td>        
+<td>0.7916</td>        
+<td>0.8020</td>        
 <td>0.8889</td>        
 <td>0.9206</td>        
 </tr>        
@@ -2125,12 +2027,12 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row19" data-toggle="collapse" data-parent="#row19" href="#collapse19">        
 <td class="expand-button"></td>        
 <td width="200">VisRAG_InfoVQA</td>        
-<td>0.8538</td>        
-<td>0.8615</td>        
+<td>0.8529</td>        
+<td>0.8603</td>        
 <td>0.9387</td>        
-<td>0.9624</td>        
-<td>0.9124</td>        
-<td>0.9193</td>        
+<td>0.9610</td>        
+<td>0.9119</td>        
+<td>0.9188</td>        
 <td>0.9666</td>        
 <td>0.9875</td>        
 </tr>        
@@ -2233,12 +2135,12 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row20" data-toggle="collapse" data-parent="#row20" href="#collapse20">        
 <td class="expand-button"></td>        
 <td width="200">VisRAG_MP-DocVQA</td>        
-<td>0.7128</td>        
-<td>0.7311</td>        
-<td>0.8173</td>        
+<td>0.7118</td>        
+<td>0.7307</td>        
+<td>0.8156</td>        
 <td>0.8731</td>        
-<td>0.8471</td>        
-<td>0.8554</td>        
+<td>0.8482</td>        
+<td>0.8566</td>        
 <td>0.9103</td>        
 <td>0.9357</td>        
 </tr>        
@@ -2341,14 +2243,14 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row21" data-toggle="collapse" data-parent="#row21" href="#collapse21">        
 <td class="expand-button"></td>        
 <td width="200">VisRAG_PlotQA</td>        
-<td>0.6624</td>        
-<td>0.6927</td>        
-<td>0.7961</td>        
+<td>0.6626</td>        
+<td>0.6924</td>        
+<td>0.7972</td>        
 <td>0.8888</td>        
-<td>0.6426</td>        
-<td>0.6721</td>        
-<td>0.7659</td>        
-<td>0.8563</td>        
+<td>0.6424</td>        
+<td>0.6709</td>        
+<td>0.7671</td>        
+<td>0.8540</td>        
 </tr>        
 <tr class="hide-table-padding">        
 <td></td>        
@@ -2449,13 +2351,13 @@ python -m pyserini.eval.trec_eval \
 <tr class="accordion-toggle collapsed" id="row22" data-toggle="collapse" data-parent="#row22" href="#collapse22">        
 <td class="expand-button"></td>        
 <td width="200">VisRAG_SlideVQA</td>        
-<td>0.9177</td>        
-<td>0.9239</td>        
+<td>0.9170</td>        
+<td>0.9230</td>        
 <td>0.9541</td>        
-<td>0.9712</td>        
-<td>0.9302</td>        
-<td>0.9356</td>        
-<td>0.9631</td>        
+<td>0.9703</td>        
+<td>0.9310</td>        
+<td>0.9357</td>        
+<td>0.9649</td>        
 <td>0.9775</td>        
 </tr>        
 <tr class="hide-table-padding">        
@@ -2588,13 +2490,13 @@ python -m pyserini.2cr.mmeb --list-conditions
 <p>For all conditions, just show the commands in a "dry run":</p>          
           
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --all --display-commands --dry-run          
+python -m pyserini.2cr.mmeb --all --print-commands --dry-run
 </tt></blockquote>          
           
 <p>To actually run the complete regression:</p>          
           
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --all --display-commands          
+python -m pyserini.2cr.mmeb --all --print-commands
 </tt></blockquote>          
           
 <p>With the above command, run files will be placed in the current directory.          
@@ -2603,14 +2505,14 @@ Use the option <tt>--directory runs/</tt> to place the runs in a sub-directory.<
 <p>To show the commands for a specific condition:</p>          
           
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --display-commands --dry-run          
+python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --print-commands --dry-run
 </tt></blockquote>          
           
 <p>This will generate exactly the commands for a specific condition above (corresponding to a row in the table).</p>          
           
 <p>To actually run a specific condition:</p>          
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --display-commands          
+python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --print-commands
 </tt></blockquote>          
           
 <p>Again, with the above command, run files will be placed in the current directory.          

@@ -18,7 +18,7 @@ skip-string-normalization = true
 
 [project]
 name = "pyserini"
-version = "2.4.0"
+version = "2.5.0"
 license = "Apache-2.0"
 license-files = ["LICENSE.txt",
 ]
@@ -62,5 +62,6 @@ Issues = "https://github.com/castorini/pyserini/issues"
 
 [project.optional-dependencies]
 optional = [
-    "uniir-for-pyserini>=0.1.4"
+    "uniir-for-pyserini>=0.1.4",
+    "vlm2vec-for-pyserini>=0.3.0"
 ]

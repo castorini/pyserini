@@ -17,26 +17,19 @@
 import argparse
 import os
 import sys
-import time
-from datetime import UTC, datetime
 from html import escape
 from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
-    format_reproduction_status,
+    RETRIEVAL_DEFAULTS,
+    format_run_command,
+    get_condition_names,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
-
-dense_threads = 16
-dense_batch_size = 512
-sparse_threads = 16
-sparse_batch_size = 128
 
 # The models: the rows of the results table will be ordered this way.
 models = {
@@ -209,52 +202,6 @@ models = {
 }
 
 
-
-def get_runfile_name(collection, condition_name, topic_key):
-    """Build a run filename using the full topic key for every collection."""
-    return f'run.{collection}.{condition_name}.{topic_key}.txt'
-
-
-def get_run_command(collection, condition, topic_set, directory=''):
-    topic_key = topic_set['topic_key']
-    runfile = os.path.join(directory, get_runfile_name(collection, condition['name'], topic_key))
-    command = Template(condition['command']).substitute(
-        topics=quote(topic_key), output=quote(runfile),
-        sparse_threads=sparse_threads, sparse_batch_size=sparse_batch_size,
-        dense_threads=dense_threads, dense_batch_size=dense_batch_size)
-    return runfile, command
-
-
-def format_command(raw):
-    # Format hybrid commands differently.
-    if 'pyserini.search.hybrid' in raw:
-        return raw.replace('dense', '\\\n  dense ') \
-                .replace('--encoder', '\\\n         --encoder') \
-                .replace('sparse', '\\\n  sparse') \
-                .replace('fusion', '\\\n  fusion') \
-                .replace('run --', '\\\n  run    --') \
-                .replace('--topics ', '\\\n         --topics ') \
-                .replace('--output ', '\\\n         --output ')
-
-    # After "--output foo.txt" are additional options like "--hits 1000 --impact".
-    # We want these on a separate line for better readability, but note that sometimes that might
-    # be the end of the command, in which case we don't want to add an extra line break.
-    return raw.replace('--topics', '\\\n  --topics') \
-        .replace('--threads', '\\\n  --threads') \
-        .replace('--index', '\\\n  --index') \
-        .replace('--output ', '\\\n  --output ') \
-        .replace('--encoder', '\\\n  --encoder') \
-        .replace('--onnx-encoder', '\\\n  --onnx-encoder') \
-        .replace('--encoded-corpus', '\\\n  --encoded-corpus') \
-        .replace('--encoded-queries', '\\\n  --encoded-queries') \
-        .replace('.txt ', '.txt \\\n  ')
-
-
-def get_condition_names(collection):
-    config = yaml.safe_load(read_file(f'{collection}.yaml'))
-    return [condition['name'] for condition in config['conditions']]
-
-
 REPORT_TOPICS = {
     'msmarco-v1-passage': {
         'TREC 2019': ('AP@1K', 'nDCG@10', 'R@1K'),
@@ -326,7 +273,7 @@ def generate_report(args):
     headers = ('<tr>' + '<th class="headertop"></th>' * 3 + ''.join(group_headers) + '</tr>\n<tr>'
                + '<th class="headerbottom"></th>' * 3 + ''.join(metric_headers) + '</tr>')
 
-    command_template = Template(read_file('msmarco_html_commands.template'))
+    command_template = Template(read_file('html_commands.template'))
     row_template = Template(read_file('msmarco_html_row.template'))
     rows = []
     row_num = 0
@@ -359,7 +306,7 @@ def generate_report(args):
                 panel = command_template.substitute(
                     tab_id=tab_id, active=' show active' if tab_num == 1 else '',
                     topics=escape(topic_set['topic_key']), qrels=escape(topic_set['eval_key']),
-                    command=escape(format_command(command)),
+                    command=escape(format_run_command(command)),
                     eval_commands=escape('\n'.join(eval_commands)))
             else:
                 panel = f'<div class="tab-pane fade{" show active" if tab_num == 1 else ""}" id="{tab_id}" role="tabpanel" aria-labelledby="{tab_id}-header">Not available.</div>'
@@ -384,96 +331,40 @@ def generate_report(args):
 
     with open(args.output, 'w') as out:
         out.write(Template(read_file('msmarco_html.template')).substitute(
-            title=title, collection=args.collection.removeprefix('msmarco-'),
-            corpus=args.collection, headers=headers, rows='\n'.join(rows),
+            title=title,
+            collection=args.collection.removeprefix('msmarco-'),
+            corpus=args.collection,
+            headers=headers,
+            rows='\n'.join(rows),
             references=references,
             example_condition=models[args.collection][0]))
 
 
-def run_conditions(args):
-    start = time.time()
+def get_run_command(collection, condition, topic_set, directory=''):
+    topic_key = topic_set['topic_key']
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_key}.txt')
+    command = Template(condition['command']).substitute(
+        RETRIEVAL_DEFAULTS,
+        topics=quote(topic_key),
+        output=quote(runfile))
 
-    yaml_data = yaml.safe_load(read_file(f'{args.collection}.yaml'))
-    for condition in yaml_data['conditions']:
-        # Either we're running all conditions, or running only the condition specified in --condition
-        if not args.all and condition['name'] != args.condition:
-            continue
-
-        name = condition['name']
-        display = condition['display']
-        print(f'# Running condition "{name}": {display}\n')
-        for topic_set in condition['topics']:
-            eval_key = topic_set['eval_key']
-            definitions = topic_set['metric_definitions']
-
-            print(f'  - {topic_set["display"]}\n')
-
-            runfile, cmd = get_run_command(args.collection, condition, topic_set, args.directory)
-
-            if not os.path.exists(runfile) and not args.dry_run:
-                os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
-                run_command(cmd, capture_output=False, check=True)
-
-            eval_commands = []
-            for expected in topic_set['scores']:
-                for metric, expected_value in expected.items():
-                    expected_score = float(expected_value)
-                    if args.dry_run:
-                        print(f'    {metric:7}: {expected_score:.4f}')
-                    elif args.skip_eval:
-                        continue
-                    elif os.path.exists(runfile):
-                        score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
-                        status = compare_reproduction_score(score, expected_score)
-                        result_str = format_reproduction_status(status, expected_score)
-                        print(f'    {metric:7}: {score:.4f} {result_str}')
-                    else:
-                        continue
-
-                    if not args.skip_eval:
-                        eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
-
-            if args.display_commands or args.dry_run:
-                commands = format_command(cmd)
-                if eval_commands:
-                    commands += '\n\n' + '\n'.join(eval_commands)
-                print(f'\n```bash\n{commands}\n```')
-            print()
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=UTC).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+    return runfile, command
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
+    parser = argparse.ArgumentParser(description='Run reproductions for MS MARCO corpora.')
     parser.add_argument('--collection', type=str, choices=[collection.removeprefix('msmarco-') for collection in models], required=True)
-    # To list all conditions
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    # For generating reports
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    # For actually running the experimental conditions
+    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Print out commands but do not execute.')
-    parser.add_argument('--skip-eval', action='store_true', default=False, help='Skip running trec_eval.')
-    parser.add_argument('--display-commands', action='store_true', default=False, help='Display command.')
+    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
 
     args.collection = f'msmarco-{args.collection}'
-    if args.condition and args.condition not in get_condition_names(args.collection):
-        parser.error(f'Unknown condition for {args.collection}: {args.condition}')
-
-    if args.list_conditions:
-        print('\n'.join(get_condition_names(args.collection)))
-        sys.exit()
 
     if args.generate_report:
         if not args.output:
@@ -482,7 +373,21 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if not args.all and not args.condition:
-        parser.error('Must specify a specific condition using --condition or use --all to run all conditions.')
+    condition_names = get_condition_names(f'{args.collection}.yaml')
 
-    run_conditions(args)
+    if args.list_conditions:
+        print('\n'.join(condition_names))
+        sys.exit()
+
+    if not args.all and not args.condition:
+        parser.error('Must specify --condition or --all.')
+
+    if args.condition and args.condition not in condition_names:
+        parser.error(f'Unknown condition for {args.collection}: {args.condition}')
+
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
+
+    run_conditions(args.collection, get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

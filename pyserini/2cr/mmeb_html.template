@@ -12,109 +12,9 @@
     <!-- MDB -->          
    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/4.0.0/mdb.min.css" rel="stylesheet" />          
           
-    <style>          
-tr.hide-table-padding td {          
-  padding: 0;          
-}          
-          
-.expand-button {          
-  position: relative;          
-}          
-          
-.accordion-toggle .expand-button:after {          
-  position: absolute;          
-  left:.75rem;          
-  top: 50%;          
-  transform: translate(0, -50%);          
-  content: '-';          
-}          
-          
-.accordion-toggle.collapsed .expand-button:after {          
-  content: '+';          
-}          
-          
-blockquote.mycode {          
-  border-left: 3px solid #ccc;          
-  margin-left: 25px;          
-  margin-top: 15px;          
-  padding-left: 15px;          
-}          
-          
-blockquote.mycode2 {          
-  border-left: 3px solid #ccc;          
-  margin-left: 25px;          
-  padding-top: 10px;          
-  padding-bottom: 10px;          
-  padding-left: 15px;          
-}          
-          
-tr th.headertop {          
-  border-bottom: none;          
-  padding-bottom: 0rem          
-}          
-          
-tr th.headerbottom {          
-  padding-top: 0rem          
-}          
-          
-.table>:not(caption)>*>*{padding:0.75rem 0.75rem}          
-          
-.copy-code-button {          
-	border-radius: 0;          
-	min-width: 55px;          
-	background: none repeat scroll 0 0 transparent;          
-	background-color: grey;          
-	color: #F1F2F3 !important;          
-	cursor: pointer;          
-	border-style: none;          
-	font-family: 'HELVETICA',sans-serif;          
-	font-size: 0.8em;          
-	font-weight: normal;          
-	text-align: center;          
-	text-decoration: none;          
-	text-indent: 0;          
-	text-transform: uppercase;          
-	font-weight: 500;          
-	line-height: 1.42rem;          
-	margin: 0;          
-	padding: 3px 8px;          
-	position: absolute !important;          
-	top: 0 !important;          
-	right: 0 !important;          
-}          
-          
-.copy-code-button > span {          
-	color: #F1F2F3 !important;          
-}          
-          
-.copy-code-button, ::before, ::after {          
-	box-sizing: inherit;          
-}          
-          
-.copy-code-button::before {          
-	content: '';          
-	display: inline-block;          
-	width: 16px;          
-	height: 16px;          
-	margin-right: 3px;          
-	background-size: contain;          
-	background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTVweCIgaGVpZ2h0PSIxNXB4IiB2aWV3Qm94PSIwIDAgMTUgMTUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDUwLjIgKDU1MDQ3KSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5QYWdlIDE8L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz48L2RlZnM+CiAgICA8ZyBpZD0iRmxvdyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkJ0dG5faHRtbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTgxOS4wMDAwMDAsIC03NTMuMDAwMDAwKSIgZmlsbD0iI0ZGRkZGRiI+CiAgICAgICAgICAgIDxnIGlkPSJHcm91cC0xIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg... (truncated)          
-	background-repeat: no-repeat;          
-	position: relative;          
-	top: 3px;          
-}          
-          
-.copy-code-button:focus {          
-    outline: 0;          
-}          
-          
-pre[class*="prettyprint"] {          
-	position: relative;          
-	overflow: hidden;          
-}          
-    </style>          
+    <link rel="stylesheet" href="2cr.css" />          
 </head>          
-<body>          
+<body class="two-click-page">          
           
     <!-- Background image -->          
     <div id="intro" class="bg-image vh-100 shadow-1-strong" style="max-height: 150px">          
@@ -142,6 +42,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div style="padding-top: 20px"/>          
 <h4>Main Results</h4>          
           
+<p>The scores for MMLongBench-page and ViDoSeek-page were computed using the <a href="https://github.com/castorini/eval/pull/131">corrected qrels</a>.</p>
+
 <p>The main results table provides commands for reproducing runs using the following models:</p>          
           
 <ul>          
@@ -213,13 +115,13 @@ python -m pyserini.2cr.mmeb --list-conditions
 <p>For all conditions, just show the commands in a "dry run":</p>          
           
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --all --display-commands --dry-run          
+python -m pyserini.2cr.mmeb --all --print-commands --dry-run
 </tt></blockquote>          
           
 <p>To actually run the complete regression:</p>          
           
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --all --display-commands          
+python -m pyserini.2cr.mmeb --all --print-commands
 </tt></blockquote>          
           
 <p>With the above command, run files will be placed in the current directory.          
@@ -228,14 +130,14 @@ Use the option <tt>--directory runs/</tt> to place the runs in a sub-directory.<
 <p>To show the commands for a specific condition:</p>          
           
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --display-commands --dry-run          
+python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --print-commands --dry-run
 </tt></blockquote>          
           
 <p>This will generate exactly the commands for a specific condition above (corresponding to a row in the table).</p>          
           
 <p>To actually run a specific condition:</p>          
 <blockquote class="mycode2"><tt>          
-python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --display-commands          
+python -m pyserini.2cr.mmeb --condition vlm2vec-v2.0 --print-commands
 </tt></blockquote>          
           
 <p>Again, with the above command, run files will be placed in the current directory.          
