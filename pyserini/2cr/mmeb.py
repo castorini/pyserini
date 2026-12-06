@@ -63,11 +63,6 @@ def get_split(dataset):
     else:  
         return 'test' 
 
-def get_qrels_name(dataset, evaluation):
-    """Resolve evaluation labels independently of the retrieval dataset."""
-    return evaluation.get('qrels', f'mmeb-visdoc-{dataset}-{get_split(dataset)}')
-
-
 def print_results_by_metric_position(table, position, metric_name):
     print(f'Metric = {metric_name}')
     
@@ -134,7 +129,7 @@ def run_conditions(args):
                             if not os.path.exists(runfile):  
                                 continue  
                                   
-                            qrels_name = get_qrels_name(dataset, datasets)
+                            qrels_name = f'mmeb-visdoc-{dataset}-{get_split(dataset)}'
                             score = float(run_eval_and_return_metric(metric, qrels_name,
                                 trec_eval_metric_definitions[metric], runfile, display_command=args.print_commands))
                                   
@@ -186,7 +181,7 @@ def generate_report(args):
                 cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile, split=split)
                 commands[dataset][name] = format_run_command(cmd)    
                     
-                qrels_name = get_qrels_name(dataset, datasets)
+                qrels_name = f"mmeb-visdoc-{dataset}-{get_split(dataset)}"
                 for expected in datasets['scores']:
                     for metric in expected:    
                         eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {qrels_name} {runfile}'  
