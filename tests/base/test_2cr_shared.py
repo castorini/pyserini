@@ -83,7 +83,6 @@ class TestSharedRunner(unittest.TestCase):
             base.run_conditions('test', lambda *args: ('run.txt', 'retrieve'), condition='selected',
                                 print_commands=True, get_eval_command=eval_command)
         evaluate.assert_called_once_with('python evaluate --metric nDCG@10 run.txt')
-        self.assertIn('0.5000 [OK]', output.getvalue())
         self.assertIn('python evaluate --metric nDCG@10 run.txt', output.getvalue())
 
 

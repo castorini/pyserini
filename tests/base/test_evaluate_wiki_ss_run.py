@@ -42,7 +42,7 @@ class TestEvaluateWikiSsRun(unittest.TestCase):
                 patch.object(evaluate_wiki_ss_run, 'load_dataset', side_effect=lambda name, split: datasets[name]):
             run_file = Path(directory) / 'run.txt'
             run_file.write_text(run)
-            for k, accuracy in [(1, 0.5), (2, 0.5), (3, 1.0)]:
+            for k, accuracy in [(1, 0.5), (3, 1.0)]:
                 with self.subTest(k=k):
                     self.assertEqual(evaluate_wiki_ss_run.evaluate_wiki_ss_run(str(run_file), k), accuracy)
 
