@@ -79,7 +79,7 @@ def generate_report(args):
 
 def get_run_command(collection, condition, topic_set, directory=''):
     dataset = topic_set['dataset']
-    runfile = os.path.join(directory, f'run.{collection}-visdoc-{dataset}.{condition["name"]}.txt')
+    runfile = os.path.join(directory, f'run.mmeb-visdoc-{dataset}.{condition["name"]}.txt')
     command = Template(condition['command']).substitute(
         RETRIEVAL_DEFAULTS,
         dataset=dataset,
