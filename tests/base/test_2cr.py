@@ -89,7 +89,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                          dry_run=False, full_topk=False, dataset=None)
         # These runners still have independent execution paths. The shared runner
         # covers all three status labels in test_2cr_shared.py.
-        for name in ('dse', 'm_beir', 'mmeb', 'odqa'):
+        for name in ('dse', 'm_beir', 'odqa'):
             with self.subTest(runner=name):
                 runner = importlib.import_module(f'pyserini.2cr.{name}')
                 filename = 'odqa_nq' if name == 'odqa' else name
