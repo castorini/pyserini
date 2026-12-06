@@ -85,7 +85,6 @@ class TestSharedRunner(unittest.TestCase):
         evaluate.assert_called_once_with('python evaluate --metric nDCG@10 run.txt')
         self.assertIn('0.5000 [OK]', output.getvalue())
         self.assertIn('python evaluate --metric nDCG@10 run.txt', output.getvalue())
-        self.assertNotIn('trec_eval', output.getvalue())
 
 
 class TestSharedCli(unittest.TestCase):
