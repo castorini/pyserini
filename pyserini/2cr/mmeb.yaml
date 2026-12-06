@@ -4,10 +4,10 @@ conditions:
     datasets:
       - dataset: MMLongBench-page
         scores:
-          - nDCG@5: 0.1173
-            nDCG@10: 0.1486
-            R@5: 0.1757
-            R@10: 0.2620
+          - nDCG@5: 0.4430
+            nDCG@10: 0.4731
+            R@5: 0.5034
+            R@10: 0.5858
       - dataset: ViDoRe_arxivqa
         scores:
           - nDCG@5: 0.8016
@@ -94,10 +94,10 @@ conditions:
             R@10: 0.6428
       - dataset: ViDoSeek-page
         scores:
-          - nDCG@5: 0.2204
-            nDCG@10: 0.2760
-            R@5: 0.3984
-            R@10: 0.5683
+          - nDCG@5: 0.8001
+            nDCG@10: 0.8156
+            R@5: 0.9221
+            R@10: 0.9694
       - dataset: VisRAG_ArxivQA
         scores:
           - nDCG@5: 0.7655
@@ -139,10 +139,10 @@ conditions:
     datasets:
       - dataset: MMLongBench-page
         scores:
-          - nDCG@5: 0.1549
-            nDCG@10: 0.1918
-            R@5: 0.2189
-            R@10: 0.3204
+          - nDCG@5: 0.5154
+            nDCG@10: 0.5408
+            R@5: 0.5773
+            R@10: 0.6496
       - dataset: ViDoRe_arxivqa
         scores:
           - nDCG@5: 0.8272
@@ -229,10 +229,10 @@ conditions:
             R@10: 0.8922
       - dataset: ViDoSeek-page
         scores:
-          - nDCG@5: 0.2165
-            nDCG@10: 0.2895
-            R@5: 0.4089
-            R@10: 0.6349
+          - nDCG@5: 0.7946
+            nDCG@10: 0.8115
+            R@5: 0.9212
+            R@10: 0.9729
       - dataset: VisRAG_ArxivQA
         scores:
           - nDCG@5: 0.8201
