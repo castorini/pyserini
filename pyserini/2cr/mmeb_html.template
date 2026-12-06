@@ -42,6 +42,8 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <div style="padding-top: 20px"/>          
 <h4>Main Results</h4>          
           
+<p>The ViDoSeek-page and MMLongBench-page scores use the <a href="https://github.com/castorini/eval/pull/131">official corrected qrels</a>, which fix an off-by-one error in the original document IDs.</p>
+
 <p>The main results table provides commands for reproducing runs using the following models:</p>          
           
 <ul>          
