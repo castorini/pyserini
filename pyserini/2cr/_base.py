@@ -133,21 +133,27 @@ def format_eval_command(raw):
         .replace(raw.split()[-1], f'\\\n  {raw.split()[-1]}')
 
 
+def get_trec_eval_command(topic_set, metric, runfile):
+    return f'python -m pyserini.eval.trec_eval {topic_set["metric_definitions"][metric]} {topic_set["eval_key"]} {quote(runfile)}'
+
+
+def run_eval_command(eval_cmd):
+    """Run an evaluation command and return the aggregate score from its trec_eval-format output."""
+    for line in run_command(eval_cmd).stdout.split('\n'):
+        parts = line.split('\t')
+        if len(parts) == 3 and parts[1] == 'all':
+            return round(float(parts[2]), 4)
+
+    return 0.0
+
+
 def run_eval_and_return_metric(metric, eval_key, defs, runfile, display_command=False):
     eval_cmd = f'python -m pyserini.eval.trec_eval {defs} {eval_key} {runfile}'
 
     if display_command:
         print(f'\n```bash\n{eval_cmd}\n```\n')
 
-    result = run_command(eval_cmd)
-    eval_stdout = result.stdout
-
-    for line in eval_stdout.split('\n'):
-        parts = line.split('\t')
-        if len(parts) == 3 and parts[1] == 'all':
-            return round(float(parts[2]), 4)
-
-    return 0.0
+    return run_eval_command(eval_cmd)
 
 
 def run_dpr_retrieval_eval_and_return_metric(defs, json_file):
@@ -204,8 +210,12 @@ def run_fusion(run_ls, output, k):
 
 
 def run_conditions(collection, get_run_command, *, condition, directory='',
-                   dry_run=False, print_commands=False):
-    """Run the named condition, or all conditions when condition is None, and display per-topic scores."""
+                   dry_run=False, print_commands=False, get_eval_command=get_trec_eval_command):
+    """Run the named condition, or all conditions when condition is None, and display per-topic scores.
+
+    get_eval_command(topic_set, metric, runfile) returns the command that evaluates one metric; the
+    command must report the score as a trec_eval aggregate line.
+    """
     start = time.time()
 
     yaml_data = yaml.safe_load(read_file(f'{collection}.yaml'))
@@ -217,9 +227,6 @@ def run_conditions(collection, get_run_command, *, condition, directory='',
         display = entry['display']
         print(f'# Running condition "{name}": {display}\n')
         for topic_set in entry['topics']:
-            eval_key = topic_set['eval_key']
-            definitions = topic_set['metric_definitions']
-
             print(f'  - {topic_set["display"]}\n')
 
             runfile, cmd = get_run_command(collection, entry, topic_set, directory)
@@ -232,17 +239,18 @@ def run_conditions(collection, get_run_command, *, condition, directory='',
             for expected in topic_set['scores']:
                 for metric, expected_value in expected.items():
                     expected_score = float(expected_value)
+                    eval_cmd = get_eval_command(topic_set, metric, runfile)
                     if dry_run:
                         print(f'    {metric:7}: {expected_score:.4f}')
                     elif os.path.exists(runfile):
-                        score = float(run_eval_and_return_metric(metric, eval_key, definitions[metric], quote(runfile), display_command=False))
+                        score = run_eval_command(eval_cmd)
                         status = compare_reproduction_score(score, expected_score)
                         result_str = format_reproduction_status(status, expected_score)
                         print(f'    {metric:7}: {score:.4f} {result_str}')
                     else:
                         continue
 
-                    eval_commands.append(f'python -m pyserini.eval.trec_eval {definitions[metric]} {eval_key} {quote(runfile)}')
+                    eval_commands.append(eval_cmd)
 
             if print_commands:
                 commands = format_run_command(cmd)

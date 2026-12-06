@@ -1,18 +1,30 @@
 conditions:
   - name: dse
-    command: python -m pyserini.search.faiss --encoder-class dse --encoder Tevatron/dse-phi3-v1.0 --pooling last --index ${index} --topics ${topics} --output $output --hits 20 --device cuda:0 --batch-size 128
-    datasets:
-      - dataset: wiki-ss-nq
+    display: DSE-Phi3-vision
+    command: python -m pyserini.search.faiss --encoder-class dse --encoder Tevatron/dse-phi3-v1.0 --pooling last --index $index --topics $topics --output $output --hits 20 --device cuda:0 --batch-size 128
+    topics:
+      - display: Wiki-SS-NQ
+        dataset: wiki-ss-nq
         index: wiki-ss.dse
-        topics: wiki-ss-nq
+        topic_key: wiki-ss-nq
+        metric_definitions:
+          Top-1: --k 1
+          Top-5: --k 5
+          Top-10: --k 10
+          Top-20: --k 20
         scores:
           - Top-1: 0.4307
             Top-5: 0.6554
             Top-10: 0.7133
             Top-20: 0.7593
-      - dataset: slidevqa
+      - display: SlideVQA
+        dataset: slidevqa
         index: slidevqa.dse
-        topics: slidevqa
+        topic_key: slidevqa
+        eval_key: slidevqa
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          Recall@10: -c -m recall.10
         scores:
           - nDCG@10: 0.7306
             Recall@10: 0.8317

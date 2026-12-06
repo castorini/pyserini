@@ -75,7 +75,7 @@ python -m pyserini.search.faiss \
 Evaluate retrieval accuracy with the built-in script (Top-k answer match):
 
 ```bash
-python scripts/dse/evaluate_wiki_ss_run.py --run_file runs/run.wiki-ss.dse.txt --k 1
+python -m pyserini.eval.evaluate_wiki_ss_run --run-file runs/run.wiki-ss.dse.txt --k 1
 ```
 
 Expected results:

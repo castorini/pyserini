@@ -14,7 +14,7 @@ class TestMiracl(unittest.TestCase):
     def test_fusion_failure_propagates(self):
         with redirect_stdout(StringIO()), patch.object(base.os.path, 'exists', return_value=False), \
                 patch.object(base, 'run_command', side_effect=subprocess.CalledProcessError(1, 'fusion')) as retrieve, \
-                patch.object(base, 'run_eval_and_return_metric') as evaluate:
+                patch.object(base, 'run_eval_command') as evaluate:
             with self.assertRaises(subprocess.CalledProcessError):
                 base.run_conditions('miracl', miracl.get_run_command,
                                     condition='bm25-mdpr-tied-pft-msmarco-hybrid.ar')

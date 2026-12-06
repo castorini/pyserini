@@ -89,7 +89,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                          dry_run=False, full_topk=False, dataset=None)
         # These runners still have independent execution paths. The shared runner
         # covers all three status labels in test_2cr_shared.py.
-        for name in ('dse', 'm_beir', 'mmeb', 'odqa'):
+        for name in ('m_beir', 'mmeb', 'odqa'):
             with self.subTest(runner=name):
                 runner = importlib.import_module(f'pyserini.2cr.{name}')
                 filename = 'odqa_nq' if name == 'odqa' else name
@@ -109,7 +109,6 @@ class TestRunnerScoreClassification(unittest.TestCase):
                     stack.enter_context(patch.object(runner.yaml, 'safe_load', return_value=config))
                     stack.enter_context(patch.object(runner.os.path, 'exists', return_value=True))
                     command = stack.enter_context(patch.object(runner, 'run_command'))
-                    command.return_value.stdout = 'Top-k Accuracy: 0.5\n'
                     if name == 'odqa':
                         stack.enter_context(patch.object(
                             runner, 'run_dpr_retrieval_eval_and_return_metric',
@@ -118,8 +117,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                     else:
                         stack.enter_context(patch.object(runner, 'run_eval_and_return_metric', return_value=0.5))
                         runner.run_conditions(args)
-                if name != 'dse':
-                    command.assert_not_called()
+                command.assert_not_called()
                 self.assertIn(f'0.5000 {base.fail_str} expected 0.5002', output.getvalue())
 
 
@@ -140,7 +138,7 @@ class TestFractionalScoreReports(unittest.TestCase):
                     expected = config['conditions'][0]['scores'][0]['Top100']
                 else:
                     config = yaml.safe_load(base.read_file('dse.yaml'))
-                    expected = config['conditions'][0]['datasets'][0]['scores'][0]['Top-1']
+                    expected = config['conditions'][0]['topics'][0]['scores'][0]['Top-1']
                 self.assertIn(f'{expected:.4f}', cells)
 
     def test_odqa_dry_run_prints_fractional_summary(self):
