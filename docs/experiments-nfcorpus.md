@@ -678,3 +678,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@Ashish200528](https://github.com/Ashish200528) on 2026-11-29 (commit [`4eaceb2`](https://github.com/castorini/pyserini/commit/4eaceb247e4f8545387efe7b2d2efeb49def87a5))
 + Results reproduced by [@Anushagarg25](https://github.com/Anushagarg25) on 2026-11-30 (commit [`4eaceb2`](https://github.com/castorini/pyserini/commit/4eaceb247e4f8545387efe7b2d2efeb49def87a5))
 + Results reproduced by [@kmalawany](https://github.com/kmalawany) on 2026-11-30 (commit [`23f5773`](https://github.com/castorini/pyserini/commit/23f57735b5418343b15a7009e3f6608e9e84719f))
++ Results reproduced by [@haaaarsh4](https://github.com/haaaarsh4) on 2026-12-06 (commit [`b38c650`](https://github.com/castorini/pyserini/commit/b38c650765f2e5372141b4656adc49c35a879c20))
