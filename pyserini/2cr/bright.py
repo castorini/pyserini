@@ -123,7 +123,9 @@ def get_run_command(collection, condition, topic_set, directory=''):
     dataset = topic_set['dataset']
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{dataset}.txt')
     command = Template(condition['command']).substitute(
-        dataset=dataset, topics=quote(topic_set['topic_key']), output=quote(runfile),
+        dataset=dataset,
+        topics=quote(topic_set['topic_key']),
+        output=quote(runfile),
         query_prefix=topic_set.get('query_prefix', ''))
 
     return runfile, command
@@ -163,8 +165,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        'bright', get_run_command, format_run_command,
-        condition=args.condition,
-        directory=args.directory, dry_run=args.dry_run,
-        print_commands=args.print_commands)
+    run_conditions('bright', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

@@ -18,7 +18,8 @@ import argparse
 import importlib.resources
 import os
 import sys
-from collections import OrderedDict, defaultdict
+from collections import defaultdict
+from html import escape
 from shlex import quote
 from string import Template
 
@@ -26,14 +27,11 @@ import yaml
 
 from ._base import (
     RETRIEVAL_DEFAULTS,
-    format_eval_command,
     format_run_command,
     get_condition_names,
     read_file,
     run_conditions,
 )
-
-fusion_tag='rrf-afridpr-bmdt'
 
 languages = [
     ['ha', 'hausa'],
@@ -42,69 +40,73 @@ languages = [
     ['yo', 'yoruba']
 ]
 
-all_splits = {
-    'test-a': 'Test Set A',
-    'test-a-pools': 'Test Set A (Pools)',
-    'test-b': 'Test Set B'
-}
+splits = [
+    {'name': 'test-a', 'label': 'Test Set A'},
+    {'name': 'test-a-pools', 'label': 'Test Set A (Pools)'},
+    {'name': 'test-b', 'label': 'Test Set B'},
+]
 
-html_display = OrderedDict()
-# html_display['bm25-mono'] = 'BM25 Monolingual (Human QT)'
-html_display['bm25-qt'] = 'BM25 Human QT'
-html_display['bm25-dt'] = 'BM25 Machine DT'
-html_display['mdpr-tied-pft-msmarco'] = 'mDPR (tied encoders), pre-FT w/ MS MARCO'
-html_display['afriberta-pft-msmarco-ft-mrtydi'] = 'AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi'
-html_display['bm25-dt-afriberta-dpr-fusion'] = 'RRF Fusion of BM25 Machine DT and AfriBERTa-DPR'
+report_models = [
+    {
+        'name': 'bm25-qt',
+        'label': 'BM25 Human QT',
+        'description': 'BM25 human query translation',
+    },
+    {
+        'name': 'bm25-dt',
+        'label': 'BM25 Machine DT',
+        'description': 'BM25 machine document translation',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco',
+        'label': 'mDPR pFT',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'afriberta-pft-msmarco-ft-mrtydi',
+        'label': 'AfriBERTa-DPR',
+        'description': 'AfriBERTa, pre-FT w/ MS MARCO FT w/ latin Mr. TyDi',
+    },
+    {
+        'name': 'bm25-dt-afriberta-dpr-fusion',
+        'label': 'RRF (BM25 DT + AfriBERTa-DPR)',
+        'description': 'RRF Fusion of BM25 Machine DT and AfriBERTa-DPR',
+    },
+]
 
-models = list(html_display)
 
-
-def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
-    row_cnt = 1
+def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split):
     html_rows = []
-
-    for model in models:
-        s = Template(row_template)
-
-        keys = {}
-        used_langs = 0
-        for lang in languages:
-            keys[lang[0]] = f'{model}.{lang[0]}'
-            used_langs += 1 if table[keys[lang[0]]][split][metric] != 0 else 0
-
-        sum = table[keys["ha"]][split][metric] + \
-              table[keys["so"]][split][metric] + \
-              table[keys["sw"]][split][metric] + \
-              table[keys["yo"]][split][metric]
-        avg = sum / used_langs
-
-        s = s.substitute(table_cnt=table_id,
-                         row_cnt=row_cnt,
-                         model=html_display[model],
-                         Hausa=f'{table[keys["ha"]][split][metric]:.4f}',
-                         Somali=f'{table[keys["so"]][split][metric]:.4f}',
-                         Swahili=f'{table[keys["sw"]][split][metric]:.4f}',
-                         Yoruba=f'{table[keys["yo"]][split][metric]:.4f}',
-                         Avg=f'{avg:.4f}',
-                         cmd1=f'{commands[keys["ha"]]}',
-                         cmd2=f'{commands[keys["so"]]}',
-                         cmd3=f'{commands[keys["sw"]]}',
-                         cmd4=f'{commands[keys["yo"]]}',
-                         eval_cmd1=f'{eval_commands[keys["ha"]][metric]}',
-                         eval_cmd2=f'{eval_commands[keys["so"]][metric]}',
-                         eval_cmd3=f'{eval_commands[keys["sw"]][metric]}',
-                         eval_cmd4=f'{eval_commands[keys["yo"]][metric]}'
-                         )
-
-        s = s.replace("0.0000", "--")
-        html_rows.append(s)
-        row_cnt += 1
-
+    command_template = Template(read_file('html_commands.template'))
+    metrics = ('nDCG@20', 'R@100')
+    for row_cnt, model in enumerate(report_models, 1):
+        values = {'table_cnt': table_id, 'row_cnt': row_cnt, 'model': escape(model['label'])}
+        score_cells = []
+        scores = {metric: [] for metric in metrics}
+        for i, (lang, _) in enumerate(languages, 1):
+            key = f'{model["name"]}.{lang}'
+            for metric in metrics:
+                score = table[key][split][metric]
+                scores[metric].append(score)
+                score_cells.append(f'<td>{score:.4f}</td>' if score else '<td>--</td>')
+            topics, qrels = topic_headers[key]
+            values[f'panel{i}'] = command_template.substitute(
+                tab_id=f'table{table_id}-row{row_cnt}-tab{i}', active=' show active' if i == 1 else '',
+                topics=escape(topics), qrels=escape(qrels), command=escape(commands[key]),
+                eval_commands=escape('\n'.join(eval_commands[key][metric] for metric in metrics)))
+        score_cells.append('<td></td>')
+        for metric in metrics:
+            used = [score for score in scores[metric] if score != 0]
+            avg = sum(used) / len(used) if used else 0
+            score_cells.append(f'<td>{avg:.4f}</td>' if avg else '<td>--</td>')
+        values['score_cells'] = '\n'.join(score_cells)
+        html_rows.append(Template(row_template).substitute(values))
     return html_rows
 
 
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
+    topic_headers = defaultdict(lambda: ('', ''))
     commands = defaultdict(lambda: '')
     eval_commands = defaultdict(lambda: defaultdict(lambda: ''))
 
@@ -114,42 +116,47 @@ def generate_report(args):
 
     with importlib.resources.files('pyserini.2cr').joinpath('ciral.yaml').open('r') as f:
         yaml_data = yaml.safe_load(f)
+
+    tables_html = []
+    for split_info in splits:
+        split = split_info['name']
         for condition in yaml_data['conditions']:
             name = condition['name']
-            display_split = args.display_split
             for topic_set in condition['topics']:
-                if topic_set['split'] != display_split:
+                if topic_set['split'] != split:
                     continue
                 runfile, cmd = get_run_command('ciral', condition, topic_set, args.directory)
+                topic_headers[name] = (topic_set["topic_key"], topic_set["eval_key"])
                 commands[name] = format_run_command(cmd)
                 for scores in topic_set['scores']:
                     for metric, score in scores.items():
-                        table[name][display_split][metric] = score
+                        table[name][split][metric] = score
                         definitions = topic_set['metric_definitions'][metric]
                         eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
-                        eval_commands[name][metric] = format_eval_command(eval_cmd)
+                        eval_commands[name][metric] = eval_cmd
 
-        tables_html = []
+        html_rows = generate_table_rows(
+            table, row_template, commands, eval_commands, topic_headers, len(tables_html) + 1, split)
+        tables_html.append(Template(table_template).substitute(desc=split_info['label'], rows='\n'.join(html_rows)))
 
-        # Build the table for nDCG@20, dev queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 1, display_split, 'nDCG@20')
-        all_rows = '\n'.join(html_rows)
-        tables_html.append(Template(table_template).substitute(desc=f'nDCG@20, {all_splits[display_split]}', rows=all_rows))
-
-        # Build the table for R@100, dev queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 3, display_split, 'R@100')
-        all_rows = '\n'.join(html_rows)
-        tables_html.append(Template(table_template).substitute(desc=f'Recall@100, {all_splits[display_split]}', rows=all_rows))
-
+    key = '\n'.join(
+        f'  <li>{escape(model["label"])}: {escape(model["description"])}</li>'
+        for model in report_models)
+    programmatic_execution = Template(read_file('programmatic_execution.template')).substitute(
+        corpus='ciral', example_condition='bm25-qt.ha', output='docs/2cr/ciral.html')
     with open(args.output, 'w') as out:
-        out.write(Template(html_template).substitute(title='Pyserini: CIRAL', tables=' '.join(tables_html)))
+        out.write(Template(html_template).substitute(
+            title='Pyserini: CIRAL', corpus='ciral', key=key, tables=' '.join(tables_html),
+            programmatic_execution=programmatic_execution))
 
 
 def get_run_command(collection, condition, topic_set, directory=''):
     split = topic_set['split']
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{split}.txt')
-    values = {'topics': quote(topic_set['topic_key']), 'output': quote(runfile),
-                  'fusion_tag': fusion_tag}
+    values = {'topics': quote(topic_set['topic_key']),
+              'output': quote(runfile),
+              'fusion_tag': 'rrf-afridpr-bmdt'}
+
     if 'fusion' in condition['name']:
         lang = condition['language']
         bm25 = f'run.ciral.bm25-dt.{lang}.{split}.txt'
@@ -164,7 +171,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Run reproductions for CIRAL.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    parser.add_argument('--display-split', type=str, help='Split to generate report on.', default='test-b', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
@@ -195,7 +201,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        'ciral', get_run_command, format_run_command,
-        condition=args.condition, directory=args.directory,
-        dry_run=args.dry_run, print_commands=args.print_commands)
+    run_conditions('ciral', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

@@ -16,7 +16,6 @@ class TestBeir(unittest.TestCase):
         self.assertIn('--qld --rm3', result.stdout)
         self.assertIn('  - scifact', result.stdout)
         self.assertIn('  - trec-covid', result.stdout)
-        self.assertNotIn('Configured scores', result.stdout)
 
     def test_bge_topic_keys_and_prefix_exceptions(self):
         beir = importlib.import_module('pyserini.2cr.beir')

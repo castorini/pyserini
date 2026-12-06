@@ -19,6 +19,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 import threading
 import traceback
 from dataclasses import dataclass
@@ -71,6 +72,11 @@ _MBEIR_NAME_TO_INSTR_FILE = {
     'webqa_task2': 'webqa_task2_instr.yaml',
 }
 
+# ClimbMix docids are ``shard_{shard:05d}_{row}``, with the row not zero-padded (``shard_00012_345``).
+# Some ClimbMix tooling writes the row padded to five digits (``shard_00012_00345``); get_document converts
+# those to the unpadded form before the lookup (_unpad_climbmix_row).
+_CLIMBMIX_PADDED_ROW_DOCID = re.compile(r'(shard_\d{5}_)0+(\d+)')
+
 _UNIIR_IMPORT_ERROR: str | None = None
 _UNIIR_QUERY_ENCODER: type | None = None
 
@@ -91,6 +97,16 @@ def _get_uniir_query_encoder():
 
     _UNIIR_QUERY_ENCODER = UniIRQueryEncoder
     return _UNIIR_QUERY_ENCODER
+
+
+def _unpad_climbmix_row(docid: str) -> str:
+    """Remove the leading zeros of the row if ``docid`` is a ClimbMix docid with a padded row.
+
+    ``shard_00012_00345`` -> ``shard_00012_345`` and ``shard_00012_00000`` -> ``shard_00012_0``; any other
+    docid (including a ClimbMix docid whose row is already unpadded) is returned unchanged.
+    """
+    m = _CLIMBMIX_PADDED_ROW_DOCID.fullmatch(docid)
+    return m.group(1) + m.group(2) if m else docid
 
 
 def _norm_opt_str(value: str | None) -> str:
@@ -554,6 +570,7 @@ class SharedSearchBackend:
         allow_local_index: bool = True,
         max_doc_length: int | None = None,
     ) -> dict[str, Any] | str:
+        docid = _unpad_climbmix_row(docid)
         doc = self._document_cached(docid, index_name, parse, allow_local_index)
         if parse:
             doc = truncate_document_payload(doc, max_doc_length=max_doc_length)

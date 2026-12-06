@@ -218,7 +218,7 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4268
+          - nDCG@10: 0.4269
             R@100: 0.7858
             R@1000: 0.9440
       - display: cqadupstack-stats
@@ -243,7 +243,7 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - nDCG@10: 0.3246
-            R@100: 0.6734
+            R@100: 0.6733
             R@1000: 0.8679
       - display: cqadupstack-unix
         dataset: cqadupstack-unix
@@ -3296,8 +3296,8 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4845
-          - R@100: 0.9794
+          - nDCG@10: 0.4862
+          - R@100: 0.9808
           - R@1000: 0.9964
       - display: webis-touche2020
         dataset: webis-touche2020

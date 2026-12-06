@@ -63,7 +63,7 @@ class TestMsmarco(unittest.TestCase):
                 patch.object(base, 'run_command', side_effect=write_run) as retrieve, \
                 patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
             base.run_conditions('msmarco-v2.1-doc-segmented', msmarco.get_run_command,
-                                msmarco.format_command, condition=None, directory=directory)
+                                condition=None, directory=directory)
         retrieve.assert_called_once()
         calls = evaluate.call_args_list
         self.assertEqual([call.args[1] for call in calls], ['rag24.test', 'rag24.test-umbrela-all'])

@@ -19,6 +19,7 @@ import importlib.resources
 import os
 import sys
 from collections import defaultdict
+from html import escape
 from shlex import quote
 from string import Template
 
@@ -26,7 +27,6 @@ import yaml
 
 from ._base import (
     RETRIEVAL_DEFAULTS,
-    format_eval_command,
     format_run_command,
     get_condition_names,
     read_file,
@@ -47,27 +47,46 @@ languages = [
     ['th', 'thai']
 ]
 
-models = ['bm25', 'mdpr-split-pft-nq', 'mdpr-tied-pft-nq', 'mdpr-tied-pft-msmarco', 'mdpr-tied-pft-msmarco-ft-all']
+report_models = [
+    {
+        'name': 'bm25',
+        'label': 'BM25',
+        'description': 'BM25',
+    },
+    {
+        'name': 'mdpr-split-pft-nq',
+        'label': 'mDPR (split) pFT NQ',
+        'description': 'mDPR (split encoders), pre-FT w/ NQ',
+    },
+    {
+        'name': 'mdpr-tied-pft-nq',
+        'label': 'mDPR (tied) pFT NQ',
+        'description': 'mDPR (tied encoders), pre-FT w/ NQ',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco',
+        'label': 'mDPR (tied) pFT MS MARCO',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO',
+    },
+    {
+        'name': 'mdpr-tied-pft-msmarco-ft-all',
+        'label': 'mDPR (tied) pFT MS MARCO + FT all',
+        'description': 'mDPR (tied encoders), pre-FT w/ MS MARCO, FT w/ all',
+    },
+]
 
-html_display = {
-    'bm25': 'BM25',
-    'mdpr-split-pft-nq': 'mDPR (split) pFT NQ',
-    'mdpr-tied-pft-nq': 'mDPR (tied) pFT NQ',
-    'mdpr-tied-pft-msmarco': 'mDPR (tied) pFT MS MARCO',
-    'mdpr-tied-pft-msmarco-ft-all': 'mDPR (tied) pFT MS MARCO + FT all'
-}
 
-
-def generate_table_rows(table, row_template, commands, eval_commands, table_id, split, metric):
+def generate_table_rows(table, row_template, commands, eval_commands, topic_headers, table_id, split, metric):
     row_cnt = 1
     html_rows = []
+    command_template = Template(read_file('html_commands.template'))
 
-    for model in models:
+    for model in report_models:
         s = Template(row_template)
 
         keys = {}
         for lang in languages:
-            keys[lang[0]] = f'{model}.{lang[0]}'
+            keys[lang[0]] = f'{model["name"]}.{lang[0]}'
 
         sum = table[keys["ar"]][split][metric] + \
               table[keys["bn"]][split][metric] + \
@@ -82,9 +101,17 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
               table[keys["th"]][split][metric]
         avg = sum / 11
 
-        s = s.substitute(table_cnt=table_id,
+        panels = {}
+        for i, (lang, _) in enumerate(languages, 1):
+            key = keys[lang]
+            topics, qrels = topic_headers[key]
+            panels[f'panel{i}'] = command_template.substitute(
+                tab_id=f'table{table_id}-row{row_cnt}-tab{i}', active=' show active' if i == 1 else '',
+                topics=escape(topics), qrels=escape(qrels), command=escape(commands[key]),
+                eval_commands=escape(eval_commands[key][metric]))
+        s = s.substitute(**panels, table_cnt=table_id,
                          row_cnt=row_cnt,
-                         model=html_display[model],
+                         model=escape(model['label']),
                          ar=f'{table[keys["ar"]][split][metric]:.3f}',
                          bn=f'{table[keys["bn"]][split][metric]:.3f}',
                          en=f'{table[keys["en"]][split][metric]:.3f}',
@@ -96,29 +123,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
                          sw=f'{table[keys["sw"]][split][metric]:.3f}',
                          te=f'{table[keys["te"]][split][metric]:.3f}',
                          th=f'{table[keys["th"]][split][metric]:.3f}',
-                         avg=f'{avg:.3f}',
-                         cmd1=f'{commands[keys["ar"]]}',
-                         cmd2=f'{commands[keys["bn"]]}',
-                         cmd3=f'{commands[keys["en"]]}',
-                         cmd4=f'{commands[keys["fi"]]}',
-                         cmd5=f'{commands[keys["id"]]}',
-                         cmd6=f'{commands[keys["ja"]]}',
-                         cmd7=f'{commands[keys["ko"]]}',
-                         cmd8=f'{commands[keys["ru"]]}',
-                         cmd9=f'{commands[keys["sw"]]}',
-                         cmd10=f'{commands[keys["te"]]}',
-                         cmd11=f'{commands[keys["th"]]}',
-                         eval_cmd1=f'{eval_commands[keys["ar"]][metric]}',
-                         eval_cmd2=f'{eval_commands[keys["bn"]][metric]}',
-                         eval_cmd3=f'{eval_commands[keys["en"]][metric]}',
-                         eval_cmd4=f'{eval_commands[keys["fi"]][metric]}',
-                         eval_cmd5=f'{eval_commands[keys["id"]][metric]}',
-                         eval_cmd6=f'{eval_commands[keys["ja"]][metric]}',
-                         eval_cmd7=f'{eval_commands[keys["ko"]][metric]}',
-                         eval_cmd8=f'{eval_commands[keys["ru"]][metric]}',
-                         eval_cmd9=f'{eval_commands[keys["sw"]][metric]}',
-                         eval_cmd10=f'{eval_commands[keys["te"]][metric]}',
-                         eval_cmd11=f'{eval_commands[keys["th"]][metric]}')
+                         avg=f'{avg:.3f}')
 
         html_rows.append(s)
         row_cnt += 1
@@ -128,6 +133,7 @@ def generate_table_rows(table, row_template, commands, eval_commands, table_id, 
 
 def generate_report(args):
     table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
+    topic_headers = defaultdict(lambda: ('', ''))
     commands = defaultdict(lambda: '')
     eval_commands = defaultdict(lambda: defaultdict(lambda: ''))
 
@@ -145,6 +151,7 @@ def generate_report(args):
                 runfile, cmd = get_run_command('mrtydi', condition, topic_set, args.directory)
                 # These report tables show test queries only.
                 if split == 'test':
+                    topic_headers[name] = (topic_set["topic_key"], topic_set["eval_key"])
                     commands[name] = format_run_command(cmd)
 
                 for expected in topic_set['scores']:
@@ -153,28 +160,36 @@ def generate_report(args):
                         if split == 'test':
                             definitions = topic_set['metric_definitions'][metric]
                             eval_cmd = f'python -m pyserini.eval.trec_eval {definitions} {topic_set["eval_key"]} {quote(runfile)}'
-                            eval_commands[name][metric] = format_eval_command(eval_cmd)
+                            eval_commands[name][metric] = eval_cmd
 
         tables_html = []
 
         # Build the table for MRR@100, test queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 1, 'test', 'MRR@100')
+        html_rows = generate_table_rows(table, row_template, commands, eval_commands, topic_headers, 1, 'test', 'MRR@100')
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc='MRR@100, test queries', rows=all_rows))
 
         # Build the table for R@100, test queries
-        html_rows = generate_table_rows(table, row_template, commands, eval_commands, 2, 'test', 'R@100')
+        html_rows = generate_table_rows(table, row_template, commands, eval_commands, topic_headers, 2, 'test', 'R@100')
         all_rows = '\n'.join(html_rows)
         tables_html.append(Template(table_template).substitute(desc='Recall@100, test queries', rows=all_rows))
 
+    key = '\n'.join(
+        f'  <li>{escape(model["label"])}: {escape(model["description"])}</li>'
+        for model in report_models)
+    programmatic_execution = Template(read_file('programmatic_execution.template')).substitute(
+        corpus='mrtydi', example_condition='bm25.ar', output='docs/2cr/mrtydi.html')
     with open(args.output, 'w') as out:
-        out.write(Template(html_template).substitute(title='Pyserini: Mr.TyDi', tables=' '.join(tables_html)))
+        out.write(Template(html_template).substitute(title='Pyserini: Mr.TyDi', corpus='mrtydi', key=key, tables=' '.join(tables_html),
+            programmatic_execution=programmatic_execution))
 
 
 def get_run_command(collection, condition, topic_set, directory=''):
     runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["split"]}.txt')
     command = Template(condition['command']).substitute(
-        RETRIEVAL_DEFAULTS, topics=quote(topic_set['topic_key']), output=quote(runfile))
+        RETRIEVAL_DEFAULTS,
+        topics=quote(topic_set['topic_key']),
+        output=quote(runfile))
 
     return runfile, command
 
@@ -213,7 +228,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions(
-        'mrtydi', get_run_command, format_run_command,
-        condition=args.condition, directory=args.directory,
-        dry_run=args.dry_run, print_commands=args.print_commands)
+    run_conditions('mrtydi', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)
