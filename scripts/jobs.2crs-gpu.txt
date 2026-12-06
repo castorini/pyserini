@@ -1,0 +1,3 @@
+python -m pyserini.2cr.bright --all --directory runs/ --print-commands > logs/log.2cr.bright.txt 2>&1
+python -m pyserini.2cr.m_beir --all --directory runs/ --print-commands > logs/log.2cr.m_beir.txt 2>&1
+python -m pyserini.2cr.mmeb   --all --directory runs/ --print-commands > logs/log.2cr.mmeb.txt 2>&1
