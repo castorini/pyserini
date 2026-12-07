@@ -90,6 +90,8 @@ def readme_href(readme):
     parsed = urlparse(readme)
     if parsed.scheme and parsed.netloc:
         return readme
+    if '/' in readme:
+        return f'https://github.com/castorini/prebuilt-indexes/blob/{PREBUILT_INDEXES_COMMIT}/docs/readmes/{readme}'
     return f'../pyserini/resources/index-metadata/{readme}'
 
 

@@ -52,7 +52,8 @@ class TestPrebuiltIndexes(unittest.TestCase):
         ('reteco-v1.1-track1-', 13),
         ('mrtydi-', 22),         # 11 languages, but two entries for each language from aliases (e.g., arabic and ar)
         ('miracl-', 18),         # 18 languages including surprise
-        ('ciral-', 8)            # each 4: African languages, English translations
+        ('ciral-', 8),           # each 4: African languages, English translations
+        ('wiki-ss', 1)
     )
 
     # TF Cases
