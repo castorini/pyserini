@@ -17,22 +17,24 @@
 """Top-k answer accuracy of a Wiki-SS-NQ run.
 
 A query counts as answered if the text of any of its top-k retrieved screenshots contains an answer.
+Screenshot text is read from the 'wiki-ss' prebuilt Lucene index, so the screenshot corpus is not needed.
 The score is printed as a trec_eval aggregate line, the format the 2CR runner reads.
 """
 
 import argparse
+import json
 from collections import defaultdict
 
 from datasets import load_dataset
 
 from pyserini.eval.evaluate_dpr_retrieval import SimpleTokenizer, has_answers
+from pyserini.search.lucene import LuceneSearcher
 
 
 def evaluate_wiki_ss_run(run_file, k):
     queries = load_dataset('Tevatron/wiki-ss-nq', split='test')
     answers = dict(zip(map(str, queries['query_id']), queries['answers']))
-    corpus = load_dataset('Tevatron/wiki-ss-corpus', split='train').select_columns(['docid', 'text'])
-    docid_to_idx = {str(docid): idx for idx, docid in enumerate(corpus['docid'])}
+    searcher = LuceneSearcher.from_prebuilt_index('wiki-ss')
 
     ranked_docids = defaultdict(list)
     with open(run_file) as f:
@@ -41,10 +43,10 @@ def evaluate_wiki_ss_run(run_file, k):
             ranked_docids[qid].append(docid)
 
     tokenizer = SimpleTokenizer()
-    answered = sum(
-        any(has_answers(corpus[docid_to_idx[docid]]['text'], answers[qid], tokenizer)
-            for docid in docids[:k] if docid in docid_to_idx)
-        for qid, docids in ranked_docids.items())
+    answered = 0
+    for qid, docids in ranked_docids.items():
+        docs = filter(None, map(searcher.doc, docids[:k]))
+        answered += any(has_answers(json.loads(doc.raw())['contents'], answers[qid], tokenizer) for doc in docs)
     return answered / len(ranked_docids)
 
 
