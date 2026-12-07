@@ -115,7 +115,7 @@ class TestRunnerScoreClassification(unittest.TestCase):
                             return_value={f'Top{k}': 50.0 for k in (5, 20, 100, 500, 1000)}))
                         runner.run_topic_conditions(args, *runner.topic_configs()[1])
                     else:
-                        stack.enter_context(patch.object(runner, 'run_eval_and_return_metric', return_value=0.5))
+                        stack.enter_context(patch.object(runner, 'run_eval_command', return_value=0.5))
                         runner.run_conditions(args)
                 command.assert_not_called()
                 self.assertIn(f'0.5000 {base.fail_str} expected 0.5002', output.getvalue())
