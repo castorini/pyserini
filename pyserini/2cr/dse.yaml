@@ -13,10 +13,10 @@ conditions:
           Top-10: --k 10
           Top-20: --k 20
         scores:
-          - Top-1: 0.4307
-            Top-5: 0.6554
+          - Top-1: 0.4302
+            Top-5: 0.6546
             Top-10: 0.7133
-            Top-20: 0.7593
+            Top-20: 0.7598
       - display: SlideVQA
         dataset: slidevqa
         index: slidevqa.dse
@@ -26,5 +26,5 @@ conditions:
           nDCG@10: -c -m ndcg_cut.10
           Recall@10: -c -m recall.10
         scores:
-          - nDCG@10: 0.7306
+          - nDCG@10: 0.7307
             Recall@10: 0.8317
