@@ -115,7 +115,7 @@ class TestMbeir(unittest.TestCase):
     def test_condition_uses_the_union_and_local_indexes(self):
         model = 'clip-sf-large'
         result = subprocess.run([
-            sys.executable, '-m', 'pyserini.2cr.m_beir',
+            sys.executable, '-m', 'pyserini.2cr.mbeir',
             '--condition', model, '--dry-run', '--print-commands',
         ], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

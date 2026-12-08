@@ -43,9 +43,9 @@ def get_run_command(collection, condition, topic_set, directory=''):
 
 
 def generate_report(args):
-    html_template = read_file('m_beir_html.template')
-    row_template = read_file('m_beir_html_row.template')
-    config = yaml.safe_load(read_file('m_beir.yaml'))
+    html_template = read_file('mbeir_html.template')
+    row_template = read_file('mbeir_html_row.template')
+    config = yaml.safe_load(read_file('mbeir.yaml'))
 
     scores = defaultdict(dict)
     commands = defaultdict(dict)
@@ -55,7 +55,7 @@ def generate_report(args):
         name = condition['name']
         for topic_set in condition['topics']:
             display = topic_set['display']
-            runfile, command = get_run_command('m_beir', condition, topic_set, args.directory)
+            runfile, command = get_run_command('mbeir', condition, topic_set, args.directory)
             expected = {metric: score for group in topic_set['scores'] for metric, score in group.items()}
             definitions = topic_set['metric_definitions']
             eval_key = topic_set['eval_key']
@@ -101,7 +101,7 @@ def main():
         generate_report(args)
         return
 
-    condition_names = get_condition_names('m_beir.yaml')
+    condition_names = get_condition_names('mbeir.yaml')
     if args.list_conditions:
         print('\n'.join(condition_names))
         return
@@ -113,7 +113,7 @@ def main():
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions('m_beir', get_run_command,
+    run_conditions('mbeir', get_run_command,
                    condition=args.condition, directory=args.directory,
                    dry_run=args.dry_run, print_commands=args.print_commands)
 
