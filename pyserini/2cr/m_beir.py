@@ -15,288 +15,108 @@
 #
 
 import argparse
-import importlib.resources
 import os
-import sys
-import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
-from ._base import (
-    RETRIEVAL_DEFAULTS,
-    get_condition_names,
-    compare_reproduction_score,
-    format_eval_command,
-    format_reproduction_status,
-    format_run_command,
-    read_file,
-    run_eval_command,
-)
+from ._base import RETRIEVAL_DEFAULTS, format_run_command, get_condition_names, read_file, run_conditions
 
-trec_eval_metric_definitions = {
-    'R@5': '-c -m recall.5',
-    'R@10': '-c -m recall.10',
-    'S@5': '-c -m success.5',
-    'S@10': '-c -m success.10',
-}
+REPORT_CONDITIONS = ('clip-sf-large', 'blip-ff-large')
+REPORT_METRICS = ('R@5', 'R@10', 'S@5', 'S@10')
 
 
-def get_eval_command(dataset, metric, runfile):
-    return f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} m-beir-{dataset.replace("_", "-")} {runfile}'
+def get_run_command(collection, condition, topic_set, directory=''):
+    dataset = topic_set['dataset']
+    scope = topic_set['scope']
+    name = condition['name']
+    runfile = os.path.join(directory, f'run.m-beir-{dataset}.{scope}.{name}.txt')
+    command = Template(condition['command']).substitute(
+        RETRIEVAL_DEFAULTS,
+        index=quote(topic_set['index']),
+        topics=quote(topic_set['topic_key']),
+        output=quote(runfile))
+
+    return runfile, command
 
 
-def list_conditions():  
-    with importlib.resources.files('pyserini.2cr').joinpath('m_beir.yaml').open('r') as f:  
-        yaml_data = yaml.safe_load(f)  
-        for condition in yaml_data['conditions']:  
-            print(condition['name'])
+def generate_report(args):
+    html_template = read_file('m_beir_html.template')
+    row_template = read_file('m_beir_html_row.template')
+    config = yaml.safe_load(read_file('m_beir.yaml'))
 
-def print_results_by_metric_position(table, position, metric_name):
-    print(f'Metric = {metric_name}')
-    print(' ' * 30, end='')
-    conditions = ['clip-sf-large', 'blip-ff-large']
-    for condition in conditions:
-        print(f'{condition:15}', end='')
-    print()
+    scores = defaultdict(dict)
+    commands = defaultdict(dict)
+    eval_commands = defaultdict(dict)
 
-    for dataset in table:
-        print(f'{dataset:30}', end='')
-        metric_list = list(trec_eval_metric_definitions.keys())
+    for condition in config['conditions']:
+        name = condition['name']
+        for topic_set in condition['topics']:
+            display = topic_set['display']
+            runfile, command = get_run_command('m_beir', condition, topic_set, args.directory)
+            expected = {metric: score for group in topic_set['scores'] for metric, score in group.items()}
+            definitions = topic_set['metric_definitions']
+            eval_key = topic_set['eval_key']
 
-        actual_metric = metric_list[position] if position < len(metric_list) else None
+            scores[display][name] = expected
+            commands[display][name] = format_run_command(command)
+            eval_commands[display][name] = '\n\n'.join(
+                ' \\\n  '.join(('python -m pyserini.eval.trec_eval', f'{definitions[metric]} {eval_key}', quote(runfile)))
+                for metric in expected)
 
-        for condition in conditions:
-            if actual_metric and actual_metric in table[dataset][condition]:
-                score = table[dataset][condition][actual_metric]
-            else:
-                score = 0.0
-            print(f'{score:8.4f}' + ' ' * 7, end='')
-        print()
-    print()
+    clip, blip = REPORT_CONDITIONS
+    rows = []
+    for row_cnt, display in enumerate(scores, start=1):
+        cells = [f'{scores[display][name][metric]:.4f}' for name in REPORT_CONDITIONS for metric in REPORT_METRICS]
+        rows.append(Template(row_template).substitute(
+            {f's{i}': cell for i, cell in enumerate(cells, start=1)},
+            row_cnt=row_cnt,
+            dataset=display,
+            cmd1=commands[display][clip],
+            cmd2=commands[display][blip],
+            eval_cmd1=eval_commands[display][clip],
+            eval_cmd2=eval_commands[display][blip]))
 
-def run_conditions(args):  
-    start = time.time()  
-      
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))  
-      
-    with importlib.resources.files('pyserini.2cr').joinpath('m_beir.yaml').open('r') as f:  
-        yaml_data = yaml.safe_load(f)  
-        for condition in yaml_data['conditions']:  
-            name = condition['name']  
-            cmd_template = condition['command']  
-              
-            if args.all or args.condition == name:  
-                print(f'condition {name}:')  
-            else:  
-                continue  
-                  
-            for datasets in condition['datasets']:  
-                dataset = datasets['dataset']  
-                  
-                if args.dataset and args.dataset != dataset:  
-                    continue  
-                      
-                print(f'  - Dataset: {dataset}')  
-                  
-                if 'sub_datasets' in datasets:  
-                    for sub in datasets['sub_datasets']:  
-                        sub_dataset = sub['dataset']  
-                        print(f'    - {sub_dataset} on {dataset}')  
-                          
-                        runfile = os.path.join(args.directory, f'run.m-beir-{sub_dataset}.{dataset}.{name}.txt')  
-                        cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
-                        if dataset != 'union':
-                            cmd = cmd.replace(f'--index m-beir-{dataset}.', f'--index m-beir-{sub_dataset}.')
-                        cmd = cmd.replace(f'--topics m-beir-{dataset}-test', f'--topics m-beir-{sub_dataset}-test')  
-                          
-                        if args.print_commands:
-                            print(f'\n```bash\n{format_run_command(cmd)}\n```\n')  
-                          
-                        if not os.path.exists(runfile):
-                            if not args.dry_run:
-                                run_command(cmd, capture_output=False)
-                          
-                        for expected in sub['scores']:  
-                            for metric in expected:  
-                                if not args.dry_run:
-                                    if not os.path.exists(runfile):  
-                                        continue  
-
-                                    eval_cmd = get_eval_command(sub_dataset, metric, runfile)
-                                    if args.print_commands:
-                                        print(f'\n```bash\n{eval_cmd}\n```\n')
-                                    score = run_eval_command(eval_cmd)
-
-                                    expected_score = float(expected[metric])
-                                    status = compare_reproduction_score(score, expected_score)
-                                    result = format_reproduction_status(status, expected_score)
-                                    print(f'        {metric:7}: {score:.4f} {result}')  
-                                    table[f'{dataset}_{sub_dataset}'][name][metric] = score  
-                                else:  
-                                    table[f'{dataset}_{sub_dataset}'][name][metric] = expected[metric]  
-                else:  
-                    runfile = os.path.join(args.directory, f'run.m-beir-{dataset}.{name}.txt')  
-                    cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
-                      
-                    if args.print_commands:
-                        print(f'\n```bash\n{format_run_command(cmd)}\n```\n')  
-                          
-                    if not os.path.exists(runfile):
-                        if not args.dry_run:
-                            run_command(cmd, capture_output=False)
-                              
-                    for expected in datasets['scores']:  
-                        for metric in expected:  
-                            if not args.dry_run:
-                                if not os.path.exists(runfile):  
-                                    continue  
-
-                                eval_cmd = get_eval_command(dataset, metric, runfile)
-                                if args.print_commands:
-                                    print(f'\n```bash\n{eval_cmd}\n```\n')
-                                score = run_eval_command(eval_cmd)
-
-                                expected_score = float(expected[metric])
-                                status = compare_reproduction_score(score, expected_score)
-                                result = format_reproduction_status(status, expected_score)
-                                print(f'      {metric:7}: {score:.4f} {result}')  
-                                table[dataset][name][metric] = score  
-                            else:  
-                                table[dataset][name][metric] = expected[metric]  
-                print()
-                              
-            print()
-    
-    print_results_by_metric_position(table, 0, 'R@5')
-    print_results_by_metric_position(table, 1, 'R@10')
-    print_results_by_metric_position(table, 2, 'S@5')
-    print_results_by_metric_position(table, 3, 'S@10')
-
-    end = time.time()  
-    start_str = datetime.fromtimestamp(start, tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S')  
-    end_str = datetime.fromtimestamp(end, tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S')  
-      
-    print('\n')  
-    print(f'Start time: {start_str}')  
-    print(f'End time: {end_str}')  
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
+    with open(args.output, 'w') as out:
+        out.write(Template(html_template).substitute(title='Pyserini: M-BEIR', rows='\n'.join(rows)))
 
 
-def generate_report(args):    
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))    
-    commands = defaultdict(lambda: defaultdict(lambda: ''))    
-    eval_commands = defaultdict(lambda: defaultdict(lambda: ''))    
-        
-    html_template = read_file('m_beir_html.template')    
-    row_template = read_file('m_beir_html_row.template')    
-        
-    with importlib.resources.files('pyserini.2cr').joinpath('m_beir.yaml').open('r') as f:    
-        yaml_data = yaml.safe_load(f)    
-        for condition in yaml_data['conditions']:    
-            name = condition['name']    
-            cmd_template = condition['command']    
-                
-            for datasets in condition['datasets']:    
-                dataset = datasets['dataset']    
-                    
-                if 'sub_datasets' in datasets:    
-                    for sub in datasets['sub_datasets']:    
-                        sub_dataset = sub['dataset']    
-                        table_key = f'{dataset}_{sub_dataset}'    
-                            
-                        runfile = os.path.join(args.directory, f'run.m-beir-{sub_dataset}.{dataset}.{name}.txt')    
-                        cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
-                        if dataset != 'union':
-                            cmd = cmd.replace(f'--index m-beir-{dataset}.', f'--index m-beir-{sub_dataset}.')
-                        cmd = cmd.replace(f'--topics m-beir-{dataset}-test', f'--topics m-beir-{sub_dataset}-test')    
-                        commands[table_key][name] = format_run_command(cmd)    
-                            
-                        for expected in sub['scores']:    
-                            for metric in expected:    
-                                eval_cmd = get_eval_command(sub_dataset, metric, runfile)    
-                                eval_commands[table_key][name] += format_eval_command(eval_cmd) + '\n\n'    
-                                table[table_key][name][metric] = expected[metric]    
-                else:    
-                    runfile = os.path.join(args.directory, f'run.m-beir-{dataset}.{name}.txt')    
-                    cmd = Template(cmd_template).substitute(RETRIEVAL_DEFAULTS, dataset=dataset, output=runfile)
-                    commands[dataset][name] = format_run_command(cmd)    
-                        
-                    for expected in datasets['scores']:    
-                        for metric in expected:    
-                            eval_cmd = get_eval_command(dataset, metric, runfile)    
-                            eval_commands[dataset][name] += format_eval_command(eval_cmd) + '\n\n'    
-                            table[dataset][name][metric] = expected[metric]    
-        
-    # Generate HTML rows based on your datasets    
-    html_rows = []    
-    row_cnt = 1    
-        
-    for dataset in table:
-        # Get dataset-specific metrics to determine the order  
-        metric_names = list(trec_eval_metric_definitions.keys())  
-          
-        s = Template(row_template)    
-        s = s.substitute(    
-            row_cnt=row_cnt,    
-            dataset=dataset,  
-            # CLIP-SF-Large metrics (s1-s4)  
-            s1=f'{table[dataset]["clip-sf-large"].get(metric_names[0], 0.0):.4f}',  
-            s2=f'{table[dataset]["clip-sf-large"].get(metric_names[1], 0.0):.4f}',  
-            s3=f'{table[dataset]["clip-sf-large"].get(metric_names[2], 0.0):.4f}',  
-            s4=f'{table[dataset]["clip-sf-large"].get(metric_names[3], 0.0):.4f}',  
-            # BLIP-FF-Large metrics (s5-s8)  
-            s5=f'{table[dataset]["blip-ff-large"].get(metric_names[0], 0.0):.4f}',  
-            s6=f'{table[dataset]["blip-ff-large"].get(metric_names[1], 0.0):.4f}',  
-            s7=f'{table[dataset]["blip-ff-large"].get(metric_names[2], 0.0):.4f}',  
-            s8=f'{table[dataset]["blip-ff-large"].get(metric_names[3], 0.0):.4f}',  
-            # Commands for tabbed display  
-            cmd1=commands[dataset].get('clip-sf-large', ''),    
-            cmd2=commands[dataset].get('blip-ff-large', ''),    
-            eval_cmd1=eval_commands[dataset].get('clip-sf-large', '').rstrip(),    
-            eval_cmd2=eval_commands[dataset].get('blip-ff-large', '').rstrip()    
-        )    
-        html_rows.append(s)    
-        row_cnt += 1    
-        
-    all_rows = '\n'.join(html_rows)    
-    with open(args.output, 'w') as out:    
-        out.write(Template(html_template).substitute(title='Pyserini: M-BEIR', rows=all_rows))
-
-
-if __name__ == '__main__':  
-    parser = argparse.ArgumentParser(description='Run reproductions for UniIR datasets.')
-    parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
-    parser.add_argument('--output', type=str, help='File to store report.', required=False)
-    parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
-    parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
-    parser.add_argument('--dataset', type=str, help='Dataset to run.', required=False)
-    parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
-    parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
-    parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
+def main():
+    parser = argparse.ArgumentParser(description='Run reproductions for M-BEIR.')
+    parser.add_argument('--generate-report', action='store_true', help='Generate report.')
+    parser.add_argument('--output', help='File to store report.')
+    parser.add_argument('--list-conditions', action='store_true', help='List available conditions.')
+    parser.add_argument('--all', action='store_true', help='Run all conditions.')
+    parser.add_argument('--condition', help='Run both union and local retrieval for this condition.')
+    parser.add_argument('--directory', default='', help='Base directory for run files.')
+    parser.add_argument('--dry-run', action='store_true', help='Show expected scores without executing retrieval or evaluation.')
+    parser.add_argument('--print-commands', action='store_true', help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
 
     if args.generate_report:
         if not args.output:
             parser.error('Must specify report filename with --output.')
         generate_report(args)
-        sys.exit()
+        return
 
+    condition_names = get_condition_names('m_beir.yaml')
     if args.list_conditions:
-        list_conditions()
-        sys.exit()
+        print('\n'.join(condition_names))
+        return
 
     if not args.all and not args.condition:
         parser.error('Must specify --condition or --all.')
-
-    if args.condition and args.condition not in get_condition_names('m_beir.yaml'):
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition: {args.condition}')
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
 
-    if args.all and (args.condition or args.dataset):
-        parser.error('Cannot combine --all with --condition or --dataset.')
+    run_conditions('m_beir', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)
 
-    run_conditions(args)
+
+if __name__ == '__main__':
+    main()

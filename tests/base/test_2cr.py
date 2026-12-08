@@ -17,10 +17,13 @@
 import importlib
 import math
 import re
+import shlex
+import subprocess
+import sys
 import tempfile
 import unittest
 from argparse import Namespace
-from contextlib import ExitStack, redirect_stdout
+from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -83,42 +86,53 @@ class TestScoreClassification(unittest.TestCase):
                 self.assertIs(base.compare_reproduction_score(expected, observed), ReproductionStatus.OKISH)
 
 
-class TestRunnerScoreClassification(unittest.TestCase):
+class TestOdqaScoreClassification(unittest.TestCase):
     def test_runner_score_labels(self):
+        runner = importlib.import_module('pyserini.2cr.odqa')
         args = Namespace(all=True, condition=None, directory='unused', print_commands=False,
-                         dry_run=False, full_topk=False, dataset=None)
-        # These runners still have independent execution paths. The shared runner
-        # covers all three status labels in test_2cr_shared.py.
-        for name in ('m_beir', 'odqa'):
-            with self.subTest(runner=name):
-                runner = importlib.import_module(f'pyserini.2cr.{name}')
-                filename = 'odqa_nq' if name == 'odqa' else name
-                config = yaml.safe_load(base.read_file(f'{filename}.yaml'))
-                config['conditions'] = config['conditions'][:1]
-                topic = config['conditions'][0]
-                if name != 'odqa':
-                    topic['datasets'] = topic['datasets'][:1]
-                    topic = topic['datasets'][0]
-                if name == 'm_beir':
-                    topic['sub_datasets'] = topic['sub_datasets'][:1]
-                    topic = topic['sub_datasets'][0]
-                topic['scores'] = [{metric: 0.5002 for metric in topic['scores'][0]}]
+                         dry_run=False, full_topk=False)
+        config = yaml.safe_load(base.read_file('odqa_nq.yaml'))
+        config['conditions'] = config['conditions'][:1]
+        topic = config['conditions'][0]
+        topic['scores'] = [{metric: 0.5002 for metric in topic['scores'][0]}]
+        output = StringIO()
 
-                with ExitStack() as stack:
-                    output = stack.enter_context(redirect_stdout(StringIO()))
-                    stack.enter_context(patch.object(runner.yaml, 'safe_load', return_value=config))
-                    stack.enter_context(patch.object(runner.os.path, 'exists', return_value=True))
-                    command = stack.enter_context(patch.object(runner, 'run_command'))
-                    if name == 'odqa':
-                        stack.enter_context(patch.object(
-                            runner, 'run_dpr_retrieval_eval_and_return_metric',
-                            return_value={f'Top{k}': 50.0 for k in (5, 20, 100, 500, 1000)}))
-                        runner.run_topic_conditions(args, *runner.topic_configs()[1])
-                    else:
-                        stack.enter_context(patch.object(runner, 'run_eval_command', return_value=0.5))
-                        runner.run_conditions(args)
-                command.assert_not_called()
-                self.assertIn(f'0.5000 {base.fail_str} expected 0.5002', output.getvalue())
+        with (
+            redirect_stdout(output),
+            patch.object(runner.yaml, 'safe_load', return_value=config),
+            patch.object(runner.os.path, 'exists', return_value=True),
+            patch.object(runner, 'run_command') as command,
+            patch.object(runner, 'run_dpr_retrieval_eval_and_return_metric',
+                         return_value={f'Top{k}': 50.0 for k in (5, 20, 100, 500, 1000)}),
+        ):
+            runner.run_topic_conditions(args, *runner.topic_configs()[1])
+
+        command.assert_not_called()
+        self.assertIn(f'0.5000 {base.fail_str} expected 0.5002', output.getvalue())
+
+
+class TestMbeir(unittest.TestCase):
+    def test_condition_uses_the_union_and_local_indexes(self):
+        model = 'clip-sf-large'
+        result = subprocess.run([
+            sys.executable, '-m', 'pyserini.2cr.m_beir',
+            '--condition', model, '--dry-run', '--print-commands',
+        ], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        commands = re.findall(r'python -m pyserini.search.faiss[^\n]*(?:\n  [^\n]*)*', result.stdout)
+        self.assertEqual(len(commands), 32)
+        cirr_indexes_by_run = {}
+        for command in commands:
+            args = shlex.split(command)
+            if args[args.index('--topics') + 1] == 'm-beir-cirr_task7-test':
+                cirr_indexes_by_run[args[args.index('--output') + 1]] = args[args.index('--index') + 1]
+
+        self.assertEqual(cirr_indexes_by_run, {
+            f'run.m-beir-cirr_task7.union.{model}.txt': f'm-beir-union.{model}',
+            f'run.m-beir-cirr_task7.local.{model}.txt': f'm-beir-cirr_task7.{model}',
+        })
+        self.assertNotIn('blip-ff-large', result.stdout)
 
 
 class TestFractionalScoreReports(unittest.TestCase):
