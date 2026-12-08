@@ -28,7 +28,7 @@ REPORT_CONDITIONS = ('clip-sf-large', 'blip-ff-large')
 REPORT_METRICS = ('R@5', 'R@10', 'S@5', 'S@10')
 
 
-def get_run_command(collection, condition, topic_set, directory=''):
+def get_run_command(_collection, condition, topic_set, directory=''):
     dataset = topic_set['dataset']
     scope = topic_set['scope']
     name = condition['name']
@@ -62,8 +62,11 @@ def generate_report(args):
 
             scores[display][name] = expected
             commands[display][name] = format_run_command(command)
+            quoted_runfile = quote(runfile)
             eval_commands[display][name] = '\n\n'.join(
-                ' \\\n  '.join(('python -m pyserini.eval.trec_eval', f'{definitions[metric]} {eval_key}', quote(runfile)))
+                'python -m pyserini.eval.trec_eval \\\n'
+                f'  {definitions[metric]} {eval_key} \\\n'
+                f'  {quoted_runfile}'
                 for metric in expected)
 
     clip, blip = REPORT_CONDITIONS

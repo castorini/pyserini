@@ -120,7 +120,8 @@ class TestMbeir(unittest.TestCase):
         ], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
-        commands = re.findall(r'python -m pyserini.search.faiss[^\n]*(?:\n  [^\n]*)*', result.stdout)
+        lines = result.stdout.replace('\\\n', '').splitlines()
+        commands = [line for line in lines if line.startswith('python -m pyserini.search.faiss ')]
         self.assertEqual(len(commands), 32)
         cirr_indexes_by_run = {}
         for command in commands:
