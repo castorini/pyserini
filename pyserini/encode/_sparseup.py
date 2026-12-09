@@ -10,8 +10,7 @@ from ._base import DocumentEncoder, QueryEncoder
 class SparseUpEncoder:
     def __init__(self, model_name_or_path, device=None):
         device = device or ('cuda:0' if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else 'cpu')
-        self.model = AutoModel.from_pretrained(model_name_or_path, trust_remote_code=True,
-                                               dtype=torch.bfloat16).to(device).eval()
+        self.model = AutoModel.from_pretrained(model_name_or_path, trust_remote_code=True, dtype=torch.bfloat16).to(device).eval()
         self.model._tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
 
     def _encode(self, text, kind, max_length=None):
