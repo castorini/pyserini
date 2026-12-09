@@ -70,11 +70,11 @@ class TestPrebuiltIndexes(unittest.TestCase):
                 self._test_urls(urls)
 
     IMPACT_CASES = (
-        ('msmarco-v1-', 19),      # includes the SlideOn passage index
+        ('msmarco-v1-', 20),      # includes the SlideOn and SPARSEUP-v2 passage indexes
         ('msmarco-v2-', 6),       # 5 canonical indexes, 1 compatibility alias
         ('msmarco-v2.1-', 1),
         ('msmarco-passage-', 1),  # compatibility alias
-        ('beir-', 87),           # 29 each from SPLADE++ (CoCondenser-EnsembleDistil), SPLADE-v3, and SlideOn
+        ('beir-', 116),          # 29 each from SPLADE++ EnsembleDistil, SPLADE-v3, SlideOn, and SPARSEUP-v2
         ('bright-', 12),
         ('mrtydi-', 0),           # currently, none
         ('miracl-', 0),           # currently, none

@@ -108,6 +108,46 @@ conditions:
           - AP@1K: 0.5402
             nDCG@10: 0.7522
             R@1K: 0.9039
+  # Reference scores from the local SPARSEUP-v2 impact runs.
+  - name: sparseup-v2
+    display: SPARSEUP-v2
+    display-html: >-
+      <a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a>
+      [<a href="https://arxiv.org/abs/2611.09680" data-mdb-toggle="tooltip" title="Formal et al. (2026) SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers.">17</a>]
+    command: python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index msmarco-v1-passage.sparseup-v2 --topics $topics --encoder Linkup-Platform/linkup-sparseup-embed-v2 --output $output --hits 1000 --impact
+    topics:
+      - display: MS MARCO dev
+        topic_key: msmarco-v1-passage.dev
+        eval_key: msmarco-v1-passage.dev
+        metric_definitions:
+          RR@10: -c -M 10 -m recip_rank
+          R@1K: -c -m recall.1000
+        scores:
+          - RR@10: 0.3943
+            R@1K: 0.988
+      - display: TREC 2019
+        topic_key: dl19-passage
+        eval_key: dl19-passage
+        metric_definitions:
+          AP@1K: -c -l 2 -M 1000 -m map
+          nDCG@10: -c -m ndcg_cut.10
+          R@1K: -c -l 2 -m recall.1000
+        scores:
+          - AP@1K: 0.4835
+            nDCG@10: 0.7289
+            R@1K: 0.8898
+      - display: TREC 2020
+        topic_key: dl20-passage
+        eval_key: dl20-passage
+        metric_definitions:
+          AP@1K: -c -l 2 -M 1000 -m map
+          nDCG@10: -c -m ndcg_cut.10
+          R@1K: -c -l 2 -m recall.1000
+        scores:
+          - AP@1K: 0.5196
+            nDCG@10: 0.7405
+            R@1K: 0.8753
+
   - name: splade-v3-rocchio-pytorch
     display: "SPLADE-v3 w/ Rocchio: PyTorch"
     display-html: "SPLADE-v3 w/ Rocchio: PyTorch"
@@ -2218,3 +2258,7 @@ references:
       <li><p>[16] LightOn AI.
       <a href="https://huggingface.co/blog/lightonai/slideon-mslideon">SlideOn &amp; mSlideOn: Sparsified Late-Interaction and Dense Retrievers.</a>
       Hugging Face Blog.</p></li>
+  - display-html: |
+      <li><p>[17] Thibault Formal, Pierre Erbacher, Cosimo Rulli, and Paulo Roberto Moura Junior.
+      <a href="https://arxiv.org/abs/2611.09680">SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers.</a>
+      <i>arXiv:2611.09680</i>, November 2026.</p></li>

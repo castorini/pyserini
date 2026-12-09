@@ -3175,6 +3175,360 @@ conditions:
 
   # ONNX reference scores from Anserini aa3930fedb57c00b4c92ba70589a5c9e5beeac4b:
   # src/main/resources/reproduce/from-document-collection/configs/beir-v1.0.0-*.splade-v3.onnx.yaml
+  # Reference scores from the local SPARSEUP-v2 impact runs.
+  - name: sparseup-v2
+    display: sparseup-v2
+    command: python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index beir-v1.0.0-${dataset}.sparseup-v2 --topics $topics --encoder Linkup-Platform/linkup-sparseup-embed-v2 --output $output --output-format trec --hits 1000 --impact --remove-query
+    topics:
+      - display: trec-covid
+        dataset: trec-covid
+        topic_key: beir-v1.0.0-trec-covid-test
+        eval_key: beir-v1.0.0-trec-covid-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.7912
+            R@100: 0.1552
+            R@1000: 0.5480
+      - display: bioasq
+        dataset: bioasq
+        topic_key: beir-v1.0.0-bioasq-test
+        eval_key: beir-v1.0.0-bioasq-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5555
+            R@100: 0.8138
+            R@1000: 0.9300
+      - display: nfcorpus
+        dataset: nfcorpus
+        topic_key: beir-v1.0.0-nfcorpus-test
+        eval_key: beir-v1.0.0-nfcorpus-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.3884
+            R@100: 0.3519
+            R@1000: 0.6563
+      - display: nq
+        dataset: nq
+        topic_key: beir-v1.0.0-nq-test
+        eval_key: beir-v1.0.0-nq-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.636
+            R@100: 0.9655
+            R@1000: 0.9927
+      - display: hotpotqa
+        dataset: hotpotqa
+        topic_key: beir-v1.0.0-hotpotqa-test
+        eval_key: beir-v1.0.0-hotpotqa-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.8002
+            R@100: 0.9084
+            R@1000: 0.9587
+      - display: fiqa
+        dataset: fiqa
+        topic_key: beir-v1.0.0-fiqa-test
+        eval_key: beir-v1.0.0-fiqa-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5101
+            R@100: 0.8152
+            R@1000: 0.9622
+      - display: signal1m
+        dataset: signal1m
+        topic_key: beir-v1.0.0-signal1m-test
+        eval_key: beir-v1.0.0-signal1m-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.3105
+            R@100: 0.3873
+            R@1000: 0.6026
+      - display: trec-news
+        dataset: trec-news
+        topic_key: beir-v1.0.0-trec-news-test
+        eval_key: beir-v1.0.0-trec-news-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5101
+            R@100: 0.5451
+            R@1000: 0.8402
+      - display: robust04
+        dataset: robust04
+        topic_key: beir-v1.0.0-robust04-test
+        eval_key: beir-v1.0.0-robust04-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5771
+            R@100: 0.5202
+            R@1000: 0.8146
+      - display: arguana
+        dataset: arguana
+        topic_key: beir-v1.0.0-arguana-test
+        eval_key: beir-v1.0.0-arguana-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5625
+            R@100: 0.9929
+            R@1000: 0.9964
+      - display: webis-touche2020
+        dataset: webis-touche2020
+        topic_key: beir-v1.0.0-webis-touche2020-test
+        eval_key: beir-v1.0.0-webis-touche2020-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.3828
+            R@100: 0.5933
+            R@1000: 0.9029
+      - display: cqadupstack-android
+        dataset: cqadupstack-android
+        topic_key: beir-v1.0.0-cqadupstack-android-test
+        eval_key: beir-v1.0.0-cqadupstack-android-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5011
+            R@100: 0.8429
+            R@1000: 0.9629
+      - display: cqadupstack-english
+        dataset: cqadupstack-english
+        topic_key: beir-v1.0.0-cqadupstack-english-test
+        eval_key: beir-v1.0.0-cqadupstack-english-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.5170
+            R@100: 0.7970
+            R@1000: 0.9094
+      - display: cqadupstack-gaming
+        dataset: cqadupstack-gaming
+        topic_key: beir-v1.0.0-cqadupstack-gaming-test
+        eval_key: beir-v1.0.0-cqadupstack-gaming-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.6034
+            R@100: 0.8974
+            R@1000: 0.9673
+      - display: cqadupstack-gis
+        dataset: cqadupstack-gis
+        topic_key: beir-v1.0.0-cqadupstack-gis-test
+        eval_key: beir-v1.0.0-cqadupstack-gis-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4299
+            R@100: 0.7991
+            R@1000: 0.9265
+      - display: cqadupstack-mathematica
+        dataset: cqadupstack-mathematica
+        topic_key: beir-v1.0.0-cqadupstack-mathematica-test
+        eval_key: beir-v1.0.0-cqadupstack-mathematica-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.3302
+            R@100: 0.7081
+            R@1000: 0.8910
+      - display: cqadupstack-physics
+        dataset: cqadupstack-physics
+        topic_key: beir-v1.0.0-cqadupstack-physics-test
+        eval_key: beir-v1.0.0-cqadupstack-physics-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4563
+            R@100: 0.8177
+            R@1000: 0.9430
+      - display: cqadupstack-programmers
+        dataset: cqadupstack-programmers
+        topic_key: beir-v1.0.0-cqadupstack-programmers-test
+        eval_key: beir-v1.0.0-cqadupstack-programmers-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4270
+            R@100: 0.8067
+            R@1000: 0.9356
+      - display: cqadupstack-stats
+        dataset: cqadupstack-stats
+        topic_key: beir-v1.0.0-cqadupstack-stats-test
+        eval_key: beir-v1.0.0-cqadupstack-stats-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.3771
+            R@100: 0.7052
+            R@1000: 0.8754
+      - display: cqadupstack-tex
+        dataset: cqadupstack-tex
+        topic_key: beir-v1.0.0-cqadupstack-tex-test
+        eval_key: beir-v1.0.0-cqadupstack-tex-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.328
+            R@100: 0.6818
+            R@1000: 0.8735
+      - display: cqadupstack-unix
+        dataset: cqadupstack-unix
+        topic_key: beir-v1.0.0-cqadupstack-unix-test
+        eval_key: beir-v1.0.0-cqadupstack-unix-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4460
+            R@100: 0.7928
+            R@1000: 0.9351
+      - display: cqadupstack-webmasters
+        dataset: cqadupstack-webmasters
+        topic_key: beir-v1.0.0-cqadupstack-webmasters-test
+        eval_key: beir-v1.0.0-cqadupstack-webmasters-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4056
+            R@100: 0.7878
+            R@1000: 0.9538
+      - display: cqadupstack-wordpress
+        dataset: cqadupstack-wordpress
+        topic_key: beir-v1.0.0-cqadupstack-wordpress-test
+        eval_key: beir-v1.0.0-cqadupstack-wordpress-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.3607
+            R@100: 0.7151
+            R@1000: 0.9019
+      - display: quora
+        dataset: quora
+        topic_key: beir-v1.0.0-quora-test
+        eval_key: beir-v1.0.0-quora-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.8706
+            R@100: 0.9943
+            R@1000: 0.9997
+      - display: dbpedia-entity
+        dataset: dbpedia-entity
+        topic_key: beir-v1.0.0-dbpedia-entity-test
+        eval_key: beir-v1.0.0-dbpedia-entity-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4750
+            R@100: 0.6046
+            R@1000: 0.8134
+      - display: scidocs
+        dataset: scidocs
+        topic_key: beir-v1.0.0-scidocs-test
+        eval_key: beir-v1.0.0-scidocs-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.2040
+            R@100: 0.4737
+            R@1000: 0.7262
+      - display: fever
+        dataset: fever
+        topic_key: beir-v1.0.0-fever-test
+        eval_key: beir-v1.0.0-fever-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.9148
+            R@100: 0.9804
+            R@1000: 0.9903
+      - display: climate-fever
+        dataset: climate-fever
+        topic_key: beir-v1.0.0-climate-fever-test
+        eval_key: beir-v1.0.0-climate-fever-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.4101
+            R@100: 0.7031
+            R@1000: 0.8593
+      - display: scifact
+        dataset: scifact
+        topic_key: beir-v1.0.0-scifact-test
+        eval_key: beir-v1.0.0-scifact-test
+        metric_definitions:
+          nDCG@10: -c -m ndcg_cut.10
+          R@100: -c -m recall.100
+          R@1000: -c -m recall.1000
+        scores:
+          - nDCG@10: 0.7502
+            R@100: 0.9833
+            R@1000: 1.0
+
   - name: splade-v3-onnx
     display: splade-v3-onnx
     command: python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index beir-v1.0.0-${dataset}.splade-v3 --topics $topics --onnx-encoder SpladeV3 --output $output --output-format trec --hits 1000 --impact --remove-query

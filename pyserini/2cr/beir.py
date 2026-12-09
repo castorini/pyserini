@@ -73,6 +73,7 @@ models = ['bm25-flat',
           'splade-pp-ed',
           'splade-v3',
           'splade-v3-onnx',
+          'sparseup-v2',
           'contriever', 
           'contriever-msmarco', 
           'bge-base-en-v1.5.faiss',
@@ -130,22 +131,26 @@ def generate_report(args):
                              s4=f'{table[dataset]["bm25-multifield"]["R@100"]:8.3f}',
                              s5=f'{table[dataset]["splade-v3"]["nDCG@10"]:8.3f}',
                              s6=f'{table[dataset]["splade-v3"]["R@100"]:8.3f}',
-                             s7=f'{table[dataset]["slideon-pytorch"]["nDCG@10"]:8.3f}',
-                             s8=f'{table[dataset]["slideon-pytorch"]["R@100"]:8.3f}',
-                             s9=f'{table[dataset]["bge-base-en-v1.5.faiss"]["nDCG@10"]:8.3f}',
-                             s10=f'{table[dataset]["bge-base-en-v1.5.faiss"]["R@100"]:8.3f}',
+                             s7=f'{table[dataset]["sparseup-v2"]["nDCG@10"]:8.3f}',
+                             s8=f'{table[dataset]["sparseup-v2"]["R@100"]:8.3f}',
+                             s9=f'{table[dataset]["slideon-pytorch"]["nDCG@10"]:8.3f}',
+                             s10=f'{table[dataset]["slideon-pytorch"]["R@100"]:8.3f}',
+                             s11=f'{table[dataset]["bge-base-en-v1.5.faiss"]["nDCG@10"]:8.3f}',
+                             s12=f'{table[dataset]["bge-base-en-v1.5.faiss"]["R@100"]:8.3f}',
 
                              cmd1=commands[dataset]["bm25-flat"],
                              cmd2=commands[dataset]["bm25-multifield"],
                              cmd3=commands[dataset]["splade-v3"],
-                             cmd4=commands[dataset]["slideon-pytorch"],
-                             cmd5=commands[dataset]["bge-base-en-v1.5.faiss"],
+                             cmd4=commands[dataset]["sparseup-v2"],
+                             cmd5=commands[dataset]["slideon-pytorch"],
+                             cmd6=commands[dataset]["bge-base-en-v1.5.faiss"],
 
                              eval_cmd1=eval_commands[dataset]["bm25-flat"].rstrip(),
                              eval_cmd2=eval_commands[dataset]["bm25-multifield"].rstrip(),
                              eval_cmd3=eval_commands[dataset]["splade-v3"].rstrip(),
-                             eval_cmd4=eval_commands[dataset]["slideon-pytorch"].rstrip(),
-                             eval_cmd5=eval_commands[dataset]["bge-base-en-v1.5.faiss"].rstrip())
+                             eval_cmd4=eval_commands[dataset]["sparseup-v2"].rstrip(),
+                             eval_cmd5=eval_commands[dataset]["slideon-pytorch"].rstrip(),
+                             eval_cmd6=eval_commands[dataset]["bge-base-en-v1.5.faiss"].rstrip())
             row_cnt += 1
             if dataset.startswith('cqadupstack-'):
                 cqa_rows.append(s)
@@ -167,22 +172,26 @@ def generate_report(args):
                              s4=f'{cqadupstack_sums["bm25-multifield"]["R@100"]/12:8.3f}',
                              s5=f'{cqadupstack_sums["splade-v3"]["nDCG@10"]/12:8.3f}',
                              s6=f'{cqadupstack_sums["splade-v3"]["R@100"]/12:8.3f}',
-                             s7=f'{cqadupstack_sums["slideon-pytorch"]["nDCG@10"]/12:8.3f}',
-                             s8=f'{cqadupstack_sums["slideon-pytorch"]["R@100"]/12:8.3f}',
-                             s9=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["nDCG@10"]/12:8.3f}',
-                             s10=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["R@100"]/12:8.3f}',
+                             s7=f'{cqadupstack_sums["sparseup-v2"]["nDCG@10"]/12:8.3f}',
+                             s8=f'{cqadupstack_sums["sparseup-v2"]["R@100"]/12:8.3f}',
+                             s9=f'{cqadupstack_sums["slideon-pytorch"]["nDCG@10"]/12:8.3f}',
+                             s10=f'{cqadupstack_sums["slideon-pytorch"]["R@100"]/12:8.3f}',
+                             s11=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["nDCG@10"]/12:8.3f}',
+                             s12=f'{cqadupstack_sums["bge-base-en-v1.5.faiss"]["R@100"]/12:8.3f}',
 
                              cmd1=cqa_commands["bm25-flat"],
                              cmd2=cqa_commands["bm25-multifield"],
                              cmd3=cqa_commands["splade-v3"],
-                             cmd4=cqa_commands["slideon-pytorch"],
-                             cmd5=cqa_commands["bge-base-en-v1.5.faiss"],
+                             cmd4=cqa_commands["sparseup-v2"],
+                             cmd5=cqa_commands["slideon-pytorch"],
+                             cmd6=cqa_commands["bge-base-en-v1.5.faiss"],
 
                              eval_cmd1=cqa_eval_commands["bm25-flat"].rstrip(),
                              eval_cmd2=cqa_eval_commands["bm25-multifield"].rstrip(),
                              eval_cmd3=cqa_eval_commands["splade-v3"].rstrip(),
-                             eval_cmd4=cqa_eval_commands["slideon-pytorch"].rstrip(),
-                             eval_cmd5=cqa_eval_commands["bge-base-en-v1.5.faiss"].rstrip())
+                             eval_cmd4=cqa_eval_commands["sparseup-v2"].rstrip(),
+                             eval_cmd5=cqa_eval_commands["slideon-pytorch"].rstrip(),
+                             eval_cmd6=cqa_eval_commands["bge-base-en-v1.5.faiss"].rstrip())
                     main_rows.append(cqa_row)
                     row_cnt += 1
                 main_rows.append(s)
@@ -191,7 +200,7 @@ def generate_report(args):
         # using its subset mean. Average reference scores before display rounding.
         main_datasets = [dataset for dataset in beir_keys if not dataset.startswith('cqadupstack-')]
         cqa_datasets = [dataset for dataset in beir_keys if dataset.startswith('cqadupstack-')]
-        report_models = ['bm25-flat', 'bm25-multifield', 'splade-v3', 'slideon-pytorch', 'bge-base-en-v1.5.faiss']
+        report_models = ['bm25-flat', 'bm25-multifield', 'splade-v3', 'sparseup-v2', 'slideon-pytorch', 'bge-base-en-v1.5.faiss']
         averages = {}
         cqa_averages = {}
         for i, model in enumerate(report_models):
