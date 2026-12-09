@@ -113,6 +113,8 @@ models = {
         'bge-base-en-v1.5.faiss-flat.pytorch',
         'bge-base-en-v1.5.lucene-hnsw.onnx',
         'bge-base-en-v1.5.lucene-hnsw-int8.onnx',
+        '',
+        'sparseup-v2',
     ],
     # MS MARCO v1 doc
     'msmarco-v1-doc': [
