@@ -25,11 +25,16 @@ from unittest.mock import patch
 
 import yaml
 
+from pyserini.encoded_corpus_info import CORPUS_INFO
+from pyserini.encoded_query_info import QUERY_INFO
 from pyserini.prebuilt_index_info import TF_INDEX_INFO
 from pyserini.util import (
     compare_trec_files_with_tolerance,
     compare_trec_strings_with_tolerance,
     download_and_unpack_archive,
+    download_encoded_corpus,
+    download_encoded_queries,
+    download_prebuilt_index,
     download_url,
     get_cache_home,
     get_mbeir_instruction_config,
@@ -126,6 +131,15 @@ class TestIterateCollection(unittest.TestCase):
             bad_md5 = "0" * 32
             with self.assertRaises((AssertionError, ValueError)):
                 download_url(url, directory, md5=bad_md5, expected_size=expected_size, force=True)
+
+    @patch('pyserini.util.download_and_unpack_archive')
+    def test_prebuilt_downloads_pass_force_through(self, mock_download):
+        for download, name in ((download_prebuilt_index, 'cacm'),
+                               (download_encoded_queries, next(iter(QUERY_INFO))),
+                               (download_encoded_corpus, next(iter(CORPUS_INFO)))):
+            mock_download.reset_mock()
+            download(name, force=True)
+            self.assertTrue(mock_download.call_args.kwargs['force'], download.__name__)
 
     def test_download_and_unpack_archive_sanity(self):
         """
