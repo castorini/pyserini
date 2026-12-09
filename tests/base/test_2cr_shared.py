@@ -42,7 +42,7 @@ class TestSharedRunner(unittest.TestCase):
                 with redirect_stdout(StringIO()) as output, \
                         patch.object(base, 'read_file', return_value=self.config), \
                         patch.object(base, 'run_command', side_effect=lambda *a, **kw: runfile.touch()) as retrieve, \
-                        patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
+                        patch.object(base, 'run_eval_command', return_value=0.5) as evaluate:
                     base.run_conditions('test', command, condition='selected',
                                         dry_run=dry_run,
                                         print_commands=print_commands)
@@ -64,13 +64,26 @@ class TestSharedRunner(unittest.TestCase):
                 with redirect_stdout(StringIO()) as output, \
                         patch.object(base, 'read_file', return_value=yaml.safe_dump(config)), \
                         patch.object(base.os.path, 'exists', return_value=True), \
-                        patch.object(base, 'run_eval_and_return_metric', return_value=0.5):
+                        patch.object(base, 'run_eval_command', return_value=0.5):
                     base.run_conditions('test', lambda *args: ('run.txt', 'retrieve'), condition='selected')
                 self.assertIn(f'0.5000 {label}', output.getvalue())
                 if label == base.ok_str:
                     self.assertNotIn(' expected ', output.getvalue())
                 else:
                     self.assertIn(f'{label} expected {expected:.4f}', output.getvalue())
+
+    def test_custom_eval_command(self):
+        def eval_command(topic, metric, runfile):
+            return f'python evaluate --metric {metric} {runfile}'
+
+        with redirect_stdout(StringIO()) as output, \
+                patch.object(base, 'read_file', return_value=self.config), \
+                patch.object(base.os.path, 'exists', return_value=True), \
+                patch.object(base, 'run_eval_command', return_value=0.5) as evaluate:
+            base.run_conditions('test', lambda *args: ('run.txt', 'retrieve'), condition='selected',
+                                print_commands=True, get_eval_command=eval_command)
+        evaluate.assert_called_once_with('python evaluate --metric nDCG@10 run.txt')
+        self.assertIn('python evaluate --metric nDCG@10 run.txt', output.getvalue())
 
 
 class TestSharedCli(unittest.TestCase):

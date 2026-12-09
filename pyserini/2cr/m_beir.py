@@ -34,7 +34,7 @@ from ._base import (
     format_reproduction_status,
     format_run_command,
     read_file,
-    run_eval_and_return_metric,
+    run_eval_command,
 )
 
 trec_eval_metric_definitions = {
@@ -43,6 +43,10 @@ trec_eval_metric_definitions = {
     'S@5': '-c -m success.5',
     'S@10': '-c -m success.10',
 }
+
+
+def get_eval_command(dataset, metric, runfile):
+    return f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} m-beir-{dataset.replace("_", "-")} {runfile}'
 
 
 def list_conditions():  
@@ -122,8 +126,10 @@ def run_conditions(args):
                                     if not os.path.exists(runfile):  
                                         continue  
 
-                                    score = float(run_eval_and_return_metric(metric, 'm-beir-' + sub_dataset.replace('_', '-'),
-                                        trec_eval_metric_definitions[metric], runfile, display_command=args.print_commands))
+                                    eval_cmd = get_eval_command(sub_dataset, metric, runfile)
+                                    if args.print_commands:
+                                        print(f'\n```bash\n{eval_cmd}\n```\n')
+                                    score = run_eval_command(eval_cmd)
 
                                     expected_score = float(expected[metric])
                                     status = compare_reproduction_score(score, expected_score)
@@ -149,8 +155,10 @@ def run_conditions(args):
                                 if not os.path.exists(runfile):  
                                     continue  
 
-                                score = float(run_eval_and_return_metric(metric, 'm-beir-' + dataset.replace('_', '-'),
-                                    trec_eval_metric_definitions[metric], runfile, display_command=args.print_commands))
+                                eval_cmd = get_eval_command(dataset, metric, runfile)
+                                if args.print_commands:
+                                    print(f'\n```bash\n{eval_cmd}\n```\n')
+                                score = run_eval_command(eval_cmd)
 
                                 expected_score = float(expected[metric])
                                 status = compare_reproduction_score(score, expected_score)
@@ -209,7 +217,7 @@ def generate_report(args):
                             
                         for expected in sub['scores']:    
                             for metric in expected:    
-                                eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {"m-beir-" + sub_dataset.replace("_", "-")} {runfile}'    
+                                eval_cmd = get_eval_command(sub_dataset, metric, runfile)    
                                 eval_commands[table_key][name] += format_eval_command(eval_cmd) + '\n\n'    
                                 table[table_key][name][metric] = expected[metric]    
                 else:    
@@ -219,7 +227,7 @@ def generate_report(args):
                         
                     for expected in datasets['scores']:    
                         for metric in expected:    
-                            eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric_definitions[metric]} {"m-beir-" + dataset.replace("_", "-")} {runfile}'    
+                            eval_cmd = get_eval_command(dataset, metric, runfile)    
                             eval_commands[dataset][name] += format_eval_command(eval_cmd) + '\n\n'    
                             table[dataset][name][metric] = expected[metric]    
         

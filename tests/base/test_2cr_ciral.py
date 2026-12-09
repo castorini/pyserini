@@ -22,9 +22,9 @@ class TestCiral(unittest.TestCase):
         topics = {topic['split']: topic for topic in condition['topics']}
         self.assertEqual(topics['test-a']['topic_key'], topics['test-a-pools']['topic_key'])
         with redirect_stdout(StringIO()), patch.object(base.os.path, 'exists', return_value=True), \
-                patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
+                patch.object(base, 'run_eval_command', return_value=0.5) as evaluate:
             base.run_conditions('ciral', ciral.get_run_command, condition=condition['name'])
-        self.assertEqual({call.args[1] for call in evaluate.call_args_list}, {
+        self.assertEqual({call.args[0].split()[-2] for call in evaluate.call_args_list}, {
             'ciral-v1.0-ha-test-a', 'ciral-v1.0-ha-test-a-pools', 'ciral-v1.0-ha-test-b',
         })
 

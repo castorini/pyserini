@@ -61,13 +61,13 @@ class TestMsmarco(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()), \
                 patch.object(base, 'read_file', return_value=self.config()), \
                 patch.object(base, 'run_command', side_effect=write_run) as retrieve, \
-                patch.object(base, 'run_eval_and_return_metric', return_value=0.5) as evaluate:
+                patch.object(base, 'run_eval_command', return_value=0.5) as evaluate:
             base.run_conditions('msmarco-v2.1-doc-segmented', msmarco.get_run_command,
                                 condition=None, directory=directory)
         retrieve.assert_called_once()
-        calls = evaluate.call_args_list
-        self.assertEqual([call.args[1] for call in calls], ['rag24.test', 'rag24.test-umbrela-all'])
-        self.assertEqual(calls[0].args[3], calls[1].args[3])
+        commands = [call.args[0].split() for call in evaluate.call_args_list]
+        self.assertEqual([command[-2] for command in commands], ['rag24.test', 'rag24.test-umbrela-all'])
+        self.assertEqual(commands[0][-1], commands[1][-1])
 
 
 if __name__ == '__main__':

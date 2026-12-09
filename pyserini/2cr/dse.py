@@ -15,216 +15,72 @@
 #
 
 import argparse
-import importlib.resources
 import os
 import sys
-import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from shlex import quote
 from string import Template
 
 import yaml
-from pyserini.util import run_command
 
 from ._base import (
-    compare_reproduction_score,
-    format_reproduction_status,
     format_run_command,
     get_condition_names,
+    get_trec_eval_command,
     read_file,
-    run_eval_and_return_metric,
+    run_conditions,
 )
 
 
-def list_conditions():
-    with importlib.resources.files('pyserini.2cr').joinpath('dse.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            print(condition['name'])
-
-def list_datasets():
-    with importlib.resources.files('pyserini.2cr').joinpath('dse.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            for dataset in condition['datasets']:
-                print(dataset['dataset'])
-
-def run_conditions(args):
-    start = time.time()
-
-    table = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0.0)))
-
-    with importlib.resources.files('pyserini.2cr').joinpath('dse.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name']
-            cmd_template = condition['command']
-
-            if args.all or args.condition == name:
-                print(f'condition {name}:')
-            else:
-                continue
-
-            for datasets in condition['datasets']:
-                dataset = datasets['dataset']
-                
-                if args.all:
-                    pass
-                elif args.condition != name:
-                    continue
-                elif args.dataset and args.dataset != dataset:
-                    continue
-
-                print(f'  - dataset: {dataset}')
-
-                runfile = os.path.join(args.directory, f'run.dse.{name}.{dataset}.txt')
-
-                index_name = datasets.get('index', f'indexes/{dataset}.dse')
-                topics_name = datasets.get('topics', dataset)
-                cmd = Template(cmd_template).substitute(dataset=dataset, index=index_name, topics=topics_name, output=runfile)
-
-                if args.print_commands:
-                    print(f'\n```bash\n{format_run_command(cmd)}\n```\n')
-
-                if not os.path.exists(runfile):
-                    if not args.dry_run:
-                        run_command(cmd, capture_output=False)
-
-                for expected in datasets['scores']:
-                    for metric in expected:
-                        if not args.dry_run:
-                            if not os.path.exists(runfile):
-                                continue
-                            
-                            score = 0
-                            if dataset == 'wiki-ss-nq':
-                                # Custom evaluation for Wiki-SS
-                                k = int(metric.split('-')[1])
-                                eval_cmd = f'python scripts/dse/evaluate_wiki_ss_run.py --run_file {runfile} --k {k}'
-                                out = run_command(eval_cmd).stdout
-                                # Parse "Top-k Accuracy: 0.43"
-                                for line in out.split('\n'):
-                                    if "Top-k Accuracy:" in line:
-                                        score = float(line.split(':')[-1].strip())
-                                        break
-                            
-                            else:
-                                # Standard trec_eval
-                                trec_eval_metric = ''
-                                if metric == 'nDCG@10':
-                                    trec_eval_metric = '-c -m ndcg_cut.10'
-                                elif metric == 'Recall@10':
-                                    trec_eval_metric = '-c -m recall.10'
-                                
-                                score = float(run_eval_and_return_metric(metric, dataset,
-                                    trec_eval_metric, runfile, display_command=args.print_commands))
-
-
-                            expected_score = float(expected[metric])
-                            status = compare_reproduction_score(score, expected_score)
-                            result = format_reproduction_status(status, expected_score)
-                            print(f'      {metric:10}: {score:.4f} {result}')
-                            table[dataset][name][metric] = score
-                        else:
-                            table[dataset][name][metric] = expected[metric]
-                    print('')
-
-            print('')
-
-    end = time.time()
-    start_str = datetime.fromtimestamp(start, tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
-    end_str = datetime.fromtimestamp(end, tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
-
-    print('\n')
-    print(f'Start time: {start_str}')
-    print(f'End time: {end_str}')
-    print(f'Total elapsed time: {end - start:.0f}s ~{(end - start)/3600:.1f}hr')
-
-
 def generate_report(args):
-    
     html_template = read_file('dse_html.template')
     row_template = read_file('dse_html_row.template')
+    config = yaml.safe_load(read_file('dse.yaml'))
 
-    wiki_rows = []
-    slide_rows = []
-    
-    row_cnt = 1
-
-    with importlib.resources.files('pyserini.2cr').joinpath('dse.yaml').open('r') as f:
-        yaml_data = yaml.safe_load(f)
-        for condition in yaml_data['conditions']:
-            name = condition['name'] # dse
-            cmd_template = condition['command']
-
-            for datasets in condition['datasets']:
-                dataset = datasets['dataset']
-                
-                runfile = os.path.join(args.directory, f'run.dse.{name}.{dataset}.txt')
-                index_name = datasets.get('index', f'indexes/{dataset}.dse')
-                topics_name = datasets.get('topics', dataset)
-                cmd = Template(cmd_template).substitute(dataset=dataset, index=index_name, topics=topics_name, output=runfile)
-                
-                cmd = format_run_command(cmd)
-
-                # Eval command generation
-                eval_cmds = []
-                score_cells = ""
-                
-                for expected_map in datasets['scores']:
-                     
-                     if dataset == 'wiki-ss-nq':
-                         metrics_order = ['Top-1', 'Top-5', 'Top-10', 'Top-20']
-                     else:
-                         metrics_order = ['nDCG@10', 'Recall@10']
-
-                     for metric in metrics_order:
-                         score = expected_map.get(metric, 0.0)
-                         score_cells += f'<td>{score:.4f}</td>\n'
-                         
-                         if dataset == 'wiki-ss-nq':
-                            k = int(metric.split('-')[1])
-                            eval_cmd = f'python scripts/dse/evaluate_wiki_ss_run.py --run_file {runfile} --k {k}'
-                         else:
-                            trec_eval_metric = ''
-                            if metric == 'nDCG@10':
-                                trec_eval_metric = '-c -m ndcg_cut.10'
-                            elif metric == 'Recall@10':
-                                trec_eval_metric = '-c -m recall.10'
-                            eval_cmd = f'python -m pyserini.eval.trec_eval {trec_eval_metric} {dataset} {runfile}'
-                         
-                         eval_cmds.append(eval_cmd)
-
-                # Format eval commands
-                eval_cmds_str = '\n'.join(eval_cmds)
-
-                s = Template(row_template)
-                s = s.substitute(row_cnt=row_cnt,
-                                 dataset=dataset,
-                                 score_cells=score_cells,
-                                 detail_colspan=1 + score_cells.count('<td>'),
-                                 cmd=cmd,
-                                 eval_cmd=eval_cmds_str)
-
-                if dataset == 'wiki-ss-nq':
-                    wiki_rows.append(s)
-                else:
-                    slide_rows.append(s)
-                
-                row_cnt += 1
+    # Wiki-SS and SlideVQA report different metrics, so each gets its own table.
+    rows = defaultdict(list)
+    topic_sets = [(condition, topic_set) for condition in config['conditions'] for topic_set in condition['topics']]
+    for row_cnt, (condition, topic_set) in enumerate(topic_sets, start=1):
+        runfile, cmd = get_run_command('dse', condition, topic_set, args.directory)
+        expected = topic_set['scores'][0]
+        rows[topic_set['dataset']].append(Template(row_template).substitute(
+            row_cnt=row_cnt,
+            dataset=topic_set['dataset'],
+            score_cells=''.join(f'<td>{score:.4f}</td>\n' for score in expected.values()),
+            detail_colspan=1 + len(expected),
+            cmd=format_run_command(cmd),
+            eval_cmd='\n'.join(get_eval_command(topic_set, metric, runfile) for metric in expected)))
 
     with open(args.output, 'w') as out:
-        out.write(Template(html_template).substitute(title='Pyserini: DSE', wiki_rows='\n'.join(wiki_rows), slide_rows='\n'.join(slide_rows)))
+        out.write(Template(html_template).substitute(title='Pyserini: DSE',
+                                                     wiki_rows='\n'.join(rows['wiki-ss-nq']),
+                                                     slide_rows='\n'.join(rows['slidevqa'])))
+
+
+def get_run_command(collection, condition, topic_set, directory=''):
+    runfile = os.path.join(directory, f'run.{collection}.{condition["name"]}.{topic_set["dataset"]}.txt')
+    command = Template(condition['command']).substitute(
+        index=topic_set['index'],
+        topics=quote(topic_set['topic_key']),
+        output=quote(runfile))
+
+    return runfile, command
+
+
+def get_eval_command(topic_set, metric, runfile):
+    # Wiki-SS-NQ has no qrels: accuracy is answer matching against the retrieved screenshots' text.
+    if topic_set['dataset'] != 'wiki-ss-nq':
+        return get_trec_eval_command(topic_set, metric, runfile)
+    return f'python -m pyserini.eval.evaluate_wiki_ss_run --run-file {quote(runfile)} {topic_set["metric_definitions"][metric]}'
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Run reproductions for DSE.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--list-datasets', action='store_true', default=False, help='List available datasets.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
-    parser.add_argument('--dataset', type=str, help='Dataset to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
     parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
@@ -237,21 +93,22 @@ if __name__ == '__main__':
         generate_report(args)
         sys.exit()
 
-    if args.list_conditions:
-        list_conditions()
-        sys.exit()
+    condition_names = get_condition_names('dse.yaml')
 
-    if args.list_datasets:
-        list_datasets()
+    if args.list_conditions:
+        print('\n'.join(condition_names))
         sys.exit()
 
     if not args.all and not args.condition:
         parser.error('Must specify --condition or --all.')
 
-    if args.condition and args.condition not in get_condition_names('dse.yaml'):
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition: {args.condition}')
 
-    if args.all and (args.condition or args.dataset):
-        parser.error('Cannot combine --all with --condition or --dataset.')
+    if args.all and args.condition:
+        parser.error('Specify either --all or --condition.')
 
-    run_conditions(args)
+    run_conditions('dse', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands,
+                   get_eval_command=get_eval_command)
