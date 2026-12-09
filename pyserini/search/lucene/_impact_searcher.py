@@ -30,7 +30,7 @@ import scipy
 from tqdm import tqdm
 
 from pyserini.encode import QueryEncoder, CachedDataQueryEncoder, SlimQueryEncoder, SpladeQueryEncoder, \
-    TokFreqQueryEncoder, UniCoilQueryEncoder, SlideOnQueryEncoder
+    TokFreqQueryEncoder, UniCoilQueryEncoder, SlideOnQueryEncoder, SparseUpQueryEncoder
 from pyserini.index.lucene import Document, LuceneIndexReader
 from pyserini.pyclass import autoclass, JFloat, JInt, JArrayList, JHashMap
 from pyserini.search.lucene import JScoredDoc
@@ -380,6 +380,8 @@ class LuceneImpactSearcher:
             return SpladeQueryEncoder(query_encoder)
         elif 'slideon' in query_encoder.lower():
             return SlideOnQueryEncoder(query_encoder)
+        elif 'sparseup' in query_encoder.lower():
+            return SparseUpQueryEncoder(query_encoder)
         elif 'slim' in query_encoder.lower():
             return SlimQueryEncoder(query_encoder)
 

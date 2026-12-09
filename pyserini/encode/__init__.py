@@ -35,6 +35,7 @@ from ._dpr import DprDocumentEncoder, DprQueryEncoder
 from ._openai import OpenAiDocumentEncoder, OpenAiQueryEncoder, OPENAI_API_RETRY_DELAY
 from ._slideon import SlideOnDocumentEncoder, SlideOnQueryEncoder
 from ._slim import SlimQueryEncoder
+from ._sparseup import SparseUpDocumentEncoder, SparseUpQueryEncoder
 from ._splade import SpladeDocumentEncoder, SpladeQueryEncoder
 from ._tct_colbert import TctColBertDocumentEncoder, TctColBertQueryEncoder
 from ._tok_freq import TokFreqQueryEncoder
@@ -68,6 +69,7 @@ document_encoder_class_map = {
     "arctic": ArcticDocumentEncoder,
     "uniir": UniIRCorpusEncoder,
     "splade": SpladeDocumentEncoder,
+    "sparseup": SparseUpDocumentEncoder,
     "slideon": SlideOnDocumentEncoder,
     "qwen3": Qwen3DocumentEncoder,
     "dse": DseDocumentEncoder,
