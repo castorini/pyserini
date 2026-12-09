@@ -48,9 +48,9 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
   <li><b>BM25 Flat</b>: BM25 "flat" baseline (<tt><small>bm25-flat</small></tt>) [1]</li>
   <li><b>BM25 MF</b>: BM25 "multifield" baseline (<tt><small>bm25-multifield</small></tt>) [1]</li>
   <li><b><a href="https://huggingface.co/naver/splade-v3">SPLADE-v3</a></b>: SPLADE-v3 (PyTorch) (<tt><small>splade-v3</small></tt>) [2]. Queries are encoded with <tt><small>naver/splade-v3</small></tt> using prebuilt document indexes.</li>
+  <li><b><a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a></b>: PyTorch (<tt><small>sparseup-v2</small></tt>); see the <a href="../experiments-sparseup-v2.md">experiment guide</a>.</li>
   <li><b><a href="https://huggingface.co/blog/lightonai/slideon-mslideon">SlideOn</a></b>: d512/q64, scale 100 (PyTorch) (<tt><small>slideon-pytorch</small></tt>); see the <a href="../experiments-slideon.md">experiment guide</a> for setup and numerical considerations.</li>
   <li><b><a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BGE</a></b>: BGE-base-en-v1.5 (Faiss flat index) (<tt><small>bge-base-en-v1.5.faiss</small></tt>) [3]</li>
-  <li><b><a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a></b>: PyTorch (<tt><small>sparseup-v2</small></tt>); see the <a href="../experiments-sparseup-v2.md">experiment guide</a>.</li>
 </ul>
 
 <p>The symbol shown in parentheses (e.g., <tt><small>bm25-flat</small></tt>) refers the parameter used in the <tt><small>--condition</small></tt> option for programmatic execution (see below).</p>
@@ -68,9 +68,9 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
         <th class="headertop" colspan="3"><b>BM25 Flat</b></th>
         <th class="headertop" colspan="3"><b>BM25 MF</b></th>
         <th class="headertop" colspan="3"><b><a href="https://huggingface.co/naver/splade-v3">SPLADE-v3</a></b></th>
+        <th class="headertop" colspan="3"><b><a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a></b></th>
         <th class="headertop" colspan="3"><b><a href="https://huggingface.co/blog/lightonai/slideon-mslideon">SlideOn</a></b></th>
-        <th class="headertop" colspan="3"><b><a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BGE</a></b></th>
-        <th class="headertop" colspan="2"><b><a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a></b></th>
+        <th class="headertop" colspan="2"><b><a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BGE</a></b></th>
       </tr>
       <tr>
         <th class="headerbottom" scope="col"></th>
@@ -109,14 +109,14 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
 <td>   0.730</td>
 <td>   0.141</td>
 <td></td>
+<td>   0.791</td>
+<td>   0.155</td>
+<td></td>
 <td>   0.795</td>
 <td>   0.157</td>
 <td></td>
 <td>   0.781</td>
 <td>   0.141</td>
-<td></td>
-<td>   0.791</td>
-<td>   0.155</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -135,13 +135,13 @@ Instructions for programmatic execution are shown at the bottom of this page (sc
     <a class="nav-link" id="row1-tab3-header" data-mdb-toggle="tab" href="#row1-tab3" role="tab" aria-controls="row1-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row1-tab4-header" data-mdb-toggle="tab" href="#row1-tab4" role="tab" aria-controls="row1-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row1-tab4-header" data-mdb-toggle="tab" href="#row1-tab4" role="tab" aria-controls="row1-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row1-tab5-header" data-mdb-toggle="tab" href="#row1-tab5" role="tab" aria-controls="row1-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row1-tab5-header" data-mdb-toggle="tab" href="#row1-tab5" role="tab" aria-controls="row1-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row1-tab6-header" data-mdb-toggle="tab" href="#row1-tab6" role="tab" aria-controls="row1-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row1-tab6-header" data-mdb-toggle="tab" href="#row1-tab6" role="tab" aria-controls="row1-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -245,6 +245,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-trec-covid.sparseup-v2 \
+  --topics beir-v1.0.0-trec-covid-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.trec-covid.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-trec-covid-test \
+  run.beir.sparseup-v2.trec-covid.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-trec-covid-test \
+  run.beir.sparseup-v2.trec-covid.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-trec-covid-test \
+  run.beir.sparseup-v2.trec-covid.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row1-tab5" role="tabpanel" aria-labelledby="row1-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-trec-covid.slideon \
   --topics beir-v1.0.0-trec-covid-test \
   --encoder lightonai/SlideOn \
@@ -270,7 +301,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row1-tab5" role="tabpanel" aria-labelledby="row1-tab5">
+  <div class="tab-pane fade" id="row1-tab6" role="tabpanel" aria-labelledby="row1-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -301,37 +332,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row1-tab6" role="tabpanel" aria-labelledby="row1-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-trec-covid.sparseup-v2 \
-  --topics beir-v1.0.0-trec-covid-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.trec-covid.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-trec-covid-test \
-  run.beir.sparseup-v2.trec-covid.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-trec-covid-test \
-  run.beir.sparseup-v2.trec-covid.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-trec-covid-test \
-  run.beir.sparseup-v2.trec-covid.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -351,14 +351,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.514</td>
 <td>   0.765</td>
 <td></td>
+<td>   0.555</td>
+<td>   0.814</td>
+<td></td>
 <td>   0.511</td>
 <td>   0.757</td>
 <td></td>
 <td>   0.415</td>
 <td>   0.632</td>
-<td></td>
-<td>   0.555</td>
-<td>   0.814</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -377,13 +377,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row2-tab3-header" data-mdb-toggle="tab" href="#row2-tab3" role="tab" aria-controls="row2-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row2-tab4-header" data-mdb-toggle="tab" href="#row2-tab4" role="tab" aria-controls="row2-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row2-tab4-header" data-mdb-toggle="tab" href="#row2-tab4" role="tab" aria-controls="row2-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row2-tab5-header" data-mdb-toggle="tab" href="#row2-tab5" role="tab" aria-controls="row2-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row2-tab5-header" data-mdb-toggle="tab" href="#row2-tab5" role="tab" aria-controls="row2-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row2-tab6-header" data-mdb-toggle="tab" href="#row2-tab6" role="tab" aria-controls="row2-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row2-tab6-header" data-mdb-toggle="tab" href="#row2-tab6" role="tab" aria-controls="row2-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -487,6 +487,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-bioasq.sparseup-v2 \
+  --topics beir-v1.0.0-bioasq-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.bioasq.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-bioasq-test \
+  run.beir.sparseup-v2.bioasq.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-bioasq-test \
+  run.beir.sparseup-v2.bioasq.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-bioasq-test \
+  run.beir.sparseup-v2.bioasq.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row2-tab5" role="tabpanel" aria-labelledby="row2-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-bioasq.slideon \
   --topics beir-v1.0.0-bioasq-test \
   --encoder lightonai/SlideOn \
@@ -512,7 +543,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row2-tab5" role="tabpanel" aria-labelledby="row2-tab5">
+  <div class="tab-pane fade" id="row2-tab6" role="tabpanel" aria-labelledby="row2-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -543,37 +574,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row2-tab6" role="tabpanel" aria-labelledby="row2-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-bioasq.sparseup-v2 \
-  --topics beir-v1.0.0-bioasq-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.bioasq.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-bioasq-test \
-  run.beir.sparseup-v2.bioasq.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-bioasq-test \
-  run.beir.sparseup-v2.bioasq.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-bioasq-test \
-  run.beir.sparseup-v2.bioasq.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -593,14 +593,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.363</td>
 <td>   0.298</td>
 <td></td>
+<td>   0.388</td>
+<td>   0.352</td>
+<td></td>
 <td>   0.383</td>
 <td>   0.347</td>
 <td></td>
 <td>   0.373</td>
 <td>   0.337</td>
-<td></td>
-<td>   0.388</td>
-<td>   0.352</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -619,13 +619,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row3-tab3-header" data-mdb-toggle="tab" href="#row3-tab3" role="tab" aria-controls="row3-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row3-tab4-header" data-mdb-toggle="tab" href="#row3-tab4" role="tab" aria-controls="row3-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row3-tab4-header" data-mdb-toggle="tab" href="#row3-tab4" role="tab" aria-controls="row3-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row3-tab5-header" data-mdb-toggle="tab" href="#row3-tab5" role="tab" aria-controls="row3-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row3-tab5-header" data-mdb-toggle="tab" href="#row3-tab5" role="tab" aria-controls="row3-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row3-tab6-header" data-mdb-toggle="tab" href="#row3-tab6" role="tab" aria-controls="row3-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row3-tab6-header" data-mdb-toggle="tab" href="#row3-tab6" role="tab" aria-controls="row3-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -729,6 +729,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-nfcorpus.sparseup-v2 \
+  --topics beir-v1.0.0-nfcorpus-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.nfcorpus.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-nfcorpus-test \
+  run.beir.sparseup-v2.nfcorpus.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-nfcorpus-test \
+  run.beir.sparseup-v2.nfcorpus.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-nfcorpus-test \
+  run.beir.sparseup-v2.nfcorpus.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row3-tab5" role="tabpanel" aria-labelledby="row3-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-nfcorpus.slideon \
   --topics beir-v1.0.0-nfcorpus-test \
   --encoder lightonai/SlideOn \
@@ -754,7 +785,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row3-tab5" role="tabpanel" aria-labelledby="row3-tab5">
+  <div class="tab-pane fade" id="row3-tab6" role="tabpanel" aria-labelledby="row3-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -785,37 +816,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row3-tab6" role="tabpanel" aria-labelledby="row3-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-nfcorpus.sparseup-v2 \
-  --topics beir-v1.0.0-nfcorpus-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.nfcorpus.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-nfcorpus-test \
-  run.beir.sparseup-v2.nfcorpus.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-nfcorpus-test \
-  run.beir.sparseup-v2.nfcorpus.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-nfcorpus-test \
-  run.beir.sparseup-v2.nfcorpus.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -835,14 +835,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.584</td>
 <td>   0.944</td>
 <td></td>
+<td>   0.636</td>
+<td>   0.966</td>
+<td></td>
 <td>   0.637</td>
 <td>   0.966</td>
 <td></td>
 <td>   0.541</td>
 <td>   0.942</td>
-<td></td>
-<td>   0.636</td>
-<td>   0.966</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -861,13 +861,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row4-tab3-header" data-mdb-toggle="tab" href="#row4-tab3" role="tab" aria-controls="row4-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row4-tab4-header" data-mdb-toggle="tab" href="#row4-tab4" role="tab" aria-controls="row4-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row4-tab4-header" data-mdb-toggle="tab" href="#row4-tab4" role="tab" aria-controls="row4-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row4-tab5-header" data-mdb-toggle="tab" href="#row4-tab5" role="tab" aria-controls="row4-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row4-tab5-header" data-mdb-toggle="tab" href="#row4-tab5" role="tab" aria-controls="row4-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row4-tab6-header" data-mdb-toggle="tab" href="#row4-tab6" role="tab" aria-controls="row4-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row4-tab6-header" data-mdb-toggle="tab" href="#row4-tab6" role="tab" aria-controls="row4-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -971,6 +971,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-nq.sparseup-v2 \
+  --topics beir-v1.0.0-nq-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.nq.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-nq-test \
+  run.beir.sparseup-v2.nq.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-nq-test \
+  run.beir.sparseup-v2.nq.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-nq-test \
+  run.beir.sparseup-v2.nq.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row4-tab5" role="tabpanel" aria-labelledby="row4-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-nq.slideon \
   --topics beir-v1.0.0-nq-test \
   --encoder lightonai/SlideOn \
@@ -996,7 +1027,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row4-tab5" role="tabpanel" aria-labelledby="row4-tab5">
+  <div class="tab-pane fade" id="row4-tab6" role="tabpanel" aria-labelledby="row4-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -1027,37 +1058,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row4-tab6" role="tabpanel" aria-labelledby="row4-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-nq.sparseup-v2 \
-  --topics beir-v1.0.0-nq-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.nq.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-nq-test \
-  run.beir.sparseup-v2.nq.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-nq-test \
-  run.beir.sparseup-v2.nq.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-nq-test \
-  run.beir.sparseup-v2.nq.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -1077,14 +1077,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.688</td>
 <td>   0.822</td>
 <td></td>
+<td>   0.800</td>
+<td>   0.908</td>
+<td></td>
 <td>   0.797</td>
 <td>   0.910</td>
 <td></td>
 <td>   0.726</td>
 <td>   0.873</td>
-<td></td>
-<td>   0.800</td>
-<td>   0.908</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -1103,13 +1103,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row5-tab3-header" data-mdb-toggle="tab" href="#row5-tab3" role="tab" aria-controls="row5-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row5-tab4-header" data-mdb-toggle="tab" href="#row5-tab4" role="tab" aria-controls="row5-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row5-tab4-header" data-mdb-toggle="tab" href="#row5-tab4" role="tab" aria-controls="row5-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row5-tab5-header" data-mdb-toggle="tab" href="#row5-tab5" role="tab" aria-controls="row5-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row5-tab5-header" data-mdb-toggle="tab" href="#row5-tab5" role="tab" aria-controls="row5-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row5-tab6-header" data-mdb-toggle="tab" href="#row5-tab6" role="tab" aria-controls="row5-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row5-tab6-header" data-mdb-toggle="tab" href="#row5-tab6" role="tab" aria-controls="row5-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -1213,6 +1213,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-hotpotqa.sparseup-v2 \
+  --topics beir-v1.0.0-hotpotqa-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.hotpotqa.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-hotpotqa-test \
+  run.beir.sparseup-v2.hotpotqa.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-hotpotqa-test \
+  run.beir.sparseup-v2.hotpotqa.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-hotpotqa-test \
+  run.beir.sparseup-v2.hotpotqa.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row5-tab5" role="tabpanel" aria-labelledby="row5-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-hotpotqa.slideon \
   --topics beir-v1.0.0-hotpotqa-test \
   --encoder lightonai/SlideOn \
@@ -1238,7 +1269,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row5-tab5" role="tabpanel" aria-labelledby="row5-tab5">
+  <div class="tab-pane fade" id="row5-tab6" role="tabpanel" aria-labelledby="row5-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -1269,37 +1300,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row5-tab6" role="tabpanel" aria-labelledby="row5-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-hotpotqa.sparseup-v2 \
-  --topics beir-v1.0.0-hotpotqa-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.hotpotqa.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-hotpotqa-test \
-  run.beir.sparseup-v2.hotpotqa.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-hotpotqa-test \
-  run.beir.sparseup-v2.hotpotqa.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-hotpotqa-test \
-  run.beir.sparseup-v2.hotpotqa.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -1319,14 +1319,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.380</td>
 <td>   0.667</td>
 <td></td>
+<td>   0.510</td>
+<td>   0.815</td>
+<td></td>
 <td>   0.493</td>
 <td>   0.816</td>
 <td></td>
 <td>   0.406</td>
 <td>   0.742</td>
-<td></td>
-<td>   0.510</td>
-<td>   0.815</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -1345,13 +1345,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row6-tab3-header" data-mdb-toggle="tab" href="#row6-tab3" role="tab" aria-controls="row6-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row6-tab4-header" data-mdb-toggle="tab" href="#row6-tab4" role="tab" aria-controls="row6-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row6-tab4-header" data-mdb-toggle="tab" href="#row6-tab4" role="tab" aria-controls="row6-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row6-tab5-header" data-mdb-toggle="tab" href="#row6-tab5" role="tab" aria-controls="row6-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row6-tab5-header" data-mdb-toggle="tab" href="#row6-tab5" role="tab" aria-controls="row6-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row6-tab6-header" data-mdb-toggle="tab" href="#row6-tab6" role="tab" aria-controls="row6-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row6-tab6-header" data-mdb-toggle="tab" href="#row6-tab6" role="tab" aria-controls="row6-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -1455,6 +1455,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-fiqa.sparseup-v2 \
+  --topics beir-v1.0.0-fiqa-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.fiqa.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-fiqa-test \
+  run.beir.sparseup-v2.fiqa.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-fiqa-test \
+  run.beir.sparseup-v2.fiqa.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-fiqa-test \
+  run.beir.sparseup-v2.fiqa.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row6-tab5" role="tabpanel" aria-labelledby="row6-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-fiqa.slideon \
   --topics beir-v1.0.0-fiqa-test \
   --encoder lightonai/SlideOn \
@@ -1480,7 +1511,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row6-tab5" role="tabpanel" aria-labelledby="row6-tab5">
+  <div class="tab-pane fade" id="row6-tab6" role="tabpanel" aria-labelledby="row6-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -1511,37 +1542,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row6-tab6" role="tabpanel" aria-labelledby="row6-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-fiqa.sparseup-v2 \
-  --topics beir-v1.0.0-fiqa-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.fiqa.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-fiqa-test \
-  run.beir.sparseup-v2.fiqa.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-fiqa-test \
-  run.beir.sparseup-v2.fiqa.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-fiqa-test \
-  run.beir.sparseup-v2.fiqa.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -1561,14 +1561,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.246</td>
 <td>   0.298</td>
 <td></td>
+<td>   0.310</td>
+<td>   0.387</td>
+<td></td>
 <td>   0.296</td>
 <td>   0.363</td>
 <td></td>
 <td>   0.289</td>
 <td>   0.311</td>
-<td></td>
-<td>   0.310</td>
-<td>   0.387</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -1587,13 +1587,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row7-tab3-header" data-mdb-toggle="tab" href="#row7-tab3" role="tab" aria-controls="row7-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row7-tab4-header" data-mdb-toggle="tab" href="#row7-tab4" role="tab" aria-controls="row7-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row7-tab4-header" data-mdb-toggle="tab" href="#row7-tab4" role="tab" aria-controls="row7-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row7-tab5-header" data-mdb-toggle="tab" href="#row7-tab5" role="tab" aria-controls="row7-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row7-tab5-header" data-mdb-toggle="tab" href="#row7-tab5" role="tab" aria-controls="row7-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row7-tab6-header" data-mdb-toggle="tab" href="#row7-tab6" role="tab" aria-controls="row7-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row7-tab6-header" data-mdb-toggle="tab" href="#row7-tab6" role="tab" aria-controls="row7-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -1697,6 +1697,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-signal1m.sparseup-v2 \
+  --topics beir-v1.0.0-signal1m-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.signal1m.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-signal1m-test \
+  run.beir.sparseup-v2.signal1m.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-signal1m-test \
+  run.beir.sparseup-v2.signal1m.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-signal1m-test \
+  run.beir.sparseup-v2.signal1m.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row7-tab5" role="tabpanel" aria-labelledby="row7-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-signal1m.slideon \
   --topics beir-v1.0.0-signal1m-test \
   --encoder lightonai/SlideOn \
@@ -1722,7 +1753,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row7-tab5" role="tabpanel" aria-labelledby="row7-tab5">
+  <div class="tab-pane fade" id="row7-tab6" role="tabpanel" aria-labelledby="row7-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -1753,37 +1784,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row7-tab6" role="tabpanel" aria-labelledby="row7-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-signal1m.sparseup-v2 \
-  --topics beir-v1.0.0-signal1m-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.signal1m.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-signal1m-test \
-  run.beir.sparseup-v2.signal1m.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-signal1m-test \
-  run.beir.sparseup-v2.signal1m.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-signal1m-test \
-  run.beir.sparseup-v2.signal1m.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -1803,14 +1803,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.436</td>
 <td>   0.474</td>
 <td></td>
+<td>   0.510</td>
+<td>   0.545</td>
+<td></td>
 <td>   0.507</td>
 <td>   0.550</td>
 <td></td>
 <td>   0.442</td>
 <td>   0.499</td>
-<td></td>
-<td>   0.510</td>
-<td>   0.545</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -1829,13 +1829,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row8-tab3-header" data-mdb-toggle="tab" href="#row8-tab3" role="tab" aria-controls="row8-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row8-tab4-header" data-mdb-toggle="tab" href="#row8-tab4" role="tab" aria-controls="row8-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row8-tab4-header" data-mdb-toggle="tab" href="#row8-tab4" role="tab" aria-controls="row8-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row8-tab5-header" data-mdb-toggle="tab" href="#row8-tab5" role="tab" aria-controls="row8-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row8-tab5-header" data-mdb-toggle="tab" href="#row8-tab5" role="tab" aria-controls="row8-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row8-tab6-header" data-mdb-toggle="tab" href="#row8-tab6" role="tab" aria-controls="row8-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row8-tab6-header" data-mdb-toggle="tab" href="#row8-tab6" role="tab" aria-controls="row8-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -1939,6 +1939,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-trec-news.sparseup-v2 \
+  --topics beir-v1.0.0-trec-news-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.trec-news.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-trec-news-test \
+  run.beir.sparseup-v2.trec-news.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-trec-news-test \
+  run.beir.sparseup-v2.trec-news.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-trec-news-test \
+  run.beir.sparseup-v2.trec-news.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row8-tab5" role="tabpanel" aria-labelledby="row8-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-trec-news.slideon \
   --topics beir-v1.0.0-trec-news-test \
   --encoder lightonai/SlideOn \
@@ -1964,7 +1995,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row8-tab5" role="tabpanel" aria-labelledby="row8-tab5">
+  <div class="tab-pane fade" id="row8-tab6" role="tabpanel" aria-labelledby="row8-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -1995,37 +2026,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row8-tab6" role="tabpanel" aria-labelledby="row8-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-trec-news.sparseup-v2 \
-  --topics beir-v1.0.0-trec-news-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.trec-news.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-trec-news-test \
-  run.beir.sparseup-v2.trec-news.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-trec-news-test \
-  run.beir.sparseup-v2.trec-news.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-trec-news-test \
-  run.beir.sparseup-v2.trec-news.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -2045,14 +2045,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.495</td>
 <td>   0.434</td>
 <td></td>
+<td>   0.577</td>
+<td>   0.520</td>
+<td></td>
 <td>   0.575</td>
 <td>   0.502</td>
 <td></td>
 <td>   0.444</td>
 <td>   0.351</td>
-<td></td>
-<td>   0.577</td>
-<td>   0.520</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -2071,13 +2071,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row9-tab3-header" data-mdb-toggle="tab" href="#row9-tab3" role="tab" aria-controls="row9-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row9-tab4-header" data-mdb-toggle="tab" href="#row9-tab4" role="tab" aria-controls="row9-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row9-tab4-header" data-mdb-toggle="tab" href="#row9-tab4" role="tab" aria-controls="row9-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row9-tab5-header" data-mdb-toggle="tab" href="#row9-tab5" role="tab" aria-controls="row9-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row9-tab5-header" data-mdb-toggle="tab" href="#row9-tab5" role="tab" aria-controls="row9-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row9-tab6-header" data-mdb-toggle="tab" href="#row9-tab6" role="tab" aria-controls="row9-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row9-tab6-header" data-mdb-toggle="tab" href="#row9-tab6" role="tab" aria-controls="row9-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -2181,6 +2181,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-robust04.sparseup-v2 \
+  --topics beir-v1.0.0-robust04-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.robust04.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-robust04-test \
+  run.beir.sparseup-v2.robust04.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-robust04-test \
+  run.beir.sparseup-v2.robust04.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-robust04-test \
+  run.beir.sparseup-v2.robust04.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row9-tab5" role="tabpanel" aria-labelledby="row9-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-robust04.slideon \
   --topics beir-v1.0.0-robust04-test \
   --encoder lightonai/SlideOn \
@@ -2206,7 +2237,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row9-tab5" role="tabpanel" aria-labelledby="row9-tab5">
+  <div class="tab-pane fade" id="row9-tab6" role="tabpanel" aria-labelledby="row9-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -2237,37 +2268,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row9-tab6" role="tabpanel" aria-labelledby="row9-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-robust04.sparseup-v2 \
-  --topics beir-v1.0.0-robust04-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.robust04.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-robust04-test \
-  run.beir.sparseup-v2.robust04.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-robust04-test \
-  run.beir.sparseup-v2.robust04.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-robust04-test \
-  run.beir.sparseup-v2.robust04.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -2287,14 +2287,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.487</td>
 <td>   0.982</td>
 <td></td>
+<td>   0.562</td>
+<td>   0.993</td>
+<td></td>
 <td>   0.523</td>
 <td>   0.989</td>
 <td></td>
 <td>   0.636</td>
 <td>   0.992</td>
-<td></td>
-<td>   0.562</td>
-<td>   0.993</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -2313,13 +2313,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row10-tab3-header" data-mdb-toggle="tab" href="#row10-tab3" role="tab" aria-controls="row10-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row10-tab4-header" data-mdb-toggle="tab" href="#row10-tab4" role="tab" aria-controls="row10-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row10-tab4-header" data-mdb-toggle="tab" href="#row10-tab4" role="tab" aria-controls="row10-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row10-tab5-header" data-mdb-toggle="tab" href="#row10-tab5" role="tab" aria-controls="row10-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row10-tab5-header" data-mdb-toggle="tab" href="#row10-tab5" role="tab" aria-controls="row10-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row10-tab6-header" data-mdb-toggle="tab" href="#row10-tab6" role="tab" aria-controls="row10-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row10-tab6-header" data-mdb-toggle="tab" href="#row10-tab6" role="tab" aria-controls="row10-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -2423,6 +2423,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-arguana.sparseup-v2 \
+  --topics beir-v1.0.0-arguana-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.arguana.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-arguana-test \
+  run.beir.sparseup-v2.arguana.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-arguana-test \
+  run.beir.sparseup-v2.arguana.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-arguana-test \
+  run.beir.sparseup-v2.arguana.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row10-tab5" role="tabpanel" aria-labelledby="row10-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-arguana.slideon \
   --topics beir-v1.0.0-arguana-test \
   --encoder lightonai/SlideOn \
@@ -2448,7 +2479,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row10-tab5" role="tabpanel" aria-labelledby="row10-tab5">
+  <div class="tab-pane fade" id="row10-tab6" role="tabpanel" aria-labelledby="row10-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -2479,37 +2510,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row10-tab6" role="tabpanel" aria-labelledby="row10-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-arguana.sparseup-v2 \
-  --topics beir-v1.0.0-arguana-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.arguana.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-arguana-test \
-  run.beir.sparseup-v2.arguana.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-arguana-test \
-  run.beir.sparseup-v2.arguana.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-arguana-test \
-  run.beir.sparseup-v2.arguana.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -2529,14 +2529,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.309</td>
 <td>   0.513</td>
 <td></td>
+<td>   0.383</td>
+<td>   0.593</td>
+<td></td>
 <td>   0.341</td>
 <td>   0.556</td>
 <td></td>
 <td>   0.257</td>
 <td>   0.487</td>
-<td></td>
-<td>   0.383</td>
-<td>   0.593</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -2555,13 +2555,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row11-tab3-header" data-mdb-toggle="tab" href="#row11-tab3" role="tab" aria-controls="row11-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row11-tab4-header" data-mdb-toggle="tab" href="#row11-tab4" role="tab" aria-controls="row11-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row11-tab4-header" data-mdb-toggle="tab" href="#row11-tab4" role="tab" aria-controls="row11-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row11-tab5-header" data-mdb-toggle="tab" href="#row11-tab5" role="tab" aria-controls="row11-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row11-tab5-header" data-mdb-toggle="tab" href="#row11-tab5" role="tab" aria-controls="row11-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row11-tab6-header" data-mdb-toggle="tab" href="#row11-tab6" role="tab" aria-controls="row11-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row11-tab6-header" data-mdb-toggle="tab" href="#row11-tab6" role="tab" aria-controls="row11-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -2665,6 +2665,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-webis-touche2020.sparseup-v2 \
+  --topics beir-v1.0.0-webis-touche2020-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.webis-touche2020.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-webis-touche2020-test \
+  run.beir.sparseup-v2.webis-touche2020.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-webis-touche2020-test \
+  run.beir.sparseup-v2.webis-touche2020.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-webis-touche2020-test \
+  run.beir.sparseup-v2.webis-touche2020.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row11-tab5" role="tabpanel" aria-labelledby="row11-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-webis-touche2020.slideon \
   --topics beir-v1.0.0-webis-touche2020-test \
   --encoder lightonai/SlideOn \
@@ -2690,7 +2721,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row11-tab5" role="tabpanel" aria-labelledby="row11-tab5">
+  <div class="tab-pane fade" id="row11-tab6" role="tabpanel" aria-labelledby="row11-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -2721,37 +2752,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row11-tab6" role="tabpanel" aria-labelledby="row11-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-webis-touche2020.sparseup-v2 \
-  --topics beir-v1.0.0-webis-touche2020-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.webis-touche2020.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-webis-touche2020-test \
-  run.beir.sparseup-v2.webis-touche2020.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-webis-touche2020-test \
-  run.beir.sparseup-v2.webis-touche2020.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-webis-touche2020-test \
-  run.beir.sparseup-v2.webis-touche2020.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -2771,14 +2771,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.344</td>
 <td>   0.657</td>
 <td></td>
+<td>   0.432</td>
+<td>   0.779</td>
+<td></td>
 <td>   0.425</td>
 <td>   0.772</td>
 <td></td>
 <td>   0.424</td>
 <td>   0.762</td>
-<td></td>
-<td>   0.432</td>
-<td>   0.779</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -2797,13 +2797,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row25-tab3-header" data-mdb-toggle="tab" href="#row25-tab3" role="tab" aria-controls="row25-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row25-tab4-header" data-mdb-toggle="tab" href="#row25-tab4" role="tab" aria-controls="row25-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row25-tab4-header" data-mdb-toggle="tab" href="#row25-tab4" role="tab" aria-controls="row25-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row25-tab5-header" data-mdb-toggle="tab" href="#row25-tab5" role="tab" aria-controls="row25-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row25-tab5-header" data-mdb-toggle="tab" href="#row25-tab5" role="tab" aria-controls="row25-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row25-tab6-header" data-mdb-toggle="tab" href="#row25-tab6" role="tab" aria-controls="row25-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row25-tab6-header" data-mdb-toggle="tab" href="#row25-tab6" role="tab" aria-controls="row25-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -4049,6 +4049,425 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-android.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-android-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-android.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-english.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-english-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-english.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-gaming.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-gaming-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-gaming.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-gis.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-gis-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-gis.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-mathematica.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-mathematica-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-mathematica.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-physics.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-physics-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-physics.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-programmers.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-programmers-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-programmers.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-stats.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-stats-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-stats.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-tex.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-tex-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-tex.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-unix.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-unix-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-unix.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-webmasters.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-webmasters-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-webmasters.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-wordpress.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-wordpress-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-wordpress.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+
+
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row25-tab5" role="tabpanel" aria-labelledby="row25-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-android.slideon \
   --topics beir-v1.0.0-cqadupstack-android-test \
   --encoder lightonai/SlideOn \
@@ -4462,7 +4881,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row25-tab5" role="tabpanel" aria-labelledby="row25-tab5">
+  <div class="tab-pane fade" id="row25-tab6" role="tabpanel" aria-labelledby="row25-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -4881,425 +5300,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row25-tab6" role="tabpanel" aria-labelledby="row25-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-android.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-android-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-android.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-english.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-english-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-english.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-gaming.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-gaming-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-gaming.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-gis.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-gis-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-gis.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-mathematica.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-mathematica-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-mathematica.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-physics.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-physics-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-physics.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-programmers.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-programmers-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-programmers.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-stats.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-stats-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-stats.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-tex.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-tex-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-tex.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-unix.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-unix-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-unix.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-webmasters.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-webmasters-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-webmasters.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-wordpress.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-wordpress-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-wordpress.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-
-
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -5319,14 +5319,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.814</td>
 <td>   0.986</td>
 <td></td>
+<td>   0.871</td>
+<td>   0.994</td>
+<td></td>
 <td>   0.859</td>
 <td>   0.994</td>
 <td></td>
 <td>   0.889</td>
 <td>   0.997</td>
-<td></td>
-<td>   0.871</td>
-<td>   0.994</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -5345,13 +5345,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row24-tab3-header" data-mdb-toggle="tab" href="#row24-tab3" role="tab" aria-controls="row24-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row24-tab4-header" data-mdb-toggle="tab" href="#row24-tab4" role="tab" aria-controls="row24-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row24-tab4-header" data-mdb-toggle="tab" href="#row24-tab4" role="tab" aria-controls="row24-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row24-tab5-header" data-mdb-toggle="tab" href="#row24-tab5" role="tab" aria-controls="row24-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row24-tab5-header" data-mdb-toggle="tab" href="#row24-tab5" role="tab" aria-controls="row24-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row24-tab6-header" data-mdb-toggle="tab" href="#row24-tab6" role="tab" aria-controls="row24-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row24-tab6-header" data-mdb-toggle="tab" href="#row24-tab6" role="tab" aria-controls="row24-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -5455,6 +5455,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-quora.sparseup-v2 \
+  --topics beir-v1.0.0-quora-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.quora.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-quora-test \
+  run.beir.sparseup-v2.quora.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-quora-test \
+  run.beir.sparseup-v2.quora.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-quora-test \
+  run.beir.sparseup-v2.quora.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row24-tab5" role="tabpanel" aria-labelledby="row24-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-quora.slideon \
   --topics beir-v1.0.0-quora-test \
   --encoder lightonai/SlideOn \
@@ -5480,7 +5511,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row24-tab5" role="tabpanel" aria-labelledby="row24-tab5">
+  <div class="tab-pane fade" id="row24-tab6" role="tabpanel" aria-labelledby="row24-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -5511,37 +5542,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row24-tab6" role="tabpanel" aria-labelledby="row24-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-quora.sparseup-v2 \
-  --topics beir-v1.0.0-quora-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.quora.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-quora-test \
-  run.beir.sparseup-v2.quora.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-quora-test \
-  run.beir.sparseup-v2.quora.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-quora-test \
-  run.beir.sparseup-v2.quora.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -5561,14 +5561,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.448</td>
 <td>   0.570</td>
 <td></td>
+<td>   0.475</td>
+<td>   0.605</td>
+<td></td>
 <td>   0.485</td>
 <td>   0.608</td>
 <td></td>
 <td>   0.407</td>
 <td>   0.530</td>
-<td></td>
-<td>   0.475</td>
-<td>   0.605</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -5587,13 +5587,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row26-tab3-header" data-mdb-toggle="tab" href="#row26-tab3" role="tab" aria-controls="row26-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row26-tab4-header" data-mdb-toggle="tab" href="#row26-tab4" role="tab" aria-controls="row26-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row26-tab4-header" data-mdb-toggle="tab" href="#row26-tab4" role="tab" aria-controls="row26-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row26-tab5-header" data-mdb-toggle="tab" href="#row26-tab5" role="tab" aria-controls="row26-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row26-tab5-header" data-mdb-toggle="tab" href="#row26-tab5" role="tab" aria-controls="row26-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row26-tab6-header" data-mdb-toggle="tab" href="#row26-tab6" role="tab" aria-controls="row26-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row26-tab6-header" data-mdb-toggle="tab" href="#row26-tab6" role="tab" aria-controls="row26-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -5697,6 +5697,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-dbpedia-entity.sparseup-v2 \
+  --topics beir-v1.0.0-dbpedia-entity-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.dbpedia-entity.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-dbpedia-entity-test \
+  run.beir.sparseup-v2.dbpedia-entity.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-dbpedia-entity-test \
+  run.beir.sparseup-v2.dbpedia-entity.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-dbpedia-entity-test \
+  run.beir.sparseup-v2.dbpedia-entity.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row26-tab5" role="tabpanel" aria-labelledby="row26-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-dbpedia-entity.slideon \
   --topics beir-v1.0.0-dbpedia-entity-test \
   --encoder lightonai/SlideOn \
@@ -5722,7 +5753,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row26-tab5" role="tabpanel" aria-labelledby="row26-tab5">
+  <div class="tab-pane fade" id="row26-tab6" role="tabpanel" aria-labelledby="row26-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -5753,37 +5784,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row26-tab6" role="tabpanel" aria-labelledby="row26-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-dbpedia-entity.sparseup-v2 \
-  --topics beir-v1.0.0-dbpedia-entity-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.dbpedia-entity.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-dbpedia-entity-test \
-  run.beir.sparseup-v2.dbpedia-entity.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-dbpedia-entity-test \
-  run.beir.sparseup-v2.dbpedia-entity.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-dbpedia-entity-test \
-  run.beir.sparseup-v2.dbpedia-entity.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -5803,14 +5803,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.157</td>
 <td>   0.367</td>
 <td></td>
+<td>   0.204</td>
+<td>   0.474</td>
+<td></td>
 <td>   0.201</td>
 <td>   0.471</td>
 <td></td>
 <td>   0.217</td>
 <td>   0.496</td>
-<td></td>
-<td>   0.204</td>
-<td>   0.474</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -5829,13 +5829,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row27-tab3-header" data-mdb-toggle="tab" href="#row27-tab3" role="tab" aria-controls="row27-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row27-tab4-header" data-mdb-toggle="tab" href="#row27-tab4" role="tab" aria-controls="row27-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row27-tab4-header" data-mdb-toggle="tab" href="#row27-tab4" role="tab" aria-controls="row27-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row27-tab5-header" data-mdb-toggle="tab" href="#row27-tab5" role="tab" aria-controls="row27-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row27-tab5-header" data-mdb-toggle="tab" href="#row27-tab5" role="tab" aria-controls="row27-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row27-tab6-header" data-mdb-toggle="tab" href="#row27-tab6" role="tab" aria-controls="row27-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row27-tab6-header" data-mdb-toggle="tab" href="#row27-tab6" role="tab" aria-controls="row27-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -5939,6 +5939,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-scidocs.sparseup-v2 \
+  --topics beir-v1.0.0-scidocs-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.scidocs.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-scidocs-test \
+  run.beir.sparseup-v2.scidocs.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-scidocs-test \
+  run.beir.sparseup-v2.scidocs.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-scidocs-test \
+  run.beir.sparseup-v2.scidocs.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row27-tab5" role="tabpanel" aria-labelledby="row27-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-scidocs.slideon \
   --topics beir-v1.0.0-scidocs-test \
   --encoder lightonai/SlideOn \
@@ -5964,7 +5995,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row27-tab5" role="tabpanel" aria-labelledby="row27-tab5">
+  <div class="tab-pane fade" id="row27-tab6" role="tabpanel" aria-labelledby="row27-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -5995,37 +6026,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row27-tab6" role="tabpanel" aria-labelledby="row27-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-scidocs.sparseup-v2 \
-  --topics beir-v1.0.0-scidocs-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.scidocs.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-scidocs-test \
-  run.beir.sparseup-v2.scidocs.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-scidocs-test \
-  run.beir.sparseup-v2.scidocs.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-scidocs-test \
-  run.beir.sparseup-v2.scidocs.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -6045,14 +6045,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.801</td>
 <td>   0.955</td>
 <td></td>
+<td>   0.915</td>
+<td>   0.980</td>
+<td></td>
 <td>   0.919</td>
 <td>   0.984</td>
 <td></td>
 <td>   0.863</td>
 <td>   0.972</td>
-<td></td>
-<td>   0.915</td>
-<td>   0.980</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -6071,13 +6071,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row28-tab3-header" data-mdb-toggle="tab" href="#row28-tab3" role="tab" aria-controls="row28-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row28-tab4-header" data-mdb-toggle="tab" href="#row28-tab4" role="tab" aria-controls="row28-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row28-tab4-header" data-mdb-toggle="tab" href="#row28-tab4" role="tab" aria-controls="row28-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row28-tab5-header" data-mdb-toggle="tab" href="#row28-tab5" role="tab" aria-controls="row28-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row28-tab5-header" data-mdb-toggle="tab" href="#row28-tab5" role="tab" aria-controls="row28-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row28-tab6-header" data-mdb-toggle="tab" href="#row28-tab6" role="tab" aria-controls="row28-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row28-tab6-header" data-mdb-toggle="tab" href="#row28-tab6" role="tab" aria-controls="row28-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -6181,6 +6181,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-fever.sparseup-v2 \
+  --topics beir-v1.0.0-fever-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.fever.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-fever-test \
+  run.beir.sparseup-v2.fever.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-fever-test \
+  run.beir.sparseup-v2.fever.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-fever-test \
+  run.beir.sparseup-v2.fever.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row28-tab5" role="tabpanel" aria-labelledby="row28-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-fever.slideon \
   --topics beir-v1.0.0-fever-test \
   --encoder lightonai/SlideOn \
@@ -6206,7 +6237,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row28-tab5" role="tabpanel" aria-labelledby="row28-tab5">
+  <div class="tab-pane fade" id="row28-tab6" role="tabpanel" aria-labelledby="row28-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -6237,37 +6268,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row28-tab6" role="tabpanel" aria-labelledby="row28-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-fever.sparseup-v2 \
-  --topics beir-v1.0.0-fever-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.fever.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-fever-test \
-  run.beir.sparseup-v2.fever.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-fever-test \
-  run.beir.sparseup-v2.fever.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-fever-test \
-  run.beir.sparseup-v2.fever.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -6287,14 +6287,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.263</td>
 <td>   0.574</td>
 <td></td>
+<td>   0.410</td>
+<td>   0.703</td>
+<td></td>
 <td>   0.430</td>
 <td>   0.730</td>
 <td></td>
 <td>   0.312</td>
 <td>   0.636</td>
-<td></td>
-<td>   0.410</td>
-<td>   0.703</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -6313,13 +6313,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row29-tab3-header" data-mdb-toggle="tab" href="#row29-tab3" role="tab" aria-controls="row29-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row29-tab4-header" data-mdb-toggle="tab" href="#row29-tab4" role="tab" aria-controls="row29-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row29-tab4-header" data-mdb-toggle="tab" href="#row29-tab4" role="tab" aria-controls="row29-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row29-tab5-header" data-mdb-toggle="tab" href="#row29-tab5" role="tab" aria-controls="row29-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row29-tab5-header" data-mdb-toggle="tab" href="#row29-tab5" role="tab" aria-controls="row29-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row29-tab6-header" data-mdb-toggle="tab" href="#row29-tab6" role="tab" aria-controls="row29-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row29-tab6-header" data-mdb-toggle="tab" href="#row29-tab6" role="tab" aria-controls="row29-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -6423,6 +6423,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-climate-fever.sparseup-v2 \
+  --topics beir-v1.0.0-climate-fever-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.climate-fever.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-climate-fever-test \
+  run.beir.sparseup-v2.climate-fever.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-climate-fever-test \
+  run.beir.sparseup-v2.climate-fever.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-climate-fever-test \
+  run.beir.sparseup-v2.climate-fever.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row29-tab5" role="tabpanel" aria-labelledby="row29-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-climate-fever.slideon \
   --topics beir-v1.0.0-climate-fever-test \
   --encoder lightonai/SlideOn \
@@ -6448,7 +6479,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row29-tab5" role="tabpanel" aria-labelledby="row29-tab5">
+  <div class="tab-pane fade" id="row29-tab6" role="tabpanel" aria-labelledby="row29-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -6479,37 +6510,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row29-tab6" role="tabpanel" aria-labelledby="row29-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-climate-fever.sparseup-v2 \
-  --topics beir-v1.0.0-climate-fever-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.climate-fever.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-climate-fever-test \
-  run.beir.sparseup-v2.climate-fever.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-climate-fever-test \
-  run.beir.sparseup-v2.climate-fever.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-climate-fever-test \
-  run.beir.sparseup-v2.climate-fever.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -6530,13 +6530,13 @@ python -m pyserini.eval.trec_eval \
 <td>   0.936</td>
 <td></td>
 <td>   0.750</td>
+<td>   0.983</td>
+<td></td>
+<td>   0.750</td>
 <td>   0.967</td>
 <td></td>
 <td>   0.741</td>
 <td>   0.967</td>
-<td></td>
-<td>   0.750</td>
-<td>   0.983</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -6555,13 +6555,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row30-tab3-header" data-mdb-toggle="tab" href="#row30-tab3" role="tab" aria-controls="row30-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row30-tab4-header" data-mdb-toggle="tab" href="#row30-tab4" role="tab" aria-controls="row30-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row30-tab4-header" data-mdb-toggle="tab" href="#row30-tab4" role="tab" aria-controls="row30-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row30-tab5-header" data-mdb-toggle="tab" href="#row30-tab5" role="tab" aria-controls="row30-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row30-tab5-header" data-mdb-toggle="tab" href="#row30-tab5" role="tab" aria-controls="row30-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row30-tab6-header" data-mdb-toggle="tab" href="#row30-tab6" role="tab" aria-controls="row30-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row30-tab6-header" data-mdb-toggle="tab" href="#row30-tab6" role="tab" aria-controls="row30-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -6665,6 +6665,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-scifact.sparseup-v2 \
+  --topics beir-v1.0.0-scifact-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.scifact.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-scifact-test \
+  run.beir.sparseup-v2.scifact.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-scifact-test \
+  run.beir.sparseup-v2.scifact.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-scifact-test \
+  run.beir.sparseup-v2.scifact.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row30-tab5" role="tabpanel" aria-labelledby="row30-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-scifact.slideon \
   --topics beir-v1.0.0-scifact-test \
   --encoder lightonai/SlideOn \
@@ -6690,7 +6721,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row30-tab5" role="tabpanel" aria-labelledby="row30-tab5">
+  <div class="tab-pane fade" id="row30-tab6" role="tabpanel" aria-labelledby="row30-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -6721,37 +6752,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row30-tab6" role="tabpanel" aria-labelledby="row30-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-scifact.sparseup-v2 \
-  --topics beir-v1.0.0-scifact-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.scifact.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-scifact-test \
-  run.beir.sparseup-v2.scifact.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-scifact-test \
-  run.beir.sparseup-v2.scifact.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-scifact-test \
-  run.beir.sparseup-v2.scifact.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -6771,14 +6771,14 @@ python -m pyserini.eval.trec_eval \
 <td>0.487</td>
 <td>0.632</td>
 <td></td>
+<td>0.560</td>
+<td>0.698</td>
+<td></td>
 <td>0.552</td>
 <td>0.691</td>
 <td></td>
 <td>0.509</td>
 <td>0.648</td>
-<td></td>
-<td>0.560</td>
-<td>0.698</td>
 </tr>
 
 
@@ -6801,9 +6801,9 @@ python -m pyserini.eval.trec_eval \
         <th class="headertop" colspan="3"><b>BM25 Flat</b></th>
         <th class="headertop" colspan="3"><b>BM25 MF</b></th>
         <th class="headertop" colspan="3"><b><a href="https://huggingface.co/naver/splade-v3">SPLADE-v3</a></b></th>
+        <th class="headertop" colspan="3"><b><a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a></b></th>
         <th class="headertop" colspan="3"><b><a href="https://huggingface.co/blog/lightonai/slideon-mslideon">SlideOn</a></b></th>
-        <th class="headertop" colspan="3"><b><a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BGE</a></b></th>
-        <th class="headertop" colspan="2"><b><a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2">SPARSEUP-v2</a></b></th>
+        <th class="headertop" colspan="2"><b><a href="https://huggingface.co/BAAI/bge-base-en-v1.5">BGE</a></b></th>
       </tr>
       <tr>
         <th class="headerbottom" scope="col"></th>
@@ -6842,14 +6842,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.411</td>
 <td>   0.742</td>
 <td></td>
+<td>   0.501</td>
+<td>   0.843</td>
+<td></td>
 <td>   0.477</td>
 <td>   0.830</td>
 <td></td>
 <td>   0.508</td>
 <td>   0.845</td>
-<td></td>
-<td>   0.501</td>
-<td>   0.843</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -6868,13 +6868,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row12-tab3-header" data-mdb-toggle="tab" href="#row12-tab3" role="tab" aria-controls="row12-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row12-tab4-header" data-mdb-toggle="tab" href="#row12-tab4" role="tab" aria-controls="row12-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row12-tab4-header" data-mdb-toggle="tab" href="#row12-tab4" role="tab" aria-controls="row12-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row12-tab5-header" data-mdb-toggle="tab" href="#row12-tab5" role="tab" aria-controls="row12-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row12-tab5-header" data-mdb-toggle="tab" href="#row12-tab5" role="tab" aria-controls="row12-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row12-tab6-header" data-mdb-toggle="tab" href="#row12-tab6" role="tab" aria-controls="row12-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row12-tab6-header" data-mdb-toggle="tab" href="#row12-tab6" role="tab" aria-controls="row12-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -6978,6 +6978,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-android.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-android-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-android.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-android-test \
+  run.beir.sparseup-v2.cqadupstack-android.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row12-tab5" role="tabpanel" aria-labelledby="row12-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-android.slideon \
   --topics beir-v1.0.0-cqadupstack-android-test \
   --encoder lightonai/SlideOn \
@@ -7003,7 +7034,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row12-tab5" role="tabpanel" aria-labelledby="row12-tab5">
+  <div class="tab-pane fade" id="row12-tab6" role="tabpanel" aria-labelledby="row12-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -7034,37 +7065,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row12-tab6" role="tabpanel" aria-labelledby="row12-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-android.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-android-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-android.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-android-test \
-  run.beir.sparseup-v2.cqadupstack-android.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -7084,14 +7084,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.425</td>
 <td>   0.696</td>
 <td></td>
+<td>   0.517</td>
+<td>   0.797</td>
+<td></td>
 <td>   0.515</td>
 <td>   0.798</td>
 <td></td>
 <td>   0.486</td>
 <td>   0.759</td>
-<td></td>
-<td>   0.517</td>
-<td>   0.797</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -7110,13 +7110,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row13-tab3-header" data-mdb-toggle="tab" href="#row13-tab3" role="tab" aria-controls="row13-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row13-tab4-header" data-mdb-toggle="tab" href="#row13-tab4" role="tab" aria-controls="row13-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row13-tab4-header" data-mdb-toggle="tab" href="#row13-tab4" role="tab" aria-controls="row13-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row13-tab5-header" data-mdb-toggle="tab" href="#row13-tab5" role="tab" aria-controls="row13-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row13-tab5-header" data-mdb-toggle="tab" href="#row13-tab5" role="tab" aria-controls="row13-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row13-tab6-header" data-mdb-toggle="tab" href="#row13-tab6" role="tab" aria-controls="row13-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row13-tab6-header" data-mdb-toggle="tab" href="#row13-tab6" role="tab" aria-controls="row13-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -7220,6 +7220,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-english.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-english-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-english.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-english-test \
+  run.beir.sparseup-v2.cqadupstack-english.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row13-tab5" role="tabpanel" aria-labelledby="row13-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-english.slideon \
   --topics beir-v1.0.0-cqadupstack-english-test \
   --encoder lightonai/SlideOn \
@@ -7245,7 +7276,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row13-tab5" role="tabpanel" aria-labelledby="row13-tab5">
+  <div class="tab-pane fade" id="row13-tab6" role="tabpanel" aria-labelledby="row13-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -7276,37 +7307,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row13-tab6" role="tabpanel" aria-labelledby="row13-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-english.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-english-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-english.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-english-test \
-  run.beir.sparseup-v2.cqadupstack-english.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -7326,14 +7326,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.519</td>
 <td>   0.825</td>
 <td></td>
+<td>   0.603</td>
+<td>   0.897</td>
+<td></td>
 <td>   0.602</td>
 <td>   0.895</td>
 <td></td>
 <td>   0.597</td>
 <td>   0.904</td>
-<td></td>
-<td>   0.603</td>
-<td>   0.897</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -7352,13 +7352,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row14-tab3-header" data-mdb-toggle="tab" href="#row14-tab3" role="tab" aria-controls="row14-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row14-tab4-header" data-mdb-toggle="tab" href="#row14-tab4" role="tab" aria-controls="row14-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row14-tab4-header" data-mdb-toggle="tab" href="#row14-tab4" role="tab" aria-controls="row14-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row14-tab5-header" data-mdb-toggle="tab" href="#row14-tab5" role="tab" aria-controls="row14-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row14-tab5-header" data-mdb-toggle="tab" href="#row14-tab5" role="tab" aria-controls="row14-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row14-tab6-header" data-mdb-toggle="tab" href="#row14-tab6" role="tab" aria-controls="row14-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row14-tab6-header" data-mdb-toggle="tab" href="#row14-tab6" role="tab" aria-controls="row14-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -7462,6 +7462,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-gaming.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-gaming-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-gaming.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-gaming-test \
+  run.beir.sparseup-v2.cqadupstack-gaming.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row14-tab5" role="tabpanel" aria-labelledby="row14-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-gaming.slideon \
   --topics beir-v1.0.0-cqadupstack-gaming-test \
   --encoder lightonai/SlideOn \
@@ -7487,7 +7518,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row14-tab5" role="tabpanel" aria-labelledby="row14-tab5">
+  <div class="tab-pane fade" id="row14-tab6" role="tabpanel" aria-labelledby="row14-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -7518,37 +7549,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row14-tab6" role="tabpanel" aria-labelledby="row14-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-gaming.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-gaming-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-gaming.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-gaming-test \
-  run.beir.sparseup-v2.cqadupstack-gaming.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -7568,14 +7568,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.324</td>
 <td>   0.645</td>
 <td></td>
+<td>   0.430</td>
+<td>   0.799</td>
+<td></td>
 <td>   0.419</td>
 <td>   0.778</td>
 <td></td>
 <td>   0.413</td>
 <td>   0.768</td>
-<td></td>
-<td>   0.430</td>
-<td>   0.799</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -7594,13 +7594,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row15-tab3-header" data-mdb-toggle="tab" href="#row15-tab3" role="tab" aria-controls="row15-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row15-tab4-header" data-mdb-toggle="tab" href="#row15-tab4" role="tab" aria-controls="row15-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row15-tab4-header" data-mdb-toggle="tab" href="#row15-tab4" role="tab" aria-controls="row15-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row15-tab5-header" data-mdb-toggle="tab" href="#row15-tab5" role="tab" aria-controls="row15-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row15-tab5-header" data-mdb-toggle="tab" href="#row15-tab5" role="tab" aria-controls="row15-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row15-tab6-header" data-mdb-toggle="tab" href="#row15-tab6" role="tab" aria-controls="row15-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row15-tab6-header" data-mdb-toggle="tab" href="#row15-tab6" role="tab" aria-controls="row15-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -7704,6 +7704,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-gis.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-gis-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-gis.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-gis-test \
+  run.beir.sparseup-v2.cqadupstack-gis.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row15-tab5" role="tabpanel" aria-labelledby="row15-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-gis.slideon \
   --topics beir-v1.0.0-cqadupstack-gis-test \
   --encoder lightonai/SlideOn \
@@ -7729,7 +7760,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row15-tab5" role="tabpanel" aria-labelledby="row15-tab5">
+  <div class="tab-pane fade" id="row15-tab6" role="tabpanel" aria-labelledby="row15-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -7760,37 +7791,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row15-tab6" role="tabpanel" aria-labelledby="row15-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-gis.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-gis-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-gis.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-gis-test \
-  run.beir.sparseup-v2.cqadupstack-gis.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -7810,14 +7810,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.244</td>
 <td>   0.577</td>
 <td></td>
+<td>   0.330</td>
+<td>   0.708</td>
+<td></td>
 <td>   0.314</td>
 <td>   0.696</td>
 <td></td>
 <td>   0.316</td>
 <td>   0.692</td>
-<td></td>
-<td>   0.330</td>
-<td>   0.708</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -7836,13 +7836,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row16-tab3-header" data-mdb-toggle="tab" href="#row16-tab3" role="tab" aria-controls="row16-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row16-tab4-header" data-mdb-toggle="tab" href="#row16-tab4" role="tab" aria-controls="row16-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row16-tab4-header" data-mdb-toggle="tab" href="#row16-tab4" role="tab" aria-controls="row16-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row16-tab5-header" data-mdb-toggle="tab" href="#row16-tab5" role="tab" aria-controls="row16-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row16-tab5-header" data-mdb-toggle="tab" href="#row16-tab5" role="tab" aria-controls="row16-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row16-tab6-header" data-mdb-toggle="tab" href="#row16-tab6" role="tab" aria-controls="row16-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row16-tab6-header" data-mdb-toggle="tab" href="#row16-tab6" role="tab" aria-controls="row16-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -7946,6 +7946,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-mathematica.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-mathematica-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-mathematica.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-mathematica-test \
+  run.beir.sparseup-v2.cqadupstack-mathematica.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row16-tab5" role="tabpanel" aria-labelledby="row16-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-mathematica.slideon \
   --topics beir-v1.0.0-cqadupstack-mathematica-test \
   --encoder lightonai/SlideOn \
@@ -7971,7 +8002,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row16-tab5" role="tabpanel" aria-labelledby="row16-tab5">
+  <div class="tab-pane fade" id="row16-tab6" role="tabpanel" aria-labelledby="row16-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -8002,37 +8033,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row16-tab6" role="tabpanel" aria-labelledby="row16-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-mathematica.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-mathematica-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-mathematica.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-mathematica-test \
-  run.beir.sparseup-v2.cqadupstack-mathematica.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -8052,14 +8052,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.375</td>
 <td>   0.725</td>
 <td></td>
+<td>   0.456</td>
+<td>   0.818</td>
+<td></td>
 <td>   0.458</td>
 <td>   0.831</td>
 <td></td>
 <td>   0.472</td>
 <td>   0.808</td>
-<td></td>
-<td>   0.456</td>
-<td>   0.818</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -8078,13 +8078,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row17-tab3-header" data-mdb-toggle="tab" href="#row17-tab3" role="tab" aria-controls="row17-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row17-tab4-header" data-mdb-toggle="tab" href="#row17-tab4" role="tab" aria-controls="row17-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row17-tab4-header" data-mdb-toggle="tab" href="#row17-tab4" role="tab" aria-controls="row17-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row17-tab5-header" data-mdb-toggle="tab" href="#row17-tab5" role="tab" aria-controls="row17-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row17-tab5-header" data-mdb-toggle="tab" href="#row17-tab5" role="tab" aria-controls="row17-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row17-tab6-header" data-mdb-toggle="tab" href="#row17-tab6" role="tab" aria-controls="row17-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row17-tab6-header" data-mdb-toggle="tab" href="#row17-tab6" role="tab" aria-controls="row17-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -8188,6 +8188,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-physics.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-physics-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-physics.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-physics-test \
+  run.beir.sparseup-v2.cqadupstack-physics.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row17-tab5" role="tabpanel" aria-labelledby="row17-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-physics.slideon \
   --topics beir-v1.0.0-cqadupstack-physics-test \
   --encoder lightonai/SlideOn \
@@ -8213,7 +8244,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row17-tab5" role="tabpanel" aria-labelledby="row17-tab5">
+  <div class="tab-pane fade" id="row17-tab6" role="tabpanel" aria-labelledby="row17-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -8244,37 +8275,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row17-tab6" role="tabpanel" aria-labelledby="row17-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-physics.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-physics-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-physics.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-physics-test \
-  run.beir.sparseup-v2.cqadupstack-physics.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -8295,13 +8295,13 @@ python -m pyserini.eval.trec_eval \
 <td>   0.682</td>
 <td></td>
 <td>   0.427</td>
+<td>   0.807</td>
+<td></td>
+<td>   0.427</td>
 <td>   0.786</td>
 <td></td>
 <td>   0.424</td>
 <td>   0.786</td>
-<td></td>
-<td>   0.427</td>
-<td>   0.807</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -8320,13 +8320,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row18-tab3-header" data-mdb-toggle="tab" href="#row18-tab3" role="tab" aria-controls="row18-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row18-tab4-header" data-mdb-toggle="tab" href="#row18-tab4" role="tab" aria-controls="row18-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row18-tab4-header" data-mdb-toggle="tab" href="#row18-tab4" role="tab" aria-controls="row18-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row18-tab5-header" data-mdb-toggle="tab" href="#row18-tab5" role="tab" aria-controls="row18-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row18-tab5-header" data-mdb-toggle="tab" href="#row18-tab5" role="tab" aria-controls="row18-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row18-tab6-header" data-mdb-toggle="tab" href="#row18-tab6" role="tab" aria-controls="row18-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row18-tab6-header" data-mdb-toggle="tab" href="#row18-tab6" role="tab" aria-controls="row18-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -8430,6 +8430,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-programmers.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-programmers-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-programmers.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-programmers-test \
+  run.beir.sparseup-v2.cqadupstack-programmers.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row18-tab5" role="tabpanel" aria-labelledby="row18-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-programmers.slideon \
   --topics beir-v1.0.0-cqadupstack-programmers-test \
   --encoder lightonai/SlideOn \
@@ -8455,7 +8486,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row18-tab5" role="tabpanel" aria-labelledby="row18-tab5">
+  <div class="tab-pane fade" id="row18-tab6" role="tabpanel" aria-labelledby="row18-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -8486,37 +8517,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row18-tab6" role="tabpanel" aria-labelledby="row18-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-programmers.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-programmers-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-programmers.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-programmers-test \
-  run.beir.sparseup-v2.cqadupstack-programmers.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -8536,14 +8536,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.314</td>
 <td>   0.596</td>
 <td></td>
+<td>   0.377</td>
+<td>   0.705</td>
+<td></td>
 <td>   0.375</td>
 <td>   0.682</td>
 <td></td>
 <td>   0.373</td>
 <td>   0.673</td>
-<td></td>
-<td>   0.377</td>
-<td>   0.705</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -8562,13 +8562,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row19-tab3-header" data-mdb-toggle="tab" href="#row19-tab3" role="tab" aria-controls="row19-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row19-tab4-header" data-mdb-toggle="tab" href="#row19-tab4" role="tab" aria-controls="row19-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row19-tab4-header" data-mdb-toggle="tab" href="#row19-tab4" role="tab" aria-controls="row19-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row19-tab5-header" data-mdb-toggle="tab" href="#row19-tab5" role="tab" aria-controls="row19-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row19-tab5-header" data-mdb-toggle="tab" href="#row19-tab5" role="tab" aria-controls="row19-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row19-tab6-header" data-mdb-toggle="tab" href="#row19-tab6" role="tab" aria-controls="row19-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row19-tab6-header" data-mdb-toggle="tab" href="#row19-tab6" role="tab" aria-controls="row19-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -8672,6 +8672,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-stats.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-stats-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-stats.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-stats-test \
+  run.beir.sparseup-v2.cqadupstack-stats.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row19-tab5" role="tabpanel" aria-labelledby="row19-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-stats.slideon \
   --topics beir-v1.0.0-cqadupstack-stats-test \
   --encoder lightonai/SlideOn \
@@ -8697,7 +8728,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row19-tab5" role="tabpanel" aria-labelledby="row19-tab5">
+  <div class="tab-pane fade" id="row19-tab6" role="tabpanel" aria-labelledby="row19-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -8728,37 +8759,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row19-tab6" role="tabpanel" aria-labelledby="row19-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-stats.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-stats-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-stats.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-stats-test \
-  run.beir.sparseup-v2.cqadupstack-stats.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -8778,14 +8778,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.249</td>
 <td>   0.526</td>
 <td></td>
+<td>   0.328</td>
+<td>   0.682</td>
+<td></td>
 <td>   0.325</td>
 <td>   0.673</td>
 <td></td>
 <td>   0.311</td>
 <td>   0.649</td>
-<td></td>
-<td>   0.328</td>
-<td>   0.682</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -8804,13 +8804,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row20-tab3-header" data-mdb-toggle="tab" href="#row20-tab3" role="tab" aria-controls="row20-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row20-tab4-header" data-mdb-toggle="tab" href="#row20-tab4" role="tab" aria-controls="row20-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row20-tab4-header" data-mdb-toggle="tab" href="#row20-tab4" role="tab" aria-controls="row20-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row20-tab5-header" data-mdb-toggle="tab" href="#row20-tab5" role="tab" aria-controls="row20-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row20-tab5-header" data-mdb-toggle="tab" href="#row20-tab5" role="tab" aria-controls="row20-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row20-tab6-header" data-mdb-toggle="tab" href="#row20-tab6" role="tab" aria-controls="row20-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row20-tab6-header" data-mdb-toggle="tab" href="#row20-tab6" role="tab" aria-controls="row20-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -8914,6 +8914,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-tex.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-tex-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-tex.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-tex-test \
+  run.beir.sparseup-v2.cqadupstack-tex.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row20-tab5" role="tabpanel" aria-labelledby="row20-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-tex.slideon \
   --topics beir-v1.0.0-cqadupstack-tex-test \
   --encoder lightonai/SlideOn \
@@ -8939,7 +8970,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row20-tab5" role="tabpanel" aria-labelledby="row20-tab5">
+  <div class="tab-pane fade" id="row20-tab6" role="tabpanel" aria-labelledby="row20-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -8970,37 +9001,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row20-tab6" role="tabpanel" aria-labelledby="row20-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-tex.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-tex-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-tex.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-tex-test \
-  run.beir.sparseup-v2.cqadupstack-tex.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -9020,14 +9020,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.320</td>
 <td>   0.625</td>
 <td></td>
+<td>   0.446</td>
+<td>   0.793</td>
+<td></td>
 <td>   0.435</td>
 <td>   0.772</td>
 <td></td>
 <td>   0.422</td>
 <td>   0.780</td>
-<td></td>
-<td>   0.446</td>
-<td>   0.793</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -9046,13 +9046,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row21-tab3-header" data-mdb-toggle="tab" href="#row21-tab3" role="tab" aria-controls="row21-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row21-tab4-header" data-mdb-toggle="tab" href="#row21-tab4" role="tab" aria-controls="row21-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row21-tab4-header" data-mdb-toggle="tab" href="#row21-tab4" role="tab" aria-controls="row21-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row21-tab5-header" data-mdb-toggle="tab" href="#row21-tab5" role="tab" aria-controls="row21-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row21-tab5-header" data-mdb-toggle="tab" href="#row21-tab5" role="tab" aria-controls="row21-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row21-tab6-header" data-mdb-toggle="tab" href="#row21-tab6" role="tab" aria-controls="row21-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row21-tab6-header" data-mdb-toggle="tab" href="#row21-tab6" role="tab" aria-controls="row21-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -9156,6 +9156,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-unix.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-unix-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-unix.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-unix-test \
+  run.beir.sparseup-v2.cqadupstack-unix.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row21-tab5" role="tabpanel" aria-labelledby="row21-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-unix.slideon \
   --topics beir-v1.0.0-cqadupstack-unix-test \
   --encoder lightonai/SlideOn \
@@ -9181,7 +9212,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row21-tab5" role="tabpanel" aria-labelledby="row21-tab5">
+  <div class="tab-pane fade" id="row21-tab6" role="tabpanel" aria-labelledby="row21-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -9212,37 +9243,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row21-tab6" role="tabpanel" aria-labelledby="row21-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-unix.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-unix-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-unix.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-unix-test \
-  run.beir.sparseup-v2.cqadupstack-unix.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -9262,14 +9262,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.325</td>
 <td>   0.664</td>
 <td></td>
+<td>   0.406</td>
+<td>   0.788</td>
+<td></td>
 <td>   0.409</td>
 <td>   0.803</td>
 <td></td>
 <td>   0.407</td>
 <td>   0.777</td>
-<td></td>
-<td>   0.406</td>
-<td>   0.788</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -9288,13 +9288,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row22-tab3-header" data-mdb-toggle="tab" href="#row22-tab3" role="tab" aria-controls="row22-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row22-tab4-header" data-mdb-toggle="tab" href="#row22-tab4" role="tab" aria-controls="row22-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row22-tab4-header" data-mdb-toggle="tab" href="#row22-tab4" role="tab" aria-controls="row22-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row22-tab5-header" data-mdb-toggle="tab" href="#row22-tab5" role="tab" aria-controls="row22-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row22-tab5-header" data-mdb-toggle="tab" href="#row22-tab5" role="tab" aria-controls="row22-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row22-tab6-header" data-mdb-toggle="tab" href="#row22-tab6" role="tab" aria-controls="row22-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row22-tab6-header" data-mdb-toggle="tab" href="#row22-tab6" role="tab" aria-controls="row22-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -9398,6 +9398,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-webmasters.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-webmasters-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-webmasters.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-webmasters-test \
+  run.beir.sparseup-v2.cqadupstack-webmasters.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row22-tab5" role="tabpanel" aria-labelledby="row22-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-webmasters.slideon \
   --topics beir-v1.0.0-cqadupstack-webmasters-test \
   --encoder lightonai/SlideOn \
@@ -9423,7 +9454,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row22-tab5" role="tabpanel" aria-labelledby="row22-tab5">
+  <div class="tab-pane fade" id="row22-tab6" role="tabpanel" aria-labelledby="row22-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -9454,37 +9485,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row22-tab6" role="tabpanel" aria-labelledby="row22-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-webmasters.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-webmasters-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-webmasters.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-webmasters-test \
-  run.beir.sparseup-v2.cqadupstack-webmasters.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -9504,14 +9504,14 @@ python -m pyserini.eval.trec_eval \
 <td>   0.281</td>
 <td>   0.583</td>
 <td></td>
+<td>   0.361</td>
+<td>   0.715</td>
+<td></td>
 <td>   0.349</td>
 <td>   0.718</td>
 <td></td>
 <td>   0.355</td>
 <td>   0.705</td>
-<td></td>
-<td>   0.361</td>
-<td>   0.715</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
@@ -9530,13 +9530,13 @@ python -m pyserini.eval.trec_eval \
     <a class="nav-link" id="row23-tab3-header" data-mdb-toggle="tab" href="#row23-tab3" role="tab" aria-controls="row23-tab3" aria-selected="false" style="text-transform:none">SPLADE-v3</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row23-tab4-header" data-mdb-toggle="tab" href="#row23-tab4" role="tab" aria-controls="row23-tab4" aria-selected="false" style="text-transform:none">SlideOn</a>
+    <a class="nav-link" id="row23-tab4-header" data-mdb-toggle="tab" href="#row23-tab4" role="tab" aria-controls="row23-tab4" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row23-tab5-header" data-mdb-toggle="tab" href="#row23-tab5" role="tab" aria-controls="row23-tab5" aria-selected="false" style="text-transform:none">BGE</a>
+    <a class="nav-link" id="row23-tab5-header" data-mdb-toggle="tab" href="#row23-tab5" role="tab" aria-controls="row23-tab5" aria-selected="false" style="text-transform:none">SlideOn</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="row23-tab6-header" data-mdb-toggle="tab" href="#row23-tab6" role="tab" aria-controls="row23-tab6" aria-selected="false" style="text-transform:none">SPARSEUP-v2</a>
+    <a class="nav-link" id="row23-tab6-header" data-mdb-toggle="tab" href="#row23-tab6" role="tab" aria-controls="row23-tab6" aria-selected="false" style="text-transform:none">BGE</a>
   </li>
 </ul>
 <!-- Tabs navs -->
@@ -9640,6 +9640,37 @@ Command to generate run:
   <blockquote class="mycode">
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
+  --index beir-v1.0.0-cqadupstack-wordpress.sparseup-v2 \
+  --topics beir-v1.0.0-cqadupstack-wordpress-test \
+  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
+  --output run.beir.sparseup-v2.cqadupstack-wordpress.txt \
+  --output-format trec \
+  --hits 1000 \
+  --impact --remove-query
+</code></pre></blockquote>
+Evaluation commands:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.eval.trec_eval \
+  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.100 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt
+
+python -m pyserini.eval.trec_eval \
+  -c -m recall.1000 beir-v1.0.0-cqadupstack-wordpress-test \
+  run.beir.sparseup-v2.cqadupstack-wordpress.txt</code></pre>
+  </blockquote>
+
+  </div>
+  <div class="tab-pane fade" id="row23-tab5" role="tabpanel" aria-labelledby="row23-tab5">
+Command to generate run:
+
+  <blockquote class="mycode">
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
   --index beir-v1.0.0-cqadupstack-wordpress.slideon \
   --topics beir-v1.0.0-cqadupstack-wordpress-test \
   --encoder lightonai/SlideOn \
@@ -9665,7 +9696,7 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row23-tab5" role="tabpanel" aria-labelledby="row23-tab5">
+  <div class="tab-pane fade" id="row23-tab6" role="tabpanel" aria-labelledby="row23-tab6">
 Command to generate run:
 
   <blockquote class="mycode">
@@ -9696,37 +9727,6 @@ python -m pyserini.eval.trec_eval \
   </blockquote>
 
   </div>
-  <div class="tab-pane fade" id="row23-tab6" role="tabpanel" aria-labelledby="row23-tab6">
-Command to generate run:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index beir-v1.0.0-cqadupstack-wordpress.sparseup-v2 \
-  --topics beir-v1.0.0-cqadupstack-wordpress-test \
-  --encoder Linkup-Platform/linkup-sparseup-embed-v2 \
-  --output run.beir.sparseup-v2.cqadupstack-wordpress.txt \
-  --output-format trec \
-  --hits 1000 \
-  --impact --remove-query
-</code></pre></blockquote>
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.trec_eval \
-  -c -m ndcg_cut.10 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.100 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt
-
-python -m pyserini.eval.trec_eval \
-  -c -m recall.1000 beir-v1.0.0-cqadupstack-wordpress-test \
-  run.beir.sparseup-v2.cqadupstack-wordpress.txt</code></pre>
-  </blockquote>
-
-  </div>
 </div>
 <!-- Tabs content -->
 
@@ -9746,14 +9746,14 @@ python -m pyserini.eval.trec_eval \
 <td>0.344</td>
 <td>0.657</td>
 <td></td>
+<td>0.432</td>
+<td>0.779</td>
+<td></td>
 <td>0.425</td>
 <td>0.772</td>
 <td></td>
 <td>0.424</td>
 <td>0.762</td>
-<td></td>
-<td>0.432</td>
-<td>0.779</td>
 </tr>
 
 
