@@ -19,7 +19,7 @@ import json
 from collections.abc import Mapping
 from urllib.request import urlopen
 
-PREBUILT_INDEXES_COMMIT = '43ea8b187c1b5c077a02342118055f19cb02f38b'
+PREBUILT_INDEXES_COMMIT = 'fce8baf36be9f665dec03766e091e776c08605ee'
 
 
 def _prebuilt_indexes_url(path):
