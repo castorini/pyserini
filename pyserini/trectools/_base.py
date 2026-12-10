@@ -22,6 +22,7 @@ from typing import List, Set, Tuple
 
 import numpy as np
 import pandas as pd
+from pandas._libs.parsers import STR_NA_VALUES
 
 
 class AggregationMethod(Enum):
@@ -32,6 +33,14 @@ class RescoreMethod(Enum):
     RRF = 'rrf'
     SCALE = 'scale'
     NORMALIZE = 'normalize'
+
+
+def _read_trec_file(filepath, columns, dtype):
+    # Document IDs are opaque strings. Keep pandas' usual missing-value handling
+    # for the other fields, including numeric scores and relevance grades.
+    na_values = {column: STR_NA_VALUES for column in columns if column != 'docid'}
+    return pd.read_csv(filepath, sep=r'\s+', names=columns, dtype=dtype,
+                       keep_default_na=False, na_values=na_values)
 
 
 class Qrels:
@@ -53,7 +62,7 @@ class Qrels:
             self.read_run(self.filepath)
 
     def read_run(self, filepath: str):
-        self.qrels_data = pd.read_csv(filepath, sep=r'\s+', names=Qrels.columns, dtype={'docid': 'str'})
+        self.qrels_data = _read_trec_file(filepath, Qrels.columns, dtype={'docid': 'str'})
 
     def get_relevance_grades(self) -> Set[str]:
         """Return a set with all relevance grades."""
@@ -107,7 +116,7 @@ class TrecRun:
         self.run_data = pd.DataFrame(columns=TrecRun.columns)
 
     def read_run(self, filepath: str, resort: bool = False) -> None:
-        self.run_data = pd.read_csv(filepath, sep=r'\s+', names=TrecRun.columns, dtype={'docid': 'str', 'score': 'float'})
+        self.run_data = _read_trec_file(filepath, TrecRun.columns, dtype={'docid': 'str', 'score': 'float'})
         if resort:
             self.run_data.sort_values(["topic", "score"], inplace=True, ascending=[True, False])
             self.run_data["rank"] = self.run_data.groupby("topic")["score"].rank(ascending=False,method='first')
