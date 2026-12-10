@@ -1,0 +1,781 @@
+conditions:
+  - name: clip-sf-large
+    display: clip-sf-large
+    command: python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --encoder-class uniir --encoder clip_sf_large --index $index --topics-format mbeir --topics $topics --output-format trec --output $output --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
+    topics:
+      - display: union_cirr_task7
+        dataset: cirr_task7
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-cirr_task7-test
+        eval_key: m-beir-cirr-task7
+        metric_definitions: &mbeir_metrics
+          R@5: -c -m recall.5
+          R@10: -c -m recall.10
+          S@5: -c -m success.5
+          S@10: -c -m success.10
+        scores:
+          - R@5: 0.4373
+            R@10: 0.5634
+            S@5: 0.4379
+            S@10: 0.5638
+      - display: union_edis_task2
+        dataset: edis_task2
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-edis_task2-test
+        eval_key: m-beir-edis-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3209
+            R@10: 0.4539
+            S@5: 0.5251
+            S@10: 0.6390
+      - display: union_fashion200k_task0
+        dataset: fashion200k_task0
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-fashion200k_task0-test
+        eval_key: m-beir-fashion200k-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.0731
+            R@10: 0.1128
+            S@5: 0.1239
+            S@10: 0.1786
+      - display: union_fashion200k_task3
+        dataset: fashion200k_task3
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-fashion200k_task3-test
+        eval_key: m-beir-fashion200k-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1258
+            R@10: 0.1804
+            S@5: 0.1258
+            S@10: 0.1804
+      - display: union_fashioniq_task7
+        dataset: fashioniq_task7
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-fashioniq_task7-test
+        eval_key: m-beir-fashioniq-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1755
+            R@10: 0.2423
+            S@5: 0.1756
+            S@10: 0.2424
+      - display: union_infoseek_task6
+        dataset: infoseek_task6
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-infoseek_task6-test
+        eval_key: m-beir-infoseek-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1334
+            R@10: 0.2046
+            S@5: 0.2220
+            S@10: 0.2923
+      - display: union_infoseek_task8
+        dataset: infoseek_task8
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-infoseek_task8-test
+        eval_key: m-beir-infoseek-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2667
+            R@10: 0.3873
+            S@5: 0.4435
+            S@10: 0.5334
+      - display: union_mscoco_task0
+        dataset: mscoco_task0
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-mscoco_task0-test
+        eval_key: m-beir-mscoco-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.7161
+            R@10: 0.8008
+            S@5: 0.7172
+            S@10: 0.8022
+      - display: union_mscoco_task3
+        dataset: mscoco_task3
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-mscoco_task3-test
+        eval_key: m-beir-mscoco-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5225
+            R@10: 0.6718
+            S@5: 0.9158
+            S@10: 0.9576
+      - display: union_nights_task4
+        dataset: nights_task4
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-nights_task4-test
+        eval_key: m-beir-nights-task4
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3165
+            R@10: 0.5231
+            S@5: 0.3165
+            S@10: 0.5231
+      - display: union_oven_task6
+        dataset: oven_task6
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-oven_task6-test
+        eval_key: m-beir-oven-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2626
+            R@10: 0.3490
+            S@5: 0.3959
+            S@10: 0.4561
+      - display: union_oven_task8
+        dataset: oven_task8
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-oven_task8-test
+        eval_key: m-beir-oven-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2946
+            R@10: 0.4436
+            S@5: 0.6018
+            S@10: 0.6587
+      - display: union_visualnews_task0
+        dataset: visualnews_task0
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-visualnews_task0-test
+        eval_key: m-beir-visualnews-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.4255
+            R@10: 0.5161
+            S@5: 0.4255
+            S@10: 0.5161
+      - display: union_visualnews_task3
+        dataset: visualnews_task3
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-visualnews_task3-test
+        eval_key: m-beir-visualnews-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3872
+            R@10: 0.4916
+            S@5: 0.3872
+            S@10: 0.4916
+      - display: union_webqa_task1
+        dataset: webqa_task1
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-webqa_task1-test
+        eval_key: m-beir-webqa-task1
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5820
+            R@10: 0.6801
+            S@5: 0.8342
+            S@10: 0.8969
+      - display: union_webqa_task2
+        dataset: webqa_task2
+        scope: union
+        index: m-beir-union.clip-sf-large
+        topic_key: m-beir-webqa_task2-test
+        eval_key: m-beir-webqa-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.6808
+            R@10: 0.7744
+            S@5: 0.7762
+            S@10: 0.8534
+      - display: local_cirr_task7
+        dataset: cirr_task7
+        scope: local
+        index: m-beir-cirr_task7.clip-sf-large
+        topic_key: m-beir-cirr_task7-test
+        eval_key: m-beir-cirr-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.4522
+            R@10: 0.5819
+            S@5: 0.4528
+            S@10: 0.5823
+      - display: local_edis_task2
+        dataset: edis_task2
+        scope: local
+        index: m-beir-edis_task2.clip-sf-large
+        topic_key: m-beir-edis_task2-test
+        eval_key: m-beir-edis-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3292
+            R@10: 0.4623
+            S@5: 0.5319
+            S@10: 0.6455
+      - display: local_fashion200k_task0
+        dataset: fashion200k_task0
+        scope: local
+        index: m-beir-fashion200k_task0.clip-sf-large
+        topic_key: m-beir-fashion200k_task0-test
+        eval_key: m-beir-fashion200k-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.0734
+            R@10: 0.1141
+            S@5: 0.1245
+            S@10: 0.1792
+      - display: local_fashion200k_task3
+        dataset: fashion200k_task3
+        scope: local
+        index: m-beir-fashion200k_task3.clip-sf-large
+        topic_key: m-beir-fashion200k_task3-test
+        eval_key: m-beir-fashion200k-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1260
+            R@10: 0.1808
+            S@5: 0.1260
+            S@10: 0.1808
+      - display: local_fashioniq_task7
+        dataset: fashioniq_task7
+        scope: local
+        index: m-beir-fashioniq_task7.clip-sf-large
+        topic_key: m-beir-fashioniq_task7-test
+        eval_key: m-beir-fashioniq-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1775
+            R@10: 0.2453
+            S@5: 0.1776
+            S@10: 0.2454
+      - display: local_infoseek_task6
+        dataset: infoseek_task6
+        scope: local
+        index: m-beir-infoseek_task6.clip-sf-large
+        topic_key: m-beir-infoseek_task6-test
+        eval_key: m-beir-infoseek-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1312
+            R@10: 0.1992
+            S@5: 0.2725
+            S@10: 0.3486
+      - display: local_infoseek_task8
+        dataset: infoseek_task8
+        scope: local
+        index: m-beir-infoseek_task8.clip-sf-large
+        topic_key: m-beir-infoseek_task8-test
+        eval_key: m-beir-infoseek-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2414
+            R@10: 0.3445
+            S@5: 0.4906
+            S@10: 0.5837
+      - display: local_mscoco_task0
+        dataset: mscoco_task0
+        scope: local
+        index: m-beir-mscoco_task0.clip-sf-large
+        topic_key: m-beir-mscoco_task0-test
+        eval_key: m-beir-mscoco-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.8073
+            R@10: 0.8832
+            S@5: 0.8083
+            S@10: 0.8845
+      - display: local_mscoco_task3
+        dataset: mscoco_task3
+        scope: local
+        index: m-beir-mscoco_task3.clip-sf-large
+        topic_key: m-beir-mscoco_task3-test
+        eval_key: m-beir-mscoco-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5383
+            R@10: 0.6852
+            S@5: 0.9202
+            S@10: 0.9592
+      - display: local_nights_task4
+        dataset: nights_task4
+        scope: local
+        index: m-beir-nights_task4.clip-sf-large
+        topic_key: m-beir-nights_task4-test
+        eval_key: m-beir-nights-task4
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3165
+            R@10: 0.5217
+            S@5: 0.3165
+            S@10: 0.5217
+      - display: local_oven_task6
+        dataset: oven_task6
+        scope: local
+        index: m-beir-oven_task6.clip-sf-large
+        topic_key: m-beir-oven_task6-test
+        eval_key: m-beir-oven-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2017
+            R@10: 0.2334
+            S@5: 0.4599
+            S@10: 0.5349
+      - display: local_oven_task8
+        dataset: oven_task8
+        scope: local
+        index: m-beir-oven_task8.clip-sf-large
+        topic_key: m-beir-oven_task8-test
+        eval_key: m-beir-oven-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1407
+            R@10: 0.1538
+            S@5: 0.6886
+            S@10: 0.7474
+      - display: local_visualnews_task0
+        dataset: visualnews_task0
+        scope: local
+        index: m-beir-visualnews_task0.clip-sf-large
+        topic_key: m-beir-visualnews_task0-test
+        eval_key: m-beir-visualnews-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.4285
+            R@10: 0.5191
+            S@5: 0.4285
+            S@10: 0.5191
+      - display: local_visualnews_task3
+        dataset: visualnews_task3
+        scope: local
+        index: m-beir-visualnews_task3.clip-sf-large
+        topic_key: m-beir-visualnews_task3-test
+        eval_key: m-beir-visualnews-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.4262
+            R@10: 0.5189
+            S@5: 0.4262
+            S@10: 0.5189
+      - display: local_webqa_task1
+        dataset: webqa_task1
+        scope: local
+        index: m-beir-webqa_task1.clip-sf-large
+        topic_key: m-beir-webqa_task1-test
+        eval_key: m-beir-webqa-task1
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5893
+            R@10: 0.6868
+            S@5: 0.8387
+            S@10: 0.9010
+      - display: local_webqa_task2
+        dataset: webqa_task2
+        scope: local
+        index: m-beir-webqa_task2.clip-sf-large
+        topic_key: m-beir-webqa_task2-test
+        eval_key: m-beir-webqa-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.6888
+            R@10: 0.7820
+            S@5: 0.7849
+            S@10: 0.8606
+  - name: blip-ff-large
+    display: blip-ff-large
+    command: python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --encoder-class uniir --encoder blip_ff_large --index $index --topics-format mbeir --topics $topics --output-format trec --output $output --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
+    topics:
+      - display: union_cirr_task7
+        dataset: cirr_task7
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-cirr_task7-test
+        eval_key: m-beir-cirr-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.4821
+            R@10: 0.5882
+            S@5: 0.4825
+            S@10: 0.5885
+      - display: union_edis_task2
+        dataset: edis_task2
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-edis_task2-test
+        eval_key: m-beir-edis-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2969
+            R@10: 0.4109
+            S@5: 0.4968
+            S@10: 0.6020
+      - display: union_fashion200k_task0
+        dataset: fashion200k_task0
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-fashion200k_task0-test
+        eval_key: m-beir-fashion200k-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1192
+            R@10: 0.1758
+            S@5: 0.1914
+            S@10: 0.2600
+      - display: union_fashion200k_task3
+        dataset: fashion200k_task3
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-fashion200k_task3-test
+        eval_key: m-beir-fashion200k-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1921
+            R@10: 0.2724
+            S@5: 0.1921
+            S@10: 0.2724
+      - display: union_fashioniq_task7
+        dataset: fashioniq_task7
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-fashioniq_task7-test
+        eval_key: m-beir-fashioniq-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2191
+            R@10: 0.2904
+            S@5: 0.2192
+            S@10: 0.2905
+      - display: union_infoseek_task6
+        dataset: infoseek_task6
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-infoseek_task6-test
+        eval_key: m-beir-infoseek-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1052
+            R@10: 0.1582
+            S@5: 0.1999
+            S@10: 0.2674
+      - display: union_infoseek_task8
+        dataset: infoseek_task8
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-infoseek_task8-test
+        eval_key: m-beir-infoseek-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1270
+            R@10: 0.1962
+            S@5: 0.2623
+            S@10: 0.3368
+      - display: union_mscoco_task0
+        dataset: mscoco_task0
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-mscoco_task0-test
+        eval_key: m-beir-mscoco-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.6683
+            R@10: 0.7618
+            S@5: 0.6694
+            S@10: 0.7631
+      - display: union_mscoco_task3
+        dataset: mscoco_task3
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-mscoco_task3-test
+        eval_key: m-beir-mscoco-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.4804
+            R@10: 0.6465
+            S@5: 0.8964
+            S@10: 0.9498
+      - display: union_nights_task4
+        dataset: nights_task4
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-nights_task4-test
+        eval_key: m-beir-nights-task4
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3193
+            R@10: 0.5472
+            S@5: 0.3193
+            S@10: 0.5472
+      - display: union_oven_task6
+        dataset: oven_task6
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-oven_task6-test
+        eval_key: m-beir-oven-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2339
+            R@10: 0.3093
+            S@5: 0.3949
+            S@10: 0.4542
+      - display: union_oven_task8
+        dataset: oven_task8
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-oven_task8-test
+        eval_key: m-beir-oven-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2385
+            R@10: 0.3513
+            S@5: 0.5601
+            S@10: 0.6114
+      - display: union_visualnews_task0
+        dataset: visualnews_task0
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-visualnews_task0-test
+        eval_key: m-beir-visualnews-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2265
+            R@10: 0.2959
+            S@5: 0.2265
+            S@10: 0.2959
+      - display: union_visualnews_task3
+        dataset: visualnews_task3
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-visualnews_task3-test
+        eval_key: m-beir-visualnews-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2092
+            R@10: 0.2882
+            S@5: 0.2092
+            S@10: 0.2882
+      - display: union_webqa_task1
+        dataset: webqa_task1
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-webqa_task1-test
+        eval_key: m-beir-webqa-task1
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5149
+            R@10: 0.6035
+            S@5: 0.7796
+            S@10: 0.8415
+      - display: union_webqa_task2
+        dataset: webqa_task2
+        scope: union
+        index: m-beir-union.blip-ff-large
+        topic_key: m-beir-webqa_task2-test
+        eval_key: m-beir-webqa-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.6812
+            R@10: 0.7752
+            S@5: 0.7722
+            S@10: 0.8542
+      - display: local_cirr_task7
+        dataset: cirr_task7
+        scope: local
+        index: m-beir-cirr_task7.blip-ff-large
+        topic_key: m-beir-cirr_task7-test
+        eval_key: m-beir-cirr-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5025
+            R@10: 0.6135
+            S@5: 0.5029
+            S@10: 0.6139
+      - display: local_edis_task2
+        dataset: edis_task2
+        scope: local
+        index: m-beir-edis_task2.blip-ff-large
+        topic_key: m-beir-edis_task2-test
+        eval_key: m-beir-edis-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3056
+            R@10: 0.4166
+            S@5: 0.5054
+            S@10: 0.6069
+      - display: local_fashion200k_task0
+        dataset: fashion200k_task0
+        scope: local
+        index: m-beir-fashion200k_task0.blip-ff-large
+        topic_key: m-beir-fashion200k_task0-test
+        eval_key: m-beir-fashion200k-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1211
+            R@10: 0.1770
+            S@5: 0.1931
+            S@10: 0.2612
+      - display: local_fashion200k_task3
+        dataset: fashion200k_task3
+        scope: local
+        index: m-beir-fashion200k_task3.blip-ff-large
+        topic_key: m-beir-fashion200k_task3-test
+        eval_key: m-beir-fashion200k-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2080
+            R@10: 0.2847
+            S@5: 0.2080
+            S@10: 0.2847
+      - display: local_fashioniq_task7
+        dataset: fashioniq_task7
+        scope: local
+        index: m-beir-fashioniq_task7.blip-ff-large
+        topic_key: m-beir-fashioniq_task7-test
+        eval_key: m-beir-fashioniq-task7
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2221
+            R@10: 0.2944
+            S@5: 0.2222
+            S@10: 0.2945
+      - display: local_infoseek_task6
+        dataset: infoseek_task6
+        scope: local
+        index: m-beir-infoseek_task6.blip-ff-large
+        topic_key: m-beir-infoseek_task6-test
+        eval_key: m-beir-infoseek-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1027
+            R@10: 0.1479
+            S@5: 0.2350
+            S@10: 0.3026
+      - display: local_infoseek_task8
+        dataset: infoseek_task8
+        scope: local
+        index: m-beir-infoseek_task8.blip-ff-large
+        topic_key: m-beir-infoseek_task8-test
+        eval_key: m-beir-infoseek-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1256
+            R@10: 0.1915
+            S@5: 0.3057
+            S@10: 0.3891
+      - display: local_mscoco_task0
+        dataset: mscoco_task0
+        scope: local
+        index: m-beir-mscoco_task0.blip-ff-large
+        topic_key: m-beir-mscoco_task0-test
+        eval_key: m-beir-mscoco-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.7942
+            R@10: 0.8724
+            S@5: 0.7955
+            S@10: 0.8736
+      - display: local_mscoco_task3
+        dataset: mscoco_task3
+        scope: local
+        index: m-beir-mscoco_task3.blip-ff-large
+        topic_key: m-beir-mscoco_task3-test
+        eval_key: m-beir-mscoco-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5207
+            R@10: 0.6630
+            S@5: 0.9080
+            S@10: 0.9546
+      - display: local_nights_task4
+        dataset: nights_task4
+        scope: local
+        index: m-beir-nights_task4.blip-ff-large
+        topic_key: m-beir-nights_task4-test
+        eval_key: m-beir-nights-task4
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.3198
+            R@10: 0.5467
+            S@5: 0.3198
+            S@10: 0.5467
+      - display: local_oven_task6
+        dataset: oven_task6
+        scope: local
+        index: m-beir-oven_task6.blip-ff-large
+        topic_key: m-beir-oven_task6-test
+        eval_key: m-beir-oven-task6
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1955
+            R@10: 0.2268
+            S@5: 0.4262
+            S@10: 0.5040
+      - display: local_oven_task8
+        dataset: oven_task8
+        scope: local
+        index: m-beir-oven_task8.blip-ff-large
+        topic_key: m-beir-oven_task8-test
+        eval_key: m-beir-oven-task8
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.1257
+            R@10: 0.1383
+            S@5: 0.5626
+            S@10: 0.6322
+      - display: local_visualnews_task0
+        dataset: visualnews_task0
+        scope: local
+        index: m-beir-visualnews_task0.blip-ff-large
+        topic_key: m-beir-visualnews_task0-test
+        eval_key: m-beir-visualnews-task0
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2305
+            R@10: 0.2995
+            S@5: 0.2305
+            S@10: 0.2995
+      - display: local_visualnews_task3
+        dataset: visualnews_task3
+        scope: local
+        index: m-beir-visualnews_task3.blip-ff-large
+        topic_key: m-beir-visualnews_task3-test
+        eval_key: m-beir-visualnews-task3
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.2287
+            R@10: 0.3014
+            S@5: 0.2287
+            S@10: 0.3014
+      - display: local_webqa_task1
+        dataset: webqa_task1
+        scope: local
+        index: m-beir-webqa_task1.blip-ff-large
+        topic_key: m-beir-webqa_task1-test
+        eval_key: m-beir-webqa-task1
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.5228
+            R@10: 0.6166
+            S@5: 0.7866
+            S@10: 0.8485
+      - display: local_webqa_task2
+        dataset: webqa_task2
+        scope: local
+        index: m-beir-webqa_task2.blip-ff-large
+        topic_key: m-beir-webqa_task2-test
+        eval_key: m-beir-webqa-task2
+        metric_definitions: *mbeir_metrics
+        scores:
+          - R@5: 0.6945
+            R@10: 0.7905
+            S@5: 0.7845
+            S@10: 0.8650
