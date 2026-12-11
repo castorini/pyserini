@@ -577,6 +577,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@ivan2001kkk](https://github.com/ivan2001kkk) on 2026-09-13 (commit [`e1987ac`](https://github.com/castorini/pyserini/commit/e1987ac04443fa7b96a2e19c3d5062d3c734fa31))
 + Results reproduced by [@Ajay9450](https://github.com/Ajay9450) on 2026-09-14 (commit [`95188b5`](https://github.com/castorini/pyserini/commit/95188b569ce8be0746acc7ed46633cd05f6f5e54))
 + Results reproduced by [@nimra-maqbool](https://github.com/nimra-maqbool) on 2026-09-15 (commit [`9ce69a0`](https://github.com/castorini/pyserini/commit/9ce69a00af048cc45c794989fd03ac2e1304924f))
++ Results reproduced by [@Juliahoyyy](https://github.com/Juliahoyyy) on 2026-09-15 (commit [`48cf385`](https://github.com/castorini/pyserini/commit/48cf385d927c33a4521876b253fe35cec65fb086))
 + Results reproduced by [@zahid111777](https://github.com/zahid111777) on 2026-09-16 (commit [`48cf385`](https://github.com/castorini/pyserini/commit/48cf385d927c33a4521876b253fe35cec65fb086))
 + Results reproduced by [@Daveed-shee](https://github.com/Daveed-shee) on 2026-09-18 (commit [`c6a9c9f`](https://github.com/castorini/pyserini/commit/c6a9c9f5ca5bed4af922a0e1f0bd2f9b9cb32577))
 + Results reproduced by [@WahajAli14](https://github.com/WahajAli14) on 2026-09-19 (commit [`6591a33`](https://github.com/castorini/pyserini/commit/6591a3320737d31c652311743dae760438af0758))
