@@ -137,16 +137,24 @@ class TestQueryIterators(unittest.TestCase):
                         self.assertEqual(result["instr_file"], "cirr_task7_instr.yaml")
                         self.assertEqual(result["query_modality"], "text")
 
-    def test_mbeir_local_topic_filenames_use_the_same_instruction_file(self):
+    def test_mbeir_local_topic_paths_select_instruction_file(self):
+        cases = (
+            ("", "mbeir_cirr_task7_test.jsonl", "cirr_task7_instr.yaml"),
+            ("", "topics.mbeir-cirr-task7.test.jsonl", "cirr_task7_instr.yaml"),
+            ("cirr-task7", "mbeir_oven_task6_test.jsonl", "oven_task6_instr.yaml"),
+            ("oven_task6", "queries.jsonl", "oven_task6_instr.yaml"),
+        )
         with tempfile.TemporaryDirectory() as topics_dir:
-            for name in ("mbeir_cirr_task7_test.jsonl", "topics.mbeir-cirr-task7.test.jsonl"):
-                with self.subTest(name=name):
-                    path = os.path.join(topics_dir, name)
+            for parent, name, expected in cases:
+                with self.subTest(parent=parent, name=name):
+                    directory = os.path.join(topics_dir, parent)
+                    os.makedirs(directory, exist_ok=True)
+                    path = os.path.join(directory, name)
                     with open(path, "w") as topics_file:
                         topics_file.write('{"qid": "1", "query_txt": "A sample query"}\n')
 
                     query = MBEIRQueryIterator.from_topics(path).get_query("1")
-                    self.assertEqual(query["instr_file"], "cirr_task7_instr.yaml")
+                    self.assertEqual(query["instr_file"], expected)
 
     def test_default_query_iterator(self):
         topics = {

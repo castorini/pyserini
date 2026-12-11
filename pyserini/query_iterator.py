@@ -251,10 +251,11 @@ class MBEIRQueryIterator(QueryIterator):
             'webqa_task1': 'webqa_task1_instr.yaml',
             'webqa_task2': 'webqa_task2_instr.yaml',
         }
-        instr_file = None
-        for name in name_to_instr_file:
-            if name in topics_path or name.replace('_task', '-task') in topics_path:
-                instr_file = name_to_instr_file[name]
+        directory, filename = os.path.split(topics_path)
+        for part in (filename, directory):
+            normalized = part.replace('-task', '_task')
+            instr_file = next((file for name, file in name_to_instr_file.items() if name in normalized), None)
+            if instr_file is not None:
                 break
 
         if not os.path.exists(
