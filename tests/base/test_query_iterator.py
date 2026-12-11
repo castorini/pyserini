@@ -141,7 +141,7 @@ class TestQueryIterators(unittest.TestCase):
         cases = (
             ("", "mbeir_cirr_task7_test.jsonl", "cirr_task7_instr.yaml"),
             ("", "topics.mbeir-cirr-task7.test.jsonl", "cirr_task7_instr.yaml"),
-            ("cirr-task7", "mbeir_oven_task6_test.jsonl", "oven_task6_instr.yaml"),
+            ("cirr_task7", "mbeir_oven_task6_test.jsonl", "oven_task6_instr.yaml"),
             ("cirr_task7", "topics.mbeir-oven-task6.test.jsonl", "oven_task6_instr.yaml"),
             ("oven_task6", "queries.jsonl", "oven_task6_instr.yaml"),
         )

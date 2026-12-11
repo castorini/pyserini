@@ -254,8 +254,11 @@ class MBEIRQueryIterator(QueryIterator):
         topic_id = os.path.basename(topics_path).removeprefix('topics.').removesuffix('.jsonl')
         task = topic_id.removeprefix('mbeir-').removesuffix('.test').replace('-task', '_task')
         if task not in task_names:
+            task = next((name for name in task_names if name in topic_id), None)
+        if task is None:
             # Legacy local layouts can name the task in a parent directory.
-            task = next((name for name in task_names if name in topics_path), None)
+            directory = os.path.dirname(topics_path)
+            task = next((name for name in task_names if name in directory), None)
         instr_file = f'{task}_instr.yaml' if task is not None else None
 
         if not os.path.exists(
