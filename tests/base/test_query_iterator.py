@@ -144,6 +144,7 @@ class TestQueryIterators(unittest.TestCase):
             ("cirr_task7", "mbeir_oven_task6_test.jsonl", "oven_task6_instr.yaml"),
             ("cirr_task7", "topics.mbeir-oven-task6.test.jsonl", "oven_task6_instr.yaml"),
             ("oven_task6", "queries.jsonl", "oven_task6_instr.yaml"),
+            ("", "queries.jsonl", None),
         )
         with tempfile.TemporaryDirectory() as topics_dir:
             for parent, name, expected in cases:

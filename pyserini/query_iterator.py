@@ -233,33 +233,41 @@ class MBEIRQueryIterator(QueryIterator):
     def from_topics(cls, topics_path: str):
         """Load M-BEIR topics from JSONL file"""
 
-        task_names = (
-            'cirr_task7',
-            'edis_task2',
-            'fashion200k_task0',
-            'fashion200k_task3',
-            'fashioniq_task7',
-            'infoseek_task6',
-            'infoseek_task8',
-            'mscoco_task0',
-            'mscoco_task3',
-            'nights_task4',
-            'oven_task6',
-            'oven_task8',
-            'visualnews_task0',
-            'visualnews_task3',
-            'webqa_task1',
-            'webqa_task2',
-        )
+        instruction_files = {
+            'cirr-task7': 'cirr_task7_instr.yaml',
+            'edis-task2': 'edis_task2_instr.yaml',
+            'fashion200k-task0': 'fashion200k_task0_instr.yaml',
+            'fashion200k-task3': 'fashion200k_task3_instr.yaml',
+            'fashioniq-task7': 'fashioniq_task7_instr.yaml',
+            'infoseek-task6': 'infoseek_task6_instr.yaml',
+            'infoseek-task8': 'infoseek_task8_instr.yaml',
+            'mscoco-task0': 'mscoco_task0_instr.yaml',
+            'mscoco-task3': 'mscoco_task3_instr.yaml',
+            'nights-task4': 'nights_task4_instr.yaml',
+            'oven-task6': 'oven_task6_instr.yaml',
+            'oven-task8': 'oven_task8_instr.yaml',
+            'visualnews-task0': 'visualnews_task0_instr.yaml',
+            'visualnews-task3': 'visualnews_task3_instr.yaml',
+            'webqa-task1': 'webqa_task1_instr.yaml',
+            'webqa-task2': 'webqa_task2_instr.yaml',
+        }
         topic_id = os.path.basename(topics_path).removeprefix('topics.').removesuffix('.jsonl')
-        task = topic_id.removeprefix('mbeir-').removesuffix('.test').replace('-task', '_task')
-        if task not in task_names:
-            task = next((name for name in task_names if name in topic_id), None)
-        if task is None:
-            # Legacy local layouts can name the task in a parent directory.
+        task = topic_id.removeprefix('mbeir-').removesuffix('.test')
+        instr_file = instruction_files.get(task)
+        if instr_file is None:
+            # Legacy names use underscores. Check the filename before the parent directories.
             directory = os.path.dirname(topics_path)
-            task = next((name for name in task_names if name in directory), None)
-        instr_file = f'{task}_instr.yaml' if task is not None else None
+            for path_part in (topic_id, directory):
+                instr_file = next(
+                    (
+                        filename
+                        for filename in instruction_files.values()
+                        if filename.removesuffix('_instr.yaml') in path_part
+                    ),
+                    None,
+                )
+                if instr_file is not None:
+                    break
 
         if not os.path.exists(
             topics_path
