@@ -896,3 +896,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@prabhgunbhatia](https://github.com/prabhgunbhatia) on 2026-12-07 (commit [`0d4039a`](https://github.com/castorini/pyserini/commit/0d4039ada65e5f7377eda324331c2a136964bfa1))
 + Results reproduced by [@ErfanMohammdpour](https://github.com/ErfanMohammdpour) on 2026-12-08 (commit [`2cb8d7a`](https://github.com/castorini/pyserini/commit/2cb8d7a7b3f26d978355c24faf6ed6bdffcbaa59))
 + Results reproduced by [@phl-blu](https://github.com/phl-blu) on 2026-12-10 (commit [`f180cb3`](https://github.com/castorini/pyserini/commit/f180cb3050c47138ff79e0518f30e5b0f35a2292))
++ Results reproduced by [@Juliahoyyy](https://github.com/Juliahoyyy) on 2026-12-11 (commit [`c8dd118`](https://github.com/castorini/pyserini/commit/c8dd11886772f681c35c5b22a04a4e094178702b))
