@@ -108,13 +108,11 @@ class TestQueryIterators(unittest.TestCase):
             self.assertEqual(result['query_modality'], 'image')
 
     def test_mbeir_predefined_topics_use_configured_cache_home(self):
-        topics = {
-            "text_only": {
-                "qid": "text_only",
-                "query_txt": "This is a text-only query",
-                "query_img_path": None,
-                "query_modality": "text",
-            }
+        topic = {
+            "qid": "text_only",
+            "query_txt": "This is a text-only query",
+            "query_img_path": None,
+            "query_modality": "text",
         }
 
         with tempfile.TemporaryDirectory() as cache_dir:
@@ -122,7 +120,10 @@ class TestQueryIterators(unittest.TestCase):
 
             with (
                 patch.dict(os.environ, {"PYSERINI_CACHE": cache_dir}),
-                patch("pyserini.query_iterator.get_topics", return_value=topics) as get_topics,
+                patch(
+                    "pyserini.query_iterator.get_topics",
+                    side_effect=lambda _: {"text_only": topic.copy()},
+                ) as get_topics,
                 patch(
                     "pyserini.query_iterator.download_url",
                     side_effect=AssertionError("download_url should not be called"),
