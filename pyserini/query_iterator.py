@@ -253,21 +253,14 @@ class MBEIRQueryIterator(QueryIterator):
         }
         topic_id = os.path.basename(topics_path).removeprefix('topics.').removesuffix('.jsonl')
         task = topic_id.removeprefix('mbeir-').removesuffix('.test')
-        instr_file = instruction_files.get(task)
-        if instr_file is None:
-            # Legacy names use underscores. Check the filename before the parent directories.
-            directory = os.path.dirname(topics_path)
-            for path_part in (topic_id, directory):
-                instr_file = next(
-                    (
-                        filename
-                        for filename in instruction_files.values()
-                        if filename.removesuffix('_instr.yaml') in path_part
-                    ),
-                    None,
-                )
-                if instr_file is not None:
-                    break
+        # Legacy names use underscores. Check the filename before the parent directories.
+        legacy_matches = (
+            filename
+            for path_part in (topic_id, os.path.dirname(topics_path))
+            for filename in instruction_files.values()
+            if filename.removesuffix('_instr.yaml') in path_part
+        )
+        instr_file = instruction_files.get(task) or next(legacy_matches, None)
 
         if not os.path.exists(
             topics_path
