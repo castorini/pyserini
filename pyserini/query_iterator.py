@@ -233,33 +233,30 @@ class MBEIRQueryIterator(QueryIterator):
     def from_topics(cls, topics_path: str):
         """Load M-BEIR topics from JSONL file"""
 
-        name_to_instr_file = {
-            'cirr_task7': 'cirr_task7_instr.yaml',
-            'edis_task2': 'edis_task2_instr.yaml',
-            'fashion200k_task0': 'fashion200k_task0_instr.yaml',
-            'fashion200k_task3': 'fashion200k_task3_instr.yaml',
-            'fashioniq_task7': 'fashioniq_task7_instr.yaml',
-            'infoseek_task6': 'infoseek_task6_instr.yaml',
-            'infoseek_task8': 'infoseek_task8_instr.yaml',
-            'mscoco_task0': 'mscoco_task0_instr.yaml',
-            'mscoco_task3': 'mscoco_task3_instr.yaml',
-            'nights_task4': 'nights_task4_instr.yaml',
-            'oven_task6': 'oven_task6_instr.yaml',
-            'oven_task8': 'oven_task8_instr.yaml',
-            'visualnews_task0': 'visualnews_task0_instr.yaml',
-            'visualnews_task3': 'visualnews_task3_instr.yaml',
-            'webqa_task1': 'webqa_task1_instr.yaml',
-            'webqa_task2': 'webqa_task2_instr.yaml',
-        }
-        # Registry IDs and their JSONL filenames encode the task in the same way.
+        task_names = (
+            'cirr_task7',
+            'edis_task2',
+            'fashion200k_task0',
+            'fashion200k_task3',
+            'fashioniq_task7',
+            'infoseek_task6',
+            'infoseek_task8',
+            'mscoco_task0',
+            'mscoco_task3',
+            'nights_task4',
+            'oven_task6',
+            'oven_task8',
+            'visualnews_task0',
+            'visualnews_task3',
+            'webqa_task1',
+            'webqa_task2',
+        )
         topic_id = os.path.basename(topics_path).removeprefix('topics.').removesuffix('.jsonl')
         task = topic_id.removeprefix('mbeir-').removesuffix('.test').replace('-task', '_task')
-        instr_file = name_to_instr_file.get(task)
-        if instr_file is None:
-            for name, instruction in name_to_instr_file.items():
-                if name in topics_path:
-                    instr_file = instruction
-                    break
+        if task not in task_names:
+            # Legacy local layouts can name the task in a parent directory.
+            task = next((name for name in task_names if name in topics_path), None)
+        instr_file = f'{task}_instr.yaml' if task is not None else None
 
         if not os.path.exists(
             topics_path
