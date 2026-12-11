@@ -122,18 +122,31 @@ class TestQueryIterators(unittest.TestCase):
 
             with (
                 patch.dict(os.environ, {"PYSERINI_CACHE": cache_dir}),
-                patch("pyserini.query_iterator.get_topics", return_value=topics),
+                patch("pyserini.query_iterator.get_topics", return_value=topics) as get_topics,
                 patch(
                     "pyserini.query_iterator.download_url",
                     side_effect=AssertionError("download_url should not be called"),
                 ),
             ):
-                iterator = MBEIRQueryIterator.from_topics("m-beir-cirr_task7-test")
-                result = iterator.get_query("text_only")
+                for name in ("mbeir-cirr-task7.test", "mbeir-cirr_task7.test", "m-beir-cirr_task7-test"):
+                    with self.subTest(name=name):
+                        iterator = MBEIRQueryIterator.from_topics(name)
+                        get_topics.assert_called_with(name)
+                        result = iterator.get_query("text_only")
+                        self.assertEqual(iterator.topic_dir, cache_dir)
+                        self.assertEqual(result["instr_file"], "cirr_task7_instr.yaml")
+                        self.assertEqual(result["query_modality"], "text")
 
-        self.assertEqual(iterator.topic_dir, cache_dir)
-        self.assertEqual(result["instr_file"], "cirr_task7_instr.yaml")
-        self.assertEqual(result["query_modality"], "text")
+    def test_mbeir_local_topic_filenames_use_the_same_instruction_file(self):
+        with tempfile.TemporaryDirectory() as topics_dir:
+            for name in ("mbeir_cirr_task7_test.jsonl", "topics.mbeir-cirr-task7.test.jsonl"):
+                with self.subTest(name=name):
+                    path = os.path.join(topics_dir, name)
+                    with open(path, "w") as topics_file:
+                        topics_file.write('{"qid": "1", "query_txt": "A sample query"}\n')
+
+                    query = MBEIRQueryIterator.from_topics(path).get_query("1")
+                    self.assertEqual(query["instr_file"], "cirr_task7_instr.yaml")
 
     def test_default_query_iterator(self):
         topics = {

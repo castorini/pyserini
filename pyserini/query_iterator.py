@@ -253,7 +253,7 @@ class MBEIRQueryIterator(QueryIterator):
         }
         instr_file = None
         for name in name_to_instr_file:
-            if name in topics_path:
+            if name in topics_path or name.replace('_task', '-task') in topics_path:
                 instr_file = name_to_instr_file[name]
                 break
 
