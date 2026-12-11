@@ -251,15 +251,11 @@ class MBEIRQueryIterator(QueryIterator):
             'webqa-task1': 'webqa_task1_instr.yaml',
             'webqa-task2': 'webqa_task2_instr.yaml',
         }
-        topic_id = os.path.basename(topics_path).removeprefix('topics.').removesuffix('.jsonl')
-        task = topic_id.removeprefix('mbeir-').removesuffix('.test')
-        instr_file = instruction_files.get(task)
-        if instr_file is None:
-            # Preserve the full-path lookup for legacy underscore names.
-            for name, filename in instruction_files.items():
-                if name.replace('-task', '_task') in topics_path:
-                    instr_file = filename
-                    break
+        instr_file = None
+        for name, filename in instruction_files.items():
+            if name in topics_path or name.replace('-task', '_task') in topics_path:
+                instr_file = filename
+                break
 
         if not os.path.exists(
             topics_path
