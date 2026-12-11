@@ -1614,6 +1614,12 @@ class TestLoadTopics(unittest.TestCase):
         self.assertEqual(len(topics), 119)
         self.assertTrue(isinstance(next(iter(topics.keys())), str))
 
+    def test_mbeir_cirr_task7(self):
+        topics = search.get_topics('mbeir-cirr-task7.test')
+        self.assertEqual(len(topics), 4170)
+        self.assertEqual(topics, search.get_topics('mbeir-cirr_task7.test'))
+        self.assertEqual(topics, search.get_topics('m-beir-cirr_task7-test'))
+
     # General test cases
     def test_load_topics_with_tsv_int_reader(self):
         path = os.path.join(self.resource_dir, 'sample_queries.tsv')

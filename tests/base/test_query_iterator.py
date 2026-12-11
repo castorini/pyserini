@@ -108,13 +108,11 @@ class TestQueryIterators(unittest.TestCase):
             self.assertEqual(result['query_modality'], 'image')
 
     def test_mbeir_predefined_topics_use_configured_cache_home(self):
-        topics = {
-            "text_only": {
-                "qid": "text_only",
-                "query_txt": "This is a text-only query",
-                "query_img_path": None,
-                "query_modality": "text",
-            }
+        topic = {
+            "qid": "text_only",
+            "query_txt": "This is a text-only query",
+            "query_img_path": None,
+            "query_modality": "text",
         }
 
         with tempfile.TemporaryDirectory() as cache_dir:
@@ -122,18 +120,42 @@ class TestQueryIterators(unittest.TestCase):
 
             with (
                 patch.dict(os.environ, {"PYSERINI_CACHE": cache_dir}),
-                patch("pyserini.query_iterator.get_topics", return_value=topics),
+                patch(
+                    "pyserini.query_iterator.get_topics",
+                    side_effect=lambda _: {"text_only": topic.copy()},
+                ) as get_topics,
                 patch(
                     "pyserini.query_iterator.download_url",
                     side_effect=AssertionError("download_url should not be called"),
                 ),
             ):
-                iterator = MBEIRQueryIterator.from_topics("m-beir-cirr_task7-test")
-                result = iterator.get_query("text_only")
+                for name in ("mbeir-cirr-task7.test", "mbeir-cirr_task7.test", "m-beir-cirr_task7-test"):
+                    with self.subTest(name=name):
+                        iterator = MBEIRQueryIterator.from_topics(name)
+                        get_topics.assert_called_with(name)
+                        result = iterator.get_query("text_only")
+                        self.assertEqual(iterator.topic_dir, cache_dir)
+                        self.assertEqual(result["instr_file"], "cirr_task7_instr.yaml")
+                        self.assertEqual(result["query_modality"], "text")
 
-        self.assertEqual(iterator.topic_dir, cache_dir)
-        self.assertEqual(result["instr_file"], "cirr_task7_instr.yaml")
-        self.assertEqual(result["query_modality"], "text")
+    def test_mbeir_local_topic_paths_select_instruction_file(self):
+        cases = (
+            ("", "mbeir_cirr_task7_test.jsonl", "cirr_task7_instr.yaml"),
+            ("", "topics.mbeir-cirr-task7.test.jsonl", "cirr_task7_instr.yaml"),
+            ("oven_task6", "queries.jsonl", "oven_task6_instr.yaml"),
+            ("", "queries.jsonl", None),
+        )
+        with tempfile.TemporaryDirectory() as topics_dir:
+            for parent, name, expected in cases:
+                with self.subTest(parent=parent, name=name):
+                    directory = os.path.join(topics_dir, parent)
+                    os.makedirs(directory, exist_ok=True)
+                    path = os.path.join(directory, name)
+                    with open(path, "w") as topics_file:
+                        topics_file.write('{"qid": "1", "query_txt": "A sample query"}\n')
+
+                    query = MBEIRQueryIterator.from_topics(path).get_query("1")
+                    self.assertEqual(query["instr_file"], expected)
 
     def test_default_query_iterator(self):
         topics = {

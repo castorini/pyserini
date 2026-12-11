@@ -31,7 +31,7 @@ from pyserini.util import get_cache_home
 # Wrappers around Anserini classes
 JTopicReader = autoclass('io.anserini.search.topicreader.TopicReader')
 
-EVAL_COMMIT = 'ed9d1c51ae652ecd86f09da18ddf77b95bf53850'
+EVAL_COMMIT = '646b089912e571fc36a02df8b179bf11116a0d7e'
 EVAL_BASE_URL = f'https://raw.githubusercontent.com/castorini/eval/{EVAL_COMMIT}/'
 
 TOPICS_BASE_URL = f'{EVAL_BASE_URL}topics/'

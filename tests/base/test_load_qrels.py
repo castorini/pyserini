@@ -1217,6 +1217,7 @@ class TestLoadQrels(unittest.TestCase):
         self.assertIsNotNone(qrels)
         self.assertEqual(len(qrels), 4170)
         self.assertTrue(isinstance(next(iter(qrels.keys())), str))
+        self.assertEqual(qrels, search.get_qrels('mbeir-cirr-task7.test'))
 
     def test_mbeir_fashioniq_task7(self):
         qrels = search.get_qrels('m-beir-fashioniq-task7')
