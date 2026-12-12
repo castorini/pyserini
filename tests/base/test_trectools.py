@@ -56,6 +56,22 @@ class TestTrecTools(unittest.TestCase):
         for topic in run.topics():
             self.assertEqual(len(run.get_docs_by_topic(topic)), 5)
 
+    def test_from_search_results(self):
+        run = TrecRun.from_search_results([('a', 2.0), ('b', 1.0)], topic='q')
+        self.assertListEqual(list(run.run_data.columns), TrecRun.columns)
+        self.assertListEqual(
+            list(run.run_data.itertuples(index=False, name=None)),
+            [('q', 'Q0', 'a', 1, 2.0, 'searcher'), ('q', 'Q0', 'b', 2, 1.0, 'searcher')],
+        )
+
+    def test_from_search_results_without_hits(self):
+        empty = TrecRun.from_search_results([], topic='q')
+        self.assertEqual(len(empty.run_data), 0)
+        self.assertListEqual(list(empty.run_data.columns), TrecRun.columns)
+
+        run = TrecRun.from_search_results([('a', 1.0)], topic='q2')
+        self.assertSetEqual(TrecRun.concat([empty, run]).topics(), {'q2'})
+
     def test_simple_qrels(self):
         qrels = Qrels(self.qrels_path)
         self.assertEqual(len(qrels.get_docids(topic=1, relevance_grades=[1, 2])), 101)
