@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from datasets import Image, load_dataset
 
@@ -10,23 +11,34 @@ from pyserini.search import get_topics
 
 
 def prepare_images(rows, image_ids, directory):
+    directory = directory.resolve()
     directory.mkdir(parents=True, exist_ok=True)
     missing = set(image_ids)
     topics = {}
-    for row in rows:
-        image_id = row['image_id']
-        if image_id not in missing:
-            continue
-        path = directory / image_id
-        path.write_bytes(row['image']['bytes'])
-        topics[image_id] = {'title': str(path.resolve())}
-        missing.remove(image_id)
-        if not missing:
-            break
+    with TemporaryDirectory(dir=directory) as tmp:
+        staging = Path(tmp)
+        for row in rows:
+            image_id = row['image_id']
+            if image_id not in missing:
+                continue
+            data = row['image']['bytes']
+            if not data:
+                raise ValueError(f'Missing image bytes for {image_id}')
+            (staging / image_id).write_bytes(data)
+            topics[image_id] = {'title': str(directory / image_id)}
+            missing.remove(image_id)
+            if not missing:
+                break
 
-    if missing:
-        raise ValueError(f'Missing {len(missing)} validation images, including {min(missing)}')
-    (directory / 'topics.json').write_text(json.dumps(topics))
+        if missing:
+            raise ValueError(f'Missing {len(missing)} validation images, including {min(missing)}')
+
+        # A failed stream must leave a previously prepared validation set usable.
+        manifest = staging / 'topics.json'
+        manifest.write_text(json.dumps(topics))
+        for image_id in topics:
+            (staging / image_id).replace(directory / image_id)
+        manifest.replace(directory / 'topics.json')
 
 
 if __name__ == '__main__':

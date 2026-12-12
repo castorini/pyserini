@@ -61,9 +61,15 @@ class TestAtomicQueryEncoder(unittest.TestCase):
 
     def test_incomplete_image_set_does_not_publish_topics(self):
         with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            row = {'image_id': 'a', 'image': {'bytes': b'original'}}
+            prepare_images([row], ['a'], directory)
+            original = (directory / 'topics.json').read_bytes()
+            row['image']['bytes'] = b'replacement'
             with self.assertRaisesRegex(ValueError, 'missing-id'):
-                prepare_images([], ['missing-id'], Path(tmp))
-            self.assertFalse((Path(tmp) / 'topics.json').exists())
+                prepare_images([row], ['a', 'missing-id'], directory)
+            self.assertEqual((directory / 'topics.json').read_bytes(), original)
+            self.assertEqual((directory / 'a').read_bytes(), b'original')
 
     def test_transformers_text_projections(self):
         from transformers import AutoTokenizer, BlipForImageTextRetrieval, CLIPModel, FlavaModel
