@@ -1,4 +1,5 @@
 import importlib
+import os
 import re
 import subprocess
 import sys
@@ -46,7 +47,7 @@ class TestAtomic(unittest.TestCase):
             sys.executable, '-m', 'pyserini.2cr.atomic',
             '--condition', 'large-i2t', '--dry-run', '--print-commands',
             '--directory', 'runs with spaces',
-        ], capture_output=True, text=True)
+        ], capture_output=True, text=True, env=dict(os.environ, CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES=''))
         self.assertEqual(result.returncode, 0, result.stderr)
         config = yaml.safe_load(base.read_file('atomic.yaml'))
         condition = next(c for c in config['conditions'] if c['name'] == 'large-i2t')
@@ -55,6 +56,7 @@ class TestAtomic(unittest.TestCase):
             runfile, _ = atomic.get_run_command('atomic', condition, topic, 'runs with spaces')
             self.assertIn(f"'{runfile}'", result.stdout)
         self.assertNotIn('Running condition "large-t2i"', result.stdout)
+        self.assertNotIn('--device cuda:', result.stdout)
 
     def test_cuda_command_uses_separate_runfile(self):
         result = subprocess.run([

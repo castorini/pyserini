@@ -18,7 +18,8 @@ It reports MRR@10, recall@10 and recall@1000 against the existing targets.
 python -m pyserini.2cr.atomic --condition small-t2i --directory runs/ --print-commands
 ```
 
-Pass `--device cuda:0` to use a visible GPU for live query encoding. FAISS search runs on the CPU.
+The 2CR runner uses the first visible CUDA device for live encoding when available and otherwise uses the CPU.
+Pass `--device cpu` or `--device cuda:0` to select a device explicitly. FAISS search runs on the CPU.
 CUDA runs use device-specific filenames such as `run.atomic.live.cuda0.*`.
 
 The topic titles already contain the input used by the [AToMiC baseline](https://github.com/TREC-AToMiC/AToMiC/blob/main/examples/dense_retriever_baselines/encode.py).

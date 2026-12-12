@@ -142,7 +142,8 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings.')
-    parser.add_argument('--device', default='cpu', help='Device for live query encoding, e.g. cpu or cuda:0.')
+    parser.add_argument('--device', default='auto',
+                        help='Device for live query encoding. Auto uses CUDA when available, otherwise CPU.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
@@ -152,9 +153,9 @@ if __name__ == '__main__':
 
     if args.device == 'cuda':
         args.device = 'cuda:0'
-    if not re.fullmatch(r'cpu|cuda:[0-9]+', args.device):
-        parser.error('--device must be cpu, cuda, or cuda:<GPU index>.')
-    if args.device != 'cpu' and (args.cached or args.generate_report):
+    if not re.fullmatch(r'auto|cpu|cuda:[0-9]+', args.device):
+        parser.error('--device must be auto, cpu, cuda, or cuda:<GPU index>.')
+    if args.device.startswith('cuda:') and (args.cached or args.generate_report):
         parser.error('CUDA device selection applies only to live retrieval runs.')
 
     if args.generate_report:
@@ -181,6 +182,14 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions('atomic', partial(get_run_command, cached=args.cached, device=args.device),
+    device = args.device
+    if device == 'auto':
+        if args.cached:
+            device = 'cpu'
+        else:
+            import torch
+            device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+
+    run_conditions('atomic', partial(get_run_command, cached=args.cached, device=device),
                    condition=args.condition, directory=args.directory,
                    dry_run=args.dry_run, print_commands=args.print_commands)
