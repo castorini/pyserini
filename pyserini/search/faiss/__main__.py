@@ -267,7 +267,7 @@ def init_query_encoder(
     if encoder:
         if encoder_class == "atomic":
             from pyserini.encode._atomic import AtomicQueryEncoder
-            return AtomicQueryEncoder(encoder, device=device)
+            return AtomicQueryEncoder(encoder, device=device, multimodal=multimodal)
 
         _encoder_class = encoder_class
 

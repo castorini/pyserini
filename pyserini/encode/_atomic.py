@@ -15,6 +15,7 @@
 #
 
 import torch
+from PIL import Image
 from torch.nn.functional import normalize
 
 from ._base import QueryEncoder
@@ -23,26 +24,87 @@ from ._base import QueryEncoder
 class AtomicQueryEncoder(QueryEncoder):
     """Encode AToMiC validation topics in the space of the prebuilt FAISS indexes."""
 
-    def __init__(self, encoder_dir: str, device: str = 'cpu'):
+    def __init__(self, encoder_dir: str, device: str = 'cpu', multimodal: bool = False):
         super().__init__()
-        try:
-            import open_clip
-        except ImportError as e:
-            raise ImportError('Install open-clip-torch to encode AToMiC OpenCLIP queries.') from e
-
-        architecture, pretrained = encoder_dir.split('.')
         self.device = device
-        self.model, _, self.transform = open_clip.create_model_and_transforms(
-            architecture, pretrained=pretrained, device=device)
-        self.tokenizer = open_clip.get_tokenizer(architecture)
+        self.multimodal = multimodal
+        family, checkpoint = encoder_dir.split('.', 1)
+        if family.startswith('ViT-'):
+            try:
+                import open_clip
+            except ImportError as e:
+                raise ImportError('Install open-clip-torch to encode AToMiC OpenCLIP queries.') from e
+
+            self.model, _, self.transform = open_clip.create_model_and_transforms(
+                family, pretrained=checkpoint, device=device)
+            self.tokenizer = open_clip.get_tokenizer(family)
+            self._encode_features = self._openclip_features
+        else:
+            from transformers import AutoTokenizer, BlipForImageTextRetrieval, CLIPModel, FlavaModel
+
+            models = {'openai': CLIPModel, 'Salesforce': BlipForImageTextRetrieval, 'facebook': FlavaModel}
+            if family not in models:
+                raise ValueError(f'Unknown AToMiC encoder: {encoder_dir}')
+            name = f'{family}/{checkpoint}'
+            self.model = models[family].from_pretrained(name).to(device)
+            self._encode_features = self._blip_features if family == 'Salesforce' else self._clip_flava_features
+            if multimodal:
+                self.transform = self._image_transform(name)
+            else:
+                self.tokenizer = AutoTokenizer.from_pretrained(name)
         self.model.eval()
         self.has_model = True
+
+    @staticmethod
+    def _image_transform(name):
+        from torchvision import transforms
+        from transformers import AutoImageProcessor
+
+        processor = AutoImageProcessor.from_pretrained(name)
+        size = getattr(processor, 'crop_size', None) or processor.size
+        # AToMiC resizes tensors to a square, even for non-square inputs.
+        return transforms.Compose([
+            transforms.ToTensor(),
+            transforms.Resize((size['height'], size['width']), interpolation=transforms.InterpolationMode.BICUBIC,
+                              antialias=False),
+            transforms.Normalize(processor.image_mean, processor.image_std),
+        ])
+
+    def _openclip_features(self, queries):
+        if self.multimodal:
+            return self.model.encode_image(queries)
+        return self.model.encode_text(self.tokenizer(queries).to(self.device))
+
+    def _text_inputs(self, queries):
+        return self.tokenizer(queries, padding='max_length', max_length=77, truncation=True,
+                              return_token_type_ids=False, return_tensors='pt').to(self.device)
+
+    def _blip_features(self, queries):
+        if self.multimodal:
+            states = self.model.vision_model(pixel_values=queries).last_hidden_state
+            return self.model.vision_proj(states[:, 0])
+        states = self.model.text_encoder(**self._text_inputs(queries)).last_hidden_state
+        return self.model.text_proj(states[:, 0])
+
+    def _clip_flava_features(self, queries):
+        if self.multimodal:
+            output = self.model.get_image_features(pixel_values=queries)
+        else:
+            output = self.model.get_text_features(**self._text_inputs(queries))
+        # FLAVA projects every token, CLIP returns one projected vector per query.
+        features = output.pooler_output
+        return features[:, 0] if features.ndim == 3 else features
 
     def encode(self, query):
         return self.encode_batch([query])[0]
 
     @torch.inference_mode()
     def encode_batch(self, queries):
-        tokens = self.tokenizer(queries).to(self.device)
-        features = self.model.encode_text(tokens)
+        if self.multimodal:
+            images = []
+            for path in queries:
+                with Image.open(path) as image:
+                    images.append(self.transform(image.convert('RGB')))
+            queries = torch.stack(images).to(self.device)
+        features = self._encode_features(queries)
         return normalize(features.float(), dim=-1).cpu().numpy()

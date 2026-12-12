@@ -113,16 +113,21 @@ def generate_report(args):
 def get_run_command(collection, condition, topic_set, directory='', *, cached=False):
     model = topic_set['model']
     name = condition['name']
-    text = name.endswith('-t2i')
-    if cached or not text or model != 'ViT-L-14.laion2b_s32b_b82k':
-        source = 'v0.2.1-text' if text else 'v0.2-image'
+    modality = 'text' if name.endswith('-t2i') else 'image'
+    topics = f'atomic.validation.{modality}.{model}'
+    if cached:
+        source = 'v0.2.1-text' if modality == 'text' else 'v0.2-image'
         encoder = f'--encoded-queries atomic-{source}-{model}-validation'
     else:
         encoder = f'--encoder-class atomic --encoder {model}'
+        if modality == 'image':
+            topics = 'collections/atomic-images/topics.json'
+            encoder += ' --multimodal'
         collection += '.live'
 
     runfile = os.path.join(directory, f'run.{collection}.{model}.{name}.txt')
-    command = Template(condition['command']).substitute(model=model, encoder=encoder, output=quote(runfile))
+    command = Template(condition['command']).substitute(
+        model=model, topics=topics, encoder=encoder, batch_size=256 if cached else 32, output=quote(runfile))
 
     return runfile, command
 
@@ -141,6 +146,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     if args.generate_report:
+        if args.cached:
+            parser.error('--cached applies only to retrieval runs.')
         if not args.output:
             parser.error('Must specify report filename with --output.')
 
