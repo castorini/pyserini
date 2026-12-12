@@ -1,72 +1,66 @@
-# Pyserini: Reproducing AToMiC ViT-L-14-laion2B-s32B-b82K Baselines
+# Reproducing AToMiC retrieval with live queries
 
-Pyserini provides the following pre-built indexes for the AToMiC dataset, encoded with [`laion/CLIP-ViT-L-14-laion2B-s32B-b82K`](https://huggingface.co/laion/CLIP-ViT-L-14-laion2B-s32B-b82K):
-- `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.base`
-- `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.large`
-- `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.validation`
-- `atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.base`
-- `atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.large`
-- `atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.validation`
+Pyserini encodes validation queries in batches and searches the existing AToMiC FAISS indexes.
+The small and base conditions use `ViT-L-14.laion2b_s32b_b82k`.
+The large conditions run all ten models listed in the [2CR report](https://castorini.github.io/pyserini/2cr/atomic.html).
 
-## Data Prep
-We need the topic directories (`ViT-L-14.laion2b_s32b_b82k.text.validation` and `ViT-L-14.laion2b_s32b_b82k.image.validation`) and the qrels files (`qrels.atomic.validation.t2i.trec` and `qrels.atomic.validation.i2t.trec`) to reproduce the baselines. This can be done by running the following script:
+Run the examples from the repository root in a Pyserini environment with FAISS.
+Install the OpenCLIP dependency with `pip install -e '.[atomic]'`.
+Keep the standard GELU activation for `ViT-B-32.laion400m_e32` even if OpenCLIP warns about QuickGELU.
+The original AToMiC text vectors for this model match GELU.
+
+## Text to image
+
+Start with the small validation index. The runner downloads the model, topics, index and qrels as needed.
+It reports MRR@10, recall@10 and recall@1000 against the existing targets.
 
 ```bash
-cd scripts/atomic
-mkdir topics
-wget https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Baselines/resolve/main/topics/ViT-L-14.laion2b_s32b_b82k.image.validation.tar.gz -P topics
-tar -xzvf topics/ViT-L-14.laion2b_s32b_b82k.image.validation.tar.gz -C topics
-wget https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Baselines/resolve/main/topics/ViT-L-14.laion2b_s32b_b82k.text.validation.tar.gz -P topics
-tar -xzvf topics/ViT-L-14.laion2b_s32b_b82k.text.validation.tar.gz -C topics
-
-mkdir qrels
-wget https://huggingface.co/spaces/dlrudwo1269/AToMiC_bm25_files/resolve/main/qrels/qrels.atomic.validation.i2t.trec -P qrels
-wget https://huggingface.co/spaces/dlrudwo1269/AToMiC_bm25_files/resolve/main/qrels/qrels.atomic.validation.t2i.trec -P qrels
+python -m pyserini.2cr.atomic --condition small-t2i --directory runs/ --print-commands
 ```
 
-## Convert Topics
-We can convert the numpy topics to pyserini format as follows:
-```bash
-mkdir converted.ViT-L-14.laion2b_s32b_b82k.text.validation && mkdir converted.ViT-L-14.laion2b_s32b_b82k.image.validation
-# Text
-python convert_embeddings.py --encode-type text --inputs topics/ViT-L-14.laion2b_s32b_b82k.text.validation --topics-output converted.ViT-L-14.laion2b_s32b_b82k.text.validation --embeddings-output converted.ViT-L-14.laion2b_s32b_b82k.text.validation
-# Image
-python convert_embeddings.py --encode-type image --inputs topics/ViT-L-14.laion2b_s32b_b82k.image.validation --topics-output converted.ViT-L-14.laion2b_s32b_b82k.image.validation --embeddings-output converted.ViT-L-14.laion2b_s32b_b82k.image.validation
-```
+The topic titles already contain the input used by the [AToMiC baseline](https://github.com/TREC-AToMiC/AToMiC/blob/main/examples/dense_retriever_baselines/encode.py).
+The [converter](../scripts/atomic/convert_embeddings.py) joins `page_title`, `section_title`, `hierachy`, `context_section_description` and `context_page_description` in that order, separating fields and list elements with spaces.
+The encoder tokenizes these titles directly, with a 77-token context, and L2-normalizes the projected vectors.
 
-## Batch Retrieval Run
-We can perform a batch retrieval run as follows, replacing `{setting}` with the desired setting (`base`, `large`, `validation`):
+To run only ViT-L on a larger corpus, replace `validation` in the index name with `base` or `large` and use a fresh output file.
+
 ```bash
-# Text to Image
 python -m pyserini.search.faiss \
-    --topics converted.ViT-L-14.laion2b_s32b_b82k.text.validation/topics.json \
-    --index atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.{setting} \
-    --hits 1000 \
-    --encoded-queries converted.ViT-L-14.laion2b_s32b_b82k.text.validation \
-    --batch-size 256 \
-    --threads 32 \
-    --output run.ViT-L-14.laion2b_s32b_b82k.t2i.{setting}.trec
-  
-# Image to Text
-python -m pyserini.search.faiss \
-    --topics converted.ViT-L-14.laion2b_s32b_b82k.image.validation/topics.json \
-    --index atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.{setting} \
-    --hits 1000 \
-    --encoded-queries converted.ViT-L-14.laion2b_s32b_b82k.image.validation \
-    --batch-size 256 \
-    --threads 32 \
-    --output run.ViT-L-14.laion2b_s32b_b82k.i2t.{setting}.trec
+  --topics atomic.validation.text.ViT-L-14.laion2b_s32b_b82k \
+  --index atomic-v0.2.ViT-L-14.laion2b_s32b_b82k.image.validation \
+  --encoder-class atomic --encoder ViT-L-14.laion2b_s32b_b82k \
+  --batch-size 32 --threads 32 --hits 1000 --output run.t2i.txt
+python -m pyserini.eval.trec_eval -c -m recip_rank -M 10 atomic.validation.t2i run.t2i.txt
+python -m pyserini.eval.trec_eval -c -m recall.10,1000 atomic.validation.t2i run.t2i.txt
 ```
 
-We can evaluate using `trec_eval`:
+## Image to text
+
+The registered image topics contain IDs. All models share the same 16,131 validation images.
+Request access to [AToMiC Images v0.2](https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Images-v0.2) and authenticate with Hugging Face.
+Prepare the inputs once. The script streams the training split and saves only the matching image bytes.
+The full dataset is about 174 GB, so prefer an existing local copy by passing `--dataset /path/to/parquet/shards` when available.
+
 ```bash
-# Text to Image
-python -m pyserini.eval.trec_eval -c -m recip_rank -M 10 qrels/qrels.atomic.validation.t2i.trec run.ViT-L-14.laion2b_s32b_b82k.t2i.{setting}.trec
-python -m pyserini.eval.trec_eval -c -m recall.10,1000 qrels/qrels.atomic.validation.t2i.trec run.ViT-L-14.laion2b_s32b_b82k.t2i.{setting}.trec
-
-# Image to Text
-python -m pyserini.eval.trec_eval -c -m recip_rank -M 10 qrels/qrels.atomic.validation.i2t.trec run.ViT-L-14.laion2b_s32b_b82k.i2t.{setting}.trec
-python -m pyserini.eval.trec_eval -c -m recall.10,1000 qrels/qrels.atomic.validation.i2t.trec run.ViT-L-14.laion2b_s32b_b82k.i2t.{setting}.trec
+python -m scripts.atomic.prepare_images
+python -m pyserini.2cr.atomic --condition small-i2t --directory runs/ --print-commands
 ```
 
-The results should line up with [this spreadsheet](https://docs.google.com/spreadsheets/d/1wSi_79Qx3GA1WAirwvoapiWJ4m2bPRM_rtUWRZ2qRIo).
+The script writes `collections/atomic-images/topics.json` with the original query IDs and absolute image paths.
+Keep the images in place. For direct FAISS runs, use that file with `--multimodal` and a text index such as `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.validation`.
+OpenCLIP uses its checkpoint's evaluation transform. The Transformers models use bicubic square resizing on tensors and the checkpoint's normalization statistics.
+
+## Compare with cached queries
+
+Use a fresh run directory when checking inference. The runner reuses existing files.
+Live outputs begin with `run.atomic.live.` and `--cached` uses the original `run.atomic.` filenames.
+Cached image runs need no local images.
+
+```bash
+python -m pyserini.2cr.atomic --condition small-t2i --cached --directory runs/ --print-commands
+python -m pyserini.2cr.atomic --all --dry-run --print-commands
+python -m pyserini.2cr.atomic --all --directory runs/ --print-commands
+```
+
+The dry run prints expected scores without running retrieval. The full run searches all 24 model and corpus combinations.
+[Compare live and cached vectors](../scripts/atomic/README.md#check-live-embeddings-against-the-cache) before changing any targets.

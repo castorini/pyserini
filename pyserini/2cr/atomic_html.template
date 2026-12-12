@@ -36,6 +36,10 @@
 
 <div class="container my-4">
 
+<p>These commands encode queries at search time and use prebuilt FAISS indexes.
+See the <a href="https://github.com/castorini/pyserini/blob/master/docs/experiments-atomic-ViT-L-14.laion2b_s32b_b82k.md">reproduction guide</a>
+for OpenCLIP setup, validation image preparation and cached query comparisons.</p>
+
 <p>Key:</p>
 
 <ul>
