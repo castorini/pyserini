@@ -182,14 +182,11 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    device = args.device
+    device = 'cpu' if args.cached else args.device
     if device == 'auto':
-        if args.cached:
-            device = 'cpu'
-        else:
-            import torch
-            device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+        import torch
+        device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
 
     run_conditions('atomic', partial(get_run_command, cached=args.cached, device=device),
-                   condition=args.condition, directory=args.directory,
+                   condition=args.condition, directory=args.directory, stage_runfile=True,
                    dry_run=args.dry_run, print_commands=args.print_commands)

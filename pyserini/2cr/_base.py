@@ -16,6 +16,7 @@
 
 import importlib.resources
 import os
+import tempfile
 import time
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -201,8 +202,12 @@ def run_fusion(run_ls, output, k):
 
 
 def run_conditions(collection, get_run_command, *, condition, directory='',
-                   dry_run=False, print_commands=False, get_eval_command=get_trec_eval_command):
+                   dry_run=False, print_commands=False, get_eval_command=get_trec_eval_command,
+                   stage_runfile=False):
     """Run the named condition, or all conditions when condition is None, and display per-topic scores.
+
+    With stage_runfile=True, retrieval writes to a temporary directory beside the final runfile.
+    Only a successful retrieval publishes the file for subsequent runs to reuse.
 
     get_eval_command(topic_set, metric, runfile) returns the command that evaluates one metric; the
     command must report the score as a trec_eval aggregate line.
@@ -223,8 +228,15 @@ def run_conditions(collection, get_run_command, *, condition, directory='',
             runfile, cmd = get_run_command(collection, entry, topic_set, directory)
 
             if not os.path.exists(runfile) and not dry_run:
-                os.makedirs(os.path.dirname(runfile) or '.', exist_ok=True)
-                run_command(cmd, capture_output=False, check=True)
+                parent = os.path.dirname(runfile) or '.'
+                os.makedirs(parent, exist_ok=True)
+                if stage_runfile:
+                    with tempfile.TemporaryDirectory(dir=parent) as tmp:
+                        staged, retrieve = get_run_command(collection, entry, topic_set, tmp)
+                        run_command(retrieve, capture_output=False, check=True)
+                        os.replace(staged, runfile)
+                else:
+                    run_command(cmd, capture_output=False, check=True)
 
             eval_commands = []
             for expected in topic_set['scores']:

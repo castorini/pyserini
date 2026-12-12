@@ -55,6 +55,30 @@ class TestSharedRunner(unittest.TestCase):
                 else:
                     self.assertIn('0.5000 [OK]', output.getvalue())
 
+    def test_failed_retrieval_is_retried_before_evaluation(self):
+        def command(collection, condition, topic, directory):
+            path = str(Path(directory) / 'run.txt')
+            return path, path
+
+        def retrieve(path, **kwargs):
+            Path(path).write_text('partial')
+            raise subprocess.CalledProcessError(1, 'retrieve')
+
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()), \
+                patch.object(base, 'read_file', return_value=self.config), \
+                patch.object(base, 'run_command', side_effect=retrieve) as run, \
+                patch.object(base, 'run_eval_command', return_value=0.5) as evaluate:
+            runfile = Path(directory) / 'run.txt'
+            with self.assertRaises(subprocess.CalledProcessError):
+                base.run_conditions('test', command, condition='selected', directory=directory, stage_runfile=True)
+            self.assertFalse(runfile.exists())
+            evaluate.assert_not_called()
+
+            run.side_effect = lambda path, **kwargs: Path(path).write_text('complete')
+            base.run_conditions('test', command, condition='selected', directory=directory, stage_runfile=True)
+            self.assertEqual(runfile.read_text(), 'complete')
+            evaluate.assert_called_once()
+
     def test_score_labels(self):
         config = yaml.safe_load(self.config)
         topic = config['conditions'][0]['topics'][0]
