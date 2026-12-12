@@ -4,7 +4,7 @@ python -m pyserini.2cr.msmarco --collection v2-passage         --all --directory
 python -m pyserini.2cr.msmarco --collection v2-doc             --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2-doc.txt 2>&1
 python -m pyserini.2cr.msmarco --collection v2.1-doc-segmented --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2.1-doc-segmented.txt 2>&1
 python -m pyserini.2cr.msmarco --collection v2.1-doc           --all --directory runs/ --print-commands > logs/log.2cr.msmarco-v2.1-doc.txt 2>&1
-python -m pyserini.2cr.atomic --all --directory runs/ --print-commands > logs/log.2cr.atomic.txt 2>&1
+python -m pyserini.2cr.atomic --all --cached --directory runs/ --print-commands > logs/log.2cr.atomic.txt 2>&1
 python -m pyserini.2cr.dse    --all --directory runs/ --print-commands > logs/log.2cr.dse.txt 2>&1
 python -m pyserini.2cr.beir   --all --directory runs/ --print-commands > logs/log.2cr.beir.txt 2>&1
 python -m pyserini.2cr.miracl --all --directory runs/ --print-commands > logs/log.2cr.miracl.txt 2>&1
