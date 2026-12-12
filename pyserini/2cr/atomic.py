@@ -17,8 +17,10 @@
 import argparse
 import importlib.resources
 import os
+import re
 import sys
 from collections import defaultdict
+from functools import partial
 from shlex import quote
 from string import Template
 
@@ -109,10 +111,27 @@ def generate_report(args):
             out.write(Template(html_template).substitute(title='Pyserini: AToMiC', rows=all_rows))
 
 
-def get_run_command(collection, condition, topic_set, directory=''):
+def get_run_command(collection, condition, topic_set, directory='', *, cached=False, device='cpu'):
     model = topic_set['model']
-    runfile = os.path.join(directory, f'run.{collection}.{model}.{condition["name"]}.txt')
-    command = Template(condition['command']).substitute(model=model, output=quote(runfile))
+    name = condition['name']
+    modality = 'text' if name.endswith('-t2i') else 'image'
+    topics = f'atomic.validation.{modality}.{model}'
+    if cached:
+        source = 'v0.2.1-text' if modality == 'text' else 'v0.2-image'
+        encoder = f'--encoded-queries atomic-{source}-{model}-validation'
+    else:
+        encoder = f'--encoder-class atomic --encoder {model}'
+        if modality == 'image':
+            topics = 'collections/atomic-images/topics.json'
+            encoder += ' --multimodal'
+        collection += '.live'
+        if device != 'cpu':
+            encoder += f' --device {quote(device)}'
+            collection += f'.{device.replace(":", "")}'
+
+    runfile = os.path.join(directory, f'run.{collection}.{model}.{name}.txt')
+    command = Template(condition['command']).substitute(
+        model=model, topics=topics, encoder=encoder, batch_size=256 if cached else 32, output=quote(runfile))
 
     return runfile, command
 
@@ -122,6 +141,9 @@ if __name__ == '__main__':
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
+    parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings.')
+    parser.add_argument('--device', default='auto',
+                        help='Device for live query encoding. Auto uses CUDA when available, otherwise CPU.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
@@ -129,7 +151,16 @@ if __name__ == '__main__':
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     args = parser.parse_args()
 
+    if args.device == 'cuda':
+        args.device = 'cuda:0'
+    if not re.fullmatch(r'auto|cpu|cuda:[0-9]+', args.device):
+        parser.error('--device must be auto, cpu, cuda, or cuda:<GPU index>.')
+    if args.device.startswith('cuda:') and (args.cached or args.generate_report):
+        parser.error('CUDA device selection applies only to live retrieval runs.')
+
     if args.generate_report:
+        if args.cached:
+            parser.error('--cached applies only to retrieval runs.')
         if not args.output:
             parser.error('Must specify report filename with --output.')
 
@@ -151,6 +182,11 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions('atomic', get_run_command,
-                   condition=args.condition, directory=args.directory,
+    device = 'cpu' if args.cached else args.device
+    if device == 'auto':
+        import torch
+        device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
+
+    run_conditions('atomic', partial(get_run_command, cached=args.cached, device=device),
+                   condition=args.condition, directory=args.directory, stage_runfile=True,
                    dry_run=args.dry_run, print_commands=args.print_commands)

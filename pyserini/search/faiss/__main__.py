@@ -20,7 +20,7 @@ import os
 import numpy as np
 from tqdm import tqdm
 
-from pyserini.encode import (AnceQueryEncoder, AutoQueryEncoder,
+from pyserini.encode import (AnceQueryEncoder, AtomicQueryEncoder, AutoQueryEncoder,
                              BprQueryEncoder, QueryEncoder,
                              query_encoder_class_map, MMEB_IMPORT_ERROR)
 from pyserini.encode.optional import PcaEncoder
@@ -65,6 +65,7 @@ def define_dsearch_args(parser):
             "contriever",
             "auto",
             "aggretriever",
+            "atomic",
             "openai-api",
             "cosdpr",
             "arctic",
@@ -262,7 +263,13 @@ def init_query_encoder(
     fp16=False,
     explicit_truncate=False,
 ):
-    device = resolve_device(device, backend='torch')
+    resolved_device = resolve_device(device, backend='torch')
+    if encoder and encoder_class == "atomic":
+        # The 2CR runner records the device in the run filename.
+        if resolved_device == 'cpu' and (device or 'cpu').strip().lower() != 'cpu':
+            raise ValueError(f'AToMiC query encoder cannot use requested device {device!r}.')
+        return AtomicQueryEncoder(encoder, device=resolved_device, multimodal=multimodal)
+
     if encoder:
         _encoder_class = encoder_class
 
@@ -287,7 +294,7 @@ def init_query_encoder(
         kwargs = dict(
             encoder_dir=encoder,
             tokenizer_name=tokenizer_name,
-            device=device,
+            device=resolved_device,
             prefix=prefix,
             fp16=fp16,
         )
