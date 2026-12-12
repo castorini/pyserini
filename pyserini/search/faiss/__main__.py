@@ -263,9 +263,12 @@ def init_query_encoder(
     fp16=False,
     explicit_truncate=False,
 ):
-    device = resolve_device(device, backend='torch')
+    requested_device = (device or 'cpu').strip().lower()
+    device = resolve_device(requested_device, backend='torch')
     if encoder:
         if encoder_class == "atomic":
+            if requested_device != 'cpu' and device == 'cpu':
+                raise ValueError(f'AToMiC query encoder cannot use requested device {requested_device!r}.')
             from pyserini.encode._atomic import AtomicQueryEncoder
             return AtomicQueryEncoder(encoder, device=device, multimodal=multimodal)
 

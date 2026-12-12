@@ -56,6 +56,16 @@ class TestAtomic(unittest.TestCase):
             self.assertIn(f"'{runfile}'", result.stdout)
         self.assertNotIn('Running condition "large-t2i"', result.stdout)
 
+    def test_cuda_command_uses_separate_runfile(self):
+        result = subprocess.run([
+            sys.executable, '-m', 'pyserini.2cr.atomic',
+            '--condition', 'small-t2i', '--device', 'cuda:0', '--dry-run', '--print-commands',
+        ], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('--device cuda:0', result.stdout)
+        self.assertIn('run.atomic.live.cuda0.ViT-L-14.laion2b_s32b_b82k.small-t2i.txt', result.stdout)
+        self.assertNotIn('--faiss-device', result.stdout)
+
     def test_report_runfile_and_small_i2t_scores(self):
         Path('tmp').mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir='tmp') as directory:

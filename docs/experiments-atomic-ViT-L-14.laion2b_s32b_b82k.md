@@ -18,6 +18,9 @@ It reports MRR@10, recall@10 and recall@1000 against the existing targets.
 python -m pyserini.2cr.atomic --condition small-t2i --directory runs/ --print-commands
 ```
 
+Pass `--device cuda:0` to use a visible GPU for live query encoding. FAISS search runs on the CPU.
+CUDA runs use device-specific filenames such as `run.atomic.live.cuda0.*`.
+
 The topic titles already contain the input used by the [AToMiC baseline](https://github.com/TREC-AToMiC/AToMiC/blob/main/examples/dense_retriever_baselines/encode.py).
 The [converter](../scripts/atomic/convert_embeddings.py) joins `page_title`, `section_title`, `hierachy`, `context_section_description` and `context_page_description` in that order, separating fields and list elements with spaces.
 The encoder tokenizes these titles directly, with a 77-token context, and L2-normalizes the projected vectors.
