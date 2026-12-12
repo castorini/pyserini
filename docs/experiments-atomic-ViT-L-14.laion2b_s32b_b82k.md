@@ -48,7 +48,7 @@ python -m pyserini.2cr.atomic --condition small-i2t --directory runs/ --print-co
 
 The script writes `collections/atomic-images/topics.json` with the original query IDs and absolute image paths.
 Keep the images in place. For direct FAISS runs, use that file with `--multimodal` and a text index such as `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.validation`.
-OpenCLIP uses its checkpoint's evaluation transform. The Transformers models use bicubic square resizing on tensors and the checkpoint's normalization statistics.
+All four model families resize the shorter edge of the image tensor with bicubic interpolation, take a square center crop and apply the checkpoint's normalization statistics.
 
 ## Compare with cached queries
 

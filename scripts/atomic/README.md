@@ -33,6 +33,26 @@ for (qid, _), score in zip(queries, cosines):
     print(qid, score)
 ```
 
+## Check one image without the full collection
+
+The public [TREC 2023 image queries](https://huggingface.co/datasets/TREC-AToMiC/TREC-2023-Image-to-Text) include one AToMiC validation image.
+To check its embedding, set `image = True` in the sample above and replace the `queries = ...` line with the following code.
+Use a separate directory so the single query cannot be mistaken for a full 2CR input.
+
+```python
+from pathlib import Path
+
+from datasets import Image, load_dataset
+
+from scripts.atomic.prepare_images import prepare_images
+
+rows = load_dataset('TREC-AToMiC/TREC-2023-Image-to-Text', split='train')
+directory = Path('collections/atomic-sample')
+prepare_images(rows.cast_column('image', Image(decode=False)),
+               ['0dc1f25d-d932-3039-9b5c-777bb0730f06'], directory)
+queries = list(DefaultQueryIterator.from_topics(str(directory / 'topics.json')))
+```
+
 ## Converting cached embeddings
 
 To rebuild a cache from the [original NumPy topic embeddings](https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Baselines/tree/main/topics), extract the topic archive under `scripts/atomic` and run

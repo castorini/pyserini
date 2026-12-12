@@ -20,11 +20,11 @@ class TestAtomicQueryEncoder(unittest.TestCase):
         model = Mock()
         model.encode_text.side_effect = lambda tokens: tokens.float()
         clip = Mock()
-        clip.create_model_and_transforms.return_value = model, None, None
+        clip.create_model.return_value = model
         clip.get_tokenizer.return_value = lambda texts: torch.tensor([[len(t), 4] for t in texts])
         with patch.dict(sys.modules, open_clip=clip):
             encoder = AtomicQueryEncoder('ViT-L-14.laion2b_s32b_b82k')
-        clip.create_model_and_transforms.assert_called_once_with(
+        clip.create_model.assert_called_once_with(
             'ViT-L-14', pretrained='laion2b_s32b_b82k', device='cpu')
         clip.get_tokenizer.assert_called_once_with('ViT-L-14')
         result = encoder.encode_batch(['abc', ''])
@@ -36,14 +36,16 @@ class TestAtomicQueryEncoder(unittest.TestCase):
     def test_image_queries_keep_ids_and_order(self):
         def row(image_id, color):
             stream = BytesIO()
-            Image.new('RGB', (3, 2), color).save(stream, format='PNG')
+            image = Image.new('RGB', (6, 2), 'green')
+            image.paste(color, (2, 0, 4, 2))
+            image.save(stream, format='PNG')
             return {'image_id': image_id, 'image': {'bytes': stream.getvalue()}}
 
         model = Mock()
-        model.encode_image.side_effect = lambda pixels: pixels
+        model.encode_image.side_effect = lambda pixels: pixels.mean(dim=(2, 3))
         clip = Mock()
-        clip.create_model_and_transforms.return_value = (
-            model, None, lambda image: torch.tensor(image.getpixel((0, 0))))
+        clip.create_model.return_value = model
+        clip.get_model_preprocess_cfg.return_value = {'size': (2, 2), 'mean': (0, 0, 0), 'std': (1, 1, 1)}
         with patch.dict(sys.modules, open_clip=clip):
             encoder = AtomicQueryEncoder('ViT-L-14.laion2b_s32b_b82k', multimodal=True)
         with tempfile.TemporaryDirectory() as tmp:
