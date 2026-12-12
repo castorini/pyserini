@@ -14,8 +14,7 @@ from itertools import islice
 
 import numpy as np
 
-from pyserini.encode import QueryEncoder
-from pyserini.encode._atomic import AtomicQueryEncoder
+from pyserini.encode import AtomicQueryEncoder, QueryEncoder
 from pyserini.query_iterator import DefaultQueryIterator
 
 model = 'ViT-L-14.laion2b_s32b_b82k'

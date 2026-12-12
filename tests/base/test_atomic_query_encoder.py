@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from pyserini.encode._atomic import AtomicQueryEncoder
+from pyserini.encode import AtomicQueryEncoder
 from scripts.atomic.prepare_images import prepare_images
 
 
@@ -70,6 +70,23 @@ class TestAtomicQueryEncoder(unittest.TestCase):
                 prepare_images([row], ['a', 'missing-id'], directory)
             self.assertEqual((directory / 'topics.json').read_bytes(), original)
             self.assertEqual((directory / 'a').read_bytes(), b'original')
+
+    def test_blip_image_projection(self):
+        from transformers import AutoImageProcessor, BlipForImageTextRetrieval
+
+        with patch.object(BlipForImageTextRetrieval, 'from_pretrained') as load, \
+                patch.object(AutoImageProcessor, 'from_pretrained') as processor:
+            processor.return_value = SimpleNamespace(
+                crop_size=None, size={'height': 2, 'width': 2}, image_mean=[0] * 3, image_std=[1] * 3)
+            model = load.return_value.to.return_value
+            model.vision_model.return_value = SimpleNamespace(
+                last_hidden_state=torch.tensor([[[4., 3.], [0., 0.]]]))
+            model.vision_proj.side_effect = lambda x: x.flip(-1)
+            encoder = AtomicQueryEncoder('Salesforce.blip-itm-base-coco', multimodal=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'image.png'
+            Image.new('RGB', (4, 2)).save(path)
+            np.testing.assert_allclose(encoder.encode(path), [0.6, 0.8])
 
     def test_transformers_text_projections(self):
         from transformers import AutoTokenizer, BlipForImageTextRetrieval, CLIPModel, FlavaModel

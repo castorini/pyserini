@@ -23,6 +23,7 @@ from ._base import QueryEncoder, DocumentEncoder, JsonlCollectionIterator, Jsonl
 from ._aggretriever import AggretrieverDocumentEncoder, AggretrieverQueryEncoder
 from ._ance import AnceEncoder, AnceDocumentEncoder, AnceQueryEncoder
 from ._arctic import ArcticDocumentEncoder, ArcticQueryEncoder
+from ._atomic import AtomicQueryEncoder
 from ._auto import AutoQueryEncoder, AutoDocumentEncoder
 from ._bpr import BprQueryEncoder
 from ._cached_data import CachedDataQueryEncoder

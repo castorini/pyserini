@@ -28,12 +28,16 @@ class AtomicQueryEncoder(QueryEncoder):
         super().__init__()
         self.device = device
         self.multimodal = multimodal
-        family, checkpoint = encoder_dir.split('.', 1)
+        family, _, checkpoint = encoder_dir.partition('.')
+        if not checkpoint:
+            raise ValueError(f'Expected an AToMiC model and checkpoint, got {encoder_dir!r}')
         if family.startswith('ViT-'):
             try:
                 import open_clip
-            except ImportError as e:
-                raise ImportError('Install open-clip-torch to encode AToMiC OpenCLIP queries.') from e
+            except ModuleNotFoundError as e:
+                if e.name != 'open_clip':
+                    raise
+                raise ImportError('Install pyserini[atomic] to encode AToMiC OpenCLIP queries.') from e
 
             self.model = open_clip.create_model(family, pretrained=checkpoint, device=device)
             if multimodal:
@@ -41,7 +45,7 @@ class AtomicQueryEncoder(QueryEncoder):
                 self.transform = self._image_transform(cfg['size'], cfg['mean'], cfg['std'])
             else:
                 self.tokenizer = open_clip.get_tokenizer(family)
-            self._encode_features = self._openclip_features
+            self.family = 'open_clip'
         else:
             from transformers import AutoImageProcessor, AutoTokenizer, BlipForImageTextRetrieval, CLIPModel, FlavaModel
 
@@ -50,7 +54,7 @@ class AtomicQueryEncoder(QueryEncoder):
                 raise ValueError(f'Unknown AToMiC encoder: {encoder_dir}')
             name = f'{family}/{checkpoint}'
             self.model = models[family].from_pretrained(name).to(device)
-            self._encode_features = self._blip_features if family == 'Salesforce' else self._clip_flava_features
+            self.family = family
             if multimodal:
                 processor = AutoImageProcessor.from_pretrained(name)
                 size = getattr(processor, 'crop_size', None) or processor.size
@@ -75,29 +79,36 @@ class AtomicQueryEncoder(QueryEncoder):
             transforms.Normalize(mean, std),
         ])
 
-    def _openclip_features(self, queries):
-        if self.multimodal:
-            return self.model.encode_image(queries)
-        return self.model.encode_text(self.tokenizer(queries).to(self.device))
+    def _text_features(self, texts):
+        if self.family == 'open_clip':
+            return self.model.encode_text(self.tokenizer(texts).to(self.device))
 
-    def _text_inputs(self, queries):
-        return self.tokenizer(queries, padding='max_length', max_length=77, truncation=True,
-                              return_token_type_ids=False, return_tensors='pt').to(self.device)
+        inputs = self.tokenizer(
+            texts, padding='max_length', max_length=77, truncation=True,
+            return_token_type_ids=False, return_tensors='pt',
+        ).to(self.device)
+        if self.family == 'Salesforce':
+            states = self.model.text_encoder(**inputs).last_hidden_state
+            return self.model.text_proj(states[:, 0])
+        return self._projected_features(self.model.get_text_features(**inputs))
 
-    def _blip_features(self, queries):
-        if self.multimodal:
-            states = self.model.vision_model(pixel_values=queries).last_hidden_state
+    def _image_features(self, paths):
+        images = []
+        for path in paths:
+            with Image.open(path) as image:
+                images.append(self.transform(image.convert('RGB')))
+        pixels = torch.stack(images).to(self.device)
+        if self.family == 'open_clip':
+            return self.model.encode_image(pixels)
+        if self.family == 'Salesforce':
+            states = self.model.vision_model(pixel_values=pixels).last_hidden_state
             return self.model.vision_proj(states[:, 0])
-        states = self.model.text_encoder(**self._text_inputs(queries)).last_hidden_state
-        return self.model.text_proj(states[:, 0])
+        return self._projected_features(self.model.get_image_features(pixel_values=pixels))
 
-    def _clip_flava_features(self, queries):
-        if self.multimodal:
-            output = self.model.get_image_features(pixel_values=queries)
-        else:
-            output = self.model.get_text_features(**self._text_inputs(queries))
+    @staticmethod
+    def _projected_features(output):
         # FLAVA projects every token, CLIP returns one projected vector per query.
-        features = output.pooler_output
+        features = getattr(output, 'pooler_output', output)
         return features[:, 0] if features.ndim == 3 else features
 
     def encode(self, query):
@@ -105,11 +116,5 @@ class AtomicQueryEncoder(QueryEncoder):
 
     @torch.inference_mode()
     def encode_batch(self, queries):
-        if self.multimodal:
-            images = []
-            for path in queries:
-                with Image.open(path) as image:
-                    images.append(self.transform(image.convert('RGB')))
-            queries = torch.stack(images).to(self.device)
-        features = self._encode_features(queries)
+        features = self._image_features(queries) if self.multimodal else self._text_features(queries)
         return normalize(features.float(), dim=-1).cpu().numpy()
