@@ -19,6 +19,7 @@ import importlib.resources
 import os
 import sys
 from collections import defaultdict
+from functools import partial
 from shlex import quote
 from string import Template
 
@@ -109,10 +110,19 @@ def generate_report(args):
             out.write(Template(html_template).substitute(title='Pyserini: AToMiC', rows=all_rows))
 
 
-def get_run_command(collection, condition, topic_set, directory=''):
+def get_run_command(collection, condition, topic_set, directory='', *, cached=False):
     model = topic_set['model']
-    runfile = os.path.join(directory, f'run.{collection}.{model}.{condition["name"]}.txt')
-    command = Template(condition['command']).substitute(model=model, output=quote(runfile))
+    name = condition['name']
+    text = name.endswith('-t2i')
+    if cached or not text or model != 'ViT-L-14.laion2b_s32b_b82k':
+        source = 'v0.2.1-text' if text else 'v0.2-image'
+        encoder = f'--encoded-queries atomic-{source}-{model}-validation'
+    else:
+        encoder = f'--encoder-class atomic --encoder {model}'
+        collection += '.live'
+
+    runfile = os.path.join(directory, f'run.{collection}.{model}.{name}.txt')
+    command = Template(condition['command']).substitute(model=model, encoder=encoder, output=quote(runfile))
 
     return runfile, command
 
@@ -122,6 +132,7 @@ if __name__ == '__main__':
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
+    parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
@@ -151,6 +162,6 @@ if __name__ == '__main__':
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    run_conditions('atomic', get_run_command,
+    run_conditions('atomic', partial(get_run_command, cached=args.cached),
                    condition=args.condition, directory=args.directory,
                    dry_run=args.dry_run, print_commands=args.print_commands)

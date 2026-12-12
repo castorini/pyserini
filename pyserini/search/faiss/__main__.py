@@ -65,6 +65,7 @@ def define_dsearch_args(parser):
             "contriever",
             "auto",
             "aggretriever",
+            "atomic",
             "openai-api",
             "cosdpr",
             "arctic",
@@ -264,6 +265,10 @@ def init_query_encoder(
 ):
     device = resolve_device(device, backend='torch')
     if encoder:
+        if encoder_class == "atomic":
+            from pyserini.encode._atomic import AtomicQueryEncoder
+            return AtomicQueryEncoder(encoder, device=device)
+
         _encoder_class = encoder_class
 
         # determine encoder_class

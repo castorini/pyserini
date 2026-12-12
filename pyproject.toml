@@ -61,6 +61,7 @@ Homepage = "https://github.com/castorini/pyserini"
 Issues = "https://github.com/castorini/pyserini/issues"
 
 [project.optional-dependencies]
+atomic = ["open-clip-torch>=2.32"]
 optional = [
     "uniir-for-pyserini>=0.1.4",
     "vlm2vec-for-pyserini>=0.3.0"
