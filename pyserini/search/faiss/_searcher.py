@@ -86,6 +86,7 @@ class FaissSearcher:
         self.normalize_distances = normalize_distances
 
         assert self.docids is None or self.num_docs == len(self.docids)
+        self.ssearcher = None
         if prebuilt_index_name:
             sparse_index = get_sparse_index(prebuilt_index_name)
             self.ssearcher = LuceneSearcher.from_prebuilt_index(sparse_index)
@@ -344,8 +345,9 @@ class FaissSearcher:
 
         Returns
         -------
-        Document
-            :class:`Document` corresponding to the ``docid``.
+        Optional[Document]
+            The matching document, or ``None`` if the searcher has no paired
+            Lucene index or the document is missing.
         """
         return self.ssearcher.doc(docid) if self.ssearcher else None
 

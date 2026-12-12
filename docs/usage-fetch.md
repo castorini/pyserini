@@ -107,6 +107,21 @@ json_doc['contents']
 # Cookbook: Lobster roll Media: Lobster roll A lobster-salad style roll from...
 ```
 
+## Fetching a Document from a Faiss Search Result
+
+A Faiss index stores vectors and document IDs. For a prebuilt Faiss index with a paired Lucene index, pass the hit's external document ID to the Faiss searcher's `doc()` method.
+It retrieves the document from the paired index:
+
+```python
+# faiss_searcher and hits are from the Faiss example in the search guide.
+doc = faiss_searcher.doc(hits[0].docid)
+print(doc.raw())
+```
+
+A searcher constructed with a local Faiss index directory has no paired index, so `doc()` returns `None`.
+Use the hit's `docid` to look up the text in your source collection or in a Lucene index built from the same collection with `--storeRaw`.
+See the [Faiss search example](usage-search.md#faiss).
+
 ## The Nuances of `docid` Assignment
 
 Every document has a `docid`, of type string, assigned by the collection it is part of.
