@@ -101,8 +101,8 @@ class TestMbeir(unittest.TestCase):
                 cirr_indexes_by_run[args[args.index('--output') + 1]] = args[args.index('--index') + 1]
 
         self.assertEqual(cirr_indexes_by_run, {
-            f'run.m-beir-cirr_task7.union.{model}.txt': f'm-beir-union.{model}',
-            f'run.m-beir-cirr_task7.local.{model}.txt': f'm-beir-cirr_task7.{model}',
+            f'run.mbeir-cirr-task7.union.{model}.txt': f'm-beir-union.{model}',
+            f'run.mbeir-cirr-task7.local.{model}.txt': f'm-beir-cirr_task7.{model}',
         })
         self.assertNotIn('blip-ff-large', result.stdout)
 

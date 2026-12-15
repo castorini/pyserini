@@ -92,7 +92,7 @@ python -m pyserini.search.faiss \
     --topics-format mbeir \
     --topics collections/m-beir/CIRR/mbeir_cirr_task7_test_topics.jsonl \
     --output-format trec \
-    --output runs/run.m-beir-cirr_task7.local.clip-sf-large.txt \
+    --output runs/run.mbeir-cirr-task7.local.clip-sf-large.txt \
     --hits 100 \
     --fp16 \
     --batch-size 128 \
@@ -110,7 +110,7 @@ python -m pyserini.search.faiss \
     --topics-format mbeir \
     --topics collections/m-beir/CIRR/mbeir_cirr_task7_test_topics.jsonl \
     --output-format trec \
-    --output runs/run.m-beir-cirr_task7.global.clip-sf-large.txt \
+    --output runs/run.mbeir-cirr-task7.global.clip-sf-large.txt \
     --hits 100 \
     --fp16 \
     --batch-size 128 \
@@ -148,7 +148,7 @@ cut -d' ' -f1-4 collections/m-beir/CIRR/mbeir_cirr_task7_test_qrels.txt \
 Use Pyserini's trec_eval for evaluation
 _Local_ 
 ```bash
-python -m pyserini.eval.trec_eval -c -m recall.5 collections/m-beir/CIRR/mbeir_cirr_task7_test_qrels_fixed.txt runs/run.m-beir-cirr_task7.local.clip-sf-large.txt
+python -m pyserini.eval.trec_eval -c -m recall.5 collections/m-beir/CIRR/mbeir_cirr_task7_test_qrels_fixed.txt runs/run.mbeir-cirr-task7.local.clip-sf-large.txt
 ```
 
 Results:
@@ -157,7 +157,7 @@ recall_5           	all	0.4536
 _Global_
 
 ```bash
-python -m pyserini.eval.trec_eval -c -m recall.5 collections/m-beir/CIRR/mbeir_cirr_task7_test_qrels_fixed.txt runs/run.m-beir-cirr_task7.global.clip-sf-large.txt
+python -m pyserini.eval.trec_eval -c -m recall.5 collections/m-beir/CIRR/mbeir_cirr_task7_test_qrels_fixed.txt runs/run.mbeir-cirr-task7.global.clip-sf-large.txt
 
 Results:
 recall_5           	all	0.4387

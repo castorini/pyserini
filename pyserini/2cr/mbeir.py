@@ -29,10 +29,10 @@ REPORT_METRICS = ('R@5', 'R@10', 'S@5', 'S@10')
 
 
 def get_run_command(_collection, condition, topic_set, directory=''):
-    dataset = topic_set['dataset']
+    dataset = topic_set['dataset'].replace('_', '-')
     scope = topic_set['scope']
     name = condition['name']
-    runfile = os.path.join(directory, f'run.m-beir-{dataset}.{scope}.{name}.txt')
+    runfile = os.path.join(directory, f'run.mbeir-{dataset}.{scope}.{name}.txt')
     command = Template(condition['command']).substitute(
         RETRIEVAL_DEFAULTS,
         index=quote(topic_set['index']),
