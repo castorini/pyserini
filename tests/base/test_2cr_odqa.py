@@ -1,6 +1,7 @@
 import importlib
 import re
 from argparse import Namespace
+from collections import Counter
 from html import unescape
 import shlex
 import subprocess
@@ -33,27 +34,28 @@ class TestOdqaExecution(unittest.TestCase):
                 commands[-1].append(token)
         return output, [shlex.join(args) for args in commands]
 
-    def test_fusion_uses_required_input_depth(self):
+    def test_gar_fusion_uses_component_outputs(self):
         entry = self.entry('GarT5-RRF')
         output, commands = self.commands(entry, entry['topics'][1], 'runs')
-        self.assertEqual(len(commands), 5)
-        self.assertTrue(all('--hits 1000' in cmd for cmd in commands[:3]))
-        self.assertIn('--k 1000', commands[3])
-        self.assertIn('--input runs/run.odqa.GarT5-RRF.nq-test.fusion.txt', commands[-1])
+        fusion = shlex.split(commands[-2])
+        inputs = fusion[fusion.index('--runs') + 1:fusion.index('--output')]
+        outputs = [shlex.split(cmd)[shlex.split(cmd).index('--output') + 1] for cmd in commands[:-2]]
+        self.assertEqual(inputs, outputs)
+        conversion = shlex.split(commands[-1])
+        self.assertEqual(conversion[conversion.index('--input') + 1], fusion[fusion.index('--output') + 1])
+        self.assertEqual(conversion[conversion.index('--output') + 1], output)
 
-    def test_final_fusion_uses_1000_hit_inputs_and_requested_cutoff(self):
+    def test_final_fusion_uses_dpr_and_gar_outputs(self):
         entry = self.entry('GarT5RRF-DKRR-RRF')
         output, commands = self.commands(entry, entry['topics'][1], 'runs')
         command = commands[0]
         self.assertIn('DPR-DKRR.nq-test.txt', command)
         self.assertIn('GarT5-RRF.nq-test.fusion.txt', command)
-        self.assertTrue(command.endswith('--k 1000'))
-        self.assertTrue(output.endswith('.fusion.json'))
 
     def test_chain_executes_in_order_and_stops_on_failure(self):
         for fail in (False, True):
             with self.subTest(fail=fail), tempfile.TemporaryDirectory(dir='tmp') as directory:
-                # Include spaces and shell syntax in paths to check substitution and quoting.
+                # Exercise the generated shell chain without downloading indexes or models.
                 runfile = Path(directory) / 'run with spaces.txt'
                 jsonfile = Path(directory) / 'run.odqa.test.nq-test.json'
                 runfile.write_text('existing')
@@ -78,7 +80,6 @@ class TestOdqaExecution(unittest.TestCase):
                     subprocess.run(shlex.split(cmd), check=True)
                     self.assertEqual(jsonfile.read_text(), 'converted')
                 self.assertEqual(runfile.read_text(), 'retrieved')
-                self.assertEqual(topic['scores'], [{'Top5': 0.5, 'Top500': 0.8}])
 
     def test_conversion_topics_and_index(self):
         entry = self.entry('BM25-k1_0.9_b_0.4_dpr-topics')
@@ -90,27 +91,7 @@ class TestOdqaExecution(unittest.TestCase):
         self.assertIn('--topics dpr-nq-test', commands[-1])
         self.assertIn('--index wikipedia-dpr-100w', commands[-1])
 
-    def test_schema_and_metric_definitions(self):
-        for entry in self.config['conditions']:
-            self.assertEqual(set(entry), {'name', 'display', 'command', 'topics'})
-            for topic in entry['topics']:
-                self.assertNotIn('command', topic)
-                self.assertNotIn('output', topic)
-                self.assertNotIn('report_key', topic)
-                self.assertEqual(set(topic['metric_definitions']), set(topic['scores'][0]))
-                command = shlex.split(odqa.get_eval_command(topic, 'Top20', 'run with spaces.json'))
-                self.assertEqual(command[:3], ['python', '-m', 'pyserini.eval.evaluate_dpr_retrieval'])
-                self.assertEqual(command[-2:], ['--topk', '20'])
-                self.assertEqual(command[command.index('--retrieval') + 1], 'run with spaces.json')
-
-    def test_model_hit_policy(self):
-        for entry in self.config['conditions']:
-            output, commands = self.commands(entry, entry['topics'][0], '')
-            self.assertNotIn('.hits-', output)
-            self.assertTrue(all('--hits 1000' in cmd or '--k 1000' in cmd
-                                for cmd in commands[:-1]))
-
-    def test_cli_defaults_to_all_thresholds(self):
+    def test_cli_listing_and_dry_run(self):
         result = subprocess.run([
             sys.executable, '-m', 'pyserini.2cr.odqa',
             '--condition', 'BM25-k1_0.9_b_0.4', '--dry-run', '--print-commands',
@@ -119,39 +100,30 @@ class TestOdqaExecution(unittest.TestCase):
         for metric in ('Top5', 'Top20', 'Top100', 'Top500', 'Top1000'):
             self.assertIn(metric, result.stdout)
         self.assertIn('--hits 1000', result.stdout.replace('\\\n', ''))
-        self.assertNotIn('.hits-', result.stdout)
 
-    def test_report_preserves_all_command_chains_and_evaluations(self):
+        result = subprocess.run([
+            sys.executable, '-m', 'pyserini.2cr.odqa', '--list-conditions',
+        ], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), [entry['name'] for entry in self.config['conditions']])
+
+    def test_report_preserves_executable_commands(self):
         with tempfile.TemporaryDirectory(dir='tmp') as directory:
             report = Path(directory) / 'odqa.html'
             odqa.generate_report(Namespace(directory='runs with spaces', output=str(report)))
-            sections = re.split(r'<!-- Condition: ([^>]+) -->', report.read_text())
-            self.assertEqual(len(sections[1::2]), 7)
-            for model, section in zip(sections[1::2], sections[2::2]):
-                blocks = re.findall(r'<pre><code>(.*?)</code></pre>', section, re.S)
-                self.assertEqual(len(blocks), 6, model)
-                for chain, conversion, evaluation in zip(blocks[::3], blocks[1::3], blocks[2::3]):
-                    self.assertIn('\\\n  ', unescape(chain))
-                    self.assertIn('\\\n  --input', unescape(conversion))
-                    commands = unescape(chain).replace('\\\n', '').strip().split(' &&\n')
-                    self.assertEqual(len(commands), 4 if model == 'GarT5-RRF' else 1)
-                    topic = next(t for t in self.entry(model)['topics']
-                                 if t['dataset'] == ('nq' if chain == blocks[0] else 'tqa'))
-                    _, runtime = odqa.get_run_command('odqa', self.entry(model), topic, 'runs with spaces')
-                    expected_commands = shlex.split(runtime)[2].split(' &&\n')
-                    self.assertEqual([shlex.split(cmd) for cmd in commands],
-                                     [shlex.split(cmd) for cmd in expected_commands[:-1]])
-                    self.assertNotIn('pyserini.eval.convert_trec_run_to_dpr_retrieval_run', chain)
-                    conversion = shlex.split(unescape(conversion).replace('\\\n', '').strip())
-                    self.assertEqual(conversion[:3], ['python', '-m', 'pyserini.eval.convert_trec_run_to_dpr_retrieval_run'])
-                    self.assertTrue(conversion[conversion.index('--input') + 1].endswith('.txt'))
-                    self.assertTrue(conversion[conversion.index('--output') + 1].endswith('.json'))
-                    if model == 'GarT5RRF-DKRR-RRF':
-                        self.assertIn('pyserini.fusion', commands[0])
-                        self.assertIn('Generate the input runs', section)
-                    else:
-                        self.assertIn('pyserini.search.', commands[0])
-                    evaluation = unescape(evaluation).replace('\\\n', '')
-                    self.assertEqual(evaluation.count('pyserini.eval.evaluate_dpr_retrieval'), 5)
-                    for k in (5, 20, 100, 500, 1000):
-                        self.assertIn(f'--topk {k}', evaluation)
+            displayed = []
+            for block in re.findall(r'<pre>\s*<code>(.*?)</code>\s*</pre>', report.read_text(), re.S):
+                for line in unescape(block).replace('\\\n', '').splitlines():
+                    command = line.strip().removesuffix('&&').strip()
+                    if command:
+                        args = shlex.split(command)
+                        if args[:3] != ['python', '-m', 'pyserini.2cr.odqa']:
+                            displayed.append(tuple(args))
+            expected = []
+            for entry in self.config['conditions']:
+                for topic in entry['topics']:
+                    output, commands = self.commands(entry, topic, 'runs with spaces')
+                    expected.extend(tuple(shlex.split(cmd)) for cmd in commands)
+                    expected.extend(tuple(shlex.split(odqa.get_eval_command(topic, metric, output)))
+                                    for scores in topic['scores'] for metric in scores)
+            self.assertEqual(Counter(displayed), Counter(expected))

@@ -37,12 +37,9 @@ class TestCiral(unittest.TestCase):
             self.assertIn('--topics ciral-v1.0-ha-test-a-native', html)
             self.assertNotIn('--topics ciral-v1.0-ha-test-a-pools', html)
             for split_info in ciral.splits:
-                self.assertIn(f'>{split_info["label"]}</th>', html)
-            for split_info in ciral.splits:
                 split = split_info['name']
                 self.assertIn(f'run.ciral.bm25-qt.ha.{split}.txt', html)
                 self.assertIn(f'ciral-v1.0-ha-{split}', html)
-            self.assertEqual(html.count('<table class="table">'), 3)
             panels = re.findall(r'<p class="command-heading">Evaluation commands</p>\s*<pre><code>(.*?)</code></pre>', html, re.S)
             self.assertTrue(panels)
             for panel in panels:

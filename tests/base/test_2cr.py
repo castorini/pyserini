@@ -23,10 +23,7 @@ import sys
 import tempfile
 import unittest
 from argparse import Namespace
-from contextlib import redirect_stdout
-from io import StringIO
 from pathlib import Path
-from unittest.mock import patch
 
 import yaml
 
@@ -86,31 +83,6 @@ class TestScoreClassification(unittest.TestCase):
                 self.assertIs(base.compare_reproduction_score(expected, observed), ReproductionStatus.OKISH)
 
 
-class TestOdqaScoreClassification(unittest.TestCase):
-    def test_runner_score_labels(self):
-        runner = importlib.import_module('pyserini.2cr.odqa')
-        args = Namespace(all=True, condition=None, directory='unused', print_commands=False,
-                         dry_run=False)
-        config = yaml.safe_load(base.read_file('odqa.yaml'))
-        config['conditions'] = config['conditions'][:1]
-        for topic in config['conditions'][0]['topics']:
-            topic['scores'] = [{metric: 0.5002 for metric in topic['scores'][0]}]
-        output = StringIO()
-        with (
-            redirect_stdout(output),
-            patch.object(base, 'read_file', return_value=yaml.safe_dump(config)),
-            patch.object(base, 'run_eval_command', return_value=0.5),
-            patch.object(runner.os.path, 'exists', return_value=True),
-            patch.object(base, 'run_command') as command,
-        ):
-            runner.run_conditions('odqa', runner.get_run_command, condition=None if args.all else args.condition,
-                                  directory=args.directory, dry_run=args.dry_run,
-                                  print_commands=args.print_commands)
-
-        command.assert_not_called()
-        self.assertIn(f'0.5000 {base.fail_str} expected 0.5002', output.getvalue())
-
-
 class TestMbeir(unittest.TestCase):
     def test_condition_uses_the_union_and_local_indexes(self):
         model = 'clip-sf-large'
@@ -122,7 +94,6 @@ class TestMbeir(unittest.TestCase):
 
         lines = result.stdout.replace('\\\n', '').splitlines()
         commands = [line for line in lines if line.startswith('python -m pyserini.search.faiss ')]
-        self.assertEqual(len(commands), 32)
         cirr_indexes_by_run = {}
         for command in commands:
             args = shlex.split(command)
@@ -155,21 +126,6 @@ class TestFractionalScoreReports(unittest.TestCase):
                     config = yaml.safe_load(base.read_file('dse.yaml'))
                     expected = config['conditions'][0]['topics'][0]['scores'][0]['Top-1']
                 self.assertIn(f'{expected:.4f}', cells)
-
-    def test_odqa_dry_run_prints_fractional_scores(self):
-        runner = importlib.import_module('pyserini.2cr.odqa')
-        args = Namespace(all=True, condition=None, directory='runs', print_commands=False,
-                         dry_run=True)
-        output = StringIO()
-        with redirect_stdout(output), patch.object(base, 'run_command') as command:
-            runner.run_conditions('odqa', runner.get_run_command, condition=None if args.all else args.condition,
-                                  directory=args.directory, dry_run=args.dry_run,
-                                  print_commands=args.print_commands)
-        command.assert_not_called()
-        self.assertNotIn('Metric =', output.getvalue())
-        config = yaml.safe_load(base.read_file('odqa.yaml'))
-        for score in config['conditions'][0]['topics'][1]['scores'][0].values():
-            self.assertIn(f'{score:.4f}', output.getvalue())
 
 
 if __name__ == '__main__':

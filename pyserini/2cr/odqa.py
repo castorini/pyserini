@@ -25,6 +25,8 @@ import yaml
 
 from ._base import (
     RETRIEVAL_DEFAULTS,
+    format_run_command,
+    get_condition_names,
     get_eval_command,
     read_file,
     run_conditions,
@@ -42,58 +44,22 @@ models = [
 ]
 
 
-def format_command(raw):
-    args = split(raw)
-    lines = [join(args[:3])]
-    hybrid = args[2] == 'pyserini.search.hybrid'
-    for arg in args[3:]:
-        subcommand = hybrid and arg in {'dense', 'sparse', 'fusion', 'run'}
-        if arg.startswith('--') or subcommand:
-            indent = '    ' if hybrid and not subcommand else '  '
-            lines.append(indent + join([arg]))
-        else:
-            lines[-1] += ' ' + join([arg])
-    return ' \\\n'.join(lines)
-
-
-def list_conditions():
-    for model in models:
-        print(model)
-
-
-def get_run_command(collection, entry, topic_set, directory):
-    name = entry['name']
-    topics = topic_set['topic_key']
-    hits = 1000
-    prefix = os.path.join(directory, f'run.odqa.{name}.{topics}')
-    runfile = prefix + ('.fusion.txt' if 'RRF' in name else '.txt')
-    output = runfile.removesuffix('.txt') + '.json'
-    values = dict(RETRIEVAL_DEFAULTS, **topic_set, topics=topics, hits=hits,
-                  run=runfile, output=output,
-                  dkrr=os.path.join(directory, f'run.odqa.DPR-DKRR.{topics}.txt'),
-                  gar=os.path.join(directory, f'run.odqa.GarT5-RRF.{topics}.fusion.txt'))
-    for part in ('answers', 'titles', 'sentences'):
-        values[part] = f'{prefix}.{part}.txt'
-    # Expand whole arguments before quoting so paths with spaces remain intact.
-    commands = [join([Template(arg).substitute(values) for arg in split(cmd)])
-                for cmd in entry['command'].split(' && ')]
-    # The final artifact is DPR JSON: existing TREC runs still need conversion.
-    return output, join(['sh', '-c', ' &&\n'.join(commands)])
-
-
 def generate_report(args):
     row_template = Template(read_file('odqa_html_table_row.template'))
     rows = []
-    for row_cnt, entry in enumerate(yaml.safe_load(read_file('odqa.yaml'))['conditions'], start=1):
-        values = dict(table_cnt=1, row_cnt=row_cnt, model=escape(entry['display']))
+    conditions = {entry['name']: entry for entry in yaml.safe_load(read_file('odqa.yaml'))['conditions']}
+
+    for row_cnt, name in enumerate(models, start=1):
+        entry = conditions[name]
+        values = {'table_cnt': 1, 'row_cnt': row_cnt, 'model': escape(entry['display'])}
         for topic in entry['topics']:
             dataset = topic['dataset']
             output, command = get_run_command('odqa', entry, topic, args.directory)
             retrieval, conversion = split(command)[2].rsplit(' &&\n', 1)
-            values[f'{dataset}_cmd'] = escape(' &&\n'.join(format_command(cmd) for cmd in retrieval.split(' &&\n')))
-            values[f'{dataset}_convert'] = escape(format_command(conversion))
-            values[f'{dataset}_eval'] = escape('\n\n'.join(
-                format_command(get_eval_command(topic, metric, output))
+            values[f'{dataset}_cmd'] = escape(' &&\n'.join(format_run_command(cmd) for cmd in retrieval.split(' &&\n')))
+            values[f'{dataset}_convert'] = escape(format_run_command(conversion))
+            values[f'{dataset}_eval'] = escape('\n'.join(
+                get_eval_command(topic, metric, output)
                 for expected in topic['scores'] for metric in expected))
             values[f'{dataset}_note'] = (
                 '<p>Generate the input runs using the DPR-DKRR and GarT5-RRF conditions above.</p>'
@@ -102,11 +68,33 @@ def generate_report(args):
                 for metric, score in expected.items():
                     values[f'{dataset}_{metric}'] = f'{score:.4f}'
         rows.append(row_template.substitute(values))
+
     tables = Template(read_file('odqa_html_table.template')).substitute(desc='Models', rows='\n'.join(rows))
     with open(args.output, 'w') as out:
         out.write(Template(read_file('odqa_html.template')).substitute(
-            title='Pyserini: Open-Domain QA Datasets', tables=tables))
+            title='Pyserini: Open-Domain QA Datasets', corpus='odqa', tables=tables))
 
+
+def get_run_command(collection, entry, topic_set, directory):
+    name = entry['name']
+    topics = topic_set['topic_key']
+    prefix = os.path.join(directory, f'run.odqa.{name}.{topics}')
+    runfile = prefix + ('.fusion.txt' if 'RRF' in name else '.txt')
+    output = runfile.removesuffix('.txt') + '.json'
+    values = dict(RETRIEVAL_DEFAULTS, **topic_set, topics=topics,
+                  run=runfile, output=output,
+                  dkrr=os.path.join(directory, f'run.odqa.DPR-DKRR.{topics}.txt'),
+                  gar=os.path.join(directory, f'run.odqa.GarT5-RRF.{topics}.fusion.txt'))
+
+    for part in ('answers', 'titles', 'sentences'):
+        values[part] = f'{prefix}.{part}.txt'
+
+    # Expand whole arguments before quoting so paths with spaces remain intact.
+    commands = [join([Template(arg).substitute(values) for arg in split(cmd)])
+                for cmd in entry['command'].split(' && ')]
+
+    # The final artifact is DPR JSON: existing TREC runs still need conversion.
+    return output, join(['sh', '-c', ' &&\n'.join(commands)])
 
 
 if __name__ == '__main__':
@@ -124,17 +112,25 @@ if __name__ == '__main__':
     if args.generate_report:
         if not args.output:
             parser.error('Must specify report filename with --output.')
+
         generate_report(args)
         sys.exit()
+
+    condition_names = get_condition_names('odqa.yaml')
+
     if args.list_conditions:
-        list_conditions()
+        print('\n'.join(condition_names))
         sys.exit()
+
     if not args.all and not args.condition:
         parser.error('Must specify --condition or --all.')
-    if args.condition and args.condition not in models:
+
+    if args.condition and args.condition not in condition_names:
         parser.error(f'Unknown condition: {args.condition}')
+
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
-    run_conditions('odqa', get_run_command, condition=None if args.all else args.condition,
-                   directory=args.directory, dry_run=args.dry_run,
-                   print_commands=args.print_commands)
+
+    run_conditions('odqa', get_run_command,
+                   condition=args.condition, directory=args.directory,
+                   dry_run=args.dry_run, print_commands=args.print_commands)

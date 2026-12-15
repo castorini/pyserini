@@ -2,7 +2,7 @@ conditions:
   - name: BM25-k1_0.9_b_0.4
     display: BM25-k1_0.9_b_0.4
     command: >-
-      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics --output $run --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics --output $run --bm25 --k1 0.9 --b 0.4 --hits 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA
@@ -40,7 +40,7 @@ conditions:
   - name: BM25-k1_0.9_b_0.4_dpr-topics
     display: BM25-k1_0.9_b_0.4_dpr-topics
     command: >-
-      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics --output $run --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics --output $run --bm25 --k1 0.9 --b 0.4 --hits 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA
@@ -78,10 +78,10 @@ conditions:
   - name: GarT5-RRF
     display: GarT5-RRF
     command: >-
-      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-answers --output $answers --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
-      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-titles --output $titles --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
-      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-sentences --output $sentences --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
-      python -m pyserini.fusion --runs $answers $titles $sentences --output $run --k ${hits} &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-answers --output $answers --bm25 --k1 0.9 --b 0.4 --hits 1000 &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-titles --output $titles --bm25 --k1 0.9 --b 0.4 --hits 1000 &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-sentences --output $sentences --bm25 --k1 0.9 --b 0.4 --hits 1000 &&
+      python -m pyserini.fusion --runs $answers $titles $sentences --output $run --k 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA
@@ -119,7 +119,7 @@ conditions:
   - name: DPR
     display: DPR
     command: >-
-      python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --index $index --encoder $encoder --topics $topics --output $run --hits ${hits} &&
+      python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --index $index --encoder $encoder --topics $topics --output $run --hits 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA
@@ -161,7 +161,7 @@ conditions:
   - name: DPR-DKRR
     display: DPR-DKRR
     command: >-
-      python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --index $index --encoder $encoder --topics $topics --output $run --query-prefix question:  --hits ${hits} &&
+      python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --index $index --encoder $encoder --topics $topics --output $run --query-prefix question:  --hits 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA
@@ -203,7 +203,7 @@ conditions:
   - name: DPR-Hybrid
     display: DPR-Hybrid
     command: >-
-      python -m pyserini.search.hybrid dense --index $index --encoder $encoder sparse --index wikipedia-dpr-100w fusion --alpha $alpha run --topics $topics --output $run --threads ${dense_threads} --batch-size ${dense_batch_size} --hits ${hits} &&
+      python -m pyserini.search.hybrid dense --index $index --encoder $encoder sparse --index wikipedia-dpr-100w fusion --alpha $alpha run --topics $topics --output $run --threads ${dense_threads} --batch-size ${dense_batch_size} --hits 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA
@@ -247,7 +247,7 @@ conditions:
   - name: GarT5RRF-DKRR-RRF
     display: GarT5RRF-DKRR-RRF
     command: >-
-      python -m pyserini.fusion --runs $dkrr $gar --output $run --k ${hits} &&
+      python -m pyserini.fusion --runs $dkrr $gar --output $run --k 1000 &&
       python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
     topics:
       - display: TriviaQA

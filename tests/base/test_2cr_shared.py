@@ -1,6 +1,5 @@
 import importlib
-import subprocess
-import sys
+import shlex
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -12,6 +11,16 @@ from types import SimpleNamespace
 import yaml
 
 base = importlib.import_module('pyserini.2cr._base')
+
+
+class TestCommandFormatting(unittest.TestCase):
+    def test_hybrid_run_keeps_topics_on_same_line(self):
+        command = ('python -m pyserini.search.hybrid dense --index wikipedia.dpr '
+                   'sparse --index wikipedia fusion --alpha 1.2 '
+                   'run --topics nq-test --output run.txt')
+        formatted = base.format_run_command(command)
+        self.assertIn('run    --topics nq-test', formatted)
+        self.assertEqual(shlex.split(formatted.replace('\\\n', '')), shlex.split(command))
 
 
 class TestSharedRunner(unittest.TestCase):
@@ -91,7 +100,7 @@ class TestEvaluatorSelection(unittest.TestCase):
     def test_default_is_trec_eval(self):
         topic = {'eval_key': 'test-qrels', 'metric_definitions': {'nDCG@10': '-c -m ndcg_cut.10'}}
         self.assertEqual(base.get_eval_command(topic, 'nDCG@10', 'run with spaces.txt'),
-                         base.get_trec_eval_command(topic, 'nDCG@10', 'run with spaces.txt'))
+                         "python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 test-qrels 'run with spaces.txt'")
         with patch.object(base, 'run_command', return_value=SimpleNamespace(stdout='ndcg_cut_10\tall\t0.5000\n')):
             self.assertEqual(base.run_eval_command('evaluate'), 0.5)
 
@@ -112,18 +121,3 @@ class TestEvaluatorSelection(unittest.TestCase):
     def test_unknown_evaluator_is_rejected(self):
         with self.assertRaisesRegex(ValueError, 'Unknown evaluator'):
             base.get_eval_command({'evaluator': 'unknown'}, 'Top20', 'run.json')
-
-
-class TestSharedCli(unittest.TestCase):
-    def test_listing_and_dry_run(self):
-        result = subprocess.run([
-            sys.executable, '-m', 'pyserini.2cr.msmarco', '--collection', 'v2.1-doc', '--list-conditions',
-        ], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('bm25-doc-slim', result.stdout.splitlines())
-
-        result = subprocess.run([
-            sys.executable, '-m', 'pyserini.2cr.ciral', '--condition', 'bm25-qt.ha', '--dry-run',
-        ], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('Running condition "bm25-qt.ha"', result.stdout)

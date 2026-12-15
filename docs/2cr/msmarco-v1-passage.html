@@ -3868,8 +3868,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
          --encoder castorini/tct_colbert-v2-hnp-msmarco \
   sparse --index msmarco-v1-passage \
   fusion --alpha 0.06 \
-  run    --threads 16 --batch-size 512 \
-         --topics dl19-passage \
+  run    --threads 16 --batch-size 512 --topics dl19-passage \
          --output run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl19-passage.txt
 </code></pre>
 </div>
@@ -3891,8 +3890,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
          --encoder castorini/tct_colbert-v2-hnp-msmarco \
   sparse --index msmarco-v1-passage \
   fusion --alpha 0.06 \
-  run    --threads 16 --batch-size 512 \
-         --topics dl20-passage \
+  run    --threads 16 --batch-size 512 --topics dl20-passage \
          --output run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.dl20-passage.txt
 </code></pre>
 </div>
@@ -3914,8 +3912,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
          --encoder castorini/tct_colbert-v2-hnp-msmarco \
   sparse --index msmarco-v1-passage \
   fusion --alpha 0.06 \
-  run    --threads 16 --batch-size 512 \
-         --topics msmarco-v1-passage.dev \
+  run    --threads 16 --batch-size 512 --topics msmarco-v1-passage.dev \
          --output run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>
@@ -3958,8 +3955,7 @@ python -m pyserini.eval.trec_eval -c -m recall.1000 msmarco-v1-passage.dev run.m
          --encoder castorini/tct_colbert-v2-hnp-msmarco \
   sparse --index msmarco-v1-passage.d2q-t5 \
   fusion --alpha 0.1 \
-  run    --threads 16 --batch-size 512 \
-         --topics dl19-passage \
+  run    --threads 16 --batch-size 512 --topics dl19-passage \
          --output run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl19-passage.txt
 </code></pre>
 </div>
@@ -3981,8 +3977,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl19-passage run.msmarc
          --encoder castorini/tct_colbert-v2-hnp-msmarco \
   sparse --index msmarco-v1-passage.d2q-t5 \
   fusion --alpha 0.1 \
-  run    --threads 16 --batch-size 512 \
-         --topics dl20-passage \
+  run    --threads 16 --batch-size 512 --topics dl20-passage \
          --output run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.dl20-passage.txt
 </code></pre>
 </div>
@@ -4004,8 +3999,7 @@ python -m pyserini.eval.trec_eval -c -l 2 -m recall.1000 dl20-passage run.msmarc
          --encoder castorini/tct_colbert-v2-hnp-msmarco \
   sparse --index msmarco-v1-passage.d2q-t5 \
   fusion --alpha 0.1 \
-  run    --threads 16 --batch-size 512 \
-         --topics msmarco-v1-passage.dev \
+  run    --threads 16 --batch-size 512 --topics msmarco-v1-passage.dev \
          --output run.msmarco-v1-passage.tct_colbert-v2-hnp-bm25d2q-pytorch.msmarco-v1-passage.dev.txt
 </code></pre>
 </div>

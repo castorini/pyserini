@@ -2,15 +2,16 @@
 <tr class="accordion-toggle collapsed" id="table${table_cnt}-row${row_cnt}" data-toggle="collapse" data-parent="#table${table_cnt}-row${row_cnt}" href="#table${table_cnt}-collapse${row_cnt}">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">$model</td>
+<td>$nq_Top5</td>
 <td>$nq_Top20</td>
 <td>$nq_Top100</td>
+<td>$tqa_Top5</td>
 <td>$tqa_Top20</td>
 <td>$tqa_Top100</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table${table_cnt}-collapse${row_cnt}" class="collapse in p-3">
 
 <!-- Tabs navs -->
@@ -29,44 +30,38 @@
 <div class="tab-content" id="table${table_cnt}-row${row_cnt}-content">
   <div class="tab-pane fade show active" id="table${table_cnt}-row${row_cnt}-tab1" role="tabpanel" aria-labelledby="table${table_cnt}-row${row_cnt}-tab1">
 $nq_note
-Commands to generate the run:
-
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>$nq_cmd
-</code></pre></blockquote>
-
-Convert the TREC run to DPR JSON:
-
-  <blockquote class="mycode">
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>$nq_convert
-</code></pre></blockquote>
-
-Evaluation commands:
-
-  <blockquote class="mycode">
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
 <pre><code>$nq_eval</code></pre>
-  </blockquote>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table${table_cnt}-row${row_cnt}-tab2" role="tabpanel" aria-labelledby="table${table_cnt}-row${row_cnt}-tab2">
 $tqa_note
-Commands to generate the run:
-
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>$tqa_cmd
-</code></pre></blockquote>
-
-Convert the TREC run to DPR JSON:
-
-  <blockquote class="mycode">
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>$tqa_convert
-</code></pre></blockquote>
-
-Evaluation commands:
-
-  <blockquote class="mycode">
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
 <pre><code>$tqa_eval</code></pre>
-  </blockquote>
+</div>
 
   </div>
 </div>

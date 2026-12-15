@@ -97,7 +97,6 @@ def format_run_command(raw):
                 .replace('sparse', '\\\n  sparse') \
                 .replace('fusion', '\\\n  fusion') \
                 .replace('run --', '\\\n  run    --') \
-                .replace('--topics ', '\\\n         --topics ') \
                 .replace('--output ', '\\\n         --output ')
 
     options = (
