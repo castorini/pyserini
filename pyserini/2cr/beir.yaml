@@ -3189,9 +3189,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.7912
-            R@100: 0.1552
-            R@1000: 0.5480
+          - nDCG@10: 0.7903
+            R@100: 0.1553
+            R@1000: 0.5487
       - display: bioasq
         dataset: bioasq
         topic_key: beir-v1.0.0-bioasq-test
@@ -3201,9 +3201,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5555
-            R@100: 0.8138
-            R@1000: 0.9300
+          - nDCG@10: 0.5549
+            R@100: 0.8140
+            R@1000: 0.9289
       - display: nfcorpus
         dataset: nfcorpus
         topic_key: beir-v1.0.0-nfcorpus-test
@@ -3213,9 +3213,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.3884
-            R@100: 0.3519
-            R@1000: 0.6563
+          - nDCG@10: 0.3869
+            R@100: 0.3517
+            R@1000: 0.6554
       - display: nq
         dataset: nq
         topic_key: beir-v1.0.0-nq-test
@@ -3225,9 +3225,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.636
-            R@100: 0.9655
-            R@1000: 0.9927
+          - nDCG@10: 0.6358
+            R@100: 0.9656
+            R@1000: 0.9928
       - display: hotpotqa
         dataset: hotpotqa
         topic_key: beir-v1.0.0-hotpotqa-test
@@ -3237,8 +3237,8 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.8002
-            R@100: 0.9084
+          - nDCG@10: 0.8001
+            R@100: 0.9087
             R@1000: 0.9587
       - display: fiqa
         dataset: fiqa
@@ -3249,9 +3249,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5101
-            R@100: 0.8152
-            R@1000: 0.9622
+          - nDCG@10: 0.5098
+            R@100: 0.8165
+            R@1000: 0.9617
       - display: signal1m
         dataset: signal1m
         topic_key: beir-v1.0.0-signal1m-test
@@ -3261,9 +3261,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.3105
-            R@100: 0.3873
-            R@1000: 0.6026
+          - nDCG@10: 0.3114
+            R@100: 0.3874
+            R@1000: 0.6012
       - display: trec-news
         dataset: trec-news
         topic_key: beir-v1.0.0-trec-news-test
@@ -3273,9 +3273,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5101
-            R@100: 0.5451
-            R@1000: 0.8402
+          - nDCG@10: 0.5129
+            R@100: 0.5452
+            R@1000: 0.8412
       - display: robust04
         dataset: robust04
         topic_key: beir-v1.0.0-robust04-test
@@ -3285,9 +3285,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5771
+          - nDCG@10: 0.5780
             R@100: 0.5202
-            R@1000: 0.8146
+            R@1000: 0.8156
       - display: arguana
         dataset: arguana
         topic_key: beir-v1.0.0-arguana-test
@@ -3297,7 +3297,7 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5625
+          - nDCG@10: 0.5628
             R@100: 0.9929
             R@1000: 0.9964
       - display: webis-touche2020
@@ -3309,9 +3309,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.3828
-            R@100: 0.5933
-            R@1000: 0.9029
+          - nDCG@10: 0.3793
+            R@100: 0.5967
+            R@1000: 0.9037
       - display: cqadupstack-android
         dataset: cqadupstack-android
         topic_key: beir-v1.0.0-cqadupstack-android-test
@@ -3321,9 +3321,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5011
-            R@100: 0.8429
-            R@1000: 0.9629
+          - nDCG@10: 0.4996
+            R@100: 0.8443
+            R@1000: 0.9631
       - display: cqadupstack-english
         dataset: cqadupstack-english
         topic_key: beir-v1.0.0-cqadupstack-english-test
@@ -3333,9 +3333,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.5170
-            R@100: 0.7970
-            R@1000: 0.9094
+          - nDCG@10: 0.5179
+            R@100: 0.7973
+            R@1000: 0.9096
       - display: cqadupstack-gaming
         dataset: cqadupstack-gaming
         topic_key: beir-v1.0.0-cqadupstack-gaming-test
@@ -3345,8 +3345,8 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.6034
-            R@100: 0.8974
+          - nDCG@10: 0.6023
+            R@100: 0.8978
             R@1000: 0.9673
       - display: cqadupstack-gis
         dataset: cqadupstack-gis
@@ -3357,8 +3357,8 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4299
-            R@100: 0.7991
+          - nDCG@10: 0.4296
+            R@100: 0.7986
             R@1000: 0.9265
       - display: cqadupstack-mathematica
         dataset: cqadupstack-mathematica
@@ -3369,9 +3369,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.3302
-            R@100: 0.7081
-            R@1000: 0.8910
+          - nDCG@10: 0.3304
+            R@100: 0.7100
+            R@1000: 0.8895
       - display: cqadupstack-physics
         dataset: cqadupstack-physics
         topic_key: beir-v1.0.0-cqadupstack-physics-test
@@ -3381,8 +3381,8 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4563
-            R@100: 0.8177
+          - nDCG@10: 0.4559
+            R@100: 0.8197
             R@1000: 0.9430
       - display: cqadupstack-programmers
         dataset: cqadupstack-programmers
@@ -3393,9 +3393,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4270
-            R@100: 0.8067
-            R@1000: 0.9356
+          - nDCG@10: 0.4288
+            R@100: 0.8037
+            R@1000: 0.9357
       - display: cqadupstack-stats
         dataset: cqadupstack-stats
         topic_key: beir-v1.0.0-cqadupstack-stats-test
@@ -3405,8 +3405,8 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.3771
-            R@100: 0.7052
+          - nDCG@10: 0.3766
+            R@100: 0.7031
             R@1000: 0.8754
       - display: cqadupstack-tex
         dataset: cqadupstack-tex
@@ -3418,8 +3418,8 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - nDCG@10: 0.328
-            R@100: 0.6818
-            R@1000: 0.8735
+            R@100: 0.6803
+            R@1000: 0.8736
       - display: cqadupstack-unix
         dataset: cqadupstack-unix
         topic_key: beir-v1.0.0-cqadupstack-unix-test
@@ -3429,9 +3429,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4460
-            R@100: 0.7928
-            R@1000: 0.9351
+          - nDCG@10: 0.4464
+            R@100: 0.7937
+            R@1000: 0.9360
       - display: cqadupstack-webmasters
         dataset: cqadupstack-webmasters
         topic_key: beir-v1.0.0-cqadupstack-webmasters-test
@@ -3441,9 +3441,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4056
-            R@100: 0.7878
-            R@1000: 0.9538
+          - nDCG@10: 0.4057
+            R@100: 0.7925
+            R@1000: 0.9536
       - display: cqadupstack-wordpress
         dataset: cqadupstack-wordpress
         topic_key: beir-v1.0.0-cqadupstack-wordpress-test
@@ -3454,8 +3454,8 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - nDCG@10: 0.3607
-            R@100: 0.7151
-            R@1000: 0.9019
+            R@100: 0.7132
+            R@1000: 0.9014
       - display: quora
         dataset: quora
         topic_key: beir-v1.0.0-quora-test
@@ -3477,9 +3477,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4750
-            R@100: 0.6046
-            R@1000: 0.8134
+          - nDCG@10: 0.4752
+            R@100: 0.6049
+            R@1000: 0.8133
       - display: scidocs
         dataset: scidocs
         topic_key: beir-v1.0.0-scidocs-test
@@ -3489,9 +3489,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.2040
-            R@100: 0.4737
-            R@1000: 0.7262
+          - nDCG@10: 0.2036
+            R@100: 0.4744
+            R@1000: 0.7265
       - display: fever
         dataset: fever
         topic_key: beir-v1.0.0-fever-test
@@ -3501,9 +3501,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.9148
-            R@100: 0.9804
-            R@1000: 0.9903
+          - nDCG@10: 0.9149
+            R@100: 0.9802
+            R@1000: 0.9904
       - display: climate-fever
         dataset: climate-fever
         topic_key: beir-v1.0.0-climate-fever-test
@@ -3513,9 +3513,9 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.4101
-            R@100: 0.7031
-            R@1000: 0.8593
+          - nDCG@10: 0.4100
+            R@100: 0.7033
+            R@1000: 0.8590
       - display: scifact
         dataset: scifact
         topic_key: beir-v1.0.0-scifact-test
@@ -3525,7 +3525,7 @@ conditions:
           R@100: -c -m recall.100
           R@1000: -c -m recall.1000
         scores:
-          - nDCG@10: 0.7502
+          - nDCG@10: 0.7498
             R@100: 0.9833
             R@1000: 1.0
 

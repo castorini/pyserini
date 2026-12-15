@@ -123,7 +123,7 @@ conditions:
           RR@10: -c -M 10 -m recip_rank
           R@1K: -c -m recall.1000
         scores:
-          - RR@10: 0.3943
+          - RR@10: 0.3948
             R@1K: 0.988
       - display: TREC 2019
         topic_key: dl19-passage
@@ -133,9 +133,9 @@ conditions:
           nDCG@10: -c -m ndcg_cut.10
           R@1K: -c -l 2 -m recall.1000
         scores:
-          - AP@1K: 0.4835
-            nDCG@10: 0.7289
-            R@1K: 0.8898
+          - AP@1K: 0.4843
+            nDCG@10: 0.7284
+            R@1K: 0.8882
       - display: TREC 2020
         topic_key: dl20-passage
         eval_key: dl20-passage
@@ -144,9 +144,9 @@ conditions:
           nDCG@10: -c -m ndcg_cut.10
           R@1K: -c -l 2 -m recall.1000
         scores:
-          - AP@1K: 0.5196
-            nDCG@10: 0.7405
-            R@1K: 0.8753
+          - AP@1K: 0.5185
+            nDCG@10: 0.7379
+            R@1K: 0.8756
 
   - name: splade-v3-rocchio-pytorch
     display: "SPLADE-v3 w/ Rocchio: PyTorch"
