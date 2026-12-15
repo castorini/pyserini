@@ -88,7 +88,7 @@ class FaissSearcher:
         assert self.docids is None or self.num_docs == len(self.docids)
         if prebuilt_index_name:
             sparse_index = get_sparse_index(prebuilt_index_name)
-            self.ssearcher = LuceneSearcher.from_prebuilt_index(sparse_index)
+            self.ssearcher = LuceneSearcher.from_prebuilt_index(sparse_index) if sparse_index else None
 
     @classmethod
     def from_prebuilt_index(
