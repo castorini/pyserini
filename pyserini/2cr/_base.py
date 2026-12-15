@@ -132,17 +132,16 @@ def format_eval_command(raw):
         .replace(raw.split()[-1], f'\\\n  {raw.split()[-1]}')
 
 
-def get_trec_eval_command(topic_set, metric, runfile):
-    return f'python -m pyserini.eval.trec_eval {topic_set["metric_definitions"][metric]} {topic_set["eval_key"]} {quote(runfile)}'
-
-
 def get_eval_command(topic_set, metric, runfile):
     evaluator = topic_set.get('evaluator', 'pyserini.eval.trec_eval')
+
     if evaluator == 'pyserini.eval.trec_eval':
-        return get_trec_eval_command(topic_set, metric, runfile)
+        return f'python -m {evaluator} {topic_set["metric_definitions"][metric]} {topic_set["eval_key"]} {quote(runfile)}'
+
     if evaluator == 'pyserini.eval.evaluate_dpr_retrieval':
         return (f'python -m {evaluator} --retrieval {quote(runfile)} '
                 f'{topic_set["metric_definitions"][metric]}')
+
     raise ValueError(f'Unknown evaluator: {evaluator}')
 
 

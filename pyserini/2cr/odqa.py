@@ -69,10 +69,9 @@ def generate_report(args):
                     values[f'{dataset}_{metric}'] = f'{score:.4f}'
         rows.append(row_template.substitute(values))
 
-    tables = Template(read_file('odqa_html_table.template')).substitute(desc='Models', rows='\n'.join(rows))
+    table = Template(read_file('odqa_html_table.template')).substitute(desc='Models', rows='\n'.join(rows))
     with open(args.output, 'w') as out:
-        out.write(Template(read_file('odqa_html.template')).substitute(
-            title='Pyserini: Open-Domain QA Datasets', corpus='odqa', tables=tables))
+        out.write(Template(read_file('odqa_html.template')).substitute(title='Pyserini: Open-Domain Question Answering', corpus='odqa', table=table))
 
 
 def get_run_command(collection, entry, topic_set, directory):

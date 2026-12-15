@@ -26,7 +26,7 @@ import yaml
 from ._base import (
     format_run_command,
     get_condition_names,
-    get_trec_eval_command,
+    get_eval_command as get_shared_eval_command,
     read_file,
     run_conditions,
 )
@@ -70,7 +70,7 @@ def get_run_command(collection, condition, topic_set, directory=''):
 def get_eval_command(topic_set, metric, runfile):
     # Wiki-SS-NQ has no qrels: accuracy is answer matching against the retrieved screenshots' text.
     if topic_set['dataset'] != 'wiki-ss-nq':
-        return get_trec_eval_command(topic_set, metric, runfile)
+        return get_shared_eval_command(topic_set, metric, runfile)
     return f'python -m pyserini.eval.evaluate_wiki_ss_run --run-file {quote(runfile)} {topic_set["metric_definitions"][metric]}'
 
 
