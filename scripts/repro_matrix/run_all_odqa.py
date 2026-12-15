@@ -21,7 +21,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
     parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
-    parser.add_argument('--full-topk', action='store_true', default=False, help='Run topk 5-1000, default is topk 5-100')
+    parser.add_argument('--full-topk', action='store_true', default=False, help='Accepted for compatibility; all topk thresholds are always evaluated.')
     args = parser.parse_args()
 
     cmd = f'python -m pyserini.2cr.odqa ' + \
@@ -31,7 +31,5 @@ if __name__ == '__main__':
         cmd += f'--dry-run '
     if args.print_commands:
         cmd += f'--print-commands '
-    if args.full_topk:
-        cmd += f'--full-topk '
 
     os.system(cmd)

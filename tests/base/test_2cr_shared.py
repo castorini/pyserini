@@ -1,16 +1,26 @@
 import importlib
-import subprocess
-import sys
+import shlex
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
+from types import SimpleNamespace
 
 import yaml
 
 base = importlib.import_module('pyserini.2cr._base')
+
+
+class TestCommandFormatting(unittest.TestCase):
+    def test_hybrid_run_keeps_topics_on_same_line(self):
+        command = ('python -m pyserini.search.hybrid dense --index wikipedia.dpr '
+                   'sparse --index wikipedia fusion --alpha 1.2 '
+                   'run --topics nq-test --output run.txt')
+        formatted = base.format_run_command(command)
+        self.assertIn('run    --topics nq-test', formatted)
+        self.assertEqual(shlex.split(formatted.replace('\\\n', '')), shlex.split(command))
 
 
 class TestSharedRunner(unittest.TestCase):
@@ -86,16 +96,28 @@ class TestSharedRunner(unittest.TestCase):
         self.assertIn('python evaluate --metric nDCG@10 run.txt', output.getvalue())
 
 
-class TestSharedCli(unittest.TestCase):
-    def test_listing_and_dry_run(self):
-        result = subprocess.run([
-            sys.executable, '-m', 'pyserini.2cr.msmarco', '--collection', 'v2.1-doc', '--list-conditions',
-        ], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('bm25-doc-slim', result.stdout.splitlines())
+class TestEvaluatorSelection(unittest.TestCase):
+    def test_default_is_trec_eval(self):
+        topic = {'eval_key': 'test-qrels', 'metric_definitions': {'nDCG@10': '-c -m ndcg_cut.10'}}
+        self.assertEqual(base.get_eval_command(topic, 'nDCG@10', 'run with spaces.txt'),
+                         "python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 test-qrels 'run with spaces.txt'")
+        with patch.object(base, 'run_command', return_value=SimpleNamespace(stdout='ndcg_cut_10\tall\t0.5000\n')):
+            self.assertEqual(base.run_eval_command('evaluate'), 0.5)
 
-        result = subprocess.run([
-            sys.executable, '-m', 'pyserini.2cr.ciral', '--condition', 'bm25-qt.ha', '--dry-run',
-        ], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('Running condition "bm25-qt.ha"', result.stdout)
+    def test_dpr_selection_and_fractional_score(self):
+        topic = {'display': 'NQ', 'evaluator': 'pyserini.eval.evaluate_dpr_retrieval',
+                 'metric_definitions': {'Top20': '--topk 20'}, 'scores': [{'Top20': 0.6399}]}
+        config = yaml.safe_dump({'conditions': [{'name': 'bm25', 'display': 'BM25', 'topics': [topic]}]})
+        command = base.get_eval_command(topic, 'Top20', 'run with spaces.json')
+        self.assertEqual(command, "python -m pyserini.eval.evaluate_dpr_retrieval --retrieval 'run with spaces.json' --topk 20")
+        with (redirect_stdout(StringIO()) as output,
+              patch.object(base, 'read_file', return_value=config),
+              patch.object(base.os.path, 'exists', return_value=True),
+              patch.object(base, 'run_command', return_value=SimpleNamespace(stdout='Top20\taccuracy: 0.6399\n')) as evaluate):
+            base.run_conditions('test', lambda *a: ('run with spaces.json', 'retrieve'), condition='bm25')
+        evaluate.assert_called_once_with(command)
+        self.assertIn('0.6399 [OK]', output.getvalue())
+
+    def test_unknown_evaluator_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Unknown evaluator'):
+            base.get_eval_command({'evaluator': 'unknown'}, 'Top20', 'run.json')

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title>Pyserini: Open-Domain QA Datasets</title>
+    <title>Pyserini: Open-Domain Question Answering</title>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css" />
     <!-- Google Fonts Roboto -->
@@ -27,30 +27,42 @@
           ">
         <div class="container d-flex align-items-center justify-content-center text-center h-100"  style="max-height: 150px">
           <div class="text-white">
-            <h1 class="mb-3"><img width="80" src="../pyserini-logo.png"/> Pyserini: Open-Domain QA Datasets</h1>
+            <h1 class="mb-3"><img width="80" src="../pyserini-logo.png"/> Pyserini: Open-Domain Question Answering</h1>
           </div>
         </div>
       </div>
     </div>
     <!-- Background image -->
 
-    <div class="container my-4">
+<div class="container my-4">
 
-    <div class="table-responsive">
+<p>Pyserini offers what we call two-click<a href="#" data-mdb-toggle="tooltip" title="What are the two clicks, you ask? Copy and paste!"><sup>*</sup></a> reproductions (2CRs) that allow you to easily reproduce different experimental results on standard benchmark test collections.
+These runs take advantage of prebuilt indexes, so you don't need access to the raw corpus.
+The concept is articulated in our manifesto, <a href="https://arxiv.org/abs/2212.13534">Building a Culture of Reproducibility in Academic Research</a>.
+The experimental conditions and reference scores shown here are defined in a <a href="https://github.com/castorini/pyserini/blob/master/pyserini/2cr/odqa.yaml">YAML configuration</a> (note that all experimental conditions are rendered below, so check the YAML for the complete set of available conditions).
+Instructions for programmatic execution are provided at the bottom of this page.</p>
+
+<p>The models presented on this page are described in the following paper (Table 2):</p>
+
+<p class="note note-light">Ronak Pradeep, Haonan Chen, Lingwei Gu, Manveer Singh Tamber, and Jimmy Lin. <a href="https://link.springer.com/chapter/10.1007/978-3-031-28241-6_10">PyGaggle: A Gaggle of Resources for Open-Domain Question Answering.</a> <i>Proceedings of the 45th European Conference on Information Retrieval (ECIR 2023)</i>, Part III, pages 148-162, April 2023, Dublin, Ireland.</p>
+
+<div class="table-responsive">
   <table class="table">
     <thead>
-    <tr> 
+    <tr>
       <th width="1%"></th>
       <th width="1%">Models</th>
-      <th colspan="2">TriviaQA</th> 
-      <th colspan="2">Natural Question</th> 
+      <th colspan="3">Natural Questions</th>
+      <th colspan="3">TriviaQA</th>
 
-    </tr> 
+    </tr>
     <tr>
       <th scope="col"></th>
       <th scope="col"></th>
+      <th scope="col">Top5</th>
       <th scope="col">Top20</th>
       <th scope="col">Top100</th>
+      <th scope="col">Top5</th>
       <th scope="col">Top20</th>
       <th scope="col">Top100</th>
 
@@ -62,24 +74,25 @@
 <tr class="accordion-toggle collapsed" id="table1-row1" data-toggle="collapse" data-parent="#table1-row1" href="#table1-collapse1">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">BM25-k1_0.9_b_0.4</td>
-<td>0.7641</td>
-<td>0.8315</td>
+<td>0.4482</td>
 <td>0.6399</td>
 <td>0.7922</td>
+<td>0.6628</td>
+<td>0.7641</td>
+<td>0.8315</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse1" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row1-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row1-tab1-header" data-mdb-toggle="tab" href="#table1-row1-tab1" role="tab" aria-controls="table1-row1-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row1-tab1-header" data-mdb-toggle="tab" href="#table1-row1-tab1" role="tab" aria-controls="table1-row1-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row1-tab2-header" data-mdb-toggle="tab" href="#table1-row1-tab2" role="tab" aria-controls="table1-row1-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row1-tab2-header" data-mdb-toggle="tab" href="#table1-row1-tab2" role="tab" aria-controls="table1-row1-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -88,67 +101,65 @@
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row1-content">
   <div class="tab-pane fade show active" id="table1-row1-tab1" role="tabpanel" aria-labelledby="table1-row1-tab1">
-Command to generate run:
 
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
-  --topics dpr-trivia-test \
-  --output run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.hits-100.txt \
+  --topics nq-test \
+  --output run.odqa.BM25-k1_0.9_b_0.4.nq-test.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.hits-100.txt \
-  --output run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics nq-test \
+  --index wikipedia-dpr-100w --input run.odqa.BM25-k1_0.9_b_0.4.nq-test.txt \
+  --output run.odqa.BM25-k1_0.9_b_0.4.nq-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.nq-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.nq-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.nq-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.nq-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.nq-test.json --topk 1000</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row1-tab2" role="tabpanel" aria-labelledby="table1-row1-tab2">
-Command to generate run:
 
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
-  --topics nq-test \
-  --output run.odqa.BM25-k1_0.9_b_0.4.nq-test.hits-100.txt \
+  --topics dpr-trivia-test \
+  --output run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.BM25-k1_0.9_b_0.4.nq-test.hits-100.txt \
-  --output run.odqa.BM25-k1_0.9_b_0.4.nq-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.BM25-k1_0.9_b_0.4.nq-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.txt \
+  --output run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4.dpr-trivia-test.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -160,24 +171,25 @@ Evaluation commands:
 <tr class="accordion-toggle collapsed" id="table1-row2" data-toggle="collapse" data-parent="#table1-row2" href="#table1-collapse2">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">BM25-k1_0.9_b_0.4_dpr-topics</td>
-<td>0.7641</td>
-<td>0.8315</td>
+<td>0.4377</td>
 <td>0.6294</td>
 <td>0.7825</td>
+<td>0.6628</td>
+<td>0.7641</td>
+<td>0.8315</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse2" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row2-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row2-tab1-header" data-mdb-toggle="tab" href="#table1-row2-tab1" role="tab" aria-controls="table1-row2-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row2-tab1-header" data-mdb-toggle="tab" href="#table1-row2-tab1" role="tab" aria-controls="table1-row2-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row2-tab2-header" data-mdb-toggle="tab" href="#table1-row2-tab2" role="tab" aria-controls="table1-row2-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row2-tab2-header" data-mdb-toggle="tab" href="#table1-row2-tab2" role="tab" aria-controls="table1-row2-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -186,67 +198,65 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row2-content">
   <div class="tab-pane fade show active" id="table1-row2-tab1" role="tabpanel" aria-labelledby="table1-row2-tab1">
-Command to generate run:
 
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
-  --topics dpr-trivia-test \
-  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.hits-100.txt \
+  --topics dpr-nq-test \
+  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.hits-100.txt \
-  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics dpr-nq-test \
+  --index wikipedia-dpr-100w --input run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.txt \
+  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.json --topk 1000</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row2-tab2" role="tabpanel" aria-labelledby="table1-row2-tab2">
-Command to generate run:
 
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
-  --topics dpr-nq-test \
-  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.hits-100.txt \
+  --topics dpr-trivia-test \
+  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.hits-100.txt \
-  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-nq-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.txt \
+  --output run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.BM25-k1_0.9_b_0.4_dpr-topics.dpr-trivia-test.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -258,24 +268,25 @@ Evaluation commands:
 <tr class="accordion-toggle collapsed" id="table1-row3" data-toggle="collapse" data-parent="#table1-row3" href="#table1-collapse3">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">GarT5-RRF</td>
-<td>0.8066</td>
-<td>0.8595</td>
+<td>0.6463</td>
 <td>0.7717</td>
 <td>0.8690</td>
+<td>0.7282</td>
+<td>0.8066</td>
+<td>0.8595</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse3" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row3-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row3-tab1-header" data-mdb-toggle="tab" href="#table1-row3-tab1" role="tab" aria-controls="table1-row3-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row3-tab1-header" data-mdb-toggle="tab" href="#table1-row3-tab1" role="tab" aria-controls="table1-row3-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row3-tab2-header" data-mdb-toggle="tab" href="#table1-row3-tab2" role="tab" aria-controls="table1-row3-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row3-tab2-header" data-mdb-toggle="tab" href="#table1-row3-tab2" role="tab" aria-controls="table1-row3-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -284,127 +295,99 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row3-content">
   <div class="tab-pane fade show active" id="table1-row3-tab1" role="tabpanel" aria-labelledby="table1-row3-tab1">
-Command to generate runs:
 
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index wikipedia-dpr-100w \
-  --topics dpr-trivia-test-gar-t5-answers \
-  --output run.odqa.GarT5-RRF.dpr-trivia-test.answers.hits-1000.txt \
-  --bm25 --k1 0.9 --b 0.4 \
-  --hits 1000
-</code></pre></blockquote>
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index wikipedia-dpr-100w \
-  --topics dpr-trivia-test-gar-t5-titles \
-  --output run.odqa.GarT5-RRF.dpr-trivia-test.titles.hits-1000.txt \
-  --bm25 --k1 0.9 --b 0.4 \
-  --hits 1000
-</code></pre></blockquote>
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
-  --threads 16 --batch-size 128 \
-  --index wikipedia-dpr-100w \
-  --topics dpr-trivia-test-gar-t5-sentences \
-  --output run.odqa.GarT5-RRF.dpr-trivia-test.sentences.hits-1000.txt \
-  --bm25 --k1 0.9 --b 0.4 \
-  --hits 1000
-</code></pre></blockquote>
-
-Fusing the results using RRF
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.fusion \
-  --runs run.odqa.GarT5-RRF.dpr-trivia-test.answers.hits-1000.txt \
-	 run.odqa.GarT5-RRF.dpr-trivia-test.titles.hits-1000.txt \
-	 run.odqa.GarT5-RRF.dpr-trivia-test.sentences.hits-1000.txt \
-  --output run.odqa.GarT5-RRF.dpr-trivia-test.hits-100.fusion.txt \
-  --k 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.GarT5-RRF.dpr-trivia-test.hits-100.fusion.txt \
-  --output run.odqa.GarT5-RRF.dpr-trivia-test.hits-100.fusion.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.GarT5-RRF.dpr-trivia-test.hits-100.fusion.json \
-  --topk 20 100</code></pre>
-  </blockquote>
-
-  </div>
-  <div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2">
-Command to generate runs:
-
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
   --topics nq-test-gar-t5-answers \
-  --output run.odqa.GarT5-RRF.nq-test.answers.hits-1000.txt \
+  --output run.odqa.GarT5-RRF.nq-test.answers.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 1000
-</code></pre></blockquote>
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
+  --hits 1000 &amp;&amp;
+python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
   --topics nq-test-gar-t5-titles \
-  --output run.odqa.GarT5-RRF.nq-test.titles.hits-1000.txt \
+  --output run.odqa.GarT5-RRF.nq-test.titles.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 1000
-</code></pre></blockquote>
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.lucene \
+  --hits 1000 &amp;&amp;
+python -m pyserini.search.lucene \
   --threads 16 --batch-size 128 \
   --index wikipedia-dpr-100w \
   --topics nq-test-gar-t5-sentences \
-  --output run.odqa.GarT5-RRF.nq-test.sentences.hits-1000.txt \
+  --output run.odqa.GarT5-RRF.nq-test.sentences.txt \
   --bm25 --k1 0.9 --b 0.4 \
-  --hits 1000
-</code></pre></blockquote>
-
-Fusing the results using RRF
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.fusion \
-  --runs run.odqa.GarT5-RRF.nq-test.answers.hits-1000.txt \
-	 run.odqa.GarT5-RRF.nq-test.titles.hits-1000.txt \
-	 run.odqa.GarT5-RRF.nq-test.sentences.hits-1000.txt \
-  --output run.odqa.GarT5-RRF.nq-test.hits-100.fusion.txt \
-  --k 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --hits 1000 &amp;&amp;
+python -m pyserini.fusion \
+  --runs run.odqa.GarT5-RRF.nq-test.answers.txt run.odqa.GarT5-RRF.nq-test.titles.txt run.odqa.GarT5-RRF.nq-test.sentences.txt \
+  --output run.odqa.GarT5-RRF.nq-test.fusion.txt --k 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
   --topics nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.GarT5-RRF.nq-test.hits-100.fusion.txt \
-  --output run.odqa.GarT5-RRF.nq-test.hits-100.fusion.json
-</code></pre></blockquote>
+  --index wikipedia-dpr-100w --input run.odqa.GarT5-RRF.nq-test.fusion.txt \
+  --output run.odqa.GarT5-RRF.nq-test.fusion.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.nq-test.fusion.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.nq-test.fusion.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.nq-test.fusion.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.nq-test.fusion.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.nq-test.fusion.json --topk 1000</code></pre>
+</div>
 
+  </div>
+  <div class="tab-pane fade" id="table1-row3-tab2" role="tabpanel" aria-labelledby="table1-row3-tab2">
 
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.GarT5-RRF.nq-test.hits-100.fusion.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
+<pre><code>python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index wikipedia-dpr-100w \
+  --topics dpr-trivia-test-gar-t5-answers \
+  --output run.odqa.GarT5-RRF.dpr-trivia-test.answers.txt \
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 1000 &amp;&amp;
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index wikipedia-dpr-100w \
+  --topics dpr-trivia-test-gar-t5-titles \
+  --output run.odqa.GarT5-RRF.dpr-trivia-test.titles.txt \
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 1000 &amp;&amp;
+python -m pyserini.search.lucene \
+  --threads 16 --batch-size 128 \
+  --index wikipedia-dpr-100w \
+  --topics dpr-trivia-test-gar-t5-sentences \
+  --output run.odqa.GarT5-RRF.dpr-trivia-test.sentences.txt \
+  --bm25 --k1 0.9 --b 0.4 \
+  --hits 1000 &amp;&amp;
+python -m pyserini.fusion \
+  --runs run.odqa.GarT5-RRF.dpr-trivia-test.answers.txt run.odqa.GarT5-RRF.dpr-trivia-test.titles.txt run.odqa.GarT5-RRF.dpr-trivia-test.sentences.txt \
+  --output run.odqa.GarT5-RRF.dpr-trivia-test.fusion.txt --k 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
+<pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.GarT5-RRF.dpr-trivia-test.fusion.txt \
+  --output run.odqa.GarT5-RRF.dpr-trivia-test.fusion.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.dpr-trivia-test.fusion.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.dpr-trivia-test.fusion.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.dpr-trivia-test.fusion.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.dpr-trivia-test.fusion.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5-RRF.dpr-trivia-test.fusion.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -416,24 +399,25 @@ Evaluation commands:
 <tr class="accordion-toggle collapsed" id="table1-row4" data-toggle="collapse" data-parent="#table1-row4" href="#table1-collapse4">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">DPR</td>
-<td>0.7887</td>
-<td>0.8479</td>
+<td>0.6861</td>
 <td>0.8058</td>
 <td>0.8668</td>
+<td>0.6980</td>
+<td>0.7887</td>
+<td>0.8479</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse4" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row4-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row4-tab1-header" data-mdb-toggle="tab" href="#table1-row4-tab1" role="tab" aria-controls="table1-row4-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row4-tab1-header" data-mdb-toggle="tab" href="#table1-row4-tab1" role="tab" aria-controls="table1-row4-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row4-tab2-header" data-mdb-toggle="tab" href="#table1-row4-tab2" role="tab" aria-controls="table1-row4-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row4-tab2-header" data-mdb-toggle="tab" href="#table1-row4-tab2" role="tab" aria-controls="table1-row4-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -442,67 +426,65 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row4-content">
   <div class="tab-pane fade show active" id="table1-row4-tab1" role="tabpanel" aria-labelledby="table1-row4-tab1">
-Command to generate run:
 
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch-size 512 \
-  --index wikipedia-dpr-100w.dpr-multi \
-  --encoder facebook/dpr-question_encoder-multiset-base \
-  --topics dpr-trivia-test \
-  --output run.odqa.DPR.dpr-trivia-test.hits-100.txt \
-  --hits 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.DPR.dpr-trivia-test.hits-100.txt \
-  --output run.odqa.DPR.dpr-trivia-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.DPR.dpr-trivia-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
-
-  </div>
-  <div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --index wikipedia-dpr-100w.dpr-single-nq \
   --encoder facebook/dpr-question_encoder-single-nq-base \
   --topics nq-test \
-  --output run.odqa.DPR.nq-test.hits-100.txt \
-  --hits 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --output run.odqa.DPR.nq-test.txt \
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
   --topics nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.DPR.nq-test.hits-100.txt \
-  --output run.odqa.DPR.nq-test.hits-100.json
-</code></pre></blockquote>
+  --index wikipedia-dpr-100w --input run.odqa.DPR.nq-test.txt \
+  --output run.odqa.DPR.nq-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.nq-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.nq-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.nq-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.nq-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.nq-test.json --topk 1000</code></pre>
+</div>
 
+  </div>
+  <div class="tab-pane fade" id="table1-row4-tab2" role="tabpanel" aria-labelledby="table1-row4-tab2">
 
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.DPR.nq-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
+<pre><code>python -m pyserini.search.faiss \
+  --threads 16 --batch-size 512 \
+  --index wikipedia-dpr-100w.dpr-multi \
+  --encoder facebook/dpr-question_encoder-multiset-base \
+  --topics dpr-trivia-test \
+  --output run.odqa.DPR.dpr-trivia-test.txt \
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
+<pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.DPR.dpr-trivia-test.txt \
+  --output run.odqa.DPR.dpr-trivia-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.dpr-trivia-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.dpr-trivia-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.dpr-trivia-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.dpr-trivia-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR.dpr-trivia-test.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -514,24 +496,25 @@ Evaluation commands:
 <tr class="accordion-toggle collapsed" id="table1-row5" data-toggle="collapse" data-parent="#table1-row5" href="#table1-collapse5">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">DPR-DKRR</td>
-<td>0.8374</td>
-<td>0.8778</td>
+<td>0.7380</td>
 <td>0.8427</td>
 <td>0.8934</td>
+<td>0.7723</td>
+<td>0.8374</td>
+<td>0.8778</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse5" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row5-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row5-tab1-header" data-mdb-toggle="tab" href="#table1-row5-tab1" role="tab" aria-controls="table1-row5-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row5-tab1-header" data-mdb-toggle="tab" href="#table1-row5-tab1" role="tab" aria-controls="table1-row5-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row5-tab2-header" data-mdb-toggle="tab" href="#table1-row5-tab2" role="tab" aria-controls="table1-row5-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row5-tab2-header" data-mdb-toggle="tab" href="#table1-row5-tab2" role="tab" aria-controls="table1-row5-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -540,69 +523,67 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row5-content">
   <div class="tab-pane fade show active" id="table1-row5-tab1" role="tabpanel" aria-labelledby="table1-row5-tab1">
-Command to generate run:
 
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.search.faiss \
-  --threads 16 --batch-size 512 \
-  --index wikipedia-dpr-100w.dkrr-tqa \
-  --encoder castorini/dkrr-dpr-tqa-retriever \
-  --topics dpr-trivia-test \
-  --output run.odqa.DPR-DKRR.dpr-trivia-test.hits-100.txt \
-  --query-prefix question:  \
-  --hits 1000
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.DPR-DKRR.dpr-trivia-test.hits-100.txt \
-  --output run.odqa.DPR-DKRR.dpr-trivia-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.DPR-DKRR.dpr-trivia-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
-
-  </div>
-  <div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2">
-Command to generate run:
-
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.faiss \
   --threads 16 --batch-size 512 \
   --index wikipedia-dpr-100w.dkrr-nq \
   --encoder castorini/dkrr-dpr-nq-retriever \
   --topics nq-test \
-  --output run.odqa.DPR-DKRR.nq-test.hits-100.txt \
-  --query-prefix question:  \
+  --output run.odqa.DPR-DKRR.nq-test.txt \
+  --query-prefix question: \
   --hits 1000
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
   --topics nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.DPR-DKRR.nq-test.hits-100.txt \
-  --output run.odqa.DPR-DKRR.nq-test.hits-100.json
-</code></pre></blockquote>
+  --index wikipedia-dpr-100w --input run.odqa.DPR-DKRR.nq-test.txt \
+  --output run.odqa.DPR-DKRR.nq-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.nq-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.nq-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.nq-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.nq-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.nq-test.json --topk 1000</code></pre>
+</div>
 
+  </div>
+  <div class="tab-pane fade" id="table1-row5-tab2" role="tabpanel" aria-labelledby="table1-row5-tab2">
 
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.DPR-DKRR.nq-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
+<pre><code>python -m pyserini.search.faiss \
+  --threads 16 --batch-size 512 \
+  --index wikipedia-dpr-100w.dkrr-tqa \
+  --encoder castorini/dkrr-dpr-tqa-retriever \
+  --topics dpr-trivia-test \
+  --output run.odqa.DPR-DKRR.dpr-trivia-test.txt \
+  --query-prefix question: \
+  --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
+<pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.DPR-DKRR.dpr-trivia-test.txt \
+  --output run.odqa.DPR-DKRR.dpr-trivia-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.dpr-trivia-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.dpr-trivia-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.dpr-trivia-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.dpr-trivia-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-DKRR.dpr-trivia-test.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -614,24 +595,25 @@ Evaluation commands:
 <tr class="accordion-toggle collapsed" id="table1-row6" data-toggle="collapse" data-parent="#table1-row6" href="#table1-collapse6">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">DPR-Hybrid</td>
-<td>0.8264</td>
-<td>0.8655</td>
+<td>0.7252</td>
 <td>0.8343</td>
 <td>0.8903</td>
+<td>0.7600</td>
+<td>0.8264</td>
+<td>0.8655</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse6" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row6-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row6-tab1-header" data-mdb-toggle="tab" href="#table1-row6-tab1" role="tab" aria-controls="table1-row6-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row6-tab1-header" data-mdb-toggle="tab" href="#table1-row6-tab1" role="tab" aria-controls="table1-row6-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row6-tab2-header" data-mdb-toggle="tab" href="#table1-row6-tab2" role="tab" aria-controls="table1-row6-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row6-tab2-header" data-mdb-toggle="tab" href="#table1-row6-tab2" role="tab" aria-controls="table1-row6-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -640,71 +622,65 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row6-content">
   <div class="tab-pane fade show active" id="table1-row6-tab1" role="tabpanel" aria-labelledby="table1-row6-tab1">
-Command to generate run:
 
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.hybrid \
- dense  --index wikipedia-dpr-100w.dpr-multi \
-	--encoder facebook/dpr-question_encoder-multiset-base \
- sparse --index wikipedia-dpr-100w \
- fusion --alpha 0.95 \
- run	--topics dpr-trivia-test \
-	--output run.odqa.DPR-Hybrid.dpr-trivia-test.hits-100.txt \
-	--threads 16 --batch-size 512 \
-	--hits 1000
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  dense  --index wikipedia-dpr-100w.dpr-single-nq \
+         --encoder facebook/dpr-question_encoder-single-nq-base \
+  sparse --index wikipedia-dpr-100w \
+  fusion --alpha 1.2 \
+  run    --topics nq-test \
+         --output run.odqa.DPR-Hybrid.nq-test.txt --threads 16 --batch-size 512 --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.DPR-Hybrid.dpr-trivia-test.hits-100.txt \
-  --output run.odqa.DPR-Hybrid.dpr-trivia-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.DPR-Hybrid.dpr-trivia-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics nq-test \
+  --index wikipedia-dpr-100w --input run.odqa.DPR-Hybrid.nq-test.txt \
+  --output run.odqa.DPR-Hybrid.nq-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.nq-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.nq-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.nq-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.nq-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.nq-test.json --topk 1000</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row6-tab2" role="tabpanel" aria-labelledby="table1-row6-tab2">
-Command to generate run:
 
-  <blockquote class="mycode">
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.search.hybrid \
- dense  --index wikipedia-dpr-100w.dpr-single-nq \
-	--encoder facebook/dpr-question_encoder-single-nq-base \
- sparse --index wikipedia-dpr-100w \
- fusion --alpha 1.2 \
- run	--topics nq-test \
-	--output run.odqa.DPR-Hybrid.nq-test.hits-100.txt \
-	--threads 16 --batch-size 512 \
-	--hits 1000
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  dense  --index wikipedia-dpr-100w.dpr-multi \
+         --encoder facebook/dpr-question_encoder-multiset-base \
+  sparse --index wikipedia-dpr-100w \
+  fusion --alpha 0.95 \
+  run    --topics dpr-trivia-test \
+         --output run.odqa.DPR-Hybrid.dpr-trivia-test.txt --threads 16 --batch-size 512 --hits 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.DPR-Hybrid.nq-test.hits-100.txt \
-  --output run.odqa.DPR-Hybrid.nq-test.hits-100.json
-</code></pre></blockquote>
-
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.DPR-Hybrid.nq-test.hits-100.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.DPR-Hybrid.dpr-trivia-test.txt \
+  --output run.odqa.DPR-Hybrid.dpr-trivia-test.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.dpr-trivia-test.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.dpr-trivia-test.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.dpr-trivia-test.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.dpr-trivia-test.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.DPR-Hybrid.dpr-trivia-test.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -716,24 +692,25 @@ Evaluation commands:
 <tr class="accordion-toggle collapsed" id="table1-row7" data-toggle="collapse" data-parent="#table1-row7" href="#table1-collapse7">
 <td class="expand-button" style="padding-right:50px"></td>
 <td nowrap style="padding-right:100px">GarT5RRF-DKRR-RRF</td>
-<td>0.8501</td>
-<td>0.8841</td>
+<td>0.7460</td>
 <td>0.8490</td>
 <td>0.9086</td>
+<td>0.7862</td>
+<td>0.8501</td>
+<td>0.8841</td>
 </tr>
 <tr class="hide-table-padding">
 <td></td>
-<td></td>
-<td colspan="13" style="max-width: 600px">
+<td colspan="7">
 <div id="table1-collapse7" class="collapse in p-3">
 
 <!-- Tabs navs -->
 <ul class="nav nav-tabs mb-3" id="table1-row7-tabs" role="tablist">
   <li class="nav-item" role="presentation">
-    <a class="nav-link active" id="table1-row7-tab1-header" data-mdb-toggle="tab" href="#table1-row7-tab1" role="tab" aria-controls="table1-row7-tab1" aria-selected="true" style="text-transform:none">TriviaQA</a>
+    <a class="nav-link active" id="table1-row7-tab1-header" data-mdb-toggle="tab" href="#table1-row7-tab1" role="tab" aria-controls="table1-row7-tab1" aria-selected="true" style="text-transform:none">Natural Questions</a>
   </li>
   <li class="nav-item" role="presentation">
-    <a class="nav-link" id="table1-row7-tab2-header" data-mdb-toggle="tab" href="#table1-row7-tab2" role="tab" aria-controls="table1-row7-tab2" aria-selected="false" style="text-transform:none">Natural Question</a>
+    <a class="nav-link" id="table1-row7-tab2-header" data-mdb-toggle="tab" href="#table1-row7-tab2" role="tab" aria-controls="table1-row7-tab2" aria-selected="false" style="text-transform:none">TriviaQA</a>
   </li>
 
 </ul>
@@ -742,63 +719,57 @@ Evaluation commands:
 <!-- Tabs content -->
 <div class="tab-content" id="table1-row7-content">
   <div class="tab-pane fade show active" id="table1-row7-tab1" role="tabpanel" aria-labelledby="table1-row7-tab1">
-Runs can be generated using the commands above.
-
-Fusing the results using RRF
-  <blockquote class="mycode">
+<p>Generate the input runs using the DPR-DKRR and GarT5-RRF conditions above.</p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
-  --runs run.odqa.DPR-DKRR.dpr-trivia-test.hits-100.txt \
-	 run.odqa.GarT5-RRF.dpr-trivia-test.hits-100.fusion.txt \
-  --output run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.txt \
-  --k 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --runs run.odqa.DPR-DKRR.nq-test.txt run.odqa.GarT5-RRF.nq-test.fusion.txt \
+  --output run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.txt --k 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics dpr-trivia-test \
-  --index wikipedia-dpr \
-  --input run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.txt \
-  --output run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.json
-</code></pre></blockquote>
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics nq-test \
+  --index wikipedia-dpr-100w --input run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.txt \
+  --output run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.nq-test.fusion.json --topk 1000</code></pre>
+</div>
 
   </div>
   <div class="tab-pane fade" id="table1-row7-tab2" role="tabpanel" aria-labelledby="table1-row7-tab2">
-Runs can be generated using the commands above.
-
-Fusing the results using RRF
-  <blockquote class="mycode">
+<p>Generate the input runs using the DPR-DKRR and GarT5-RRF conditions above.</p>
+<div class="command-block">
+<p class="command-heading">Retrieval command</p>
 <pre><code>python -m pyserini.fusion \
-  --runs run.odqa.DPR-DKRR.nq-test.hits-100.txt \
-	 run.odqa.GarT5-RRF.nq-test.hits-100.fusion.txt \
-  --output run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.txt \
-  --k 100
-</code></pre></blockquote>
-
-Converting from trec into json
-  <blockquote class="mycode">
+  --runs run.odqa.DPR-DKRR.dpr-trivia-test.txt run.odqa.GarT5-RRF.dpr-trivia-test.fusion.txt \
+  --output run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.txt --k 1000
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Conversion command</p>
 <pre><code>python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run \
-  --topics nq-test \
-  --index wikipedia-dpr \
-  --input run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.txt \
-  --output run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.json
-</code></pre></blockquote>
-
-Evaluation commands:
-
-  <blockquote class="mycode">
-<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval \
-  --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.json \
-  --topk 20 100</code></pre>
-  </blockquote>
+  --topics dpr-trivia-test \
+  --index wikipedia-dpr-100w --input run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.txt \
+  --output run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.json
+</code></pre>
+</div>
+<div class="command-block">
+<p class="command-heading">Evaluation commands</p>
+<pre><code>python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.json --topk 5
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.json --topk 20
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.json --topk 100
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.json --topk 500
+python -m pyserini.eval.evaluate_dpr_retrieval --retrieval run.odqa.GarT5RRF-DKRR-RRF.dpr-trivia-test.fusion.json --topk 1000</code></pre>
+</div>
 
   </div>
 </div>
@@ -812,6 +783,65 @@ Evaluation commands:
 </div>
 
 
+<div style="padding-top: 20px"></div>
+
+<h4>Programmatic Execution</h4>
+
+<p>All experimental runs shown in the above table can be programmatically executed based on the instructions below.
+To list all the experimental conditions:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.odqa --list-conditions
+</tt></blockquote>
+
+<p>These conditions correspond to the table rows above.</p>
+
+<p>For all conditions, just show the commands in a "dry run":</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.odqa --all --print-commands --dry-run
+</tt></blockquote>
+
+<p>To actually run all the experimental conditions:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.odqa --all --print-commands
+</tt></blockquote>
+
+<p>With the above command, run files will be placed in the current directory.
+Use the option <tt>--directory runs/</tt> to place the runs in a sub-directory.</p>
+
+<p>The final fusion condition, <tt>GarT5RRF-DKRR-RRF</tt>, requires the runs produced by <tt>DPR-DKRR</tt> and <tt>GarT5-RRF</tt> in the same directory.
+Running all conditions generates these inputs before executing the final fusion.</p>
+
+<p>To show the commands for a specific condition:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.odqa --condition BM25-k1_0.9_b_0.4 --print-commands --dry-run
+</tt></blockquote>
+
+<p>This will generate exactly the commands for a specific condition above (corresponding to a row in the table).</p>
+
+<p>To actually run a specific condition:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.odqa --condition BM25-k1_0.9_b_0.4 --print-commands
+</tt></blockquote>
+
+<p>Again, with the above command, run files will be placed in the current directory.
+Use the option <tt>--directory runs/</tt> to place the runs in a sub-directory.</p>
+
+<p>Finally, to generate this page:</p>
+
+<blockquote class="mycode2"><tt>
+python -m pyserini.2cr.odqa --generate-report --output docs/2cr/odqa.html
+</tt></blockquote>
+
+<p>The output file <tt>docs/2cr/odqa.html</tt> should be identical to this page.</p>
+
+<div style="padding-top: 50px"></div>
+
+
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
@@ -820,18 +850,14 @@ Evaluation commands:
     <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.10/clipboard.min.js"></script>
 
 <script>
-document.querySelectorAll('pre').forEach(function (codeBlock) {
+document.querySelectorAll('.command-block').forEach(function (block) {
+    var codeBlock = block.querySelector('pre');
     var button = document.createElement('button');
     button.className = 'copy-code-button';
     button.type = 'button';
-    var s = codeBlock.innerText;
-    button.setAttribute('data-clipboard-text',s);
+    button.setAttribute('data-clipboard-text', codeBlock.innerText);
     button.innerText = 'Copy';
-
-    // var pre = codeBlock.parentNode;
-    codeBlock.classList.add('prettyprint');
-    // pre.parentNode.insertBefore(button, pre);
-    codeBlock.appendChild(button);
+    block.querySelector('.command-heading').appendChild(button);
 });
 
 var clipboard = new ClipboardJS('.copy-code-button');
