@@ -120,7 +120,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-cirr_task7-test \
   --output-format trec \
-  --output run.m-beir-cirr_task7.union.clip-sf-large.txt \
+  --output run.mbeir-cirr-task7.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -128,19 +128,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.clip-sf-large.txt
+  run.mbeir-cirr-task7.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.clip-sf-large.txt
+  run.mbeir-cirr-task7.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.clip-sf-large.txt
+  run.mbeir-cirr-task7.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-cirr-task7.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -156,7 +156,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-cirr_task7-test \
   --output-format trec \
-  --output run.m-beir-cirr_task7.union.blip-ff-large.txt \
+  --output run.mbeir-cirr-task7.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -164,19 +164,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.blip-ff-large.txt
+  run.mbeir-cirr-task7.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.blip-ff-large.txt
+  run.mbeir-cirr-task7.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.blip-ff-large.txt
+  run.mbeir-cirr-task7.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-cirr-task7.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -231,7 +231,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-edis_task2-test \
   --output-format trec \
-  --output run.m-beir-edis_task2.union.clip-sf-large.txt \
+  --output run.mbeir-edis-task2.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -239,19 +239,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.clip-sf-large.txt
+  run.mbeir-edis-task2.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.clip-sf-large.txt
+  run.mbeir-edis-task2.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.clip-sf-large.txt
+  run.mbeir-edis-task2.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-edis-task2.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -267,7 +267,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-edis_task2-test \
   --output-format trec \
-  --output run.m-beir-edis_task2.union.blip-ff-large.txt \
+  --output run.mbeir-edis-task2.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -275,19 +275,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.blip-ff-large.txt
+  run.mbeir-edis-task2.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.blip-ff-large.txt
+  run.mbeir-edis-task2.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.blip-ff-large.txt
+  run.mbeir-edis-task2.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-edis-task2.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -342,7 +342,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task0-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task0.union.clip-sf-large.txt \
+  --output run.mbeir-fashion200k-task0.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -350,19 +350,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.clip-sf-large.txt
+  run.mbeir-fashion200k-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.clip-sf-large.txt
+  run.mbeir-fashion200k-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.clip-sf-large.txt
+  run.mbeir-fashion200k-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-fashion200k-task0.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -378,7 +378,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task0-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task0.union.blip-ff-large.txt \
+  --output run.mbeir-fashion200k-task0.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -386,19 +386,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.blip-ff-large.txt
+  run.mbeir-fashion200k-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.blip-ff-large.txt
+  run.mbeir-fashion200k-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.blip-ff-large.txt
+  run.mbeir-fashion200k-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-fashion200k-task0.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -453,7 +453,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task3-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task3.union.clip-sf-large.txt \
+  --output run.mbeir-fashion200k-task3.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -461,19 +461,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.clip-sf-large.txt
+  run.mbeir-fashion200k-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.clip-sf-large.txt
+  run.mbeir-fashion200k-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.clip-sf-large.txt
+  run.mbeir-fashion200k-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-fashion200k-task3.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -489,7 +489,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task3-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task3.union.blip-ff-large.txt \
+  --output run.mbeir-fashion200k-task3.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -497,19 +497,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.blip-ff-large.txt
+  run.mbeir-fashion200k-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.blip-ff-large.txt
+  run.mbeir-fashion200k-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.blip-ff-large.txt
+  run.mbeir-fashion200k-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-fashion200k-task3.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -564,7 +564,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashioniq_task7-test \
   --output-format trec \
-  --output run.m-beir-fashioniq_task7.union.clip-sf-large.txt \
+  --output run.mbeir-fashioniq-task7.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -572,19 +572,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.clip-sf-large.txt
+  run.mbeir-fashioniq-task7.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.clip-sf-large.txt
+  run.mbeir-fashioniq-task7.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.clip-sf-large.txt
+  run.mbeir-fashioniq-task7.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-fashioniq-task7.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -600,7 +600,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashioniq_task7-test \
   --output-format trec \
-  --output run.m-beir-fashioniq_task7.union.blip-ff-large.txt \
+  --output run.mbeir-fashioniq-task7.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -608,19 +608,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.blip-ff-large.txt
+  run.mbeir-fashioniq-task7.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.blip-ff-large.txt
+  run.mbeir-fashioniq-task7.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.blip-ff-large.txt
+  run.mbeir-fashioniq-task7.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-fashioniq-task7.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -675,7 +675,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task6-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task6.union.clip-sf-large.txt \
+  --output run.mbeir-infoseek-task6.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -683,19 +683,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.clip-sf-large.txt
+  run.mbeir-infoseek-task6.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.clip-sf-large.txt
+  run.mbeir-infoseek-task6.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.clip-sf-large.txt
+  run.mbeir-infoseek-task6.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-infoseek-task6.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -711,7 +711,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task6-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task6.union.blip-ff-large.txt \
+  --output run.mbeir-infoseek-task6.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -719,19 +719,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.blip-ff-large.txt
+  run.mbeir-infoseek-task6.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.blip-ff-large.txt
+  run.mbeir-infoseek-task6.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.blip-ff-large.txt
+  run.mbeir-infoseek-task6.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-infoseek-task6.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -786,7 +786,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task8-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task8.union.clip-sf-large.txt \
+  --output run.mbeir-infoseek-task8.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -794,19 +794,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.clip-sf-large.txt
+  run.mbeir-infoseek-task8.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.clip-sf-large.txt
+  run.mbeir-infoseek-task8.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.clip-sf-large.txt
+  run.mbeir-infoseek-task8.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-infoseek-task8.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -822,7 +822,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task8-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task8.union.blip-ff-large.txt \
+  --output run.mbeir-infoseek-task8.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -830,19 +830,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.blip-ff-large.txt
+  run.mbeir-infoseek-task8.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.blip-ff-large.txt
+  run.mbeir-infoseek-task8.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.blip-ff-large.txt
+  run.mbeir-infoseek-task8.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-infoseek-task8.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -897,7 +897,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task0-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task0.union.clip-sf-large.txt \
+  --output run.mbeir-mscoco-task0.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -905,19 +905,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.clip-sf-large.txt
+  run.mbeir-mscoco-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.clip-sf-large.txt
+  run.mbeir-mscoco-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.clip-sf-large.txt
+  run.mbeir-mscoco-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-mscoco-task0.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -933,7 +933,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task0-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task0.union.blip-ff-large.txt \
+  --output run.mbeir-mscoco-task0.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -941,19 +941,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.blip-ff-large.txt
+  run.mbeir-mscoco-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.blip-ff-large.txt
+  run.mbeir-mscoco-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.blip-ff-large.txt
+  run.mbeir-mscoco-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-mscoco-task0.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1008,7 +1008,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task3-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task3.union.clip-sf-large.txt \
+  --output run.mbeir-mscoco-task3.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1016,19 +1016,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.clip-sf-large.txt
+  run.mbeir-mscoco-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.clip-sf-large.txt
+  run.mbeir-mscoco-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.clip-sf-large.txt
+  run.mbeir-mscoco-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-mscoco-task3.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1044,7 +1044,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task3-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task3.union.blip-ff-large.txt \
+  --output run.mbeir-mscoco-task3.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1052,19 +1052,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.blip-ff-large.txt
+  run.mbeir-mscoco-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.blip-ff-large.txt
+  run.mbeir-mscoco-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.blip-ff-large.txt
+  run.mbeir-mscoco-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-mscoco-task3.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1119,7 +1119,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-nights_task4-test \
   --output-format trec \
-  --output run.m-beir-nights_task4.union.clip-sf-large.txt \
+  --output run.mbeir-nights-task4.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1127,19 +1127,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.clip-sf-large.txt
+  run.mbeir-nights-task4.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.clip-sf-large.txt
+  run.mbeir-nights-task4.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.clip-sf-large.txt
+  run.mbeir-nights-task4.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-nights-task4.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1155,7 +1155,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-nights_task4-test \
   --output-format trec \
-  --output run.m-beir-nights_task4.union.blip-ff-large.txt \
+  --output run.mbeir-nights-task4.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1163,19 +1163,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.blip-ff-large.txt
+  run.mbeir-nights-task4.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.blip-ff-large.txt
+  run.mbeir-nights-task4.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.blip-ff-large.txt
+  run.mbeir-nights-task4.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-nights-task4.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1230,7 +1230,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task6-test \
   --output-format trec \
-  --output run.m-beir-oven_task6.union.clip-sf-large.txt \
+  --output run.mbeir-oven-task6.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1238,19 +1238,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.clip-sf-large.txt
+  run.mbeir-oven-task6.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.clip-sf-large.txt
+  run.mbeir-oven-task6.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.clip-sf-large.txt
+  run.mbeir-oven-task6.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-oven-task6.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1266,7 +1266,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task6-test \
   --output-format trec \
-  --output run.m-beir-oven_task6.union.blip-ff-large.txt \
+  --output run.mbeir-oven-task6.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1274,19 +1274,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.blip-ff-large.txt
+  run.mbeir-oven-task6.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.blip-ff-large.txt
+  run.mbeir-oven-task6.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.blip-ff-large.txt
+  run.mbeir-oven-task6.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-oven-task6.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1341,7 +1341,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task8-test \
   --output-format trec \
-  --output run.m-beir-oven_task8.union.clip-sf-large.txt \
+  --output run.mbeir-oven-task8.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1349,19 +1349,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.clip-sf-large.txt
+  run.mbeir-oven-task8.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.clip-sf-large.txt
+  run.mbeir-oven-task8.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.clip-sf-large.txt
+  run.mbeir-oven-task8.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-oven-task8.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1377,7 +1377,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task8-test \
   --output-format trec \
-  --output run.m-beir-oven_task8.union.blip-ff-large.txt \
+  --output run.mbeir-oven-task8.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1385,19 +1385,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.blip-ff-large.txt
+  run.mbeir-oven-task8.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.blip-ff-large.txt
+  run.mbeir-oven-task8.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.blip-ff-large.txt
+  run.mbeir-oven-task8.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-oven-task8.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1452,7 +1452,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task0-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task0.union.clip-sf-large.txt \
+  --output run.mbeir-visualnews-task0.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1460,19 +1460,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.clip-sf-large.txt
+  run.mbeir-visualnews-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.clip-sf-large.txt
+  run.mbeir-visualnews-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.clip-sf-large.txt
+  run.mbeir-visualnews-task0.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-visualnews-task0.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1488,7 +1488,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task0-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task0.union.blip-ff-large.txt \
+  --output run.mbeir-visualnews-task0.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1496,19 +1496,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.blip-ff-large.txt
+  run.mbeir-visualnews-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.blip-ff-large.txt
+  run.mbeir-visualnews-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.blip-ff-large.txt
+  run.mbeir-visualnews-task0.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-visualnews-task0.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1563,7 +1563,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task3-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task3.union.clip-sf-large.txt \
+  --output run.mbeir-visualnews-task3.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1571,19 +1571,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.clip-sf-large.txt
+  run.mbeir-visualnews-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.clip-sf-large.txt
+  run.mbeir-visualnews-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.clip-sf-large.txt
+  run.mbeir-visualnews-task3.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-visualnews-task3.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1599,7 +1599,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task3-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task3.union.blip-ff-large.txt \
+  --output run.mbeir-visualnews-task3.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1607,19 +1607,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.blip-ff-large.txt
+  run.mbeir-visualnews-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.blip-ff-large.txt
+  run.mbeir-visualnews-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.blip-ff-large.txt
+  run.mbeir-visualnews-task3.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-visualnews-task3.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1674,7 +1674,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task1-test \
   --output-format trec \
-  --output run.m-beir-webqa_task1.union.clip-sf-large.txt \
+  --output run.mbeir-webqa-task1.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1682,19 +1682,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.clip-sf-large.txt
+  run.mbeir-webqa-task1.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.clip-sf-large.txt
+  run.mbeir-webqa-task1.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.clip-sf-large.txt
+  run.mbeir-webqa-task1.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-webqa-task1.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1710,7 +1710,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task1-test \
   --output-format trec \
-  --output run.m-beir-webqa_task1.union.blip-ff-large.txt \
+  --output run.mbeir-webqa-task1.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1718,19 +1718,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.blip-ff-large.txt
+  run.mbeir-webqa-task1.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.blip-ff-large.txt
+  run.mbeir-webqa-task1.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.blip-ff-large.txt
+  run.mbeir-webqa-task1.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-webqa-task1.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1785,7 +1785,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task2-test \
   --output-format trec \
-  --output run.m-beir-webqa_task2.union.clip-sf-large.txt \
+  --output run.mbeir-webqa-task2.union.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1793,19 +1793,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.clip-sf-large.txt
+  run.mbeir-webqa-task2.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.clip-sf-large.txt
+  run.mbeir-webqa-task2.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.clip-sf-large.txt
+  run.mbeir-webqa-task2.union.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.clip-sf-large.txt</code></pre>  
+  run.mbeir-webqa-task2.union.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1821,7 +1821,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task2-test \
   --output-format trec \
-  --output run.m-beir-webqa_task2.union.blip-ff-large.txt \
+  --output run.mbeir-webqa-task2.union.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1829,19 +1829,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.blip-ff-large.txt
+  run.mbeir-webqa-task2.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.blip-ff-large.txt
+  run.mbeir-webqa-task2.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.blip-ff-large.txt
+  run.mbeir-webqa-task2.union.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.union.blip-ff-large.txt</code></pre>  
+  run.mbeir-webqa-task2.union.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1896,7 +1896,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-cirr_task7-test \
   --output-format trec \
-  --output run.m-beir-cirr_task7.local.clip-sf-large.txt \
+  --output run.mbeir-cirr-task7.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1904,19 +1904,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.clip-sf-large.txt
+  run.mbeir-cirr-task7.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.clip-sf-large.txt
+  run.mbeir-cirr-task7.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.clip-sf-large.txt
+  run.mbeir-cirr-task7.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-cirr-task7.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -1932,7 +1932,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-cirr_task7-test \
   --output-format trec \
-  --output run.m-beir-cirr_task7.local.blip-ff-large.txt \
+  --output run.mbeir-cirr-task7.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -1940,19 +1940,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.blip-ff-large.txt
+  run.mbeir-cirr-task7.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.blip-ff-large.txt
+  run.mbeir-cirr-task7.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.blip-ff-large.txt
+  run.mbeir-cirr-task7.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-cirr-task7 \
-  run.m-beir-cirr_task7.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-cirr-task7.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2007,7 +2007,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-edis_task2-test \
   --output-format trec \
-  --output run.m-beir-edis_task2.local.clip-sf-large.txt \
+  --output run.mbeir-edis-task2.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2015,19 +2015,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.clip-sf-large.txt
+  run.mbeir-edis-task2.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.clip-sf-large.txt
+  run.mbeir-edis-task2.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.clip-sf-large.txt
+  run.mbeir-edis-task2.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-edis-task2.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2043,7 +2043,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-edis_task2-test \
   --output-format trec \
-  --output run.m-beir-edis_task2.local.blip-ff-large.txt \
+  --output run.mbeir-edis-task2.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2051,19 +2051,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.blip-ff-large.txt
+  run.mbeir-edis-task2.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.blip-ff-large.txt
+  run.mbeir-edis-task2.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.blip-ff-large.txt
+  run.mbeir-edis-task2.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-edis-task2 \
-  run.m-beir-edis_task2.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-edis-task2.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2118,7 +2118,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task0-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task0.local.clip-sf-large.txt \
+  --output run.mbeir-fashion200k-task0.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2126,19 +2126,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.clip-sf-large.txt
+  run.mbeir-fashion200k-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.clip-sf-large.txt
+  run.mbeir-fashion200k-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.clip-sf-large.txt
+  run.mbeir-fashion200k-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-fashion200k-task0.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2154,7 +2154,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task0-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task0.local.blip-ff-large.txt \
+  --output run.mbeir-fashion200k-task0.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2162,19 +2162,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.blip-ff-large.txt
+  run.mbeir-fashion200k-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.blip-ff-large.txt
+  run.mbeir-fashion200k-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.blip-ff-large.txt
+  run.mbeir-fashion200k-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task0 \
-  run.m-beir-fashion200k_task0.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-fashion200k-task0.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2229,7 +2229,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task3-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task3.local.clip-sf-large.txt \
+  --output run.mbeir-fashion200k-task3.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2237,19 +2237,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.clip-sf-large.txt
+  run.mbeir-fashion200k-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.clip-sf-large.txt
+  run.mbeir-fashion200k-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.clip-sf-large.txt
+  run.mbeir-fashion200k-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-fashion200k-task3.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2265,7 +2265,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashion200k_task3-test \
   --output-format trec \
-  --output run.m-beir-fashion200k_task3.local.blip-ff-large.txt \
+  --output run.mbeir-fashion200k-task3.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2273,19 +2273,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.blip-ff-large.txt
+  run.mbeir-fashion200k-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.blip-ff-large.txt
+  run.mbeir-fashion200k-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.blip-ff-large.txt
+  run.mbeir-fashion200k-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashion200k-task3 \
-  run.m-beir-fashion200k_task3.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-fashion200k-task3.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2340,7 +2340,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashioniq_task7-test \
   --output-format trec \
-  --output run.m-beir-fashioniq_task7.local.clip-sf-large.txt \
+  --output run.mbeir-fashioniq-task7.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2348,19 +2348,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.clip-sf-large.txt
+  run.mbeir-fashioniq-task7.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.clip-sf-large.txt
+  run.mbeir-fashioniq-task7.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.clip-sf-large.txt
+  run.mbeir-fashioniq-task7.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-fashioniq-task7.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2376,7 +2376,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-fashioniq_task7-test \
   --output-format trec \
-  --output run.m-beir-fashioniq_task7.local.blip-ff-large.txt \
+  --output run.mbeir-fashioniq-task7.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2384,19 +2384,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.blip-ff-large.txt
+  run.mbeir-fashioniq-task7.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.blip-ff-large.txt
+  run.mbeir-fashioniq-task7.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.blip-ff-large.txt
+  run.mbeir-fashioniq-task7.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-fashioniq-task7 \
-  run.m-beir-fashioniq_task7.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-fashioniq-task7.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2451,7 +2451,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task6-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task6.local.clip-sf-large.txt \
+  --output run.mbeir-infoseek-task6.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2459,19 +2459,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.clip-sf-large.txt
+  run.mbeir-infoseek-task6.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.clip-sf-large.txt
+  run.mbeir-infoseek-task6.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.clip-sf-large.txt
+  run.mbeir-infoseek-task6.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-infoseek-task6.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2487,7 +2487,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task6-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task6.local.blip-ff-large.txt \
+  --output run.mbeir-infoseek-task6.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2495,19 +2495,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.blip-ff-large.txt
+  run.mbeir-infoseek-task6.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.blip-ff-large.txt
+  run.mbeir-infoseek-task6.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.blip-ff-large.txt
+  run.mbeir-infoseek-task6.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task6 \
-  run.m-beir-infoseek_task6.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-infoseek-task6.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2562,7 +2562,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task8-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task8.local.clip-sf-large.txt \
+  --output run.mbeir-infoseek-task8.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2570,19 +2570,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.clip-sf-large.txt
+  run.mbeir-infoseek-task8.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.clip-sf-large.txt
+  run.mbeir-infoseek-task8.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.clip-sf-large.txt
+  run.mbeir-infoseek-task8.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-infoseek-task8.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2598,7 +2598,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-infoseek_task8-test \
   --output-format trec \
-  --output run.m-beir-infoseek_task8.local.blip-ff-large.txt \
+  --output run.mbeir-infoseek-task8.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2606,19 +2606,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.blip-ff-large.txt
+  run.mbeir-infoseek-task8.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.blip-ff-large.txt
+  run.mbeir-infoseek-task8.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.blip-ff-large.txt
+  run.mbeir-infoseek-task8.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-infoseek-task8 \
-  run.m-beir-infoseek_task8.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-infoseek-task8.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2673,7 +2673,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task0-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task0.local.clip-sf-large.txt \
+  --output run.mbeir-mscoco-task0.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2681,19 +2681,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.clip-sf-large.txt
+  run.mbeir-mscoco-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.clip-sf-large.txt
+  run.mbeir-mscoco-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.clip-sf-large.txt
+  run.mbeir-mscoco-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-mscoco-task0.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2709,7 +2709,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task0-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task0.local.blip-ff-large.txt \
+  --output run.mbeir-mscoco-task0.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2717,19 +2717,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.blip-ff-large.txt
+  run.mbeir-mscoco-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.blip-ff-large.txt
+  run.mbeir-mscoco-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.blip-ff-large.txt
+  run.mbeir-mscoco-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task0 \
-  run.m-beir-mscoco_task0.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-mscoco-task0.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2784,7 +2784,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task3-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task3.local.clip-sf-large.txt \
+  --output run.mbeir-mscoco-task3.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2792,19 +2792,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.clip-sf-large.txt
+  run.mbeir-mscoco-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.clip-sf-large.txt
+  run.mbeir-mscoco-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.clip-sf-large.txt
+  run.mbeir-mscoco-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-mscoco-task3.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2820,7 +2820,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-mscoco_task3-test \
   --output-format trec \
-  --output run.m-beir-mscoco_task3.local.blip-ff-large.txt \
+  --output run.mbeir-mscoco-task3.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2828,19 +2828,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.blip-ff-large.txt
+  run.mbeir-mscoco-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.blip-ff-large.txt
+  run.mbeir-mscoco-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.blip-ff-large.txt
+  run.mbeir-mscoco-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-mscoco-task3 \
-  run.m-beir-mscoco_task3.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-mscoco-task3.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2895,7 +2895,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-nights_task4-test \
   --output-format trec \
-  --output run.m-beir-nights_task4.local.clip-sf-large.txt \
+  --output run.mbeir-nights-task4.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2903,19 +2903,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.clip-sf-large.txt
+  run.mbeir-nights-task4.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.clip-sf-large.txt
+  run.mbeir-nights-task4.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.clip-sf-large.txt
+  run.mbeir-nights-task4.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-nights-task4.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -2931,7 +2931,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-nights_task4-test \
   --output-format trec \
-  --output run.m-beir-nights_task4.local.blip-ff-large.txt \
+  --output run.mbeir-nights-task4.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -2939,19 +2939,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.blip-ff-large.txt
+  run.mbeir-nights-task4.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.blip-ff-large.txt
+  run.mbeir-nights-task4.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.blip-ff-large.txt
+  run.mbeir-nights-task4.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-nights-task4 \
-  run.m-beir-nights_task4.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-nights-task4.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3006,7 +3006,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task6-test \
   --output-format trec \
-  --output run.m-beir-oven_task6.local.clip-sf-large.txt \
+  --output run.mbeir-oven-task6.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3014,19 +3014,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.clip-sf-large.txt
+  run.mbeir-oven-task6.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.clip-sf-large.txt
+  run.mbeir-oven-task6.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.clip-sf-large.txt
+  run.mbeir-oven-task6.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-oven-task6.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3042,7 +3042,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task6-test \
   --output-format trec \
-  --output run.m-beir-oven_task6.local.blip-ff-large.txt \
+  --output run.mbeir-oven-task6.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3050,19 +3050,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.blip-ff-large.txt
+  run.mbeir-oven-task6.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.blip-ff-large.txt
+  run.mbeir-oven-task6.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.blip-ff-large.txt
+  run.mbeir-oven-task6.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task6 \
-  run.m-beir-oven_task6.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-oven-task6.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3117,7 +3117,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task8-test \
   --output-format trec \
-  --output run.m-beir-oven_task8.local.clip-sf-large.txt \
+  --output run.mbeir-oven-task8.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3125,19 +3125,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.clip-sf-large.txt
+  run.mbeir-oven-task8.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.clip-sf-large.txt
+  run.mbeir-oven-task8.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.clip-sf-large.txt
+  run.mbeir-oven-task8.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-oven-task8.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3153,7 +3153,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-oven_task8-test \
   --output-format trec \
-  --output run.m-beir-oven_task8.local.blip-ff-large.txt \
+  --output run.mbeir-oven-task8.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3161,19 +3161,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.blip-ff-large.txt
+  run.mbeir-oven-task8.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.blip-ff-large.txt
+  run.mbeir-oven-task8.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.blip-ff-large.txt
+  run.mbeir-oven-task8.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-oven-task8 \
-  run.m-beir-oven_task8.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-oven-task8.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3228,7 +3228,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task0-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task0.local.clip-sf-large.txt \
+  --output run.mbeir-visualnews-task0.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3236,19 +3236,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.clip-sf-large.txt
+  run.mbeir-visualnews-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.clip-sf-large.txt
+  run.mbeir-visualnews-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.clip-sf-large.txt
+  run.mbeir-visualnews-task0.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-visualnews-task0.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3264,7 +3264,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task0-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task0.local.blip-ff-large.txt \
+  --output run.mbeir-visualnews-task0.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3272,19 +3272,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.blip-ff-large.txt
+  run.mbeir-visualnews-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.blip-ff-large.txt
+  run.mbeir-visualnews-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.blip-ff-large.txt
+  run.mbeir-visualnews-task0.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task0 \
-  run.m-beir-visualnews_task0.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-visualnews-task0.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3339,7 +3339,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task3-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task3.local.clip-sf-large.txt \
+  --output run.mbeir-visualnews-task3.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3347,19 +3347,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.clip-sf-large.txt
+  run.mbeir-visualnews-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.clip-sf-large.txt
+  run.mbeir-visualnews-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.clip-sf-large.txt
+  run.mbeir-visualnews-task3.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-visualnews-task3.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3375,7 +3375,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-visualnews_task3-test \
   --output-format trec \
-  --output run.m-beir-visualnews_task3.local.blip-ff-large.txt \
+  --output run.mbeir-visualnews-task3.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3383,19 +3383,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.blip-ff-large.txt
+  run.mbeir-visualnews-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.blip-ff-large.txt
+  run.mbeir-visualnews-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.blip-ff-large.txt
+  run.mbeir-visualnews-task3.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-visualnews-task3 \
-  run.m-beir-visualnews_task3.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-visualnews-task3.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3450,7 +3450,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task1-test \
   --output-format trec \
-  --output run.m-beir-webqa_task1.local.clip-sf-large.txt \
+  --output run.mbeir-webqa-task1.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3458,19 +3458,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.clip-sf-large.txt
+  run.mbeir-webqa-task1.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.clip-sf-large.txt
+  run.mbeir-webqa-task1.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.clip-sf-large.txt
+  run.mbeir-webqa-task1.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-webqa-task1.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3486,7 +3486,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task1-test \
   --output-format trec \
-  --output run.m-beir-webqa_task1.local.blip-ff-large.txt \
+  --output run.mbeir-webqa-task1.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3494,19 +3494,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.blip-ff-large.txt
+  run.mbeir-webqa-task1.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.blip-ff-large.txt
+  run.mbeir-webqa-task1.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.blip-ff-large.txt
+  run.mbeir-webqa-task1.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task1 \
-  run.m-beir-webqa_task1.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-webqa-task1.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3561,7 +3561,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task2-test \
   --output-format trec \
-  --output run.m-beir-webqa_task2.local.clip-sf-large.txt \
+  --output run.mbeir-webqa-task2.local.clip-sf-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3569,19 +3569,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.clip-sf-large.txt
+  run.mbeir-webqa-task2.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.clip-sf-large.txt
+  run.mbeir-webqa-task2.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.clip-sf-large.txt
+  run.mbeir-webqa-task2.local.clip-sf-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.clip-sf-large.txt</code></pre>  
+  run.mbeir-webqa-task2.local.clip-sf-large.txt</code></pre>
   </blockquote>  
   
   </div>  
@@ -3597,7 +3597,7 @@ Command to generate run:
   --topics-format mbeir \
   --topics m-beir-webqa_task2-test \
   --output-format trec \
-  --output run.m-beir-webqa_task2.local.blip-ff-large.txt \
+  --output run.mbeir-webqa-task2.local.blip-ff-large.txt \
   --hits 1000 --fp16 --device cuda:0 --faiss-device cuda:0
 </code></pre></blockquote>  
 Evaluation commands:  
@@ -3605,19 +3605,19 @@ Evaluation commands:
   <blockquote class="mycode">  
 <pre><code>python -m pyserini.eval.trec_eval \
   -c -m recall.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.blip-ff-large.txt
+  run.mbeir-webqa-task2.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m recall.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.blip-ff-large.txt
+  run.mbeir-webqa-task2.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.5 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.blip-ff-large.txt
+  run.mbeir-webqa-task2.local.blip-ff-large.txt
 
 python -m pyserini.eval.trec_eval \
   -c -m success.10 m-beir-webqa-task2 \
-  run.m-beir-webqa_task2.local.blip-ff-large.txt</code></pre>  
+  run.mbeir-webqa-task2.local.blip-ff-large.txt</code></pre>
   </blockquote>  
   
   </div>  

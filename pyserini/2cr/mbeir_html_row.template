@@ -39,7 +39,7 @@ Command to generate run:
 Evaluation commands:  
   
   <blockquote class="mycode">  
-<pre><code>${eval_cmd1}</code></pre>  
+<pre><code>${eval_cmd1}</code></pre>
   </blockquote>  
   
   </div>  
@@ -52,7 +52,7 @@ Command to generate run:
 Evaluation commands:  
   
   <blockquote class="mycode">  
-<pre><code>${eval_cmd2}</code></pre>  
+<pre><code>${eval_cmd2}</code></pre>
   </blockquote>  
   
   </div>  
