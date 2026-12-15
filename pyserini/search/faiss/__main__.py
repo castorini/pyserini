@@ -20,7 +20,7 @@ import os
 import numpy as np
 from tqdm import tqdm
 
-from pyserini.encode import (AnceQueryEncoder, AutoQueryEncoder,
+from pyserini.encode import (AnceQueryEncoder, AtomicQueryEncoder, AutoQueryEncoder,
                              BprQueryEncoder, QueryEncoder,
                              query_encoder_class_map, MMEB_IMPORT_ERROR)
 from pyserini.encode.optional import PcaEncoder
@@ -65,6 +65,7 @@ def define_dsearch_args(parser):
             "contriever",
             "auto",
             "aggretriever",
+            "atomic",
             "openai-api",
             "cosdpr",
             "arctic",
@@ -263,6 +264,7 @@ def init_query_encoder(
     explicit_truncate=False,
 ):
     device = resolve_device(device, backend='torch')
+
     if encoder:
         _encoder_class = encoder_class
 
@@ -314,6 +316,8 @@ def init_query_encoder(
             if encoder_class is None:
                 raise ValueError(f"MMEB's query encoder class is not available. Have you installed the vlm2vec-for-pyserini package? Detailed error: {MMEB_IMPORT_ERROR}")
 
+        if encoder_class is AtomicQueryEncoder:
+            kwargs = dict(encoder_dir=encoder, device=device, multimodal=multimodal)
 
         return encoder_class(**kwargs)
 
