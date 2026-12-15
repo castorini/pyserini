@@ -78,6 +78,7 @@ document_encoder_class_map = {
 }
 
 query_encoder_class_map = {
+    "atomic": AtomicQueryEncoder,
     "dkrr": DkrrDprQueryEncoder,
     "cosdpr": CosDprQueryEncoder,
     "dpr": DprQueryEncoder,

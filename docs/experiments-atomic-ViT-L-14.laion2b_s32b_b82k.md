@@ -5,7 +5,7 @@ The small and base conditions use `ViT-L-14.laion2b_s32b_b82k`.
 The large conditions run all ten models listed in the [2CR report](https://castorini.github.io/pyserini/2cr/atomic.html).
 
 Run the examples from the repository root in a Pyserini environment with FAISS.
-Install the OpenCLIP dependency with `pip install -e '.[atomic]'`.
+Install the OpenCLIP dependency with `pip install -e '.[optional]'`.
 Keep the standard GELU activation for `ViT-B-32.laion400m_e32` even if OpenCLIP warns about QuickGELU.
 The original AToMiC text vectors for this model match GELU.
 

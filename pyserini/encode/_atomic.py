@@ -37,7 +37,7 @@ class AtomicQueryEncoder(QueryEncoder):
             except ModuleNotFoundError as e:
                 if e.name != 'open_clip':
                     raise
-                raise ImportError('Install pyserini[atomic] to encode AToMiC OpenCLIP queries.') from e
+                raise ImportError('Install pyserini[optional] to encode AToMiC OpenCLIP queries.') from e
 
             self.model = open_clip.create_model(family, pretrained=checkpoint, device=device)
             if multimodal:

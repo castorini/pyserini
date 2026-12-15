@@ -263,12 +263,7 @@ def init_query_encoder(
     fp16=False,
     explicit_truncate=False,
 ):
-    resolved_device = resolve_device(device, backend='torch')
-    if encoder and encoder_class == "atomic":
-        # The 2CR runner records the device in the run filename.
-        if resolved_device == 'cpu' and (device or 'cpu').strip().lower() != 'cpu':
-            raise ValueError(f'AToMiC query encoder cannot use requested device {device!r}.')
-        return AtomicQueryEncoder(encoder, device=resolved_device, multimodal=multimodal)
+    device = resolve_device(device, backend='torch')
 
     if encoder:
         _encoder_class = encoder_class
@@ -294,7 +289,7 @@ def init_query_encoder(
         kwargs = dict(
             encoder_dir=encoder,
             tokenizer_name=tokenizer_name,
-            device=resolved_device,
+            device=device,
             prefix=prefix,
             fp16=fp16,
         )
@@ -321,6 +316,8 @@ def init_query_encoder(
             if encoder_class is None:
                 raise ValueError(f"MMEB's query encoder class is not available. Have you installed the vlm2vec-for-pyserini package? Detailed error: {MMEB_IMPORT_ERROR}")
 
+        if encoder_class is AtomicQueryEncoder:
+            kwargs = dict(encoder_dir=encoder, device=device, multimodal=multimodal)
 
         return encoder_class(**kwargs)
 

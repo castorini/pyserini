@@ -26,6 +26,8 @@ from string import Template
 
 import yaml
 
+from pyserini.util import resolve_device
+
 from ._base import (
     format_eval_command,
     format_run_command,
@@ -142,8 +144,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
     parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings.')
-    parser.add_argument('--device', default='auto',
-                        help='Device for live query encoding. Auto uses CUDA when available, otherwise CPU.')
+    parser.add_argument('--device', default='auto', help='Device for live query encoding. Auto uses CUDA when available, otherwise CPU.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
     parser.add_argument('--directory', type=str, help='Base directory.', default='', required=False)
@@ -187,6 +188,10 @@ if __name__ == '__main__':
         import torch
         device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
 
+    if device.startswith('cuda:') and not args.dry_run:
+        if resolve_device(device, backend='torch') == 'cpu':
+            parser.error(f'AToMiC query encoder cannot use requested device {device!r}.')
+
     run_conditions('atomic', partial(get_run_command, cached=args.cached, device=device),
-                   condition=args.condition, directory=args.directory, stage_runfile=True,
+                   condition=args.condition, directory=args.directory,
                    dry_run=args.dry_run, print_commands=args.print_commands)
