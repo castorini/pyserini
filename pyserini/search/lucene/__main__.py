@@ -373,6 +373,8 @@ if __name__ == "__main__":
                     docid_score_map = dict(zip(docids, scores))
                     for hit in hits:
                         hit.score = docid_score_map[hit.docid.strip()]
+                    # Re-sort so that output ranks (and MS MARCO/KILT/max-passage output) follow the reranked scores.
+                    hits = sorted(hits, key=lambda hit: hit.score, reverse=True)
                         
                 if args.remove_duplicates:
                     seen_docids = set()
