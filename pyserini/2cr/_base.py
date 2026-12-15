@@ -137,75 +137,34 @@ def get_trec_eval_command(topic_set, metric, runfile):
     return f'python -m pyserini.eval.trec_eval {topic_set["metric_definitions"][metric]} {topic_set["eval_key"]} {quote(runfile)}'
 
 
+def get_eval_command(topic_set, metric, runfile):
+    evaluator = topic_set.get('evaluator', 'pyserini.eval.trec_eval')
+    if evaluator == 'pyserini.eval.trec_eval':
+        return get_trec_eval_command(topic_set, metric, runfile)
+    if evaluator == 'pyserini.eval.evaluate_dpr_retrieval':
+        return (f'python -m {evaluator} --retrieval {quote(runfile)} '
+                f'{topic_set["metric_definitions"][metric]}')
+    raise ValueError(f'Unknown evaluator: {evaluator}')
+
+
 def run_eval_command(eval_cmd):
-    """Run an evaluation command and return the aggregate score from its trec_eval-format output."""
+    """Run an evaluation command and return the aggregate score on the 0–1 scale."""
     for line in run_command(eval_cmd).stdout.split('\n'):
         parts = line.split('\t')
         if len(parts) == 3 and parts[1] == 'all':
             return round(float(parts[2]), 4)
+        if len(parts) == 2 and parts[1].startswith('accuracy: '):
+            return round(float(parts[1].removeprefix('accuracy: ')), 4)
 
     return 0.0
 
 
-def run_dpr_retrieval_eval_and_return_metric(defs, json_file):
-    """Generate dpr retrieval evaluation scores
-
-    Args:
-        defs: topk definitions (e.g., '--topk 5 20')
-        json_file: dpr retrieval json file
-
-    Returns:
-        topk: a dictionary of topk scores (e.g., {"Top5": <score>})
-    """
-    eval_cmd = f'python -m pyserini.eval.evaluate_dpr_retrieval --retrieval {json_file} {defs} '
-    result = run_command(eval_cmd)
-    eval_stdout = result.stdout
-    topk = {}
-    for line in eval_stdout.split('\n'):
-        parts = line.split('\t')
-        if len(parts) == 2 and 'accuracy' in parts[1]:
-            topk.update({parts[0]:round(float(parts[1][10:])*100, 4)})
-    return topk
-
-
-def convert_trec_run_to_dpr_retrieval_json(topics,index,runfile,output):
-    """Convert trec runfile to dpr retrieval json file
-
-    Args:
-        topics: topics field
-        index: index field
-        runfile: input runfile
-        output: output jsonfile
-
-    Returns:
-        exit status: exit status
-    """
-    cmd = f'python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics {topics} --index {index} --input {runfile} --output {output}'
-    return run_command(cmd, capture_output=False).returncode
-
-
-def run_fusion(run_ls, output, k):
-    """run fusion command and return status code
-
-    Args:
-        run_ls: a list of runfile paths
-        output: output path
-        k: topk value
-
-    Returns:
-        status code: status code
-    """
-    run_files = ' '.join(run_ls)
-    cmd = f'python -m pyserini.fusion --runs {run_files} --output {output} --k {k}'
-    return run_command(cmd, capture_output=False).returncode
-
-
 def run_conditions(collection, get_run_command, *, condition, directory='',
-                   dry_run=False, print_commands=False, get_eval_command=get_trec_eval_command):
+                   dry_run=False, print_commands=False, get_eval_command=get_eval_command):
     """Run the named condition, or all conditions when condition is None, and display per-topic scores.
 
     get_eval_command(topic_set, metric, runfile) returns the command that evaluates one metric; the
-    command must report the score as a trec_eval aggregate line.
+    command must report a trec_eval aggregate line or DPR retrieval accuracy.
     """
     start = time.time()
 

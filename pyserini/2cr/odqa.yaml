@@ -1,0 +1,284 @@
+conditions:
+  - name: BM25-k1_0.9_b_0.4
+    display: BM25-k1_0.9_b_0.4
+    command: >-
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics --output $run --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.6628
+            Top20: 0.7641
+            Top100: 0.8315
+            Top500: 0.8735
+            Top1000: 0.8850
+      - display: Natural Questions
+        dataset: nq
+        topic_key: nq-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.4482
+            Top20: 0.6399
+            Top100: 0.7922
+            Top500: 0.8659
+            Top1000: 0.8895
+  - name: BM25-k1_0.9_b_0.4_dpr-topics
+    display: BM25-k1_0.9_b_0.4_dpr-topics
+    command: >-
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics --output $run --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.6628
+            Top20: 0.7641
+            Top100: 0.8315
+            Top500: 0.8735
+            Top1000: 0.8850
+      - display: Natural Questions
+        dataset: nq
+        topic_key: dpr-nq-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.4377
+            Top20: 0.6294
+            Top100: 0.7825
+            Top500: 0.8560
+            Top1000: 0.8801
+  - name: GarT5-RRF
+    display: GarT5-RRF
+    command: >-
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-answers --output $answers --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-titles --output $titles --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.search.lucene --threads ${sparse_threads} --batch-size ${sparse_batch_size} --index wikipedia-dpr-100w --topics $topics-gar-t5-sentences --output $sentences --bm25 --k1 0.9 --b 0.4 --hits ${hits} &&
+      python -m pyserini.fusion --runs $answers $titles $sentences --output $run --k ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7282
+            Top20: 0.8066
+            Top100: 0.8595
+            Top500: 0.8907
+            Top1000: 0.9006
+      - display: Natural Questions
+        dataset: nq
+        topic_key: nq-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.6463
+            Top20: 0.7717
+            Top100: 0.8690
+            Top500: 0.9163
+            Top1000: 0.9291
+  - name: DPR
+    display: DPR
+    command: >-
+      python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --index $index --encoder $encoder --topics $topics --output $run --hits ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        index: wikipedia-dpr-100w.dpr-multi
+        encoder: facebook/dpr-question_encoder-multiset-base
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.6980
+            Top20: 0.7887
+            Top100: 0.8479
+            Top500: 0.8819
+            Top1000: 0.8930
+      - display: Natural Questions
+        dataset: nq
+        topic_key: nq-test
+        index: wikipedia-dpr-100w.dpr-single-nq
+        encoder: facebook/dpr-question_encoder-single-nq-base
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.6861
+            Top20: 0.8058
+            Top100: 0.8668
+            Top500: 0.9091
+            Top1000: 0.9183
+  - name: DPR-DKRR
+    display: DPR-DKRR
+    command: >-
+      python -m pyserini.search.faiss --threads ${dense_threads} --batch-size ${dense_batch_size} --index $index --encoder $encoder --topics $topics --output $run --query-prefix question:  --hits ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        index: wikipedia-dpr-100w.dkrr-tqa
+        encoder: castorini/dkrr-dpr-tqa-retriever
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7723
+            Top20: 0.8374
+            Top100: 0.8778
+            Top500: 0.8987
+            Top1000: 0.9063
+      - display: Natural Questions
+        dataset: nq
+        topic_key: nq-test
+        index: wikipedia-dpr-100w.dkrr-nq
+        encoder: castorini/dkrr-dpr-nq-retriever
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7380
+            Top20: 0.8427
+            Top100: 0.8934
+            Top500: 0.9224
+            Top1000: 0.9343
+  - name: DPR-Hybrid
+    display: DPR-Hybrid
+    command: >-
+      python -m pyserini.search.hybrid dense --index $index --encoder $encoder sparse --index wikipedia-dpr-100w fusion --alpha $alpha run --topics $topics --output $run --threads ${dense_threads} --batch-size ${dense_batch_size} --hits ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        index: wikipedia-dpr-100w.dpr-multi
+        encoder: facebook/dpr-question_encoder-multiset-base
+        alpha: 0.9500
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7600
+            Top20: 0.8264
+            Top100: 0.8655
+            Top500: 0.8912
+            Top1000: 0.8990
+      - display: Natural Questions
+        dataset: nq
+        topic_key: nq-test
+        index: wikipedia-dpr-100w.dpr-single-nq
+        encoder: facebook/dpr-question_encoder-single-nq-base
+        alpha: 1.2000
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7252
+            Top20: 0.8343
+            Top100: 0.8903
+            Top500: 0.9216
+            Top1000: 0.9319
+  - name: GarT5RRF-DKRR-RRF
+    display: GarT5RRF-DKRR-RRF
+    command: >-
+      python -m pyserini.fusion --runs $dkrr $gar --output $run --k ${hits} &&
+      python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics $topics --index wikipedia-dpr-100w --input $run --output $output
+    topics:
+      - display: TriviaQA
+        dataset: tqa
+        topic_key: dpr-trivia-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7862
+            Top20: 0.8501
+            Top100: 0.8841
+            Top500: 0.9029
+            Top1000: 0.9083
+      - display: Natural Questions
+        dataset: nq
+        topic_key: nq-test
+        evaluator: pyserini.eval.evaluate_dpr_retrieval
+        metric_definitions:
+          Top5: --topk 5
+          Top20: --topk 20
+          Top100: --topk 100
+          Top500: --topk 500
+          Top1000: --topk 1000
+        scores:
+          - Top5: 0.7460
+            Top20: 0.8490
+            Top100: 0.9086
+            Top500: 0.9335
+            Top1000: 0.9418
