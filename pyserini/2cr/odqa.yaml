@@ -19,7 +19,7 @@ conditions:
           - Top5: 0.6628
             Top20: 0.7641
             Top100: 0.8315
-            Top500: 0.8735
+            Top500: 0.8734
             Top1000: 0.8850
       - display: Natural Questions
         dataset: nq
@@ -35,7 +35,7 @@ conditions:
           - Top5: 0.4482
             Top20: 0.6399
             Top100: 0.7922
-            Top500: 0.8659
+            Top500: 0.8657
             Top1000: 0.8895
   - name: BM25-k1_0.9_b_0.4_dpr-topics
     display: BM25-k1_0.9_b_0.4_dpr-topics
@@ -57,7 +57,7 @@ conditions:
           - Top5: 0.6628
             Top20: 0.7641
             Top100: 0.8315
-            Top500: 0.8735
+            Top500: 0.8734
             Top1000: 0.8850
       - display: Natural Questions
         dataset: nq
@@ -73,7 +73,7 @@ conditions:
           - Top5: 0.4377
             Top20: 0.6294
             Top100: 0.7825
-            Top500: 0.8560
+            Top500: 0.8557
             Top1000: 0.8801
   - name: GarT5-RRF
     display: GarT5-RRF
