@@ -22,6 +22,9 @@ import shutil
 import unittest
 
 import faiss
+import numpy as np
+
+from pyserini.search.faiss import FaissSearcher
 
 
 class TestIndexFaiss(unittest.TestCase):
@@ -65,6 +68,20 @@ class TestIndexFaiss(unittest.TestCase):
         self.assertIsFile(os.path.join(encoded_corpus_dir, 'docid'))
         self.assertIsFile(os.path.join(encoded_corpus_dir, 'index'))
         return encoded_corpus_dir
+
+    def test_local_index_document_lookup(self):
+        index_dir = pl.Path(self.tmp_dir)
+        index_dir.mkdir()
+        vector = np.array([[1.0, 0.0]], dtype=np.float32)
+        index = faiss.IndexFlatIP(2)
+        index.add(vector)
+        faiss.write_index(index, str(index_dir / 'index'))
+        (index_dir / 'docid').write_text('passage-1\n')
+
+        searcher = FaissSearcher(str(index_dir), query_encoder=None)
+        hit = searcher.search(vector, k=1)[0]
+        self.assertEqual(hit.docid, 'passage-1')
+        self.assertIsNone(searcher.doc(hit.docid))
 
     def test_faiss_hnsw(self):
         index_dir = f'{self.tmp_dir}/temp_hnsw'
