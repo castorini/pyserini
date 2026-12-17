@@ -6,7 +6,10 @@ import sys
 import tempfile
 import unittest
 from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import yaml
 
@@ -15,6 +18,45 @@ base = importlib.import_module('pyserini.2cr._base')
 
 
 class TestAtomic(unittest.TestCase):
+    def test_image_preparation_runs_only_when_needed(self):
+        cases = [
+            (['--all'], False, ['prepare', 'run']),
+            (['--condition', 'small-i2t'], False, ['prepare', 'run']),
+            (['--condition', 'base-i2t'], True, ['run']),
+            (['--condition', 'small-t2i'], False, ['run']),
+            (['--all', '--cached'], False, ['run']),
+            (['--all', '--dry-run'], False, ['run']),
+        ]
+        for args, ready, expected in cases:
+            with self.subTest(args=args, ready=ready), \
+                    patch.object(sys, 'argv', ['atomic', '--device', 'cpu', *args]), \
+                    patch.object(atomic._atomic_images, 'image_queries_ready', return_value=ready), \
+                    patch.object(atomic._atomic_images, 'prepare_validation_images') as prepare, \
+                    patch.object(atomic, 'run_conditions') as run, redirect_stdout(StringIO()):
+                calls = Mock()
+                calls.attach_mock(prepare, 'prepare')
+                calls.attach_mock(run, 'run')
+                atomic.main()
+                self.assertEqual([call[0] for call in calls.mock_calls], expected)
+
+    def test_rescoring_existing_run_skips_image_preparation(self):
+        config = yaml.safe_load(base.read_file('atomic.yaml'))
+        condition = next(c for c in config['conditions'] if c['name'] == 'small-i2t')
+        with tempfile.TemporaryDirectory() as directory:
+            runfile, _ = atomic.get_run_command('atomic', condition, condition['topics'][0], directory)
+            Path(runfile).touch()
+            args = ['atomic', '--condition', 'small-i2t', '--device', 'cpu', '--directory', directory]
+            with patch.object(sys, 'argv', args), \
+                    patch.object(atomic._atomic_images, 'image_queries_ready', return_value=False) as ready, \
+                    patch.object(atomic._atomic_images, 'prepare_validation_images') as prepare, \
+                    patch.object(base, 'run_command') as retrieve, \
+                    patch.object(base, 'run_eval_command', return_value=0.0) as score, redirect_stdout(StringIO()):
+                atomic.main()
+            ready.assert_not_called()
+            prepare.assert_not_called()
+            retrieve.assert_not_called()
+            self.assertEqual(score.call_count, 3)
+
     def test_live_and_cached_commands(self):
         for condition in yaml.safe_load(base.read_file('atomic.yaml'))['conditions']:
             size, direction = condition['name'].split('-')

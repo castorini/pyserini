@@ -28,6 +28,7 @@ import yaml
 
 from pyserini.util import resolve_device
 
+from . import _atomic_images
 from ._base import (
     format_eval_command,
     format_run_command,
@@ -124,7 +125,7 @@ def get_run_command(collection, condition, topic_set, directory='', *, cached=Fa
     else:
         encoder = f'--encoder-class atomic --encoder {model}'
         if modality == 'image':
-            topics = 'collections/atomic-images/topics.json'
+            topics = _atomic_images.IMAGE_QUERY_TOPICS.as_posix()
             encoder += ' --multimodal'
         collection += '.live'
         if device != 'cpu':
@@ -138,7 +139,17 @@ def get_run_command(collection, condition, topic_set, directory='', *, cached=Fa
     return runfile, command
 
 
-if __name__ == '__main__':
+def needs_image_queries(command, condition, directory):
+    conditions = yaml.safe_load(read_file('atomic.yaml'))['conditions']
+    return any(
+        not os.path.exists(command('atomic', entry, topic, directory)[0])
+        for entry in conditions
+        if entry['name'].endswith('-i2t') and (condition is None or entry['name'] == condition)
+        for topic in entry['topics']
+    )
+
+
+def main():
     parser = argparse.ArgumentParser(description='Run reproductions for AToMiC.')
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
@@ -192,6 +203,25 @@ if __name__ == '__main__':
         if resolve_device(device, backend='torch') == 'cpu':
             parser.error(f'AToMiC query encoder cannot use requested device {device!r}.')
 
-    run_conditions('atomic', partial(get_run_command, cached=args.cached, device=device),
+    command = partial(get_run_command, cached=args.cached, device=device)
+    if (not args.cached and not args.dry_run
+            and needs_image_queries(command, args.condition, args.directory)
+            and not _atomic_images.image_queries_ready()):
+        print('Preparing AToMiC validation images. The first run may scan about 174 GB of source data.', flush=True)
+        try:
+            _atomic_images.prepare_validation_images()
+        except Exception as error:
+            parser.error(
+                f'Could not prepare AToMiC validation images. {error}\n'
+                f'For Hub access, request access at https://huggingface.co/datasets/{_atomic_images.IMAGE_DATASET} '
+                'and authenticate with `hf auth login` before retrying. '
+                'For local Parquet shards, run python -m scripts.atomic.prepare_images --dataset /path/to/shards.'
+            )
+
+    run_conditions('atomic', command,
                    condition=args.condition, directory=args.directory,
                    dry_run=args.dry_run, print_commands=args.print_commands)
+
+
+if __name__ == '__main__':
+    main()
