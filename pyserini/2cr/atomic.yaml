@@ -11,6 +11,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.3143
+            R@10: 0.4899
+            R@1000: 0.9451
+        cached_scores:
           - MRR@10: 0.3142
             R@10: 0.4900
             R@1000: 0.9451
@@ -27,6 +31,10 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - MRR@10: 0.3158
+            R@10: 0.4796
+            R@1000: 0.9419
+        cached_scores:
+          - MRR@10: 0.3158
             R@10: 0.4797
             R@1000: 0.9418
   - name: base-t2i
@@ -41,6 +49,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0685
+            R@10: 0.1170
+            R@1000: 0.4451
+        cached_scores:
           - MRR@10: 0.0685
             R@10: 0.1171
             R@1000: 0.4450
@@ -58,6 +70,10 @@ conditions:
         scores:
           - MRR@10: 0.0716
             R@10: 0.1203
+            R@1000: 0.4600
+        cached_scores:
+          - MRR@10: 0.0716
+            R@10: 0.1203
             R@1000: 0.4597
   - name: large-t2i
     display: large-t2i
@@ -73,6 +89,10 @@ conditions:
         scores:
           - MRR@10: 0.0542
             R@10: 0.0924
+            R@1000: 0.3598
+        cached_scores:
+          - MRR@10: 0.0542
+            R@10: 0.0924
             R@1000: 0.3597
       - model: ViT-H-14.laion2b_s32b_b79k
         display: ViT-H-14.laion2b_s32b_b79k
@@ -82,6 +102,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0619
+            R@10: 0.1080
+            R@1000: 0.4046
+        cached_scores:
           - MRR@10: 0.0620
             R@10: 0.1081
             R@1000: 0.4046
@@ -95,6 +119,10 @@ conditions:
         scores:
           - MRR@10: 0.0741
             R@10: 0.1279
+            R@1000: 0.4432
+        cached_scores:
+          - MRR@10: 0.0741
+            R@10: 0.1279
             R@1000: 0.4434
       - model: ViT-B-32.laion2b_e16
         display: ViT-B-32.laion2b_e16
@@ -104,6 +132,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0311
+            R@10: 0.0524
+            R@1000: 0.2432
+        cached_scores:
           - MRR@10: 0.0311
             R@10: 0.0524
             R@1000: 0.2433
@@ -116,6 +148,10 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - MRR@10: 0.0248
+            R@10: 0.0371
+            R@1000: 0.1836
+        cached_scores:
+          - MRR@10: 0.0248
             R@10: 0.0372
             R@1000: 0.1836
       - model: openai.clip-vit-base-patch32
@@ -127,6 +163,10 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - MRR@10: 0.0223
+            R@10: 0.0417
+            R@1000: 0.2441
+        cached_scores:
+          - MRR@10: 0.0223
             R@10: 0.0416
             R@1000: 0.2444
       - model: openai.clip-vit-large-patch14
@@ -137,6 +177,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0577
+            R@10: 0.1019
+            R@1000: 0.4075
+        cached_scores:
           - MRR@10: 0.0577
             R@10: 0.1018
             R@1000: 0.4072
@@ -159,6 +203,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0112
+            R@10: 0.0205
+            R@1000: 0.1491
+        cached_scores:
           - MRR@10: 0.0112
             R@10: 0.0204
             R@1000: 0.1492
@@ -185,6 +233,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0392
+            R@10: 0.0764
+            R@1000: 0.3346
+        cached_scores:
           - MRR@10: 0.0393
             R@10: 0.0764
             R@1000: 0.3343
@@ -197,6 +249,10 @@ conditions:
           R@1000: -c -m recall.1000
         scores:
           - MRR@10: 0.0507
+            R@10: 0.0982
+            R@1000: 0.3880
+        cached_scores:
+          - MRR@10: 0.0507
             R@10: 0.0983
             R@1000: 0.3882
       - model: ViT-bigG-14.laion2b_s39b_b160k
@@ -207,6 +263,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0612
+            R@10: 0.1173
+            R@1000: 0.4329
+        cached_scores:
           - MRR@10: 0.0610
             R@10: 0.1175
             R@1000: 0.4331
@@ -218,6 +278,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0244
+            R@10: 0.0468
+            R@1000: 0.2339
+        cached_scores:
           - MRR@10: 0.0245
             R@10: 0.0467
             R@1000: 0.2340
@@ -251,6 +315,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0261
+            R@10: 0.0517
+            R@1000: 0.2731
+        cached_scores:
           - MRR@10: 0.0260
             R@10: 0.0518
             R@1000: 0.2732
@@ -284,6 +352,10 @@ conditions:
           R@10: -c -m recall.10
           R@1000: -c -m recall.1000
         scores:
+          - MRR@10: 0.0036
+            R@10: 0.0083
+            R@1000: 0.1294
+        cached_scores:
           - MRR@10: 0.0036
             R@10: 0.0083
             R@1000: 0.1293

@@ -158,11 +158,13 @@ def run_eval_command(eval_cmd):
 
 
 def run_conditions(collection, get_run_command, *, condition, directory='',
-                   dry_run=False, print_commands=False, get_eval_command=get_eval_command):
+                   dry_run=False, print_commands=False, get_eval_command=get_eval_command,
+                   scores_key='scores'):
     """Run the named condition, or all conditions when condition is None, and display per-topic scores.
 
     get_eval_command(topic_set, metric, runfile) returns the command that evaluates one metric; the
     command must report a trec_eval aggregate line or DPR retrieval accuracy.
+    If scores_key is missing from a topic set, use its default 'scores' field.
     """
     start = time.time()
 
@@ -184,7 +186,7 @@ def run_conditions(collection, get_run_command, *, condition, directory='',
                 run_command(cmd, capture_output=False, check=True)
 
             eval_commands = []
-            for expected in topic_set['scores']:
+            for expected in topic_set.get(scores_key, topic_set['scores']):
                 for metric, expected_value in expected.items():
                     expected_score = float(expected_value)
                     eval_cmd = get_eval_command(topic_set, metric, runfile)

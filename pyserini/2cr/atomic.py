@@ -154,7 +154,7 @@ def main():
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings.')
+    parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings and reference scores.')
     parser.add_argument('--device', default='auto', help='Device for live query encoding. Auto uses CUDA when available, otherwise CPU.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
@@ -220,7 +220,8 @@ def main():
 
     run_conditions('atomic', command,
                    condition=args.condition, directory=args.directory,
-                   dry_run=args.dry_run, print_commands=args.print_commands)
+                   dry_run=args.dry_run, print_commands=args.print_commands,
+                   scores_key='cached_scores' if args.cached else 'scores')
 
 
 if __name__ == '__main__':

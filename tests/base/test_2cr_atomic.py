@@ -84,6 +84,18 @@ class TestAtomic(unittest.TestCase):
                         self.assertIn(f'--index {index}', command)
                     self.assertIn(f'--encoded-queries atomic-{source}-{model}-validation', original)
 
+    def test_dry_run_uses_the_reference_scores_for_each_query_mode(self):
+        config = yaml.safe_load(base.read_file('atomic.yaml'))
+        condition = next(c for c in config['conditions'] if c['name'] == 'small-t2i')
+        topic = condition['topics'][0]
+        for flags, scores_key in (([], 'scores'), (['--cached'], 'cached_scores')):
+            with self.subTest(flags=flags), redirect_stdout(StringIO()) as output, \
+                    patch.object(sys, 'argv', ['atomic', '--condition', 'small-t2i',
+                                               '--device', 'cpu', '--dry-run', *flags]):
+                atomic.main()
+            for metric, score in topic[scores_key][0].items():
+                self.assertIn(f'{metric:7}: {score:.4f}', output.getvalue())
+
     def test_condition_runs_all_configured_models(self):
         result = subprocess.run([
             sys.executable, '-m', 'pyserini.2cr.atomic',

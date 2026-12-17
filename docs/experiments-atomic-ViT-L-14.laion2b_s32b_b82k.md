@@ -12,7 +12,7 @@ The original AToMiC text vectors for this model match GELU.
 ## Text to image
 
 Start with the small validation index. The runner downloads the model, topics, index and qrels as needed.
-It reports MRR@10, recall@10 and recall@1000 against the existing targets.
+It reports MRR@10, recall@10 and recall@1000 against targets measured on Chimera with live CUDA query encoding.
 
 ```bash
 python -m pyserini.2cr.atomic --condition small-t2i --directory runs/ --print-commands
@@ -58,7 +58,7 @@ All four model families resize the shorter edge of the image tensor with bicubic
 
 Use a fresh run directory when checking inference. The runner reuses existing files.
 Live outputs begin with `run.atomic.live.` and `--cached` uses the original `run.atomic.` filenames.
-Cached image runs need no local images.
+Cached runs use the original reference scores. Cached image runs need no local images.
 
 ```bash
 python -m pyserini.2cr.atomic --condition small-t2i --cached --directory runs/ --print-commands
