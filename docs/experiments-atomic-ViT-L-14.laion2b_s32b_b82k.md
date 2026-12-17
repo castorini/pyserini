@@ -41,17 +41,16 @@ python -m pyserini.eval.trec_eval -c -m recall.10,1000 atomic.validation.t2i run
 ## Image to text
 
 The registered image topics contain IDs. All models share the same 16,131 validation images.
-Request access to [AToMiC Images v0.2](https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Images-v0.2) and authenticate with Hugging Face using `hf auth login`.
-Run live image-to-text from the repository root.
+Request access to [AToMiC Images v0.2](https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Images-v0.2) and authenticate with Hugging Face.
+Prepare the inputs once. The script streams the training split and saves only the matching image bytes.
+The full dataset is about 174 GB, so prefer an existing local copy by passing `--dataset /path/to/parquet/shards` when available.
 
 ```bash
+python -m scripts.atomic.prepare_images
 python -m pyserini.2cr.atomic --condition small-i2t --directory runs/ --print-commands
 ```
 
-The first live image-to-text run prepares the shared query images if they are missing. This also happens before retrieval when running `--all`.
-Preparation streams the training split of the roughly 174 GB dataset and saves the original bytes for matching image IDs.
-If you already have a local copy of the Parquet shards, prepare the images with `python -m scripts.atomic.prepare_images --dataset /path/to/parquet/shards` before running the 2CR.
-The manifest at `collections/atomic-images/topics.json` records the original IDs and absolute image paths. All live image-to-text conditions reuse it.
+The script writes `collections/atomic-images/topics.json` with the original query IDs and absolute image paths.
 Keep the images in place. For direct FAISS runs, use that file with `--multimodal` and a text index such as `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.validation`.
 All four model families resize the shorter edge of the image tensor with bicubic interpolation, take a square center crop and apply the checkpoint's normalization statistics.
 

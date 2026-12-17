@@ -66,41 +66,12 @@ def prepare_images(rows, image_ids, directory, *, show_progress=False):
         manifest.replace(directory / 'topics.json')
 
 
-
-def _hub_image_rows(image_ids):
-    """Read image columns only from Parquet row groups containing query IDs."""
-    from huggingface_hub import HfApi, HfFileSystem
-    from pyarrow.parquet import ParquetFile
-
-    info = HfApi().dataset_info(IMAGE_DATASET)
-    filesystem = HfFileSystem()
-    for shard in sorted(file.rfilename for file in info.siblings if file.rfilename.endswith('.parquet')):
-        path = f'datasets/{IMAGE_DATASET}@{info.sha}/{shard}'
-        with filesystem.open(path, 'rb', block_size=128 * 1024) as source:
-            parquet = ParquetFile(source)
-            for group in range(parquet.num_row_groups):
-                ids = parquet.read_row_group(group, columns=['image_id'], use_threads=False).column(0)
-                matches = [(i, image_id) for i, image_id in enumerate(ids.to_pylist()) if image_id in image_ids]
-                if matches:
-                    images = parquet.read_row_group(group, columns=['image'], use_threads=False).column(0)
-                    for i, image_id in matches:
-                        yield {'image_id': image_id, 'image': images[i].as_py()}
-
-
 def prepare_validation_images(dataset=IMAGE_DATASET, directory=IMAGE_QUERY_DIRECTORY):
+    from datasets import Image, load_dataset
+
     from pyserini.search import get_topics
 
     topics = get_topics('atomic.validation.image.ViT-L-14.laion2b_s32b_b82k')
-    if len(topics) != IMAGE_QUERY_COUNT:
-        raise ValueError(f'Expected {IMAGE_QUERY_COUNT} validation image IDs, found {len(topics)}')
-
-    if dataset == IMAGE_DATASET:
-        rows = _hub_image_rows(topics)
-    else:
-        from datasets import Image, load_dataset
-
-        dataset = load_dataset(dataset, split='train', streaming=True, columns=['image_id', 'image'])
-        rows = iter(dataset.cast_column('image', Image(decode=False)))
-
-    with closing(rows):
-        prepare_images(rows, topics, directory, show_progress=True)
+    rows = load_dataset(dataset, split='train', streaming=True, columns=['image_id', 'image'])
+    with closing(iter(rows.cast_column('image', Image(decode=False)))) as images:
+        prepare_images(images, topics, directory, show_progress=True)

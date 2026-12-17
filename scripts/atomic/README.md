@@ -1,7 +1,7 @@
 # AToMiC query preparation
 
 For live retrieval, follow the [reproduction guide](../../docs/experiments-atomic-ViT-L-14.laion2b_s32b_b82k.md).
-Live image-to-text 2CR prepares the query images automatically on first use. To prepare them separately, run `python -m scripts.atomic.prepare_images` from the repository root.
+Text topics are available directly. For image queries, run `python -m scripts.atomic.prepare_images` from the repository root.
 
 ## Check live embeddings against the cache
 
