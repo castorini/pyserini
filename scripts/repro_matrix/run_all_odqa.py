@@ -15,21 +15,21 @@
 #
 
 import argparse
-import os
+import subprocess
+import sys
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Generate regression matrix for MS MARCO corpora.')
+    parser = argparse.ArgumentParser(description='Generate regression matrix for ODQA.')
     parser.add_argument('--dry-run', action='store_true', default=False, help='Show expected scores without executing retrieval or evaluation.')
     parser.add_argument('--print-commands', action='store_true', default=False, help='Print retrieval and evaluation commands.')
     parser.add_argument('--full-topk', action='store_true', default=False, help='Accepted for compatibility; all topk thresholds are always evaluated.')
     args = parser.parse_args()
 
-    cmd = f'python -m pyserini.2cr.odqa ' + \
-          f'--all --directory runs/ '
+    cmd = [sys.executable, '-m', 'pyserini.2cr.odqa', '--all', '--directory', 'runs/']
 
     if args.dry_run:
-        cmd += f'--dry-run '
+        cmd.append('--dry-run')
     if args.print_commands:
-        cmd += f'--print-commands '
+        cmd.append('--print-commands')
 
-    os.system(cmd)
+    sys.exit(subprocess.run(cmd, check=False).returncode)
