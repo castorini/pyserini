@@ -138,6 +138,15 @@ class TestQueryIterators(unittest.TestCase):
                         self.assertEqual(result["instr_file"], "cirr_task7_instr.yaml")
                         self.assertEqual(result["query_modality"], "text")
 
+    def test_mbeir_local_topic_without_qid_reports_line(self):
+        with tempfile.TemporaryDirectory() as topics_dir:
+            path = os.path.join(topics_dir, "queries.jsonl")
+            with open(path, "w") as topics_file:
+                topics_file.write('{"query_txt": "A sample query"}\n')
+
+            with self.assertRaisesRegex(ValueError, r"line 1.*qid"):
+                MBEIRQueryIterator.from_topics(path)
+
     def test_mbeir_local_topic_paths_select_instruction_file(self):
         cases = (
             ("", "mbeir_cirr_task7_test.jsonl", "cirr_task7_instr.yaml"),
