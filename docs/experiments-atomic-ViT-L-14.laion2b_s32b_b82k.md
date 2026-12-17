@@ -54,16 +54,14 @@ The script writes `collections/atomic-images/topics.json` with the original quer
 Keep the images in place. For direct FAISS runs, use that file with `--multimodal` and a text index such as `atomic-v0.2.1.ViT-L-14.laion2b_s32b_b82k.text.validation`.
 All four model families resize the shorter edge of the image tensor with bicubic interpolation, take a square center crop and apply the checkpoint's normalization statistics.
 
-## Compare with cached queries
+## Run all conditions
 
 Use a fresh run directory when checking inference. The runner reuses existing files.
-Live outputs begin with `run.atomic.live.` and `--cached` uses the original `run.atomic.` filenames.
-Cached runs use the original reference scores. Cached image runs need no local images.
+The scheduled 2CR runs on Chimera with CUDA query encoding.
 
 ```bash
-python -m pyserini.2cr.atomic --condition small-t2i --cached --directory runs/ --print-commands
-python -m pyserini.2cr.atomic --all --dry-run --print-commands
-python -m pyserini.2cr.atomic --all --directory runs/ --print-commands
+python -m pyserini.2cr.atomic --all --device cuda:0 --dry-run --print-commands
+python -m pyserini.2cr.atomic --all --device cuda:0 --directory runs/ --print-commands
 ```
 
 The dry run prints expected scores without running retrieval. The full run searches all 24 model and corpus combinations.

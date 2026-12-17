@@ -114,27 +114,23 @@ def generate_report(args):
             out.write(Template(html_template).substitute(title='Pyserini: AToMiC', rows=all_rows))
 
 
-def get_run_command(collection, condition, topic_set, directory='', *, cached=False, device='cpu'):
+def get_run_command(collection, condition, topic_set, directory='', *, device='cpu'):
     model = topic_set['model']
     name = condition['name']
     modality = 'text' if name.endswith('-t2i') else 'image'
     topics = f'atomic.validation.{modality}.{model}'
-    if cached:
-        source = 'v0.2.1-text' if modality == 'text' else 'v0.2-image'
-        encoder = f'--encoded-queries atomic-{source}-{model}-validation'
-    else:
-        encoder = f'--encoder-class atomic --encoder {model}'
-        if modality == 'image':
-            topics = _atomic_images.IMAGE_QUERY_TOPICS.as_posix()
-            encoder += ' --multimodal'
-        collection += '.live'
-        if device != 'cpu':
-            encoder += f' --device {quote(device)}'
-            collection += f'.{device.replace(":", "")}'
+    encoder = f'--encoder-class atomic --encoder {model}'
+    if modality == 'image':
+        topics = _atomic_images.IMAGE_QUERY_TOPICS.as_posix()
+        encoder += ' --multimodal'
+    collection += '.live'
+    if device != 'cpu':
+        encoder += f' --device {quote(device)}'
+        collection += f'.{device.replace(":", "")}'
 
     runfile = os.path.join(directory, f'run.{collection}.{model}.{name}.txt')
     command = Template(condition['command']).substitute(
-        model=model, topics=topics, encoder=encoder, batch_size=256 if cached else 32, output=quote(runfile))
+        model=model, topics=topics, encoder=encoder, batch_size=32, output=quote(runfile))
 
     return runfile, command
 
@@ -154,7 +150,6 @@ def main():
     parser.add_argument('--generate-report', action='store_true', default=False, help='Generate report.')
     parser.add_argument('--output', type=str, help='File to store report.', required=False)
     parser.add_argument('--list-conditions', action='store_true', default=False, help='List available conditions.')
-    parser.add_argument('--cached', action='store_true', help='Use the original cached query embeddings and reference scores.')
     parser.add_argument('--device', default='auto', help='Device for live query encoding. Auto uses CUDA when available, otherwise CPU.')
     parser.add_argument('--all', action='store_true', default=False, help='Run all conditions.')
     parser.add_argument('--condition', type=str, help='Condition to run.', required=False)
@@ -167,12 +162,10 @@ def main():
         args.device = 'cuda:0'
     if not re.fullmatch(r'auto|cpu|cuda:[0-9]+', args.device):
         parser.error('--device must be auto, cpu, cuda, or cuda:<GPU index>.')
-    if args.device.startswith('cuda:') and (args.cached or args.generate_report):
+    if args.device.startswith('cuda:') and args.generate_report:
         parser.error('CUDA device selection applies only to live retrieval runs.')
 
     if args.generate_report:
-        if args.cached:
-            parser.error('--cached applies only to retrieval runs.')
         if not args.output:
             parser.error('Must specify report filename with --output.')
 
@@ -194,7 +187,7 @@ def main():
     if args.all and args.condition:
         parser.error('Specify either --all or --condition.')
 
-    device = 'cpu' if args.cached else args.device
+    device = args.device
     if device == 'auto':
         import torch
         device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
@@ -203,8 +196,8 @@ def main():
         if resolve_device(device, backend='torch') == 'cpu':
             parser.error(f'AToMiC query encoder cannot use requested device {device!r}.')
 
-    command = partial(get_run_command, cached=args.cached, device=device)
-    if (not args.cached and not args.dry_run
+    command = partial(get_run_command, device=device)
+    if (not args.dry_run
             and needs_image_queries(command, args.condition, args.directory)
             and not _atomic_images.image_queries_ready()):
         print('Preparing AToMiC validation images. The first run may scan about 174 GB of source data.', flush=True)
@@ -220,8 +213,7 @@ def main():
 
     run_conditions('atomic', command,
                    condition=args.condition, directory=args.directory,
-                   dry_run=args.dry_run, print_commands=args.print_commands,
-                   scores_key='cached_scores' if args.cached else 'scores')
+                   dry_run=args.dry_run, print_commands=args.print_commands)
 
 
 if __name__ == '__main__':
