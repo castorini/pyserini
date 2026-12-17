@@ -1,4 +1,5 @@
 import importlib
+import json
 import os
 import re
 import subprocess
@@ -6,7 +7,10 @@ import sys
 import tempfile
 import unittest
 from argparse import Namespace
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import yaml
 
@@ -15,6 +19,62 @@ base = importlib.import_module('pyserini.2cr._base')
 
 
 class TestAtomic(unittest.TestCase):
+    def test_live_image_conditions_prepare_images_before_retrieval(self):
+        for condition in ('--all', 'small-i2t', 'base-i2t', 'large-i2t'):
+            args = [condition] if condition == '--all' else ['--condition', condition]
+            with self.subTest(condition=condition), patch.object(sys, 'argv', ['atomic', '--device', 'cpu', *args]), \
+                    patch.object(atomic._atomic_images, 'image_queries_ready', return_value=False), \
+                    patch.object(atomic._atomic_images, 'prepare_validation_images') as prepare, \
+                    patch.object(atomic, 'run_conditions') as run, redirect_stdout(StringIO()):
+                calls = Mock()
+                calls.attach_mock(prepare, 'prepare')
+                calls.attach_mock(run, 'run')
+                atomic.main()
+                self.assertEqual([call[0] for call in calls.mock_calls], ['prepare', 'run'])
+
+    def test_prepared_or_unneeded_images_skip_preparation(self):
+        cases = [
+            (['--condition', 'small-i2t'], True),
+            (['--condition', 'small-t2i'], False),
+            (['--all', '--cached'], False),
+            (['--all', '--dry-run'], False),
+        ]
+        for args, check_required in cases:
+            with self.subTest(args=args), patch.object(sys, 'argv', ['atomic', '--device', 'cpu', *args]), \
+                    patch.object(atomic._atomic_images, 'image_queries_ready', return_value=True) as ready, \
+                    patch.object(atomic._atomic_images, 'prepare_validation_images') as prepare, \
+                    patch.object(atomic, 'run_conditions') as run:
+                atomic.main()
+                self.assertEqual(ready.called, check_required)
+                prepare.assert_not_called()
+                run.assert_called_once()
+
+    def test_failed_image_preparation_stops_before_retrieval(self):
+        stderr = StringIO()
+        with patch.object(sys, 'argv', ['atomic', '--all', '--device', 'cpu']), \
+                patch.object(atomic._atomic_images, 'image_queries_ready', return_value=False), \
+                patch.object(atomic._atomic_images, 'prepare_validation_images',
+                             side_effect=OSError('Dataset access denied')), \
+                patch.object(atomic, 'run_conditions') as run, \
+                redirect_stdout(StringIO()), redirect_stderr(stderr), self.assertRaises(SystemExit) as error:
+            atomic.main()
+        self.assertEqual(error.exception.code, 2)
+        self.assertIn('Dataset access denied', stderr.getvalue())
+        self.assertIn('hf auth login', stderr.getvalue())
+        run.assert_not_called()
+
+    def test_validation_image_manifest_requires_all_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            images = atomic._atomic_images
+            path = directory / 'a'
+            paths = {'a': {'title': str(path)}}
+            (directory / 'topics.json').write_text(json.dumps(paths), encoding='utf-8')
+            with patch.object(images, 'IMAGE_QUERY_COUNT', 1):
+                self.assertFalse(images.image_queries_ready(directory))
+                path.write_bytes(b'image')
+                self.assertTrue(images.image_queries_ready(directory))
+
     def test_live_and_cached_commands(self):
         for condition in yaml.safe_load(base.read_file('atomic.yaml'))['conditions']:
             size, direction = condition['name'].split('-')
