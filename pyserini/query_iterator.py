@@ -295,15 +295,14 @@ class MBEIRQueryIterator(QueryIterator):
         topics = {}
         order = []
         with open(topics_path, 'r') as f:
-            for line in f:
+            for line_number, line in enumerate(f, start=1):
                 data = json.loads(line)
-                try:
-                    topic_id = data['qid']
-                    data['instr_file'] = instr_file
-                    topics[topic_id] = data
-                    order.append(topic_id)
-                except Exception as e:
-                    raise ValueError(f'Error processing topic with qid {topic_id}: {e}')
+                if not isinstance(data, dict) or 'qid' not in data:
+                    raise ValueError(f'{topics_path}: line {line_number} must contain a topic object with a qid')
+                topic_id = data['qid']
+                data['instr_file'] = instr_file
+                topics[topic_id] = data
+                order.append(topic_id)
 
         if not topics:
             raise ValueError(f'No topics found in {topics_path}')
