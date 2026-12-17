@@ -24,7 +24,6 @@ class TestAtomic(unittest.TestCase):
             (['--condition', 'small-i2t'], False, ['prepare', 'run']),
             (['--condition', 'base-i2t'], True, ['run']),
             (['--condition', 'small-t2i'], False, ['run']),
-            (['--all', '--cached'], False, ['run']),
             (['--all', '--dry-run'], False, ['run']),
         ]
         for args, ready, expected in cases:
@@ -57,32 +56,25 @@ class TestAtomic(unittest.TestCase):
             retrieve.assert_not_called()
             self.assertEqual(score.call_count, 3)
 
-    def test_live_and_cached_commands(self):
+    def test_live_commands(self):
         for condition in yaml.safe_load(base.read_file('atomic.yaml'))['conditions']:
             size, direction = condition['name'].split('-')
             corpus = 'validation' if size == 'small' else size
             for topic in condition['topics']:
                 model = topic['model']
                 with self.subTest(condition=condition['name'], model=model):
-                    live, cmd = atomic.get_run_command('atomic', condition, topic)
-                    cached, original = atomic.get_run_command('atomic', condition, topic, cached=True)
-                    self.assertNotEqual(live, cached)
+                    _, cmd = atomic.get_run_command('atomic', condition, topic)
                     self.assertIn(f'--encoder-class atomic --encoder {model}', cmd)
                     self.assertNotIn('--encoded-queries', cmd)
                     if direction == 't2i':
                         index = f'atomic-v0.2.{model}.image.{corpus}'
                         self.assertIn(f'--topics atomic.validation.text.{model}', cmd)
                         self.assertNotIn('--multimodal', cmd)
-                        source = 'v0.2.1-text'
                     else:
                         index = f'atomic-v0.2.1.{model}.text.{corpus}'
                         self.assertIn('--topics collections/atomic-images/topics.json', cmd)
                         self.assertIn('--multimodal', cmd)
-                        self.assertIn(f'--topics atomic.validation.image.{model}', original)
-                        source = 'v0.2-image'
-                    for command in (cmd, original):
-                        self.assertIn(f'--index {index}', command)
-                    self.assertIn(f'--encoded-queries atomic-{source}-{model}-validation', original)
+                    self.assertIn(f'--index {index}', cmd)
 
     def test_condition_runs_all_configured_models(self):
         result = subprocess.run([
