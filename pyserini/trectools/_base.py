@@ -208,9 +208,6 @@ class TrecRun:
 
         df_list = []
         for topic in self.topics():
-            if topic not in qrels.topics():
-                continue
-
             qrels_docids = qrels.get_docids(topic)
             topic_df = self.run_data[self.run_data['topic'] == topic]
             if keep is True:
@@ -220,6 +217,8 @@ class TrecRun:
             df_list.append(topic_df)
 
         run = TrecRun() if clone is True else self
+        if not df_list:
+            return run
         return TrecRun.from_dataframes(df_list, run)
 
     @staticmethod
