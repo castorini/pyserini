@@ -1,6 +1,7 @@
 """Extract the shared AToMiC validation image queries without re-encoding pixels."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -66,12 +67,45 @@ def prepare_images(rows, image_ids, directory, *, show_progress=False):
         manifest.replace(directory / 'topics.json')
 
 
-def prepare_validation_images(dataset=IMAGE_DATASET, directory=IMAGE_QUERY_DIRECTORY):
-    from datasets import Image, load_dataset
+def _hub_image_rows(image_ids):
+    from huggingface_hub import HfApi, HfFileSystem
+    from pyarrow.parquet import ParquetFile
 
+    info = HfApi().dataset_info(IMAGE_DATASET)
+    shards = sorted(file.rfilename for file in info.siblings if file.rfilename.startswith('data/train-')
+                    and file.rfilename.endswith('.parquet'))
+
+    def read_shard(shard):
+        rows = []
+        path = f'datasets/{IMAGE_DATASET}@{info.sha}/{shard}'
+        # Read row groups directly to avoid the streaming scanner's shutdown issue.
+        with HfFileSystem().open(path, 'rb', block_size=128 * 1024) as source:
+            parquet = ParquetFile(source)
+            for group in range(parquet.num_row_groups):
+                ids = parquet.read_row_group(group, columns=['image_id'], use_threads=False).column(0).to_pylist()
+                matches = [(i, image_id) for i, image_id in enumerate(ids) if image_id in image_ids]
+                if matches:
+                    images = parquet.read_row_group(group, columns=['image'], use_threads=False).column(0)
+                    rows.extend({'image_id': image_id, 'image': images[i].as_py()} for i, image_id in matches)
+        return rows
+
+    workers = 8
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0, len(shards), workers):
+            for rows in pool.map(read_shard, shards[start:start + workers]):
+                yield from rows
+
+
+def prepare_validation_images(dataset=IMAGE_DATASET, directory=IMAGE_QUERY_DIRECTORY):
     from pyserini.search import get_topics
 
     topics = get_topics('atomic.validation.image.ViT-L-14.laion2b_s32b_b82k')
-    rows = load_dataset(dataset, split='train', streaming=True, columns=['image_id', 'image'])
-    with closing(iter(rows.cast_column('image', Image(decode=False)))) as images:
-        prepare_images(images, topics, directory, show_progress=True)
+    if dataset == IMAGE_DATASET:
+        rows = _hub_image_rows(topics)
+    else:
+        from datasets import Image, load_dataset
+
+        source = load_dataset(dataset, split='train', streaming=True, columns=['image_id', 'image'])
+        rows = iter(source.cast_column('image', Image(decode=False)))
+    with closing(rows):
+        prepare_images(rows, topics, directory, show_progress=True)
