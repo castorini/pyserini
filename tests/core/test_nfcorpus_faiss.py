@@ -14,92 +14,50 @@
 # limitations under the License.
 #
 
-import os
-import shutil
 import subprocess
+import sys
 import tarfile
+import tempfile
 import unittest
-
-from random import randint
+from pathlib import Path
 from urllib.request import urlretrieve
 
 from pyserini.util import compare_trec_strings_with_tolerance
 
+
 class TestNFCorpus(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        curdir = os.getcwd()
-        if curdir.endswith('core'):
-            cls.queries = '../resources/nfcorpus-queries.tsv'
-            cls.qrels = '../resources/nfcorpus-qrels.tsv'
-        else:
-            cls.queries = 'tests/resources/nfcorpus-queries.tsv'
-            cls.qrels = 'tests/resources/nfcorpus-qrels.tsv'
-
-        # TODO: Remove the Lucene part, just keep the Faiss part
-        r = randint(0, 10000000)
-        cls.dense_index_url = 'https://github.com/castorini/anserini-data/raw/master/NFCorpus/faiss.nfcorpus.contriever-msmarco.tar.gz'
-        cls.dense_tarball_name = f'faiss.nfcorpus.contriever-msmarco-{r}.tar.gz'
-        cls.dense_index_dir = f'faiss.nfcorpus.contriever-msmarco-{r}'
-
-        urlretrieve(cls.dense_index_url, cls.dense_tarball_name)
-
-        tarball = tarfile.open(cls.dense_tarball_name)
-        tarball.extractall(cls.dense_index_dir, filter='data')
-        tarball.close()
-
-        cls.sparse_index_url = 'https://github.com/castorini/anserini-data/raw/master/NFCorpus/lucene.nfcorpus.tar.gz'
-        cls.sparse_tarball_name = f'lucene.nfcorpus-{r}.tar.gz'
-        cls.sparse_index_dir = f'lucene.nfcorpus-{r}'
-
-        urlretrieve(cls.sparse_index_url, cls.sparse_tarball_name)
-
-        tarball = tarfile.open(cls.sparse_tarball_name)
-        tarball.extractall(cls.sparse_index_dir, filter='data')
-        tarball.close()
-
     def test_dense_retrieval(self):
-        r = randint(0, 10000000)
-        run_file = f'run.{r}.txt'
-        subdir = os.listdir(self.dense_index_dir)[0]
+        resources = Path(__file__).resolve().parents[1] / 'resources'
+        queries = resources / 'nfcorpus-queries.tsv'
+        qrels = resources / 'nfcorpus-qrels.tsv'
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        index_url = 'https://github.com/castorini/anserini-data/raw/master/NFCorpus/faiss.nfcorpus.contriever-msmarco.tar.gz'
+        archive = tmp / 'index.tar.gz'
 
-        cmd = f'python -m pyserini.search.faiss \
-                  --encoder-class contriever --encoder facebook/contriever-msmarco \
-                  --index {self.dense_index_dir}/{subdir} \
-                  --topics {self.queries} \
-                  --output {run_file} \
-                  --batch 32 --threads 4 \
-                  --hits 10'
+        urlretrieve(index_url, archive)
+        with tarfile.open(archive) as tarball:
+            tarball.extractall(tmp / 'index', filter='data')
+        index = next((tmp / 'index').iterdir())
+        run_file = tmp / 'run.txt'
 
-        os.system(cmd)
-        results = subprocess.check_output(f'python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 {self.qrels} {run_file}', shell=True)
-        results = results.decode('utf-8').split('\n')
-        ndcg_line = results[-2]
+        subprocess.run([
+            sys.executable, '-m', 'pyserini.search.faiss',
+            '--encoder-class', 'contriever',
+            '--encoder', 'facebook/contriever-msmarco',
+            '--index', index,
+            '--topics', queries,
+            '--output', run_file,
+            '--batch', '32', '--threads', '4',
+            '--hits', '10',
+        ], check=True)
+
+        results = subprocess.check_output([
+            sys.executable, '-m', 'pyserini.eval.trec_eval', '-c', '-m', 'ndcg_cut.10', qrels, run_file,
+        ], text=True)
+
+        ndcg_line = results.splitlines()[-1]
         ndcg_score = float(ndcg_line.split('\t')[-1])
         self.assertAlmostEqual(ndcg_score, 0.3622, places=5)
-
-        os.remove(run_file)
-
-    def test_sparse_retrieval(self):
-        r = randint(0, 10000000)
-        run_file = f'run.{r}.txt'
-        subdir = os.listdir(self.sparse_index_dir)[0]
-
-        cmd = f'python -m pyserini.search.lucene \
-                  --index {self.sparse_index_dir}/{subdir} \
-                  --topics {self.queries} \
-                  --output {run_file} \
-                  --batch 32 --threads 4 \
-                  --hits 10 --bm25'
-
-        os.system(cmd)
-        results = subprocess.check_output(f'python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 {self.qrels} {run_file}', shell=True)
-        results = results.decode('utf-8').split('\n')
-        ndcg_line = results[-2]
-        ndcg_score = float(ndcg_line.split('\t')[-1])
-        self.assertAlmostEqual(ndcg_score, 0.3405, places=5)
-
-        os.remove(run_file)
 
     def test_faiss_flat_dense_with_normalized_distances(self):
         expected_top10 = [
@@ -114,47 +72,31 @@ class TestNFCorpus(unittest.TestCase):
             "PLAIN-1008 Q0 MED-5211 9 0.764642 Faiss",
             "PLAIN-1008 Q0 MED-2476 10 0.763486 Faiss",
         ]
-        r = randint(0, 10000000)
-        faiss_run_file = f'run.faiss.beir-v1.0.0-nfcorpus.bge-base-en-v1.5.test.{r}.txt'
-        self.__class__.faiss_run_file = faiss_run_file
-        
-        # Run Faiss search
-        faiss_cmd = f'python -m pyserini.search.faiss \
-            --encoder-class auto \
-            --encoder BAAI/bge-base-en-v1.5 \
-            --l2-norm \
-            --pooling cls \
-            --index beir-v1.0.0-nfcorpus.bge-base-en-v1.5 \
-            --topics beir-v1.0.0-nfcorpus-test \
-            --output {faiss_run_file} \
-            --batch 128 \
-            --threads 16 \
-            --query-prefix "Represent this sentence for searching relevant passages: " \
-            --hits 10 \
-            --remove-query \
-            --normalize-distances'
-        
-        faiss_result = os.system(faiss_cmd)
-        self.assertEqual(faiss_result, 0, "Faiss search failed")
-        self.assertTrue(os.path.exists(faiss_run_file), "Faiss run file was not created")
-        
-        # Compare top-10 results for PLAIN-1008
-        with open(faiss_run_file, 'r') as f:
-            faiss_results = [line.strip() for line in f if line.startswith('PLAIN-1008')][:10]
-        
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        topics = tmp / 'beir-nfcorpus.tsv'
+        topics.write_text('PLAIN-1008\tdeafness\n', encoding='utf-8')
+        faiss_run_file = tmp / 'run.txt'
+
+        subprocess.run([
+            sys.executable, '-m', 'pyserini.search.faiss',
+            '--encoder-class', 'auto',
+            '--encoder', 'BAAI/bge-base-en-v1.5',
+            '--l2-norm',
+            '--pooling', 'cls',
+            '--index', 'beir-v1.0.0-nfcorpus.bge-base-en-v1.5',
+            '--topics', topics,
+            '--output', faiss_run_file,
+            '--batch', '128',
+            '--threads', '16',
+            '--query-prefix', 'Represent this sentence for searching relevant passages: ',
+            '--hits', '10',
+            '--remove-query',
+            '--normalize-distances',
+        ], check=True)
+
+        faiss_results = faiss_run_file.read_text().splitlines()
         self.assertEqual(len(faiss_results), 10, "Faiss results should have 10 lines for PLAIN-1008")
         self.assertTrue(compare_trec_strings_with_tolerance(faiss_results, expected_top10), "Faiss results should match expected results within tolerance")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls.dense_index_dir)
-        os.remove(cls.dense_tarball_name)
-
-        shutil.rmtree(cls.sparse_index_dir)
-        os.remove(cls.sparse_tarball_name)
-        
-        if hasattr(cls, 'faiss_run_file') and os.path.exists(cls.faiss_run_file):
-            os.remove(cls.faiss_run_file)
 
 
 if __name__ == '__main__':

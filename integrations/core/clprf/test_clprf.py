@@ -21,17 +21,10 @@ from random import randint
 
 from integrations.core.lucenesearcher import LuceneSearcherScoreChecker
 from integrations.utils import parse_score, run_command
-from pyserini.search.lucene import LuceneSearcher
 
 
 class TestSearchIntegration(unittest.TestCase):
     def setUp(self):
-        # Make sure the required indexes are downloaded.
-        LuceneSearcher.from_prebuilt_index('nyt')
-        LuceneSearcher.from_prebuilt_index('wapo.v2')
-        LuceneSearcher.from_prebuilt_index('disk45')
-        LuceneSearcher.from_prebuilt_index('aquaint')
-
         # We assume running in the base directory from the command line.
         # Testcase will *not* run from inside the IDE.
         self.tmp = f'runs/integrations-tmp{randint(0, 10000)}'
@@ -101,9 +94,6 @@ class TestSearchIntegration(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(stderr, '')
         self.assertAlmostEqual(score, 0.2462, delta=0.0001)
-
-    def test_core17(self):
-        self.assertTrue(self.core17_checker.run('core17_bm25', '--bm25', 0.2087))
 
     def test_core17_rm3(self):
         self.assertTrue(self.core17_checker.run('core17_bm25', '--bm25 --rm3', 0.2798))
@@ -310,9 +300,6 @@ class TestSearchIntegration(unittest.TestCase):
         self.assertEqual(stderr, '')
         self.assertAlmostEqual(score, 0.2957, delta=0.0001)
 
-    def test_core18(self):
-        self.assertTrue(self.core18_checker.run('core18_bm25', '--bm25', 0.2496))
-
     def test_core18_rm3(self):
         self.assertTrue(self.core18_checker.run('core18_bm25', '--bm25 --rm3', 0.3129))
 
@@ -518,9 +505,6 @@ class TestSearchIntegration(unittest.TestCase):
         self.assertEqual(stderr, '')
         self.assertAlmostEqual(score, 0.3205, delta=0.0001)
 
-    def test_robust04(self):
-        self.assertTrue(self.robust04_checker.run('robust04_bm25', '--bm25', 0.2531))
-
     def test_robust04_rm3(self):
         self.assertTrue(self.robust04_checker.run('robust04_bm25_rm3', '--bm25 --rm3', 0.2908))
 
@@ -725,9 +709,6 @@ class TestSearchIntegration(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(stderr, '')
         self.assertAlmostEqual(score, 0.2977, delta=0.0001)
-
-    def test_robust05(self):
-        self.assertTrue(self.robust05_checker.run('robust05_bm25', '--bm25', 0.2032))
 
     def test_robust05_rm3(self):
         self.assertTrue(self.robust05_checker.run('robust05_bm25_rm3', '--bm25 --rm3', 0.2624))

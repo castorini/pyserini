@@ -17,10 +17,12 @@
 import heapq
 import json
 import os
-import shutil
+import subprocess
+import sys
 import tarfile
+import tempfile
 import unittest
-from random import randint
+from pathlib import Path
 from urllib.request import urlretrieve
 
 from sklearn.linear_model import LogisticRegression
@@ -34,33 +36,21 @@ from pyserini.vectorizer import BM25Vectorizer, TfidfVectorizer
 
 
 class TestIndexUtils(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = Path(cls.enterClassContext(tempfile.TemporaryDirectory()))
+        index_url = 'https://github.com/castorini/anserini-data/raw/master/CACM/lucene9-index.cacm.tar.gz'
+        archive = tmp / 'index.tar.gz'
+        urlretrieve(index_url, archive)
+        with tarfile.open(archive) as tarball:
+            tarball.extractall(tmp, filter='data')
+        cls.index_path = str(tmp / 'lucene9-index.cacm')
+
     def setUp(self):
-        # Download pre-built CACM index built using Lucene 9; append a random value to avoid filename clashes.
-        r = randint(0, 10000000)
-        self.collection_url = 'https://github.com/castorini/anserini-data/raw/master/CACM/lucene9-index.cacm.tar.gz'
-        self.tarball_name = 'lucene-index.cacm-{}.tar.gz'.format(r)
-        self.index_dir = 'index{}/'.format(r)
-
-        _, _ = urlretrieve(self.collection_url, self.tarball_name)
-
-        tarball = tarfile.open(self.tarball_name)
-        tarball.extractall(self.index_dir, filter='data')
-        tarball.close()
-
-        self.index_path = os.path.join(self.index_dir, 'lucene9-index.cacm')
         self.searcher = LuceneSearcher(self.index_path)
+        self.addCleanup(self.searcher.close)
         self.index_reader = LuceneIndexReader(self.index_path)
-
-        self.temp_folders = []
-
-        # The current directory depends on if you're running inside an IDE or from command line.
-        curdir = os.getcwd()
-        if curdir.endswith('base'):
-            self.collection_dir = '../../collections'
-            self.emoji_corpus_path = '../resources/sample_collection_json_emoji'
-        else:
-            self.collection_dir = 'collections'
-            self.emoji_corpus_path = 'tests/resources/sample_collection_json_emoji'
+        self.addCleanup(self.index_reader.reader.close)
 
     # See https://github.com/castorini/pyserini/issues/770
     # tldr -- a longstanding issue about whether we need the `encode` in `JString(my_str.encode('utf-8'))`.
@@ -69,13 +59,19 @@ class TestIndexUtils(unittest.TestCase):
     # - https://github.com/castorini/pyserini/pull/862
     # - https://github.com/castorini/pyserini/issues/841
     def test_doc_vector_emoji_test(self):
-        index_dir = 'temp_index'
-        self.temp_folders.append(index_dir)
-        cmd1 = f'python -m pyserini.index.lucene -collection JsonCollection ' + \
-               f'-generator DefaultLuceneDocumentGenerator ' + \
-               f'-threads 1 -input {self.emoji_corpus_path} -index {index_dir} -storeDocvectors'
-        _ = os.system(cmd1)
+        index_dir = self.enterContext(tempfile.TemporaryDirectory())
+        emoji_corpus = Path(__file__).resolve().parents[1] / 'resources' / 'sample_collection_json_emoji'
+        subprocess.run([
+            sys.executable, '-m', 'pyserini.index.lucene',
+            '-collection', 'JsonCollection',
+            '-generator', 'DefaultLuceneDocumentGenerator',
+            '-threads', '1',
+            '-input', emoji_corpus,
+            '-index', index_dir,
+            '-storeDocvectors',
+        ], check=True)
         temp_index_reader = LuceneIndexReader(index_dir)
+        self.addCleanup(temp_index_reader.reader.close)
 
         df, cf = temp_index_reader.get_term_counts('emoji')
         self.assertEqual(df, 1)
@@ -315,34 +311,17 @@ class TestIndexUtils(unittest.TestCase):
                          self.index_reader.doc_by_field('id', 'CACM-3134').docid())
 
     def test_bm25_weight(self):
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'inform', analyzer=None, k1=1.2, b=0.75),
-            1.925014, places=5)
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'information', k1=1.2, b=0.75),
-            1.925014, places=5)
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'retriev', analyzer=None, k1=1.2, b=0.75),
-            2.496352, places=5)
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'retrieval', k1=1.2, b=0.75),
-            2.496352, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'inform', analyzer=None, k1=1.2, b=0.75), 1.925014, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'information', k1=1.2, b=0.75), 1.925014, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'retriev', analyzer=None, k1=1.2, b=0.75), 2.496352, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'retrieval', k1=1.2, b=0.75), 2.496352, places=5)
 
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'inform', analyzer=None),
-            2.06514, places=5)
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'information'),
-            2.06514, places=5)
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'retriev', analyzer=None),
-            2.70038, places=5)
-        self.assertAlmostEqual(
-            self.index_reader.compute_bm25_term_weight('CACM-3134', 'retrieval'),
-            2.70038, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'inform', analyzer=None), 2.06514, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'information'), 2.06514, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'retriev', analyzer=None), 2.70038, places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'retrieval'), 2.70038, places=5)
 
-        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'fox', analyzer=None),
-                               0., places=5)
+        self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'fox', analyzer=None), 0., places=5)
         self.assertAlmostEqual(self.index_reader.compute_bm25_term_weight('CACM-3134', 'fox'), 0., places=5)
 
     def test_docid_conversion(self):
@@ -359,9 +338,8 @@ class TestIndexUtils(unittest.TestCase):
 
             # We're going to verify that the score of each hit is about the same as the output of
             # compute_query_document_score
-            for i in range(0, len(hits)):
-                self.assertAlmostEqual(hits[i].score,
-                                       self.index_reader.compute_query_document_score(hits[i].docid, query), places=4)
+            for i in range(len(hits)):
+                self.assertAlmostEqual(hits[i].score, self.index_reader.compute_query_document_score(hits[i].docid, query), places=4)
 
     def test_query_doc_score_custom_similarity(self):
         custom_bm25 = LuceneSimilarities.bm25(0.8, 0.2)
@@ -373,7 +351,7 @@ class TestIndexUtils(unittest.TestCase):
 
             # We're going to verify that the score of each hit is about the same as the output of
             # compute_query_document_score
-            for i in range(0, len(hits)):
+            for i in range(len(hits)):
                 self.assertAlmostEqual(hits[i].score,
                                        self.index_reader.compute_query_document_score(
                                            hits[i].docid, query, similarity=custom_bm25), places=4)
@@ -386,7 +364,7 @@ class TestIndexUtils(unittest.TestCase):
 
             # We're going to verify that the score of each hit is about the same as the output of
             # compute_query_document_score
-            for i in range(0, len(hits)):
+            for i in range(len(hits)):
                 self.assertAlmostEqual(hits[i].score,
                                        self.index_reader.compute_query_document_score(
                                            hits[i].docid, query, similarity=custom_qld), places=4)
@@ -402,13 +380,14 @@ class TestIndexUtils(unittest.TestCase):
         JString('zoölogy')
 
     def test_dump_documents_BM25(self):
-        file_path = os.path.join(self.collection_dir, 'cacm_documents_bm25_dump.jsonl')
+        tmp = self.enterContext(tempfile.TemporaryDirectory())
+        file_path = os.path.join(tmp, 'cacm_documents_bm25_dump.jsonl')
         self.index_reader.dump_documents_BM25(file_path)
-        dump_file = open(file_path, 'r')
 
-        num_lines = sum(1 for line in dump_file)
-        dump_file.seek(0)
-        assert num_lines == self.index_reader.stats()['documents']
+        with open(file_path, encoding='utf-8') as f:
+            documents = [json.loads(line) for line in f]
+
+        self.assertEqual(len(documents), self.index_reader.stats()['documents'])
 
         def compare_searcher(query):
             """Comparing searching with LuceneSearcher to brute-force searching through documents in dump
@@ -423,14 +402,12 @@ class TestIndexUtils(unittest.TestCase):
             query_terms = self.index_reader.analyze(query, analyzer=get_lucene_analyzer())
             heap = []  # heapq implements a min-heap, we can invert the values to have a max-heap
 
-            for line in dump_file:
-                doc = json.loads(line)
+            for doc in documents:
                 score = 0
                 for term in query_terms:
                     if term in doc['vector']:
                         score += doc['vector'][term]
                 heapq.heappush(heap, (-1*score, doc['id']))
-            dump_file.seek(0)
 
             # Using LuceneSearcher instead
             hits = self.searcher.search(query)
@@ -444,20 +421,17 @@ class TestIndexUtils(unittest.TestCase):
         compare_searcher('Performance evaluation and modelling of computer systems')
         compare_searcher('Addressing schemes for resources in networks; resource addressing in network operating systems')
 
-        dump_file.close()
-        os.remove(file_path)
-
     def test_quantize_weights(self):
-        dump_file_path = os.path.join(self.collection_dir, 'cacm_documents_bm25_dump.jsonl')
-        quantized_file_path = os.path.join(self.collection_dir, 'cacm_documents_bm25_dump_quantized.jsonl')
+        tmp = self.enterContext(tempfile.TemporaryDirectory())
+        dump_file_path = os.path.join(tmp, 'cacm_documents_bm25_dump.jsonl')
+        quantized_file_path = os.path.join(tmp, 'cacm_documents_bm25_dump_quantized.jsonl')
         self.index_reader.dump_documents_BM25(dump_file_path)
         self.index_reader.quantize_weights(dump_file_path, quantized_file_path)
 
-        quantized_weights_file = open(quantized_file_path, 'r')
+        with open(quantized_file_path, encoding='utf-8') as f:
+            documents = [json.loads(line) for line in f]
 
-        num_lines = sum(1 for line in quantized_weights_file)
-        quantized_weights_file.seek(0)
-        assert num_lines == self.index_reader.stats()['documents']
+        self.assertEqual(len(documents), self.index_reader.stats()['documents'])
 
         def compare_searcher_quantized(query, tolerance=1):
             """Comparing searching with LuceneSearcher to brute-force searching through documents in dump
@@ -474,14 +448,12 @@ class TestIndexUtils(unittest.TestCase):
             """
             query_terms = self.index_reader.analyze(query, analyzer=get_lucene_analyzer())
             heap = []
-            for line in quantized_weights_file:
-                doc = json.loads(line)
+            for doc in documents:
                 score = 0
                 for term in query_terms:
                     if term in doc['vector']:
                         score += doc['vector'][term]
                 heapq.heappush(heap, (-1*score, doc['id']))
-            quantized_weights_file.seek(0)
 
             hits = self.searcher.search(query)
 
@@ -497,15 +469,6 @@ class TestIndexUtils(unittest.TestCase):
         compare_searcher_quantized('I am interested in articles written either by Prieve or Udo Pooch')
         compare_searcher_quantized('Performance evaluation and modelling of computer systems')
         compare_searcher_quantized('Addressing schemes for resources in networks; resource addressing in network operating systems')
-
-        quantized_weights_file.close()
-        os.remove(quantized_file_path)
-
-    def tearDown(self):
-        os.remove(self.tarball_name)
-        shutil.rmtree(self.index_dir)
-        for f in self.temp_folders:
-            shutil.rmtree(f)
 
 
 if __name__ == '__main__':
