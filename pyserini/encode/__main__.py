@@ -15,13 +15,38 @@
 #
 
 import argparse
+import inspect
 import sys
+import warnings
 
 from pyserini.encode import AutoDocumentEncoder
 from pyserini.encode import document_encoder_class_map, MMEB_IMPORT_ERROR
 from pyserini.encode import OPENAI_API_RETRY_DELAY
 from pyserini.encode import JsonlRepresentationWriter, JsonlCollectionIterator
 from pyserini.util import resolve_device
+
+
+def _warn_if_document_fp16_is_ignored(encoder, fp16: bool) -> None:
+    """Warn when ``--fp16`` targets a document encoder without an fp16 parameter."""
+    parameters = inspect.signature(encoder.encode).parameters
+    kwargs_fp16_classes = {
+        "MMEBCorpusEncoder",
+        "Qwen3DocumentEncoder",
+        "UniIRCorpusEncoder",
+    }
+    accepts_fp16_via_kwargs = (
+        type(encoder).__name__ in kwargs_fp16_classes
+        and any(
+            parameter.kind is inspect.Parameter.VAR_KEYWORD
+            for parameter in parameters.values()
+        )
+    )
+    if fp16 and "fp16" not in parameters and not accepts_fp16_via_kwargs:
+        warnings.warn(
+            f"--fp16 is not implemented for document encoder '{type(encoder).__name__}' and will be ignored.",
+            UserWarning,
+            stacklevel=3,
+        )
 
 
 def init_encoder(encoder, encoder_class, device, **encoder_kwargs):
@@ -154,6 +179,7 @@ if __name__ == '__main__':
         args.encoder.device,
         **encoder_kwargs,
     )
+    _warn_if_document_fp16_is_ignored(encoder, args.encoder.fp16)
 
     if args.output.to_faiss:
         from pyserini.encode.optional import FaissRepresentationWriter
