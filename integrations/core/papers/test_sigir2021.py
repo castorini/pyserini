@@ -18,10 +18,10 @@
 
 import unittest
 
-from integrations.utils import clean_files, run_command, parse_score_msmarco
+from integrations.utils import clean_files, parse_score_msmarco, run_command
 from pyserini.encode import TctColBertQueryEncoder
 from pyserini.index.lucene import LuceneIndexReader
-from pyserini.search import get_topics, get_qrels
+from pyserini.search import get_qrels, get_topics
 from pyserini.search.faiss import FaissSearcher
 from pyserini.search.hybrid import HybridSearcher
 from pyserini.search.lucene import LuceneSearcher
@@ -139,11 +139,11 @@ class TestSIGIR2021(unittest.TestCase):
         tp = reader.get_term_positions('LA071090-0047')
         df = {
             term: (reader.get_term_counts(term, analyzer=None))[0]
-            for term in tf.keys()
+            for term in tf
         }
         bm25_vector = {
             term: reader.compute_bm25_term_weight('LA071090-0047', term, analyzer=None)
-            for term in tf.keys()
+            for term in tf
         }
 
         self.assertEqual(tf['hubbl'], 12)
@@ -166,7 +166,7 @@ class TestSIGIR2021(unittest.TestCase):
         eval_cmd = f'python -m pyserini.eval.msmarco_passage_eval \
                        msmarco-passage-dev-subset {output_file}'
         result = run_command(eval_cmd)
-        stdout, stderr = result.stdout, result.stderr
+        stdout, _stderr = result.stdout, result.stderr
         score = parse_score_msmarco(stdout, "MRR @10")
         self.assertAlmostEqual(score, 0.1874, delta=0.0001)
 

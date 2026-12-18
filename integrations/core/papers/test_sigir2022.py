@@ -19,7 +19,12 @@
 import multiprocessing
 import unittest
 
-from integrations.utils import clean_files, run_command, parse_score, parse_score_msmarco
+from integrations.utils import (
+    clean_files,
+    parse_score,
+    parse_score_msmarco,
+    run_command,
+)
 
 
 class TestSIGIR2022(unittest.TestCase):
@@ -52,7 +57,7 @@ class TestSIGIR2022(unittest.TestCase):
         eval_cmd = f'python -m pyserini.eval.msmarco_passage_eval \
                        msmarco-passage-dev-subset {output_file}'
         result = run_command(eval_cmd)
-        stdout, stderr = result.stdout, result.stderr
+        stdout, _stderr = result.stdout, result.stderr
         score = parse_score_msmarco(stdout, "MRR @10")
         self.assertAlmostEqual(score, 0.2816, delta=0.0001)
         # Note that this is the score with (k1=2.18, b=0.86); score is 0.2723 with default (k1=0.9, b=0.4) parameters.
@@ -75,7 +80,7 @@ class TestSIGIR2022(unittest.TestCase):
 
         eval_cmd = f'python -m pyserini.eval.trec_eval -c -M 100 -m map -m recip_rank msmarco-v2-passage-dev {output_file}'
         result = run_command(eval_cmd)
-        stdout, stderr = result.stdout, result.stderr
+        stdout, _stderr = result.stdout, result.stderr
         score = parse_score(stdout, "recip_rank")
         self.assertAlmostEqual(score, 0.1499, delta=0.0001)
 
@@ -97,7 +102,7 @@ class TestSIGIR2022(unittest.TestCase):
 
         eval_cmd = f'python -m pyserini.eval.msmarco_passage_eval msmarco-passage-dev-subset {output_file}'
         result = run_command(eval_cmd)
-        stdout, stderr = result.stdout, result.stderr
+        stdout, _stderr = result.stdout, result.stderr
         score = parse_score_msmarco(stdout, "MRR @10", digits=3)
         self.assertAlmostEqual(score, 0.352, delta=0.0005)
 
