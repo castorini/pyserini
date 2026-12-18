@@ -145,7 +145,15 @@ def trec_eval(
     if stderr:
         print(stderr.decode("utf-8"), file=sys.stderr)
 
-    output = stdout.decode("utf-8").rstrip()
+    output_lines = []
+    for line in stdout.decode("utf-8").split("\n"):
+        _, _, tag_and_message = line.partition("[warning][")
+        tag, bracket, _ = tag_and_message.partition("]")
+        if line.startswith("[") and bracket and tag.rstrip() == "os,container":
+            print(line.rstrip("\r"), file=sys.stderr)
+        else:
+            output_lines.append(line)
+    output = "\n".join(output_lines).rstrip()
     # Print trec_eval's stdout only when it contains metrics the user actually asked for.
     # Notes:
     # - 'judged.k' is a pseudo-metric computed in Python. We strip it (and its '-m') before
