@@ -14,49 +14,44 @@
 # limitations under the License.
 #
 
-import os
-import shutil
 import tarfile
+import tempfile
 import unittest
-from random import randint
+from pathlib import Path
 from urllib.request import urlretrieve
 
-from pyserini.analysis import JAnalyzer, JAnalyzerUtils, Analyzer, get_lucene_analyzer
-from pyserini.index.lucene import LuceneIndexReader
+from pyserini.analysis import Analyzer, JAnalyzer, JAnalyzerUtils, get_lucene_analyzer
 from pyserini.search.lucene import LuceneSearcher
 
 
 class TestAnalyzers(unittest.TestCase):
-    def setUp(self):
-        # Download pre-built CACM index built using Lucene 9; append a random value to avoid filename clashes.
-        r = randint(0, 10000000)
-        self.collection_url = 'https://github.com/castorini/anserini-data/raw/master/CACM/lucene9-index.cacm.tar.gz'
-        self.tarball_name = 'lucene-index.cacm-{}.tar.gz'.format(r)
-        self.index_dir = 'index{}/'.format(r)
-
-        _, _ = urlretrieve(self.collection_url, self.tarball_name)
-
-        tarball = tarfile.open(self.tarball_name)
-        tarball.extractall(self.index_dir, filter='data')
-        tarball.close()
-        self.searcher = LuceneSearcher(f'{self.index_dir}lucene9-index.cacm')
-        self.index_utils = LuceneIndexReader(f'{self.index_dir}lucene9-index.cacm')
-
     def test_different_analyzers_are_different(self):
-        self.searcher.set_analyzer(get_lucene_analyzer(stemming=False))
-        hits_first = self.searcher.search('information retrieval')
-        self.searcher.set_analyzer(get_lucene_analyzer())
-        hits_second = self.searcher.search('information retrieval')
-        self.assertNotEqual(hits_first, hits_second)
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        index_url = 'https://github.com/castorini/anserini-data/raw/master/CACM/lucene9-index.cacm.tar.gz'
+        archive = tmp / 'index.tar.gz'
+        urlretrieve(index_url, archive)
+        with tarfile.open(archive) as tarball:
+            tarball.extractall(tmp, filter='data')
+
+        searcher = LuceneSearcher(str(tmp / 'lucene9-index.cacm'))
+        self.addCleanup(searcher.close)
+
+        searcher.set_analyzer(get_lucene_analyzer(stemming=False))
+        hits_first = searcher.search('information retrieval')
+        searcher.set_analyzer(get_lucene_analyzer())
+        hits_second = searcher.search('information retrieval')
+
+        self.assertNotEqual(
+            [(hit.docid, hit.score) for hit in hits_first],
+            [(hit.docid, hit.score) for hit in hits_second],
+        )
 
     def test_analyze_with_analyzer(self):
         analyzer = get_lucene_analyzer(stemming=False)
-        self.assertTrue(isinstance(analyzer, JAnalyzer))
+        self.assertIsInstance(analyzer, JAnalyzer)
         query = 'information retrieval'
         only_tokenization = JAnalyzerUtils.analyze(analyzer, query)
-        token_list = []
-        for token in only_tokenization.toArray():
-            token_list.append(token)
+        token_list = list(only_tokenization.toArray())
         self.assertEqual(token_list, ['information', 'retrieval'])
 
     def test_analysis(self):
@@ -144,11 +139,6 @@ class TestAnalyzers(unittest.TestCase):
         # Invalid configuration, make sure we get an exception.
         with self.assertRaises(ValueError):
             Analyzer(get_lucene_analyzer('blah'))
-
-    def tearDown(self):
-        self.searcher.close()
-        os.remove(self.tarball_name)
-        shutil.rmtree(self.index_dir)
 
 
 if __name__ == '__main__':

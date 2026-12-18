@@ -14,65 +14,46 @@
 # limitations under the License.
 #
 
-import os
-import shutil
 import subprocess
+import sys
 import tarfile
+import tempfile
 import unittest
-
-from random import randint
+from pathlib import Path
 from urllib.request import urlretrieve
 
 
 class TestNFCorpus(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        # The current directory depends on if you're running inside an IDE or from command line.
-        curdir = os.getcwd()
-        if curdir.endswith('base'):
-            cls.resource_dir = '../resources'
-        else:
-            cls.resource_dir = 'tests/resources'
-
-        cls.queries = os.path.join(cls.resource_dir, 'nfcorpus-queries.tsv')
-        cls.qrels = os.path.join(cls.resource_dir, 'nfcorpus-qrels.tsv')
-
-        r = randint(0, 10000000)
-
-        cls.sparse_index_url = 'https://github.com/castorini/anserini-data/raw/master/NFCorpus/lucene.nfcorpus.tar.gz'
-        cls.sparse_tarball_name = f'lucene.nfcorpus-{r}.tar.gz'
-        cls.sparse_index_dir = f'lucene.nfcorpus-{r}/'
-
-        urlretrieve(cls.sparse_index_url, cls.sparse_tarball_name)
-
-        tarball = tarfile.open(cls.sparse_tarball_name)
-        tarball.extractall(cls.sparse_index_dir, filter='data')
-        tarball.close()
-
     def test_sparse_retrieval(self):
-        r = randint(0, 10000000)
-        run_file = f'run.{r}.txt'
-        cmd = f'python -m pyserini.search.lucene \
-                  --index {self.sparse_index_dir}/lucene.nfcorpus \
-                  --topics {self.queries} \
-                  --output {run_file} \
-                  --batch 32 --threads 4 \
-                  --hits 10 --bm25'
+        resources = Path(__file__).resolve().parents[1] / 'resources'
+        queries = resources / 'nfcorpus-queries.tsv'
+        qrels = resources / 'nfcorpus-qrels.tsv'
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        index_url = 'https://github.com/castorini/anserini-data/raw/master/NFCorpus/lucene.nfcorpus.tar.gz'
+        archive = tmp / 'index.tar.gz'
 
-        os.system(cmd)
-        results = subprocess.check_output(
-            f'python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 {self.qrels} {run_file}', shell=True)
-        results = results.decode('utf-8').split('\n')
-        ndcg_line = results[-2]
+        urlretrieve(index_url, archive)
+        with tarfile.open(archive) as tarball:
+            tarball.extractall(tmp / 'index', filter='data')
+        index = tmp / 'index' / 'lucene.nfcorpus'
+        run_file = tmp / 'run.txt'
+
+        subprocess.run([
+            sys.executable, '-m', 'pyserini.search.lucene',
+            '--index', index,
+            '--topics', queries,
+            '--output', run_file,
+            '--batch', '32', '--threads', '4',
+            '--hits', '10', '--bm25',
+        ], check=True)
+
+        results = subprocess.check_output([
+            sys.executable, '-m', 'pyserini.eval.trec_eval', '-c', '-m', 'ndcg_cut.10', qrels, run_file,
+        ], text=True)
+
+        ndcg_line = results.splitlines()[-1]
         ndcg_score = float(ndcg_line.split('\t')[-1])
         self.assertAlmostEqual(ndcg_score, 0.3405, places=5)
-
-        os.remove(run_file)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls.sparse_index_dir)
-        os.remove(cls.sparse_tarball_name)
 
 
 if __name__ == '__main__':

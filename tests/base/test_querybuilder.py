@@ -14,11 +14,10 @@
 # limitations under the License.
 #
 
-import os
-import shutil
 import tarfile
+import tempfile
 import unittest
-from random import randint
+from pathlib import Path
 from urllib.request import urlretrieve
 
 from pyserini.analysis import get_lucene_analyzer
@@ -26,20 +25,19 @@ from pyserini.search.lucene import LuceneSearcher, querybuilder
 
 
 class TestQueryBuilding(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = Path(cls.enterClassContext(tempfile.TemporaryDirectory()))
+        index_url = 'https://github.com/castorini/anserini-data/raw/master/CACM/lucene9-index.cacm.tar.gz'
+        archive = tmp / 'index.tar.gz'
+        urlretrieve(index_url, archive)
+        with tarfile.open(archive) as tarball:
+            tarball.extractall(tmp, filter='data')
+        cls.index_path = str(tmp / 'lucene9-index.cacm')
+
     def setUp(self):
-        # Download pre-built CACM index built using Lucene 9; append a random value to avoid filename clashes.
-        r = randint(0, 10000000)
-        self.collection_url = 'https://github.com/castorini/anserini-data/raw/master/CACM/lucene9-index.cacm.tar.gz'
-        self.tarball_name = 'lucene-index.cacm-{}.tar.gz'.format(r)
-        self.index_dir = 'index{}/'.format(r)
-
-        filename, headers = urlretrieve(self.collection_url, self.tarball_name)
-
-        tarball = tarfile.open(self.tarball_name)
-        tarball.extractall(self.index_dir, filter='data')
-        tarball.close()
-
-        self.searcher = LuceneSearcher(f'{self.index_dir}lucene9-index.cacm')
+        self.searcher = LuceneSearcher(self.index_path)
+        self.addCleanup(self.searcher.close)
 
     def testBuildBoostedQuery(self):
         term_query1 = querybuilder.get_term_query('information')
@@ -64,7 +62,8 @@ class TestQueryBuilding(unittest.TestCase):
         bq2 = boolean_query2.build()
         hits2 = self.searcher.search(bq2)
 
-        for h1, h2 in zip(hits1, hits2):
+        self.assertEqual(len(hits1), 10)
+        for h1, h2 in zip(hits1, hits2, strict=True):
             self.assertEqual(h1.docid, h2.docid)
             self.assertAlmostEqual(h1.score, h2.score*2, delta=0.001)
 
@@ -78,7 +77,7 @@ class TestQueryBuilding(unittest.TestCase):
         bq3 = boolean_query.build()
         hits3 = self.searcher.search(bq3)
 
-        for h1, h3 in zip(hits1, hits3):
+        for h1, h3 in zip(hits1, hits3, strict=True):
             self.assertNotEqual(h1.score, h3.score)
 
     def testTermQuery(self):
@@ -91,11 +90,13 @@ class TestQueryBuilding(unittest.TestCase):
         hits1 = self.searcher.search(query)
         hits2 = self.searcher.search('information retrieval')
 
-        for h1, h2 in zip(hits1, hits2):
-            self.assertEqual(h1.docid, h2.docid)
-            self.assertEqual(h1.score, h2.score)
+        self.assertEqual(len(hits1), 10)
+        self.assertEqual(
+            [(hit.docid, hit.score) for hit in hits1],
+            [(hit.docid, hit.score) for hit in hits2],
+        )
 
-    def testIncompatabilityWithRM3(self):
+    def testIncompatibilityWithRM3(self):
         should = querybuilder.JBooleanClauseOccur['should'].value
         query_builder = querybuilder.get_boolean_query_builder()
         query_builder.add(querybuilder.get_term_query('information'), should)
@@ -125,14 +126,11 @@ class TestQueryBuilding(unittest.TestCase):
         hits1 = self.searcher.search(bq1)
         hits2 = self.searcher.search('information retrieval')
 
-        for h1, h2 in zip(hits1, hits2):
-            self.assertEqual(h1.docid, h2.docid)
-            self.assertEqual(h1.score, h2.score)
-
-    def tearDown(self):
-        self.searcher.close()
-        os.remove(self.tarball_name)
-        shutil.rmtree(self.index_dir)
+        self.assertEqual(len(hits1), 10)
+        self.assertEqual(
+            [(hit.docid, hit.score) for hit in hits1],
+            [(hit.docid, hit.score) for hit in hits2],
+        )
 
 
 if __name__ == '__main__':
