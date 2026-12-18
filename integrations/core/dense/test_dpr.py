@@ -82,51 +82,41 @@ class TestDpr(unittest.TestCase):
         self.assertEqual(result2.returncode, 0, result2.stderr or result2.stdout)
         self.assertAlmostEqual(score, 0.8260, places=4)
 
-    def test_dpr_trivia_test_bf_otf(self):
-        output_file = 'test_run.dpr.trivia-test.multi.bf.otf.trec'
-        retrieval_file = 'test_run.dpr.trivia-test.multi.bf.otf.json'
-        self.temp_files.extend([output_file, retrieval_file])
-        cmd1 = f'python -m pyserini.search.faiss --topics dpr-trivia-test \
-                             --encoder facebook/dpr-question_encoder-multiset-base \
-                             --index wikipedia-dpr-100w.dpr-multi \
-                             --output {output_file} \
-                             --batch-size {self.batch_size} --threads {self.threads}'
-        cmd2 = f'python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics dpr-trivia-test \
-                                                           --index wikipedia-dpr-100w \
-                                                           --input {output_file} \
-                                                           --output {retrieval_file}'
-        cmd3 = f'python -m pyserini.eval.evaluate_dpr_retrieval --retrieval {retrieval_file} --topk 20'
-        result1 = run_command(cmd1)
-        result2 = run_command(cmd2)
-        result = run_command(cmd3)
-        score = parse_score_qa(result.stdout, 'Top20')
-        self.assertEqual(result1.returncode, 0, result1.stderr or result1.stdout)
-        self.assertEqual(result2.returncode, 0, result2.stderr or result2.stdout)
-        self.assertAlmostEqual(score, 0.7887, places=4)
+    # 2026/12/18: Removed test_dpr_trivia_test_bf_otf.
+    # The DPR condition in pyserini/2cr/odqa.yaml covers TriviaQA (expected Top20 = 0.7887).
+    #
+    # python -m pyserini.search.faiss --topics dpr-trivia-test \
+    #   --encoder facebook/dpr-question_encoder-multiset-base \
+    #   --index wikipedia-dpr-100w.dpr-multi \
+    #   --output test_run.dpr.trivia-test.multi.bf.otf.trec \
+    #   --batch-size 512 --threads 16
+    #
+    # python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics dpr-trivia-test \
+    #   --index wikipedia-dpr-100w \
+    #   --input test_run.dpr.trivia-test.multi.bf.otf.trec \
+    #   --output test_run.dpr.trivia-test.multi.bf.otf.json
+    #
+    # python -m pyserini.eval.evaluate_dpr_retrieval \
+    #   --retrieval test_run.dpr.trivia-test.multi.bf.otf.json --topk 20
 
-    def test_dpr_trivia_test_bf_bm25_hybrid_otf(self):
-        output_file = 'test_run.dpr.trivia-test.multi.bf.otf.bm25.trec'
-        retrieval_file = 'test_run.dpr.trivia-test.multi.bf.otf.bm25.json'
-        self.temp_files.extend([output_file, retrieval_file])
-        cmd1 = f'python -m pyserini.search.hybrid dense  --index wikipedia-dpr-100w.dpr-multi \
-                                    --encoder facebook/dpr-question_encoder-multiset-base \
-                             sparse --index wikipedia-dpr-100w \
-                             fusion --alpha 0.95 \
-                             run    --topics dpr-trivia-test \
-                                    --batch-size {self.batch_size} --threads {self.threads} \
-                                    --output {output_file} '
-        cmd2 = f'python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics dpr-trivia-test \
-                                                           --index wikipedia-dpr-100w \
-                                                           --input {output_file} \
-                                                           --output {retrieval_file}'
-        cmd3 = f'python -m pyserini.eval.evaluate_dpr_retrieval --retrieval {retrieval_file} --topk 20'
-        result1 = run_command(cmd1)
-        result2 = run_command(cmd2)
-        result = run_command(cmd3)
-        score = parse_score_qa(result.stdout, 'Top20')
-        self.assertEqual(result1.returncode, 0, result1.stderr or result1.stdout)
-        self.assertEqual(result2.returncode, 0, result2.stderr or result2.stdout)
-        self.assertAlmostEqual(score, 0.8264, places=4)
+    # 2026/12/18: Removed test_dpr_trivia_test_bf_bm25_hybrid_otf.
+    # The DPR-Hybrid condition in pyserini/2cr/odqa.yaml covers TriviaQA (expected Top20 = 0.8264).
+    #
+    # python -m pyserini.search.hybrid dense --index wikipedia-dpr-100w.dpr-multi \
+    #   --encoder facebook/dpr-question_encoder-multiset-base \
+    #   sparse --index wikipedia-dpr-100w \
+    #   fusion --alpha 0.95 \
+    #   run --topics dpr-trivia-test \
+    #   --batch-size 512 --threads 16 \
+    #   --output test_run.dpr.trivia-test.multi.bf.otf.bm25.trec
+    #
+    # python -m pyserini.eval.convert_trec_run_to_dpr_retrieval_run --topics dpr-trivia-test \
+    #   --index wikipedia-dpr-100w \
+    #   --input test_run.dpr.trivia-test.multi.bf.otf.bm25.trec \
+    #   --output test_run.dpr.trivia-test.multi.bf.otf.bm25.json
+    #
+    # python -m pyserini.eval.evaluate_dpr_retrieval \
+    #   --retrieval test_run.dpr.trivia-test.multi.bf.otf.bm25.json --topk 20
 
     def test_dpr_wq_test_bf_otf(self):
         output_file = 'test_run.dpr.wq-test.multi.bf.otf.trec'

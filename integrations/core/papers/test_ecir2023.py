@@ -19,7 +19,7 @@
 import multiprocessing
 import unittest
 
-from integrations.utils import clean_files, run_command, parse_score_qa
+from integrations.utils import clean_files, parse_score_qa, run_command
 
 
 class TestECIR2023(unittest.TestCase):
