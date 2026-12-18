@@ -19,7 +19,7 @@
 import multiprocessing
 import unittest
 
-from integrations.utils import clean_files, run_command, parse_score_qa
+from integrations.utils import clean_files, parse_score_qa, run_command
 
 
 class TestECIR2023(unittest.TestCase):
@@ -70,7 +70,7 @@ class TestECIR2023(unittest.TestCase):
                        --retrieval {json_file} \
                        --topk 5 20 100'
         result = run_command(eval_cmd)
-        stdout, stderr = result.stdout, result.stderr
+        stdout, _stderr = result.stdout, result.stderr
         
         scores = [] 
         for mt in metrics: 
@@ -91,7 +91,6 @@ class TestECIR2023(unittest.TestCase):
         # Given the upgrade to Transformers 5, the scores no long match exactly (minor differences).
         # Thus, it makes no sense to continue running this test.
 
-        pass
 
     def tearDown(self):
         clean_files(self.temp_files)
