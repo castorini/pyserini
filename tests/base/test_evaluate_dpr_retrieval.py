@@ -30,6 +30,17 @@ class TestEvaluateDprRetrieval(unittest.TestCase):
                     has_answers('The capital is Ottawa.', answers, tokenizer)
                 )
 
+    def test_ignore_empty_regex_answer(self):
+        tokenizer = SimpleTokenizer()
+        answers = ['', r'^Ottawa\b']
+        self.assertFalse(
+            has_answers('Toronto is a city.', answers, tokenizer, regex=True)
+        )
+        self.assertTrue(
+            has_answers('Ottawa is the capital.', answers, tokenizer, regex=True)
+        )
+        self.assertTrue(has_answers('a city', [' '], tokenizer, regex=True))
+
 
 if __name__ == '__main__':
     unittest.main()
