@@ -73,8 +73,8 @@ class TestTrecEval(unittest.TestCase):
         self.assertDictEqual(trec_eval(args, return_per_query_results=True), expected)
 
     def test_jvm_cgroup_warnings_are_redirected_to_stderr(self):
-        warning = "[0.001s][warning][os,container] Cgroup memory controller path seems to have moved"
-        padded_warning = "[0.002s][warning][os,container  ] Cgroup cpu controller path seems to have moved"
+        warning = '[0.001s][warning][os,container] Cgroup memory controller path seems to have moved'
+        padded_warning = '[0.002s][warning][os,container  ] Cgroup cpu controller path seems to have moved'
         per_query = 'ndcg_cut_10           \t1\t0.2201'
         aggregate = 'ndcg_cut_10           \tall\t0.0550'
         args = ['trec_eval', '-q', '-m', 'ndcg_cut.10', self.qrels_path, self.run_path]
