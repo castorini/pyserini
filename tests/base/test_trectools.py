@@ -96,6 +96,30 @@ class TestTrecTools(unittest.TestCase):
         run.rescore(RescoreMethod.NORMALIZE).save_to_txt(self.output_path)
         self.assertTrue(filecmp.cmp(os.path.join(self.root, 'tests/resources/simple_trec_run_normalize_verify.txt'), self.output_path))
 
+    def test_rrf_depth_ignores_row_order(self):
+        from io import StringIO
+        from pyserini.fusion import reciprocal_rank_fusion
+
+        rows = ['q Q0 A 1 9 run', 'q Q0 B 2 8 run']
+        other = TrecRun(StringIO('q Q0 C 1 1 other\n'))
+        for order in (rows, rows[::-1]):
+            run = TrecRun(StringIO('\n'.join(order) + '\n'))
+            fused = reciprocal_rank_fusion([run, other], depth=1)
+            self.assertEqual(sorted(fused.run_data['docid'].tolist()), ['A', 'C'])
+
+    def test_interpolation_and_average_depth_ignore_row_order(self):
+        from io import StringIO
+        from pyserini.fusion import average, interpolation
+
+        other = TrecRun(StringIO('q Q0 C 1 1 other\n'))
+        # Distinct scores, and tied scores where the rank decides
+        for rows in (['q Q0 A 1 9 run', 'q Q0 B 2 8 run'], ['q Q0 A 1 5 run', 'q Q0 B 2 5 run']):
+            for order in (rows, rows[::-1]):
+                with self.subTest(rows=order):
+                    run = TrecRun(StringIO('\n'.join(order) + '\n'))
+                    for fused in (interpolation([run, other], depth=1), average([run, other], depth=1)):
+                        self.assertEqual(sorted(fused.run_data['docid'].tolist()), ['A', 'C'])
+
     # This and the next test case go together - to keep and to remove unjudged docs.
     def test_unjudged_keep(self):
         run_path = os.path.join(self.root, 'tests/resources/simple_trec_run_filter.txt')

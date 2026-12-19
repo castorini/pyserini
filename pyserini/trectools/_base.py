@@ -254,8 +254,12 @@ class TrecRun:
             all_dfs = []
             for run in runs:
                 if depth is not None:
-                    # Apply depth limit per topic per run using vectorized groupby
-                    df = run.run_data.groupby('topic', sort=False).head(depth)[['topic', 'docid', 'score']].copy()
+                    # Apply depth limit per topic per run using vectorized groupby. Sort by score (and rank
+                    # for tied scores) first, so the depth cut keeps the best rows, not the first rows in file order.
+                    ranked = run.run_data.sort_values(
+                        ['topic', 'score', 'rank'], ascending=[True, False, True], kind='stable'
+                    )
+                    df = ranked.groupby('topic', sort=False).head(depth)[['topic', 'docid', 'score']].copy()
                 else:
                     df = run.run_data[['topic', 'docid', 'score']].copy()
                 all_dfs.append(df)
