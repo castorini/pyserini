@@ -225,13 +225,15 @@ def has_answers(text, answers, tokenizer, regex=False):
     if regex:
         for ans in answers:
             ans = _normalize(ans)
-            if regex_match(text, ans):
+            if ans and regex_match(text, ans):
                 return True
     else:
         text = tokenizer.tokenize(text).words(uncased=True)
         for ans in answers:
             ans = _normalize(ans)
             ans = tokenizer.tokenize(ans).words(uncased=True)
+            if not ans:
+                continue
             for i in range(0, len(text) - len(ans) + 1):
                 if ans == text[i: i + len(ans)]:
                     return True
