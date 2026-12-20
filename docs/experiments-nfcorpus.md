@@ -86,7 +86,7 @@ python -m pyserini.encode \
           --device cpu \
           --pooling mean \
           --fields title text \
-          --batch 32
+          --batch-size 32
 ```
 
 We're using the [`BAAI/bge-base-en-v1.5`](https://huggingface.co/BAAI/bge-base-en-v1.5) encoder, which can be found on HuggingFace.
@@ -106,7 +106,7 @@ python -m pyserini.encode \
           --device cpu \
           --pooling mean \
           --fields title text \
-          --batch 32
+          --batch-size 32
 ```
 
 We're using the [`facebook/contriever-msmarco`](https://huggingface.co/facebook/contriever-msmarco) encoder, which can be found on HuggingFace.
@@ -121,7 +121,7 @@ At search time, each document vector is sequentially compared to the query vecto
 In other words, the library just performs brute force dot products of each query vector against all document vectors.
 
 The above indexing command takes around 30 minutes to run on a modern laptop, with most of the time occupied by performing neural inference using the CPU.
-Adjust the `batch` parameter above accordingly for your hardware; 32 is the default, but reduce the value if you find that the encoding is taking too long.
+Adjust the `batch-size` parameter above accordingly for your hardware; reduce the value if you find that the encoding is taking too long or runs out of memory.
 
 ## Retrieval
 
@@ -134,11 +134,11 @@ python -m pyserini.search.faiss \
   --index indexes/nfcorpus.bge-base-en-v1.5 \
   --topics collections/nfcorpus/queries.tsv \
   --output runs/run.beir.bge-base-en-v1.5.nfcorpus.txt \
-  --batch 128 --threads 8 \
+  --batch-size 128 --threads 8 \
   --hits 1000
 ```
 
-(Adjust the `batch` and `threads` parameters above accordingly for your hardware; e.g., lower the settings on a laptop.)
+(Adjust the `batch-size` and `threads` parameters above accordingly for your hardware; e.g., lower the settings on a laptop.)
 
 The queries are in `collections/nfcorpus/queries.tsv`.
 
@@ -152,11 +152,11 @@ python -m pyserini.search.faiss \
   --index indexes/faiss.nfcorpus.contriever-msmarco \
   --topics collections/nfcorpus/queries.tsv \
   --output runs/run.beir-contriever-msmarco.nfcorpus.txt \
-  --batch 128 --threads 8 \
+  --batch-size 128 --threads 8 \
   --hits 1000
 ```
 
-(Adjust the `batch` and `threads` parameters above accordingly for your hardware; e.g., lower the settings on a laptop.)
+(Adjust the `batch-size` and `threads` parameters above accordingly for your hardware; e.g., lower the settings on a laptop.)
 
 </details>
 <br/>
@@ -166,7 +166,7 @@ With the flat index here, we're performing brute-force computation of dot produc
 As a result, we are performing _exact_ search, i.e., we are finding the _exact_ top-_k_ documents that have the highest dot products.
 
 The above retrieval command takes only a few minutes on a modern laptop.
-Adjust the `threads` and `batch` parameters above accordingly for your hardware.
+Adjust the `threads` and `batch-size` parameters above accordingly for your hardware.
 
 ## Evaluation
 
@@ -689,3 +689,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@Dgupta3321](https://github.com/Dgupta3321) on 2026-12-12 (commit [`319c3fd`](https://github.com/castorini/pyserini/commit/319c3fd15d6916c0c313dbbbe404367f4584abdc))
 + Results reproduced by [@parsa-ghofrani](https://github.com/parsa-ghofrani) on 2026-12-14 (commit [`319c3fd`](https://github.com/castorini/pyserini/commit/319c3fd15d6916c0c313dbbbe404367f4584abdc))
 + Results reproduced by [@pooriyasafaei](https://github.com/pooriyasafaei) on 2026-12-18 (commit [`3e71c1d`](https://github.com/castorini/pyserini/commit/3e71c1dbfd3f85238508d01ffd340c4586600def))
++ Results reproduced by [@jeffdeme](https://github.com/jeffdeme) on 2026-12-20 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
