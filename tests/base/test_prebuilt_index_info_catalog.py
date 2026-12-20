@@ -14,10 +14,12 @@
 # limitations under the License.
 #
 
+import subprocess
+import sys
 import unittest
 from collections.abc import Mapping
 
-from pyserini.prebuilt_index_info import _PrebuiltIndexCatalog, TF_INDEX_INFO, TF_INDEX_INFO_RETECO
+from pyserini.prebuilt_index_info import _PrebuiltIndexCatalog, IMPACT_INDEX_INFO, TF_INDEX_INFO, TF_INDEX_INFO_RETECO
 
 
 class PrefixFilteredMapping(Mapping):
@@ -77,6 +79,21 @@ class TestPrebuiltIndexInfoCatalog(unittest.TestCase):
     def test_tf_index_info_aliases_preserve_existing_names(self):
         self.assertEqual(TF_INDEX_INFO['robust04'], TF_INDEX_INFO['disk45'])
         self.assertEqual(TF_INDEX_INFO['msmarco-passage'], TF_INDEX_INFO['msmarco-v1-passage'])
+
+    def test_import_does_not_load_prebuilt_index_metadata(self):
+        subprocess.run(
+            [sys.executable, '-c',
+             'from unittest.mock import patch; '
+             'patch("urllib.request.urlopen", side_effect=AssertionError("network on import")).start(); '
+             'import pyserini.prebuilt_index_info'],
+            check=True,
+        )
+
+    def test_impact_index_info_aliases_preserve_existing_names(self):
+        self.assertEqual(IMPACT_INDEX_INFO['msmarco-passage-unicoil-d2q'],
+                         IMPACT_INDEX_INFO['msmarco-v1-passage.unicoil'])
+        self.assertEqual(IMPACT_INDEX_INFO['msmarco-v2-passage-unicoil-0shot'],
+                         IMPACT_INDEX_INFO['msmarco-v2-passage.unicoil-0shot'])
 
     def test_reteco_track1_indexes(self):
         self.assertEqual(len(TF_INDEX_INFO_RETECO), 13)
