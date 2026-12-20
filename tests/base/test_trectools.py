@@ -96,6 +96,23 @@ class TestTrecTools(unittest.TestCase):
         run.rescore(RescoreMethod.NORMALIZE).save_to_txt(self.output_path)
         self.assertTrue(filecmp.cmp(os.path.join(self.root, 'tests/resources/simple_trec_run_normalize_verify.txt'), self.output_path))
 
+    def test_trec_eval_preserves_arguments(self):
+        from pyserini.eval.trec_eval import trec_eval
+
+        with tempfile.TemporaryDirectory() as tmp:
+            qrels_path = os.path.join(tmp, 'qrels.txt')
+            run_path = os.path.join(tmp, 'run.txt')
+            with open(qrels_path, 'w') as f:
+                f.write('1 0 relevant 1\n')
+            with open(run_path, 'w') as f:
+                f.write('1 relevant 1\n')
+
+            args = ['trec_eval', '-m', 'judged.1', '-remove-unjudged', qrels_path, run_path]
+            original_args = args.copy()
+            self.assertEqual(trec_eval(args), 1.0)
+            self.assertEqual(args, original_args)
+            self.assertEqual(trec_eval(args), 1.0)
+
     # This and the next test case go together - to keep and to remove unjudged docs.
     def test_unjudged_keep(self):
         run_path = os.path.join(self.root, 'tests/resources/simple_trec_run_filter.txt')
