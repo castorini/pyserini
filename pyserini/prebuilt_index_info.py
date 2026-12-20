@@ -273,9 +273,9 @@ IMPACT_INDEX_INFO_MSMARCO = _LazyLucenePrebuiltInvertedIndexJson(
 
 IMPACT_INDEX_INFO_MSMARCO_ALIASES = {
     # To preserve working commands in published papers: integrations/core/papers/test_sigir2022.py testcase test_Trotman_etal
-    "msmarco-passage-unicoil-d2q": IMPACT_INDEX_INFO_MSMARCO["msmarco-v1-passage.unicoil"],
+    "msmarco-passage-unicoil-d2q": "msmarco-v1-passage.unicoil",
     # To preserve working commands in published papers: integrations/core/papers/test_sigir2022.py testcase test_Ma_etal_section4_1b
-    "msmarco-v2-passage-unicoil-0shot": IMPACT_INDEX_INFO_MSMARCO["msmarco-v2-passage.unicoil-0shot"]
+    "msmarco-v2-passage-unicoil-0shot": "msmarco-v2-passage.unicoil-0shot"
 }
 
 IMPACT_INDEX_INFO_BEIR = _LazyLucenePrebuiltInvertedIndexJson(
@@ -289,9 +289,9 @@ IMPACT_INDEX_INFO_BRIGHT = _LazyLucenePrebuiltInvertedIndexJson(
 )
 
 IMPACT_INDEX_INFO = _PrebuiltIndexCatalog(IMPACT_INDEX_INFO_MSMARCO,
-                                          IMPACT_INDEX_INFO_MSMARCO_ALIASES,
                                           IMPACT_INDEX_INFO_BEIR,
-                                          IMPACT_INDEX_INFO_BRIGHT)
+                                          IMPACT_INDEX_INFO_BRIGHT,
+                                          aliases=IMPACT_INDEX_INFO_MSMARCO_ALIASES)
 
 # Bindings for Lucene HNSW MSMARCO indexes
 LUCENE_HNSW_INDEX_INFO_MSMARCO = _LazyLucenePrebuiltInvertedIndexJson(
