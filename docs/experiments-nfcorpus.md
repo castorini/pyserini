@@ -50,7 +50,7 @@ $ head -1 collections/nfcorpus/corpus.jsonl
 {"_id": "MED-10", "title": "Statin Use and Breast Cancer Survival: A Nationwide Cohort Study from Finland", "text": "Recent studies have suggested that statins, an established drug group in the prevention of cardiovascular mortality, could delay or prevent breast cancer recurrence but the effect on disease-specific mortality remains unclear. We evaluated risk of breast cancer death among statin users in a population-based cohort of breast cancer patients. The study cohort included all newly diagnosed breast cancer patients in Finland during 1995\u20132003 (31,236 cases), identified from the Finnish Cancer Registry. Information on statin use before and after the diagnosis was obtained from a national prescription database. We used the Cox proportional hazards regression method to estimate mortality among statin users with statin use as time-dependent variable. A total of 4,151 participants had used statins. During the median follow-up of 3.25 years after the diagnosis (range 0.08\u20139.0 years) 6,011 participants died, of which 3,619 (60.2%) was due to breast cancer. After adjustment for age, tumor characteristics, and treatment selection, both post-diagnostic and pre-diagnostic statin use were associated with lowered risk of breast cancer death (HR 0.46, 95% CI 0.38\u20130.55 and HR 0.54, 95% CI 0.44\u20130.67, respectively). The risk decrease by post-diagnostic statin use was likely affected by healthy adherer bias; that is, the greater likelihood of dying cancer patients to discontinue statin use as the association was not clearly dose-dependent and observed already at low-dose/short-term use. The dose- and time-dependence of the survival benefit among pre-diagnostic statin users suggests a possible causal effect that should be evaluated further in a clinical trial testing statins\u2019 effect on survival in breast cancer patients.", "metadata": {"url": "http://www.ncbi.nlm.nih.gov/pubmed/25329299"}}
 ```
 
-We need to do a bit of data munging to get the queries into the right format (from json to tsv).
+We need to do a bit of data munging to get the queries into the right format (from JSONL to a headerless two-column TSV: `query_id<TAB>query_text`).
 Run the following Python script:
 
 ```python
@@ -63,7 +63,7 @@ with open('collections/nfcorpus/queries.tsv', 'w') as out:
             out.write(l['_id'] + '\t' + l['text'] + '\n')
 ```
 
-Similarly, we need to munge the relevance judgments (qrels) into the right format.
+Similarly, we need to munge the relevance judgments (qrels) into the right format (four-column TREC qrels: `query_id Q0 document_id relevance`).
 This command-line invocation does the trick:
 
 ```bash
@@ -213,7 +213,7 @@ You've completed your first indexing and retrieval run using a dense retrieval m
 The final step, as with Lucene, is to learn to use the dense retriever _interactively_.
 This contrasts with the _batch_ run above.
 
-Here's the snippet of Python code that does what we want:
+From the repository root, run `python` to start an interactive Python shell, then try the following:
 
 ```python
 from pyserini.search.faiss import FaissSearcher
@@ -243,7 +243,7 @@ The `AutoQueryEncoder` allows us to initialize an encoder using a HuggingFace mo
 10 MED-2939 0.674646
 ```
 
-You'll see that the ranked list is the same as the batch run you performed above:
+In a separate terminal, also from the repository root, you can confirm that the ranked list is the same as the batch run above:
 
 ```bash
 $ grep PLAIN-3074 runs/run.beir.bge-base-en-v1.5.nfcorpus.txt | head -10
@@ -263,7 +263,7 @@ PLAIN-3074 Q0 MED-2939 10 0.674647 Faiss
 <summary>Again with Contriever!</summary>
 <br/>
 
-Here's the snippet of Python code that does what we want:
+Back in the same Python shell, try the following with Contriever:
 
 ```python
 from pyserini.search.faiss import FaissSearcher
@@ -293,7 +293,7 @@ The `AutoQueryEncoder` allows us to initialize an encoder using a HuggingFace mo
 10 MED-2587 1.010811
 ```
 
-You'll see that the ranked list is the same as the batch run you performed above:
+In a separate terminal, also from the repository root, you can confirm that the ranked list is the same as the batch run above:
 
 ```bash
 $ grep PLAIN-3074 runs/run.beir-contriever-msmarco.nfcorpus.txt | head -10
@@ -679,6 +679,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@EithanY-Coder](https://github.com/EithanY-Coder) on 2026-11-29 (commit [`cd3d305`](https://github.com/castorini/pyserini/commit/cd3d3051023be79c62678aab8e595942c47621ae))
 + Results reproduced by [@Anushagarg25](https://github.com/Anushagarg25) on 2026-11-30 (commit [`4eaceb2`](https://github.com/castorini/pyserini/commit/4eaceb247e4f8545387efe7b2d2efeb49def87a5))
 + Results reproduced by [@kmalawany](https://github.com/kmalawany) on 2026-11-30 (commit [`23f5773`](https://github.com/castorini/pyserini/commit/23f57735b5418343b15a7009e3f6608e9e84719f))
++ Results reproduced by [@Aviciiiiii](https://github.com/Aviciiiiii) on 2026-12-05 (commit [`a1cbbd4`](https://github.com/castorini/pyserini/commit/a1cbbd41121e900582819b14a777885e5c401625))
 + Results reproduced by [@haaaarsh4](https://github.com/haaaarsh4) on 2026-12-06 (commit [`b38c650`](https://github.com/castorini/pyserini/commit/b38c650765f2e5372141b4656adc49c35a879c20))
 + Results reproduced by [@allannyang](https://github.com/allannyang) on 2026-12-06 (commit [`3fbf2d8`](https://github.com/castorini/pyserini/commit/3fbf2d828af8d5d7c5165658529e3071e404d278))
 + Results reproduced by [@evil-des](https://github.com/evil-des) on 2026-12-06 (commit [`fbfe965`](https://github.com/castorini/pyserini/commit/fbfe965fce10960029c7c616165c657704b63050))

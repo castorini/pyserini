@@ -57,6 +57,7 @@ import faiss
 
 index = faiss.read_index('indexes/nfcorpus.bge-base-en-v1.5/index')
 num_vectors = index.ntotal
+print(num_vectors)
 ```
 
 <details>
@@ -68,6 +69,7 @@ import faiss
 
 index_c = faiss.read_index('indexes/faiss.nfcorpus.contriever-msmarco/index')
 num_vectors_c = index_c.ntotal
+print(num_vectors_c)
 ```
 
 </details>
@@ -155,7 +157,7 @@ v2_c = encoder_c.encode(doc_text)
 
 Minor detail here: the encoder is designed to work on batches of input, so the actual vector representation is `v2[0]`.
 
-We can verify that the vector we generated using the encoder is identical to the vector that is stored in the index by computing the L2 norm (which should be almost zero):
+We can verify that the vector we generated using the encoder is numerically close to the vector that is stored in the index by computing the L2 norm of their difference (which should be almost zero):
 
 ```python
 import numpy as np
@@ -296,8 +298,8 @@ for i in tqdm(range(num_vectors)):
 # Sort by score descending.
 scores.sort(key=lambda x: -x[1])
 
-for s in scores[:10]:
-    print(f'{s[0]} {s[1]:.6f}')
+for rank, s in enumerate(scores[:10], start=1):
+    print(f'{rank:2} {s[0]:7} {s[1]:.6f}')
 ```
 
 In a bit more detail, we iterate through all document vectors in the index, compute its dot product with the query vector, and append the results in `scores`.
@@ -324,8 +326,8 @@ for i in tqdm(range(num_vectors_c)):
 # Sort by score descending.
 scores_c.sort(key=lambda x: -x[1])
 
-for s in scores_c[:10]:
-    print(f'{s[0]} {s[1]:.6f}')
+for rank, s in enumerate(scores_c[:10], start=1):
+    print(f'{rank:2} {s[0]:7} {s[1]:.6f}')
 ```
 
 Again, the output is the same as search with `FaissSearcher` above.
@@ -340,7 +342,7 @@ The point here is to illustrate how dense and sparse retrieval are conceptually 
 The primary difference is the encoder representation, i.e., the vectors that the encoders generate.
 
 We have to start with a bit of data munging, since the Lucene indexer expects the documents in a slightly different format.
-Start by creating a new sub-directory:
+In a separate terminal, from the repository root, start by creating a new sub-directory:
 
 ```bash
 mkdir collections/nfcorpus/pyserini-corpus
@@ -359,7 +361,7 @@ with open('collections/nfcorpus/pyserini-corpus/corpus.jsonl', 'w') as out:
             out.write(s + '\n')
 ```
 
-We can now index these documents as a `JsonCollection` using Pyserini:
+Back in the terminal, we can now index these documents as a `JsonCollection` using Pyserini:
 
 ```bash
 python -m pyserini.index.lucene \
@@ -396,7 +398,7 @@ Results:
 ndcg_cut_10           	all	0.3218
 ```
 
-We can also perform retrieval interactively:
+Back in the same Python shell, we can also perform retrieval interactively:
 
 ```python
 from pyserini.search.lucene import LuceneSearcher
@@ -506,8 +508,8 @@ for i in tqdm(range(0, searcher.num_docs)):
 # Sort by score descending.
 scores.sort(key=lambda x: -x[1])
 
-for s in scores[:10]:
-    print(f'{s[0]} {s[1]:.4f}')
+for rank, s in enumerate(scores[:10], start=1):
+    print(f'{rank:2} {s[0]:7} {s[1]:.4f}')
 ```
 
 The code snippet above should be self-explanatory.
@@ -893,6 +895,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@haaaarsh4](https://github.com/haaaarsh4) on 2026-12-06 (commit [`b38c650`](https://github.com/castorini/pyserini/commit/b38c650765f2e5372141b4656adc49c35a879c20))
 + Results reproduced by [@allannyang](https://github.com/allannyang) on 2026-12-06 (commit [`3fbf2d8`](https://github.com/castorini/pyserini/commit/3fbf2d828af8d5d7c5165658529e3071e404d278))
 + Results reproduced by [@evil-des](https://github.com/evil-des) on 2026-12-06 (commit [`fbfe965`](https://github.com/castorini/pyserini/commit/fbfe965fce10960029c7c616165c657704b63050))
++ Results reproduced by [@Aviciiiiii](https://github.com/Aviciiiiii) on 2026-12-06 (commit [`a1cbbd4`](https://github.com/castorini/pyserini/commit/a1cbbd41121e900582819b14a777885e5c401625))
 + Results reproduced by [@prabhgunbhatia](https://github.com/prabhgunbhatia) on 2026-12-07 (commit [`0d4039a`](https://github.com/castorini/pyserini/commit/0d4039ada65e5f7377eda324331c2a136964bfa1))
 + Results reproduced by [@ErfanMohammdpour](https://github.com/ErfanMohammdpour) on 2026-12-08 (commit [`2cb8d7a`](https://github.com/castorini/pyserini/commit/2cb8d7a7b3f26d978355c24faf6ed6bdffcbaa59))
 + Results reproduced by [@phl-blu](https://github.com/phl-blu) on 2026-12-10 (commit [`f180cb3`](https://github.com/castorini/pyserini/commit/f180cb3050c47138ff79e0518f30e5b0f35a2292))
