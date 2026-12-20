@@ -99,7 +99,7 @@ Let's take a peek:
 
 Each entry pairs a query id with the query text, which sits under the `title` key.
 Conveniently, Pyserini already knows how to load and iterate through these pairs.
-We can now perform retrieval using these queries:
+After exiting the Python shell with `exit()`, we can now perform retrieval using these queries:
 
 ```bash
 python -m pyserini.search.lucene \
@@ -129,10 +129,14 @@ For example, setting `--threads 16 --batch-size 64` on a CPU with sufficient cor
 After the run finishes, we can evaluate the results using the official MS MARCO evaluation script, which has been incorporated into Pyserini:
 
 ```bash
-$ python -m pyserini.eval.msmarco_passage_eval \
+python -m pyserini.eval.msmarco_passage_eval \
    msmarco-passage-dev-subset \
    runs/run.msmarco-passage.bm25tuned.txt
+```
 
+The output should be:
+
+```text
 #####################
 MRR @10: 0.18741227770955546
 QueriesRanked: 6980
@@ -158,10 +162,14 @@ The only difference here is that we've removed `--output-format msmarco`.
 Finally, run the `trec_eval` tool, which has been incorporated into Pyserini:
 
 ```bash
-$ python -m pyserini.eval.trec_eval -c -mrecall.1000 -mmap \
+python -m pyserini.eval.trec_eval -c -mrecall.1000 -mmap \
    msmarco-passage-dev-subset \
    runs/run.msmarco-passage.bm25tuned.trec
+```
 
+The output should be:
+
+```text
 map                   	all	0.1958
 recall_1000           	all	0.8573
 ```
@@ -171,10 +179,14 @@ The MAP here (0.1958) differs very slightly from the Anserini lesson (0.1957) be
 If you want to examine the MRR@10 for `qid` 1048585:
 
 ```bash
-$ python -m pyserini.eval.trec_eval -q -c -M 10 -m recip_rank \
+python -m pyserini.eval.trec_eval -q -c -M 10 -m recip_rank \
     msmarco-passage-dev-subset \
     runs/run.msmarco-passage.bm25tuned.trec | grep 1048585
+```
 
+The output should be:
+
+```text
 recip_rank            	1048585	1.0000
 ```
 
@@ -189,7 +201,7 @@ There's one final thing we should go over.
 Because we're in Python now, we get the benefit of having an interactive shell.
 Thus, we can run Pyserini interactively.
 
-Try the following:
+From the repository root, run `python` to start an interactive Python shell, then try the following:
 
 ```python
 from pyserini.search.lucene import LuceneSearcher
@@ -220,7 +232,7 @@ We get back a list of results (`hits`), which we then iterate through and print 
 10 7187155 15.513300
 ```
 
-You can confirm that the output is the same as `pyserini.search.lucene` from above.
+In a separate terminal, also from the repository root, you can confirm that the output is the same as `pyserini.search.lucene` from above:
 
 ```bash
 $ grep 1048585 runs/run.msmarco-passage.bm25tuned.trec | head -10
@@ -236,7 +248,7 @@ $ grep 1048585 runs/run.msmarco-passage.bm25tuned.trec | head -10
 1048585 Q0 7187155 10 15.513300 Anserini
 ```
 
-To pull up the actual contents of a hit:
+Back in the same Python shell, pull up the actual contents of a hit:
 
 ```python
 hits[0].lucene_document.get('raw')
@@ -661,6 +673,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@EithanY-Coder](https://github.com/EithanY-Coder) on 2026-11-29 (commit [`cd3d305`](https://github.com/castorini/pyserini/commit/cd3d3051023be79c62678aab8e595942c47621ae))
 + Results reproduced by [@Anushagarg25](https://github.com/Anushagarg25) on 2026-11-29 (commit [`4eaceb2`](https://github.com/castorini/pyserini/commit/4eaceb247e4f8545387efe7b2d2efeb49def87a5))
 + Results reproduced by [@kmalawany](https://github.com/kmalawany) on 2026-11-30 (commit [`23f5773`](https://github.com/castorini/pyserini/commit/23f57735b5418343b15a7009e3f6608e9e84719f))
++ Results reproduced by [@Aviciiiiii](https://github.com/Aviciiiiii) on 2026-12-02 (commit [`a1cbbd4`](https://github.com/castorini/pyserini/commit/a1cbbd41121e900582819b14a777885e5c401625))
 + Results reproduced by [@haaaarsh4](https://github.com/haaaarsh4) on 2026-12-06 (commit [`b38c650`](https://github.com/castorini/pyserini/commit/b38c650765f2e5372141b4656adc49c35a879c20))
 + Results reproduced by [@allannyang](https://github.com/allannyang) on 2026-12-06 (commit [`3fbf2d8`](https://github.com/castorini/pyserini/commit/3fbf2d828af8d5d7c5165658529e3071e404d278))
 + Results reproduced by [@evil-des](https://github.com/evil-des) on 2026-12-06 (commit [`fbfe965`](https://github.com/castorini/pyserini/commit/fbfe965fce10960029c7c616165c657704b63050))

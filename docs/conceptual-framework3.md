@@ -111,7 +111,7 @@ python -m pyserini.index.lucene \
   --pretokenized
 ```
 
-Here, we used pretokenized flag as splade already split the text into tokens (words and subwords) in the sparse vector.
+Here, we used pretokenized flag as SPLADE already split the text into tokens (words and subwords) in the sparse vector.
 
 Perform retrieval:
 
@@ -144,7 +144,8 @@ The expected results are:
 ndcg_cut_10           	all	0.3624
 ```
 
-We can also perform retrieval interactively:
+We can also perform retrieval interactively.
+From the repository root, run `python` to start an interactive Python shell, then try the following:
 
 ```python
 import torch
@@ -392,6 +393,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@evil-des](https://github.com/evil-des) on 2026-12-06 (commit [`fbfe965`](https://github.com/castorini/pyserini/commit/fbfe965fce10960029c7c616165c657704b63050))
 + Results reproduced by [@prabhgunbhatia](https://github.com/prabhgunbhatia) on 2026-12-07 (commit [`0d4039a`](https://github.com/castorini/pyserini/commit/0d4039ada65e5f7377eda324331c2a136964bfa1))
 + Results reproduced by [@ErfanMohammdpour](https://github.com/ErfanMohammdpour) on 2026-12-08 (commit [`2cb8d7a`](https://github.com/castorini/pyserini/commit/2cb8d7a7b3f26d978355c24faf6ed6bdffcbaa59))
++ Results reproduced by [@Aviciiiiii](https://github.com/Aviciiiiii) on 2026-12-08 (commit [`a1cbbd4`](https://github.com/castorini/pyserini/commit/a1cbbd41121e900582819b14a777885e5c401625))
 + Results reproduced by [@phl-blu](https://github.com/phl-blu) on 2026-12-10 (commit [`f180cb3`](https://github.com/castorini/pyserini/commit/f180cb3050c47138ff79e0518f30e5b0f35a2292))
 + Results reproduced by [@Juliahoyyy](https://github.com/Juliahoyyy) on 2026-12-11 (commit [`c8dd118`](https://github.com/castorini/pyserini/commit/c8dd11886772f681c35c5b22a04a4e094178702b))
 + Results reproduced by [@Dgupta3321](https://github.com/Dgupta3321) on 2026-12-12 (commit [`319c3fd`](https://github.com/castorini/pyserini/commit/319c3fd15d6916c0c313dbbbe404367f4584abdc))
