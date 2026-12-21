@@ -199,14 +199,14 @@ class FaissSearcher:
             emb_q = emb_q.reshape((1, self.dimension))
         else:
             emb_q = query
-        emb_q_32 = emb_q.astype('float32')
+        emb_q_32 = np.ascontiguousarray(emb_q, dtype=np.float32)
         faiss.omp_set_num_threads(threads)
         if return_vector:
             distances, indexes, vectors = self.index.search_and_reconstruct(emb_q_32, k)
             vectors = vectors[0]
             distances = distances.flat
             indexes = indexes.flat
-            return emb_q, [
+            return emb_q_32, [
                 PrfDenseSearchResult(self.docids[idx], score, vector)
                 for score, idx, vector in zip(distances, indexes, vectors)
                 if idx != -1
@@ -287,11 +287,11 @@ class FaissSearcher:
                 q_embs = np.vstack(q_embs)
             n, m = q_embs.shape
             assert m == self.dimension
-        q_embs_32 = q_embs.astype('float32')
+        q_embs_32 = np.ascontiguousarray(q_embs, dtype=np.float32)
         faiss.omp_set_num_threads(threads)
         if return_vector:
             D, I, V = self.index.search_and_reconstruct(q_embs_32, k)
-            return q_embs, {
+            return q_embs_32, {
                 key: [
                     PrfDenseSearchResult(self.docids[idx], score, vector)
                     for score, idx, vector in zip(distances, indexes, vectors)
@@ -477,6 +477,7 @@ class BinaryDenseFaissSearcher(FaissSearcher):
             sparse_emb_p = np.vstack([
                 np.unpackbits(raw_index.reconstruct(int(id_))) for id_ in indexes.reshape(-1)
             ])
+            dense_emb_q = np.ascontiguousarray(dense_emb_q, dtype=np.float32)
             sparse_emb_p = sparse_emb_p.reshape(dense_emb_q.shape[0], binary_k, dense_emb_q.shape[1])
             sparse_emb_p = sparse_emb_p.astype(np.float32)
             sparse_emb_p = sparse_emb_p * 2 - 1
