@@ -21,6 +21,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from types import MappingProxyType
 from unittest.mock import patch
 
 import yaml
@@ -32,10 +33,33 @@ from pyserini.util import (
     download_and_unpack_archive,
     download_url,
     get_cache_home,
+    get_dense_indexes_info,
+    get_impact_indexes_info,
     get_mbeir_instruction_config,
+    get_sparse_indexes_info,
     run_command,
     temporary_env,
 )
+
+
+class TestPrebuiltIndexListing(unittest.TestCase):
+    def test_listing_shows_downloaded_indexes(self):
+        info = {name: {'description': name} for name in ('here', 'missing')}
+        for list_indexes, table, catalog in (
+            (get_sparse_indexes_info, 'TF_INDEX_INFO', info),
+            (get_impact_indexes_info, 'IMPACT_INDEX_INFO', info),
+            # FAISS_INDEX_INFO is a Mapping that is not a dict.
+            (get_dense_indexes_info, 'FAISS_INDEX_INFO', MappingProxyType(info)),
+        ):
+            with self.subTest(table=table), \
+                    patch.multiple('pyserini.util', TF_INDEX_INFO={}, IMPACT_INDEX_INFO={}), \
+                    patch(f'pyserini.util.{table}', catalog), \
+                    patch('pyserini.util.check_downloaded', side_effect=lambda name: name == 'here'), \
+                    patch('builtins.print') as print_mock:
+                list_indexes()
+
+                df = print_mock.call_args.args[0]
+                self.assertEqual(df.loc['downloaded'].to_dict(), {'here': True, 'missing': False})
 
 
 class TestRunCommand(unittest.TestCase):
