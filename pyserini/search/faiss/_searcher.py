@@ -221,9 +221,12 @@ class FaissSearcher:
                 unique_docs = set()
                 results = list()
                 for score, idx in zip(distances, indexes):
-                    if idx not in unique_docs:
-                        unique_docs.add(idx)
-                        results.append(DenseSearchResult(self.docids[idx], score))
+                    if idx == -1:
+                        continue
+                    docid = self.docids[idx]
+                    if docid not in unique_docs:
+                        unique_docs.add(docid)
+                        results.append(DenseSearchResult(docid, score))
                 return results
             return [
                 DenseSearchResult(self.docids[idx], score)
