@@ -14,10 +14,43 @@
 # limitations under the License.
 #
 
+import os
+import runpy
+import sys
+import tempfile
 import unittest
 from unittest.mock import patch, MagicMock
 
+from pyserini.query_iterator import DefaultQueryIterator
 from pyserini.search._base import get_bright_excluded_ids
+
+
+class TestRemoveQuery(unittest.TestCase):
+    """--remove-query with integer topic ids and the default batch size."""
+
+    def run_cli(self, module, searcher_class, *args):
+        topics = DefaultQueryIterator({318: {'title': 'how do magnets work'}})
+        hits = [MagicMock(docid='318', score=9.0), MagicMock(docid='317', score=5.0)]
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            output = os.path.join(tmp_dir, 'run.txt')
+            argv = [module, '--index', tmp_dir, '--topics', 'unused', '--output', output, '--remove-query', *args]
+            with patch.object(sys, 'argv', argv), \
+                    patch('pyserini.query_iterator.get_query_iterator', return_value=topics), \
+                    patch(searcher_class) as searcher:
+                searcher.return_value.search.return_value = hits
+                runpy.run_module(module, run_name='__main__')
+            with open(output) as f:
+                return [line.split()[2] for line in f]
+
+    def test_lucene(self):
+        docids = self.run_cli('pyserini.search.lucene.__main__', 'pyserini.search.lucene._searcher.LuceneSearcher')
+        self.assertEqual(docids, ['317'])
+
+    def test_faiss(self):
+        with patch('pyserini.encode.QueryEncoder.load_encoded_queries'):
+            docids = self.run_cli('pyserini.search.faiss.__main__', 'pyserini.search.faiss._searcher.FaissSearcher',
+                                  '--encoded-queries', 'unused')
+        self.assertEqual(docids, ['317'])
 
 
 class TestGetBrightExcludedIds(unittest.TestCase):
