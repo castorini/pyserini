@@ -19,6 +19,8 @@ import os
 import pathlib as pl
 import random
 import shutil
+import subprocess
+import sys
 import unittest
 
 import faiss
@@ -93,6 +95,25 @@ class TestIndexFaiss(unittest.TestCase):
         self.assertAlmostEqual(vectors[0][-1], -0.0037349488120526075, places=4)
         self.assertAlmostEqual(vectors[2][0], 0.03678430616855621, places=4)
         self.assertAlmostEqual(vectors[2][-1], 0.13209162652492523, places=4)
+
+    def test_faiss_hnsw_pq_metric_and_nbits(self):
+        input_dir = f'{self.tmp_dir}/temp_vectors'
+        index_dir = f'{self.tmp_dir}/temp_hnsw_pq'
+        os.makedirs(input_dir)
+        rng = random.Random(42)
+        with open(os.path.join(input_dir, 'embeddings.jsonl'), 'w') as f:
+            f.writelines(json.dumps({'id': str(i), 'vector': [rng.random() for _ in range(32)]}) + '\n'
+                         for i in range(3000))
+
+        subprocess.run([sys.executable, '-m', 'pyserini.index.faiss', '--input', input_dir, '--output', index_dir,
+                        '--dim', '32', '--threads', '2',
+                        '--hnsw', '--M', '8', '--pq', '--pq-m', '16', '--pq-nbits', '6'], check=True)
+
+        index = faiss.read_index(os.path.join(index_dir, 'index'))
+        storage = faiss.downcast_index(index.storage)
+        self.assertEqual(index.metric_type, faiss.METRIC_INNER_PRODUCT)
+        self.assertEqual(storage.metric_type, faiss.METRIC_INNER_PRODUCT)
+        self.assertEqual(storage.pq.nbits, 6)
 
     def tearDown(self):
         shutil.rmtree(self.tmp_dir)
