@@ -279,7 +279,7 @@ def get_ranking_metrics(guess_item, gold_item, ks, rank_keys):
 
 def compute(gold_dataset, guess_dataset, ks, rank_keys):
 
-    ks = sorted([int(x) for x in ks])
+    ks = sorted({int(x) for x in ks})
 
     result = OrderedDict()
     result["Rprec"] = 0.0
