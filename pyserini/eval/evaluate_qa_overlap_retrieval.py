@@ -297,7 +297,7 @@ def evaluate_retrieval(retrieval_file, topk, annotation_file, regex=False):
                     has_ans_idx = idx
                     break
             else:
-                text = ctx['text'].split('\n')[1]  # [0] is title, [1] is text
+                text = ctx['text'].split('\n', 1)[1]  # [0] is title, [1] is text
                 if has_answers(text, answers, tokenizer, regex):
                     has_ans_idx = idx
                     break
