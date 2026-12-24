@@ -91,6 +91,21 @@ class TestTrecTools(unittest.TestCase):
             self.assertEqual(run.retain_qrels(qrels).run_data['docid'].tolist(), ['7067032', '0042'])
             self.assertEqual(run.discard_qrels(qrels).run_data['docid'].tolist(), ['555'])
 
+    def test_resort_assigns_integer_ranks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_path = os.path.join(tmp, 'run.txt')
+            with open(run_path, 'w') as f:
+                f.write('1 Q0 a 1 1.0 run\n1 Q0 b 2 3.0 run\n1 Q0 c 3 2.0 run\n2 Q0 a 1 5.0 run\n')
+
+            run = TrecRun(run_path, resort=True)
+            self.assertEqual(run.run_data['docid'].tolist(), ['b', 'c', 'a', 'a'])
+            self.assertEqual(run.run_data['rank'].tolist(), [1, 2, 3, 1])
+
+            run.save_to_txt(self.output_path)
+            with open(self.output_path) as f:
+                self.assertEqual(f.read().splitlines(), ['1 Q0 b 1 3.0 run', '1 Q0 c 2 2.0 run',
+                                                         '1 Q0 a 3 1.0 run', '2 Q0 a 1 5.0 run'])
+
     def test_normalize_scores(self):
         run = TrecRun(os.path.join(self.root, 'tests/resources/simple_trec_run_fusion_1.txt'))
         run.rescore(RescoreMethod.NORMALIZE).save_to_txt(self.output_path)
