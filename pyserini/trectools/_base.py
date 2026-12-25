@@ -156,7 +156,15 @@ class TrecRun:
                     return np.ones_like(scores)
                 else:
                     return (scores - low) / (high - low)
-            self.run_data['score'] = self.run_data.groupby('topic')['score'].transform(normalize_scores)
+            scores = self.run_data['score']
+            grouped = self.run_data.groupby('topic')['score']
+            # TREC files use float64. Pandas and NumPy reductions can differ on NaNs and signed zeros.
+            if scores.dtype == np.float64 and not scores.hasnans and not np.signbit(scores[scores == 0]).any():
+                low = grouped.transform('min')
+                span = grouped.transform('max') - low
+                self.run_data['score'] = ((scores - low) / span).mask(span == 0, 1.0)
+            else:
+                self.run_data['score'] = grouped.transform(normalize_scores)
         else:
             raise NotImplementedError()
 

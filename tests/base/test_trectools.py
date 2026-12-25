@@ -114,6 +114,24 @@ class TestTrecTools(unittest.TestCase):
             writer.write(results)
         self.assertTrue(filecmp.cmp(os.path.join(self.root, 'tests/resources/simple_trec_run_unjudged_remove.txt'), self.output_path))
 
+    def test_normalize_interleaved_topics(self):
+        run = TrecRun.from_list([
+            ('a', 'Q0', 'd1', 1, -2.0, 'test'),
+            ('b', 'Q0', 'd1', 1, 0.0, 'test'),
+            ('a', 'Q0', 'd2', 2, -3.0, 'test'),
+            ('b', 'Q0', 'd2', 2, 0.0, 'test'),
+            ('a', 'Q0', 'd3', 3, -6.0, 'test'),
+        ])
+        run.rescore(RescoreMethod.NORMALIZE)
+        self.assertEqual(run.run_data['score'].tolist(), [1.0, 1.0, 0.75, 1.0, 0.0])
+
+    def test_normalize_constant_integer_scores(self):
+        run = TrecRun.from_list([('a', 'Q0', 'd1', 1, 3, 'test'), ('a', 'Q0', 'd2', 2, 3, 'test')])
+        dtype = run.run_data['score'].dtype
+        run.rescore(RescoreMethod.NORMALIZE)
+        self.assertEqual(run.run_data['score'].tolist(), [1, 1])
+        self.assertEqual(run.run_data['score'].dtype, dtype)
+
     def tearDown(self):
         if os.path.exists(self.output_path):
             os.remove(self.output_path)
