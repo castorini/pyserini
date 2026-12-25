@@ -14,7 +14,9 @@
 # limitations under the License.
 #
 
+import json
 import os
+import tempfile
 import unittest
 
 from pyserini.encode import JsonlCollectionIterator
@@ -60,6 +62,52 @@ class TestJsonlCollectionIterator(unittest.TestCase):
             self.assertEqual(expected_info[0], info['id'][0])
             self.assertEqual(expected_info[1], info['title'][0])
             self.assertEqual(expected_info[2], info['text'][0])
+
+    def _load_docs(self, docs, fields, filename='corpus.jsonl'):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            corpus_path = os.path.join(tmp_dir, filename)
+            with open(corpus_path, 'w') as f:
+                f.writelines(json.dumps(doc) + '\n' for doc in docs)
+            return next(iter(JsonlCollectionIterator(corpus_path, fields)(batch_size=len(docs))))
+
+    def test_empty_fields(self):
+        # BEIR corpora use "" for a missing title. It has to stay "", as in the 'contents' format, because encoders
+        # format the title and the text into one string, where None becomes the word "None".
+        docs = [('doc1', 'my title', 'my text'), ('doc2', '', 'my text'), ('doc3', 'my title', '')]
+        fields_key = self._load_docs([{'_id': i, 'title': title, 'text': text} for i, title, text in docs],
+                                     ['title', 'text'])
+        contents = self._load_docs([{'id': i, 'contents': f'{title}\n{text}'} for i, title, text in docs],
+                                   ['title', 'text'])
+
+        self.assertEqual(['my title', '', 'my title'], fields_key['title'])
+        self.assertEqual(['my text', 'my text', ''], fields_key['text'])
+        self.assertEqual(contents, fields_key)
+
+    def test_whitespace_title(self):
+        info = self._load_docs([{'_id': 'doc1', 'title': '  ', 'text': 'my text'}], ['title', 'text'])
+
+        self.assertEqual([''], info['title'])
+
+    def test_null_fields_and_empty_path(self):
+        info = self._load_docs([{'id': 'doc1', 'img_path': None, 'txt': None},
+                                {'id': 'doc2', 'img_path': '', 'txt': ''},
+                                {'id': 'doc3', 'img_path': None, 'txt': 0}], ['img_path', 'txt'])
+
+        self.assertEqual([None, None, None], info['img_path'])
+        self.assertEqual([None, '', None], info['txt'])
+
+        # The same for an empty path in the 'contents' format, instead of the path of the corpus folder.
+        info = self._load_docs([{'id': 'doc1', 'contents': '\nmy text'}], ['img_path', 'txt'])
+
+        self.assertEqual([None], info['img_path'])
+        self.assertEqual(['my text'], info['txt'])
+
+    def test_missing_field_mbeir(self):
+        # Only M-BEIR files may leave out a field.
+        info = self._load_docs([{'id': 'doc1', 'txt': 'my text'}], ['img_path', 'txt'], 'mbeir_cand_pool.jsonl')
+
+        self.assertEqual([None], info['img_path'])
+        self.assertEqual(['my text'], info['txt'])
 
     def test_upper_lower_case(self):
         corpus_path = os.path.join(self.resource_dir, 'simple_cacm_corpus.json')

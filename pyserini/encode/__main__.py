@@ -179,6 +179,10 @@ if __name__ == '__main__':
                 kwargs['texts'] = batch_info['text'] # pyserini text encoders takes 'texts' as default input
             for field_name in args.encoder.fields:
                 kwargs[f'{field_name}s'] = batch_info[field_name] 
+            if not args.encoder.multimodal:
+                # A null field is None, which the text encoders would format as the word "None".
+                for key in ['texts', *(f'{field_name}s' for field_name in args.encoder.fields)]:
+                    kwargs[key] = ['' if value is None else value for value in kwargs[key]]
             
             embeddings = encoder.encode(**kwargs)
             batch_info['vector'] = embeddings

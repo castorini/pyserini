@@ -17,10 +17,14 @@
 import json
 import os
 import pathlib as pl
+import runpy
 import shutil
+import sys
 import tarfile
+import tempfile
 import unittest
 from random import randint
+from unittest.mock import patch
 from urllib.request import urlretrieve
 
 from pyserini.search.lucene import LuceneImpactSearcher
@@ -258,6 +262,37 @@ class TestEncode(unittest.TestCase):
     def tearDownClass(cls):
         os.remove(cls.tarball_name)
         shutil.rmtree(cls.index_dir)
+
+
+class TestEncodeNullFields(unittest.TestCase):
+    def _encode(self, docs, *options):
+        """Runs the command on the documents. Returns what the encoder gets and the lines written."""
+        with tempfile.TemporaryDirectory() as tmp_dir, patch('pyserini.encode.AutoDocumentEncoder') as encoder_class:
+            encode = encoder_class.return_value.encode
+            encode.return_value = [[0.0]] * len(docs)
+            corpus_path = os.path.join(tmp_dir, 'corpus.jsonl')
+            with open(corpus_path, 'w') as f:
+                f.writelines(json.dumps(doc) + '\n' for doc in docs)
+            argv = ['pyserini.encode', 'input', '--corpus', corpus_path, '--fields', 'title', 'text',
+                    'output', '--embeddings', tmp_dir,
+                    'encoder', '--encoder', 'my-model', '--fields', 'title', '--device', 'cpu', *options]
+            with patch.object(sys, 'argv', argv):
+                runpy.run_module('pyserini.encode', run_name='__main__')
+            with open(os.path.join(tmp_dir, 'embeddings.jsonl')) as f:
+                return encode.call_args.kwargs, [json.loads(line)['contents'] for line in f]
+
+    def test_null_fields_are_empty_for_text_encoders(self):
+        docs = [{'id': 'doc1', 'title': None, 'text': 'my text'}, {'id': 'doc2', 'title': 'my title', 'text': None}]
+        kwargs, contents = self._encode(docs)
+
+        self.assertEqual(['', 'my title'], kwargs['titles'])
+        self.assertEqual(['my text', ''], kwargs['texts'])
+        self.assertEqual(['\nmy text', 'my title\n'], contents)
+
+    def test_null_fields_stay_none_for_multimodal_encoders(self):
+        kwargs, _ = self._encode([{'id': 'doc1', 'title': None, 'text': 'my text'}], '--multimodal')
+
+        self.assertEqual([None], kwargs['titles'])
 
 
 if __name__ == '__main__':
