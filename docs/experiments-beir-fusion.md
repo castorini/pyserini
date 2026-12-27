@@ -238,5 +238,17 @@ done
 
 ## Reproduction Log
 
-These results can be reproduced using the provided scripts in this repository.
+The tables above record the [October 2025 fusion experiment](https://github.com/castorini/pyserini/pull/2294).
+For `bge-base-en-v1.5.lucene-flat`, four scores differ from the [September 2026 2CR reference](https://github.com/castorini/pyserini/blob/d300779516eb37f949b0b6ba53b970de277717f0/pyserini/2cr/beir.yaml#L890-L992).
 
+| Corpus | Metric | Original BGE | 2CR BGE |
+|--------|--------|-------------:|--------:|
+| `arguana` | nDCG@10 | 0.6228 | 0.6375 |
+| `arguana` | R@100 | 0.9716 | 0.9929 |
+| `arguana` | R@1000 | 0.9929 | 0.9964 |
+| `nfcorpus` | nDCG@10 | 0.3735 | 0.3738 |
+
+The ArguAna scores changed after the [ONNX query truncation fix](https://github.com/castorini/pyserini/pull/2356).
+The NFCorpus score changed in the [September 29 reproduction](https://github.com/castorini/pyserini/pull/2712).
+The fusion scores above use the original BGE runs.
+To compare against the updated baselines, regenerate the BGE runs for these two corpora and rerun the fusion and evaluation commands above.
