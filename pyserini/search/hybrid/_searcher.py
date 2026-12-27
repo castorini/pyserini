@@ -20,6 +20,7 @@ This module provides Pyserini's hybrid searcher by Dense + Sparse
 
 from typing import List, Dict
 
+from pyserini.output_writer import tie_breaker
 from pyserini.search.faiss import FaissSearcher, DenseSearchResult
 from pyserini.search.lucene import LuceneSearcher
 
@@ -77,7 +78,8 @@ class HybridSearcher:
                 dense_score = HybridSearcher._normalize(dense_score, min_dense_score, max_dense_score)
             score = alpha * sparse_score + dense_score if not weight_on_dense else sparse_score + alpha * dense_score
             hybrid_result.append(DenseSearchResult(doc, score))
-        return sorted(hybrid_result, key=lambda x: x.score, reverse=True)[:k]
+        # Resolve ties before truncating so set iteration cannot decide which documents survive.
+        return tie_breaker(hybrid_result)[:k]
 
     @staticmethod
     def _normalize(score, min_score, max_score):

@@ -16,6 +16,7 @@
 
 import unittest
 from typing import List, Dict
+from unittest.mock import Mock
 
 from pyserini.encode import AutoQueryEncoder
 from pyserini.search.faiss import DenseSearchResult, FaissSearcher
@@ -55,6 +56,31 @@ class TestHybridSearch(unittest.TestCase):
 
 
 class TestHybridResults(unittest.TestCase):
+    def test_search_breaks_fused_score_ties_before_cutoff(self):
+        dense, sparse = Mock(), Mock()
+        # Opposing rankings give all 16 contenders the same combined score.
+        dense.search.return_value = [DenseSearchResult('winner', 17)] + [
+            DenseSearchResult(f'd{i:02}', i) for i in range(16, 0, -1)
+        ]
+        sparse.search.return_value = [DenseSearchResult('winner', 17)] + [
+            DenseSearchResult(f'd{i:02}', 17 - i) for i in range(1, 17)
+        ]
+        hits = HybridSearcher(dense, sparse).search('query', k0=17, k=5, alpha=1.0)
+
+        self.assertEqual([hit.docid for hit in hits], ['winner', 'd01', 'd02', 'd03', 'd04'])
+        self.assertEqual([hit.score for hit in hits], [34, 17, 17, 17, 17])
+
+    def test_batch_search_breaks_normalized_ties_across_disjoint_hits(self):
+        dense, sparse = Mock(), Mock()
+        dense.batch_search.return_value = {'q': [DenseSearchResult(f'd{i}', 3.0) for i in (7, 5, 3, 1)]}
+        sparse.batch_search.return_value = {'q': [DenseSearchResult(f'd{i}', 9.0) for i in (8, 6, 4, 2)]}
+        hits = HybridSearcher(dense, sparse).batch_search(
+            ['query'], ['q'], k0=4, k=4, normalization=True, weight_on_dense=True
+        )
+
+        self.assertEqual([hit.docid for hit in hits['q']], ['d1', 'd2', 'd3', 'd4'])
+        self.assertEqual([hit.score for hit in hits['q']], [0.0] * 4)
+
     def test_normalization_with_equal_sparse_scores(self):
         dense = [DenseSearchResult('d1', 0.9), DenseSearchResult('d2', 0.5)]
         sparse = [DenseSearchResult('d2', 7.0)]
