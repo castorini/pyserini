@@ -45,7 +45,7 @@ class Qwen3DocumentEncoder(DocumentEncoder):
         self.explicit_truncate = kwargs.get('explicit_truncate', False)
         self.device = device
         self.l2_norm = kwargs.get('l2_norm', False)
-        self.prefix = kwargs.get('prefix', '')
+        self.prefix = kwargs.get('prefix') or ''
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_name, padding_side='left', trust_remote_code=True
         )
