@@ -130,12 +130,17 @@ Additional reproduction guides below provide detailed step-by-step instructions.
 
 ## 📜️ Release History
 
-+ v2.5.0 (w/ Anserini v2.4.0): November 30, 2026 [[Release Notes](release-notes/release-notes-v2.5.0.md)]
++ v2.6.0 (w/ Anserini v2.4.0): December 29, 2026 [[Release Notes](release-notes/release-notes-v2.6.0.md)]
++ v2.5.0 (w/ Anserini v2.4.0): November 30, 2026 [[Release Notes](release-notes/release-notes-v2.5.0.md)] [[Known Issues](release-notes/known-issues-v2.5.0.md)]
 + v2.4.0 (w/ Anserini v2.3.0): August 27, 2026 [[Release Notes](release-notes/release-notes-v2.4.0.md)]
 + v2.3.0 (w/ Anserini v2.2.0): June 14, 2026 [[Release Notes](release-notes/release-notes-v2.3.0.md)]
 + v2.2.0 (w/ Anserini v2.1.1): June 2, 2026 [[Release Notes](release-notes/release-notes-v2.2.0.md)] [[Known Issues](release-notes/known-issues-v2.2.0.md)]
 + v2.1.0 (w/ Anserini v2.1.1): May 19, 2026 [[Release Notes](release-notes/release-notes-v2.1.0.md)] [[Known Issues](release-notes/known-issues-v2.1.0.md)]
 + v2.0.0 (w/ Anserini v2.0.0): April 19, 2026 [[Release Notes](release-notes/release-notes-v2.0.0.md)] [[Known Issues](release-notes/known-issues-v2.0.0.md)]
+
+<details>
+<summary>older... (and historic notes)</summary>
+
 + v1.6.0 (w/ Anserini v1.7.1): April 6, 2026 [[Release Notes](release-notes/release-notes-v1.6.0.md)]
 + v1.5.0 (w/ Anserini v1.5.0): January 14, 2026 [[Release Notes](release-notes/release-notes-v1.5.0.md)]
 + v1.4.0 (w/ Anserini v1.4.0): December 16, 2025 [[Release Notes](release-notes/release-notes-v1.4.0.md)]
@@ -143,10 +148,6 @@ Additional reproduction guides below provide detailed step-by-step instructions.
 + v1.2.0 (w/ Anserini v1.1.1): July 16, 2025 [[Release Notes](release-notes/release-notes-v1.2.0.md)]
 + v1.1.0 (w/ Anserini v1.1.1): July 4, 2025 [[Release Notes](release-notes/release-notes-v1.1.0.md)]
 + v1.0.0 (w/ Anserini v1.0.0): June 1, 2025 [[Release Notes](release-notes/release-notes-v1.0.0.md)]
-
-<details>
-<summary>older... (and historic notes)</summary>
-
 + v0.44.0 (w/ Anserini v0.39.0): January 20, 2025 [[Release Notes](release-notes/release-notes-v0.44.0.md)]
 + v0.43.0 (w/ Anserini v0.38.0): November 11, 2024 [[Release Notes](release-notes/release-notes-v0.43.0.md)]
 + v0.42.0 (w/ Anserini v0.38.0): November 8, 2024 [[Release Notes](release-notes/release-notes-v0.42.0.md)] [[Known Issues](release-notes/known-issues-v0.42.0.md)]
