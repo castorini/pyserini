@@ -7,8 +7,6 @@ import os
 import pprint
 from collections import defaultdict, OrderedDict
 
-from pyserini.query_iterator import KiltQueryIterator
-
 
 ##########################################################################################
 # Replaced:
@@ -38,18 +36,15 @@ def validate_input(gold_records, guess_records):
             )
         )
 
-    # align order
-    gold_ids = []
-    for gold in gold_records:
-        assert str(gold["id"]).strip() not in gold_ids, "Gold IDs should be unique"
-        gold_ids.append(str(gold["id"]).strip())
+    # Keep the original order for alignment, but check uniqueness in linear time.
+    gold_ids = [str(gold["id"]).strip() for gold in gold_records]
+    assert len(set(gold_ids)) == len(gold_ids), "Gold IDs should be unique"
 
     id2guess_record = {}
     for guess in guess_records:
-        assert (
-            str(guess["id"]).strip() not in id2guess_record
-        ), "Prediction IDs should be unique"
-        id2guess_record[str(guess["id"]).strip()] = guess
+        guess_id = str(guess["id"]).strip()
+        assert guess_id not in id2guess_record, "Prediction IDs should be unique"
+        id2guess_record[guess_id] = guess
 
     guess_records = []
     for id in gold_ids:
@@ -371,6 +366,8 @@ if __name__ == "__main__":
     # Download gold file if necessary
     gold = args.gold
     if not os.path.exists(args.gold):
+        from pyserini.query_iterator import KiltQueryIterator
+
         gold = KiltQueryIterator.download_kilt_topics(gold)
     ##########################################################################################
 
