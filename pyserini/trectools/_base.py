@@ -262,6 +262,10 @@ class TrecRun:
 
             # Step 2: Concatenate all dataframes at once (vectorized)
             combined_df = pd.concat(all_dfs, ignore_index=True)
+            # A numeric topic such as 42 is read as '42' in a run that also has
+            # alphanumeric topics. Group both spellings together before summing.
+            if pd.api.types.infer_dtype(combined_df['topic']) == 'mixed-integer':
+                combined_df['topic'] = combined_df['topic'].astype('string')
 
             # Step 3: Group by topic and docid, sum scores (vectorized aggregation)
             merged_df = combined_df.groupby(['topic', 'docid'], as_index=False, sort=False)['score'].sum()
