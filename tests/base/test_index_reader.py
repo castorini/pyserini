@@ -369,6 +369,61 @@ class TestIndexUtils(unittest.TestCase):
                                        self.index_reader.compute_query_document_score(
                                            hits[i].docid, query, similarity=custom_qld), places=4)
 
+    def test_query_doc_score_custom_analyzer(self):
+        analyzer = get_lucene_analyzer(stemming=False)
+        self.searcher.set_analyzer(analyzer)
+        # The index is stemmed, so without stemming only some of these terms match.
+        queries = ['search databases', 'text retrieval']
+
+        for query in queries:
+            hits = self.searcher.search(query)
+            self.assertGreater(len(hits), 0)
+
+            for hit in hits:
+                self.assertAlmostEqual(hit.score,
+                                       self.index_reader.compute_query_document_score(
+                                           hit.docid, query, analyzer=analyzer), places=4)
+
+        custom_bm25 = LuceneSimilarities.bm25(0.8, 0.2)
+        self.searcher.set_bm25(0.8, 0.2)
+
+        for query in queries:
+            hits = self.searcher.search(query)
+            self.assertGreater(len(hits), 0)
+
+            for hit in hits:
+                self.assertAlmostEqual(hit.score,
+                                       self.index_reader.compute_query_document_score(
+                                           hit.docid, query, similarity=custom_bm25, analyzer=analyzer), places=4)
+
+    # See https://github.com/castorini/pyserini/issues/2431
+    def test_query_doc_score_chinese(self):
+        index_dir = self.enterContext(tempfile.TemporaryDirectory())
+        corpus = Path(__file__).resolve().parents[1] / 'resources' / 'sample_collection_jsonl_zh'
+        subprocess.run([
+            sys.executable, '-m', 'pyserini.index.lucene',
+            '-collection', 'JsonCollection',
+            '-generator', 'DefaultLuceneDocumentGenerator',
+            '-threads', '1',
+            '-input', corpus,
+            '-index', index_dir,
+            '-language', 'zh',
+        ], check=True)
+        searcher = LuceneSearcher(index_dir)
+        self.addCleanup(searcher.close)
+        searcher.set_language('zh')
+        index_reader = LuceneIndexReader(index_dir)
+        self.addCleanup(index_reader.reader.close)
+
+        query = '滑铁卢'
+        hits = searcher.search(query)
+        self.assertGreater(len(hits), 0)
+
+        for hit in hits:
+            self.assertAlmostEqual(hit.score,
+                                   index_reader.compute_query_document_score(
+                                       hit.docid, query, analyzer=get_lucene_analyzer(language='zh')), places=4)
+
     def test_index_stats(self):
         self.assertEqual(3204, self.index_reader.stats()['documents'])
         self.assertEqual(14363, self.index_reader.stats()['unique_terms'])

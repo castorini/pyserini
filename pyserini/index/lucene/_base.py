@@ -38,6 +38,7 @@ logger = logging.getLogger(__name__)
 
 # Wrappers around Anserini classes
 JDocument = autoclass('org.apache.lucene.document.Document')
+JBM25Similarity = autoclass('org.apache.lucene.search.similarities.BM25Similarity')
 JIndexReader = autoclass('io.anserini.index.IndexReaderUtils')
 
 
@@ -506,7 +507,31 @@ class LuceneIndexReader:
                                                                          term, analyzer,
                                                                          float(k1), float(b))
 
-    def compute_query_document_score(self, docid: str, query: str, similarity=None):
+    def compute_query_document_score(self, docid: str, query: str, similarity=None, analyzer=None) -> float:
+        """Compute the score of a document with respect to a query.
+
+        Parameters
+        ----------
+        docid : str
+            Collection ``docid``.
+        query : str
+            Query.
+        similarity : similarity
+            Lucene similarity to use, ``None`` for BM25 with default parameters.
+        analyzer : analyzer
+            Lucene analyzer to use on the query, ``None`` for the default English analyzer. This should match the
+            analyzer used to build the index.
+
+        Returns
+        -------
+        float
+            Score of the document with respect to the query, or 0 if no query term exists in the document.
+        """
+        if analyzer is not None:
+            if similarity is None:
+                similarity = JBM25Similarity(0.9, 0.4)
+            return self.object.computeQueryDocumentScoreWithSimilarityAndAnalyzer(self.reader, docid, query,
+                                                                                  similarity, analyzer)
         if similarity is None:
             return self.object.computeQueryDocumentScore(self.reader, docid, query)
         else:
