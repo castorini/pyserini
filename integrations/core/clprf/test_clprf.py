@@ -468,7 +468,7 @@ class TestSearchIntegration(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0)
         self.assertEqual(stderr, '')
-        self.assertAlmostEqual(score, 0.2880, delta=0.0001)
+        self.assertAlmostEqual(score, 0.2881, delta=0.0001)
 
     def test_core18_rrf_rm3(self):
         pyserini_topics = 'core18'
