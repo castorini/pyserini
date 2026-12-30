@@ -55,6 +55,14 @@ class TestHybridSearch(unittest.TestCase):
 
 
 class TestHybridResults(unittest.TestCase):
+    def test_break_score_ties_before_truncation(self):
+        dense = [DenseSearchResult('d9', 2.0), DenseSearchResult('d8', 0.0)]
+        sparse = [DenseSearchResult(f'd{i}', 1.0) for i in range(7, 0, -1)]
+
+        hits = HybridSearcher._hybrid_results(dense, sparse, alpha=0.1, k=3)
+
+        self.assertEqual([hit.docid for hit in hits], ['d9', 'd1', 'd2'])
+
     def test_normalization_with_equal_sparse_scores(self):
         dense = [DenseSearchResult('d1', 0.9), DenseSearchResult('d2', 0.5)]
         sparse = [DenseSearchResult('d2', 7.0)]
