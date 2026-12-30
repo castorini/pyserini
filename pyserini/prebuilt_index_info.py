@@ -16,14 +16,86 @@
 
 import importlib.resources
 import json
+import re
+import tempfile
+import time
 from collections.abc import Mapping
+from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import urlopen
+
+from pyserini._cache import get_cache_home
 
 PREBUILT_INDEXES_COMMIT = 'fce8baf36be9f665dec03766e091e776c08605ee'
 
 
 def _prebuilt_indexes_url(path):
     return f'https://raw.githubusercontent.com/castorini/prebuilt-indexes/{PREBUILT_INDEXES_COMMIT}/{path}'
+
+
+def _download_metadata(url):
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=10) as response:
+                return json.load(response)
+        except HTTPError as error:
+            if attempt == 2 or error.code not in (429, 500, 502, 503, 504):
+                raise
+            retry_after = (error.headers or {}).get('Retry-After')
+            delay = 2 ** attempt
+            if retry_after is not None:
+                # Leave long waits and HTTP-date deadlines to the caller.
+                if not re.fullmatch(r'[0-9]{1,2}', retry_after) or int(retry_after) > 10:
+                    raise
+                delay = int(retry_after)
+            error.close()
+            time.sleep(delay)
+
+
+def _valid_catalog(relative, records):
+    # A successful HTTP response can still contain a JSON error object.
+    required = {'md5', 'urls'}
+    if relative.startswith('lucene/'):
+        if not isinstance(records, list):
+            return False
+        required.update(('name', 'description', 'filename', 'size'))
+    else:
+        if not isinstance(records, dict):
+            return False
+        records = records.values()
+    return all(isinstance(r, dict) and required <= r.keys() and isinstance(r['urls'], list)
+               and isinstance(r.get('name', ''), str) for r in records)
+
+
+def _load_remote_metadata(url):
+    # Only the catalogs pinned to an immutable commit can be reused indefinitely.
+    relative = url.removeprefix(_prebuilt_indexes_url(''))
+    if not re.fullmatch(r'(?:lucene|faiss)/[a-zA-Z0-9_.-]+[.]json', relative):
+        return _download_metadata(url)
+
+    path = Path(get_cache_home()) / 'prebuilt-indexes' / PREBUILT_INDEXES_COMMIT / relative
+    try:
+        records = json.loads(path.read_bytes())
+        if _valid_catalog(relative, records):
+            return records
+    except (OSError, ValueError):
+        pass
+
+    records = _download_metadata(url)
+    if not _valid_catalog(relative, records):
+        raise ValueError(f'Invalid prebuilt index metadata at {url}')
+
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # A concurrent reader must never see a partial catalog.
+        with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+            staging = Path(tmp) / path.name
+            staging.write_text(json.dumps(records), encoding='utf-8')
+            staging.replace(path)
+    except OSError:
+        # Metadata must still work with a read-only cache home.
+        pass
+    return records
 
 
 def _import_from_lucene_prebuilt_inverted_index_json(index_metadata):
@@ -56,8 +128,7 @@ class _LazyLucenePrebuiltInvertedIndexJson(Mapping):
             info = {}
             for url in self._urls:
                 if url.startswith(('http://', 'https://')):
-                    with urlopen(url, timeout=10) as response:
-                        records = json.load(response)
+                    records = _load_remote_metadata(url)
                 else:
                     resource = importlib.resources.files('pyserini')
                     for path_part in url.split('/'):
@@ -94,8 +165,7 @@ class _LazyPrebuiltIndexInfoJson(Mapping):
     def _load(self):
         if self._info is None:
             if self._url.startswith(('http://', 'https://')):
-                with urlopen(self._url, timeout=10) as response:
-                    self._info = json.load(response)
+                self._info = _load_remote_metadata(self._url)
             else:
                 resource = importlib.resources.files('pyserini')
                 for path_part in self._url.split('/'):

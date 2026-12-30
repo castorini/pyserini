@@ -31,6 +31,7 @@ from urllib.error import HTTPError, URLError
 import pandas as pd
 from tqdm import tqdm
 
+from pyserini._cache import get_cache_home
 from pyserini.encoded_corpus_info import CORPUS_INFO
 from pyserini.encoded_query_info import QUERY_INFO
 from pyserini.prebuilt_index_info import (
@@ -321,26 +322,6 @@ def download_url(url, save_dir, local_filename=None, md5=None, force=False, verb
         assert md5_computed == md5, f'{destination_path} does not match checksum! Expecting {md5} got {md5_computed}.'
 
     return destination_path
-
-
-def get_cache_home():
-    """
-    Resolve the Pyserini cache home.
-
-    Precedence:
-    1. PYSERINI_CACHE, if set to a non-empty value.
-    2. <cwd>/.cache/pyserini, if <cwd>/.cache already exists.
-    3. ~/.cache/pyserini.
-    """
-    custom_dir = os.environ.get('PYSERINI_CACHE')
-    if custom_dir is not None and custom_dir != '':
-        return custom_dir
-
-    local_cache = os.path.join(os.getcwd(), '.cache')
-    if os.path.isdir(local_cache):
-        return os.path.join(local_cache, 'pyserini')
-
-    return os.path.expanduser(os.path.join(f'~{os.path.sep}.cache', 'pyserini'))
 
 
 def _rewrite_mbeir_instruction_config(instruction_config_path, instructions_dir):

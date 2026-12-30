@@ -14,8 +14,17 @@
 # limitations under the License.
 #
 
+import io
+import json
+import os
+import tempfile
 import unittest
 from collections.abc import Mapping
+from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from pyserini import prebuilt_index_info as indexes
 
 from pyserini.prebuilt_index_info import _PrebuiltIndexCatalog, TF_INDEX_INFO, TF_INDEX_INFO_RETECO
 
@@ -43,6 +52,79 @@ class PrefixFilteredMapping(Mapping):
         if not key.startswith(self.prefix):
             return False
         return key in self._load()
+
+
+class TestPrebuiltIndexCache(unittest.TestCase):
+    def setUp(self):
+        cache = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.dict(os.environ, {'PYSERINI_CACHE': cache}))
+        self.urlopen = self.enterContext(patch.object(indexes, 'urlopen'))
+        self.url = indexes._prebuilt_indexes_url('faiss/test.json')
+        self.path = Path(cache) / 'prebuilt-indexes' / indexes.PREBUILT_INDEXES_COMMIT / 'faiss/test.json'
+
+    @staticmethod
+    def response(size=1):
+        record = dict(filename='example.tar', md5='', urls=[], size=size)
+        return io.BytesIO(json.dumps({'example': record}).encode())
+
+    def test_cache_is_shared_by_fresh_catalogs_and_scoped_to_commit(self):
+        self.urlopen.side_effect = [self.response(), self.response(2)]
+        for _ in range(2):
+            self.assertEqual(indexes._LazyPrebuiltIndexInfoJson(self.url)['example']['size'], 1)
+        self.assertEqual(json.loads(self.path.read_bytes())['example']['size'], 1)
+        with patch.object(indexes, 'PREBUILT_INDEXES_COMMIT', 'a' * 40):
+            url = indexes._prebuilt_indexes_url('faiss/test.json')
+            self.assertEqual(indexes._LazyPrebuiltIndexInfoJson(url)['example']['size'], 2)
+        self.assertEqual(self.urlopen.call_count, 2)
+
+    def test_lucene_cache_preserves_raw_records(self):
+        url = indexes._prebuilt_indexes_url('lucene/test.json')
+        record = dict(name='foo', description='test', filename='x', urls=[], md5='', size=1, corpus_index='bar')
+        self.urlopen.return_value = io.BytesIO(json.dumps([record]).encode())
+        for _ in range(2):
+            self.assertEqual(indexes._LazyLucenePrebuiltInvertedIndexJson(url)['foo']['texts'], 'bar')
+        self.urlopen.assert_called_once_with(url, timeout=10)
+
+    def test_bad_response_does_not_populate_cache(self):
+        self.urlopen.return_value = io.BytesIO(b'{')
+        with self.assertRaises(json.JSONDecodeError):
+            len(indexes._LazyPrebuiltIndexInfoJson(self.url))
+        self.assertFalse(self.path.exists())
+
+    def test_recovers_from_interrupted_cache_file(self):
+        self.path.parent.mkdir(parents=True)
+        for bad in (b'{', b'null', b'{"message": "try again"}'):
+            self.path.write_bytes(bad)
+            self.urlopen.return_value = self.response()
+            self.assertIn('example', indexes._LazyPrebuiltIndexInfoJson(self.url))
+            self.assertIn('example', json.loads(self.path.read_bytes()))
+
+    def test_incomplete_lucene_record_is_not_cached(self):
+        url = indexes._prebuilt_indexes_url('lucene/test.json')
+        self.urlopen.return_value = io.BytesIO(b'[{"name": "example"}]')
+        with self.assertRaises(ValueError):
+            len(indexes._LazyLucenePrebuiltInvertedIndexJson(url))
+        self.assertFalse((self.path.parents[1] / 'lucene/test.json').exists())
+
+    def test_error_object_is_not_a_faiss_catalog(self):
+        self.urlopen.return_value = io.BytesIO(b'{"message": "try again"}')
+        with self.assertRaises(ValueError):
+            len(indexes._LazyPrebuiltIndexInfoJson(self.url))
+        self.assertFalse(self.path.exists())
+
+    @patch('time.sleep')
+    def test_transient_http_error(self, sleep):
+        self.urlopen.side_effect = [HTTPError(self.url, 429, 'Slow down', {'Retry-After': '3'}, None),
+                                    self.response()]
+        self.assertIn('example', indexes._LazyPrebuiltIndexInfoJson(self.url))
+        sleep.assert_called_once_with(3)
+
+    def test_permanent_http_error(self):
+        self.urlopen.side_effect = HTTPError(self.url, 404, 'Not found', {}, None)
+        with self.assertRaises(HTTPError):
+            len(indexes._LazyPrebuiltIndexInfoJson(self.url))
+        self.assertEqual(self.urlopen.call_count, 1)
+        self.assertFalse(self.path.exists())
 
 
 class TestPrebuiltIndexInfoCatalog(unittest.TestCase):
