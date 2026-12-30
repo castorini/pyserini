@@ -176,14 +176,14 @@ class JsonlCollectionIterator:
         :params info: dict, containing all fields as speicifed in self.fields either under 
         the key of the field name or under the key of 'contents'.  If under `contents`, this 
         function will parse the input contents into each fields based the self.delimiter
-        return: List, each corresponds to the value of self.fields
+        return: List, each corresponds to the value of self.fields; None if the field is missing or null
         """
         n_fields = len(self.fields)
 
         field_check = all if strict else any
         if field_check(field in info for field in self.fields):
             return [
-                info[field].strip() if field in info and info[field] else None
+                info[field].strip() if info.get(field) or info.get(field) == '' else None
                 for field in self.fields
             ]
             
@@ -245,7 +245,9 @@ class JsonlCollectionIterator:
                     for i in range(len(fields_info)):
                         if 'path' in self.fields[i]:
                             _info = fields_info[i]
-                            if _info is not None and not _info.startswith(("http://", "https://")):
+                            if not _info:
+                                fields_info[i] = None  # An empty path means that there is no file.
+                            elif not _info.startswith(("http://", "https://")):
                                 fields_info[i] = os.path.join(self.collection_dir, fields_info[i])
                         all_info[self.fields[i]].append(fields_info[i])
         return all_info
