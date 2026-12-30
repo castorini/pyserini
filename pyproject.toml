@@ -10,6 +10,7 @@ namespaces = false
 
 [tool.setuptools.package-data]
 "pyserini.server.rest" = ["openapi.yaml"]
+"pyserini.demo" = ["templates/*.html", "templates/assets/*"]
 "pyserini.resources" = ["local-topics-aliases.json", "local-qrels-aliases.json"]
 "pyserini.resources.jars" = ["logging.properties"]
 
