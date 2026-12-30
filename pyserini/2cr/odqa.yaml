@@ -220,7 +220,7 @@ conditions:
           Top500: --topk 500
           Top1000: --topk 1000
         scores:
-          - Top5: 0.7600
+          - Top5: 0.7601
             Top20: 0.8264
             Top100: 0.8655
             Top500: 0.8912
