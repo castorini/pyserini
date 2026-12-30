@@ -329,9 +329,7 @@ class TrecRun:
 
         res = TrecRun() if run is None else run
 
-        df = pd.DataFrame(rows)
-        df.columns = TrecRun.columns
-        res.run_data = df.copy()
+        res.run_data = pd.DataFrame(rows, columns=TrecRun.columns)
 
         return res
 
