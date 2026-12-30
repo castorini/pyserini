@@ -261,11 +261,11 @@ class TestBeir(unittest.TestCase):
         commands = search_commands(dry_run('beir', 'qld-rm3-flat'))
         for dataset in ('scifact', 'trec-covid'):
             with self.subTest(dataset=dataset):
-                args = find_command(commands, '--topics', f'beir-v1.0.0-{dataset}-test')
+                args = find_command(commands, '--topics', f'beir-v1.0.0-{dataset}.test')
                 self.assertIn('--qld', args)
                 self.assertIn('--rm3', args)
 
-    def test_bge_topic_keys_and_prefix_exceptions(self):
+    def test_bge_prefix_exceptions(self):
         conditions = load_conditions('beir')
         condition = conditions['bge-base-en-v1.5.faiss']
         topics = {topic['dataset']: topic for topic in condition['topics']}
@@ -273,10 +273,15 @@ class TestBeir(unittest.TestCase):
             with self.subTest(dataset=dataset):
                 _, command = beir.get_run_command('beir', condition, topics[dataset])
                 self.assertEqual('Represent this sentence' in command, dataset == 'scifact')
-        topic = conditions['bge-base-en-v1.5.lucene-flat']['topics'][0]
-        dataset = topic['dataset']
-        self.assertEqual(topic['topic_key'], f'beir-v1.0.0-{dataset}')
-        self.assertEqual(topic['eval_key'], f'beir-v1.0.0-{dataset}-test')
+
+    def test_topic_and_eval_keys(self):
+        for name, condition in load_conditions('beir').items():
+            for topic in condition['topics']:
+                dataset = topic['dataset']
+                with self.subTest(condition=name, dataset=dataset):
+                    expected = f'beir-v1.0.0-{dataset}.test'
+                    self.assertEqual(topic['topic_key'], expected)
+                    self.assertEqual(topic['eval_key'], expected)
 
 
 class TestBright(unittest.TestCase):

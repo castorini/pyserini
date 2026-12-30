@@ -140,7 +140,7 @@ do
     # bm25 search
     python -m pyserini.search.lucene \
         --index beir-v1.0.0-${c}.flat \
-        --topics beir-v1.0.0-${c}-test \
+        --topics beir-v1.0.0-${c}.test \
         --output runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25 \
         --bm25 \
         --remove-query \
@@ -153,7 +153,7 @@ do
         --dense \
         --flat \
         --index beir-v1.0.0-${c}.bge-base-en-v1.5.flat \
-        --topics beir-v1.0.0-${c}-test \
+        --topics beir-v1.0.0-${c}.test \
         --onnx-encoder BgeBaseEn15 \
         --output runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt \
         --hits 1000 \
@@ -204,34 +204,34 @@ for c in "${CORPORA[@]}"
 do
     echo "Evaluating: $c"
     # BM25
-    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}-test runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25
-    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}-test runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25
-    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}-test runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25
+    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}.test runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25
+    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}.test runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25
+    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}.test runs/run.inverted.beir-v1.0.0-${c}.flat.test.bm25
 
     # BGE Lucene ONNX"
-    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}-test runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt
-    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}-test runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt
-    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}-test runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt
+    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}.test runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt
+    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}.test runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt
+    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}.test runs/run.flat.beir-v1.0.0-${c}.bge-base-en-v1.5.test.bge-flat-onnx-lucene.txt
 
     # RRF Fusion
-    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}-test runs/runs.fuse.rrf.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}-test runs/runs.fuse.rrf.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}-test runs/runs.fuse.rrf.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}.test runs/runs.fuse.rrf.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}.test runs/runs.fuse.rrf.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}.test runs/runs.fuse.rrf.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
 
     # Average Fusion
-    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}-test runs/runs.fuse.avg.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}-test runs/runs.fuse.avg.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}-test runs/runs.fuse.avg.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}.test runs/runs.fuse.avg.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}.test runs/runs.fuse.avg.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}.test runs/runs.fuse.avg.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
 
     # Interpolation Fusion
-    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}-test runs/runs.fuse.interp.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}-test runs/runs.fuse.interp.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}-test runs/runs.fuse.interp.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}.test runs/runs.fuse.interp.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}.test runs/runs.fuse.interp.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}.test runs/runs.fuse.interp.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
 
     # Normalize Fusion
-    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}-test runs/runs.fuse.norm.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}-test runs/runs.fuse.norm.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
-    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}-test runs/runs.fuse.norm.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 beir-v1.0.0-${c}.test runs/runs.fuse.norm.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.100 beir-v1.0.0-${c}.test runs/runs.fuse.norm.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
+    python -m pyserini.eval.trec_eval -c -m recall.1000 beir-v1.0.0-${c}.test runs/runs.fuse.norm.beir-v1.0.0-${c}.flat.bm25.bge-lucene.test.txt
 done
 ```
 
