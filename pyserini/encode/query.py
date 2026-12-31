@@ -47,6 +47,8 @@ def init_encoder(encoder, device, pooling, l2_norm, prefix, bpr):
         return BprQueryEncoder(encoder, device=device)
     elif 'dkrr' in encoder.lower():
         return DkrrDprQueryEncoder(encoder, device=device)
+    elif 'cosdpr' in encoder.lower():
+        return CosDprQueryEncoder(encoder, device=device)
     elif 'dpr' in encoder.lower():
         return DprQueryEncoder(encoder, device=device)
     elif 'tct' in encoder.lower():
@@ -61,8 +63,6 @@ def init_encoder(encoder, device, pooling, l2_norm, prefix, bpr):
         return SpladeQueryEncoder(encoder, device=device)
     elif 'openai-api' in encoder.lower():
         return OpenAiQueryEncoder(encoder, device=device)
-    elif 'cosdpr' in encoder.lower():
-        return CosDprQueryEncoder(encoder, device=device)
     elif 'arctic' in encoder.lower():
         return ArcticQueryEncoder(encoder, device=device)
     elif 'dse' in encoder.lower():

@@ -56,6 +56,7 @@ except Exception as e:
 
 
 document_encoder_class_map = {
+    "cosdpr": CosDprDocumentEncoder,
     "dpr": DprDocumentEncoder,
     "tct_colbert": TctColBertDocumentEncoder,
     "aggretriever": AggretrieverDocumentEncoder,
@@ -63,7 +64,6 @@ document_encoder_class_map = {
     "sentence-transformers": AutoDocumentEncoder,
     "unicoil": UniCoilDocumentEncoder,
     "openai-api": OpenAiDocumentEncoder,
-    "cosdpr": CosDprDocumentEncoder,
     "auto": AutoDocumentEncoder,
     "clip": ClipDocumentEncoder,
     "contriever": AutoDocumentEncoder,
