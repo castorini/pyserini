@@ -146,6 +146,14 @@ for i in range(0, len(docids)):
 
 The scores should be very close (rounding at the 4th decimal point) to the results above, but not _exactly_ the same because `search` performs additional score manipulation to break ties during ranking.
 
+If the index was built with a different analyzer, for example for another language, pass in the same analyzer:
+
+```python
+from pyserini.analysis import get_lucene_analyzer
+
+score = index_reader.compute_query_document_score(docid, query, analyzer=get_lucene_analyzer(language='zh'))
+```
+
 ## How do I access basic index statistics?
 
 Simple!
