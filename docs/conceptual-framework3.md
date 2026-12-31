@@ -410,3 +410,4 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@defAaron](https://github.com/defAaron) on 2026-12-27 (commit [`8c77604`](https://github.com/castorini/pyserini/commit/8c776043ca4492a08adc7792a70799a01f431b35))
 + Results reproduced by [@David-mXu](https://github.com/David-mXu) on 2026-12-28 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
 + Results reproduced by [@amitkuma-1234](https://github.com/amitkuma-1234) on 2026-12-30 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
++ Results reproduced by [@ahmedalashii](https://github.com/ahmedalashii) on 2026-12-31 (commit [`e3b5169`](https://github.com/castorini/pyserini/commit/e3b51699bcc9db538eeda406fe2130491fb8728e))
