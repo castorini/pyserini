@@ -905,6 +905,7 @@ If you have any questions, look at previous pull requests for examples.
 + Results reproduced by [@samkaypro](https://github.com/samkaypro) on 2026-12-19 (commit [`3e71c1d`](https://github.com/castorini/pyserini/commit/3e71c1dbfd3f85238508d01ffd340c4586600def))
 + Results reproduced by [@RxWhizz](https://github.com/RxWhizz) on 2026-12-19 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
 + Results reproduced by [@Gurpreet-pixel-hue](https://github.com/Gurpreet-pixel-hue) on 2026-12-23 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
++ Results reproduced by [@Barbod1380](https://github.com/Barbod1380) on 2026-12-23 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
 + Results reproduced by [@hosein-fanai](https://github.com/hosein-fanai) on 2026-12-24 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
 + Results reproduced by [@nir1r7](https://github.com/nir1r7) on 2026-12-24 (commit [`9bf6b0f`](https://github.com/castorini/pyserini/commit/9bf6b0f298f7a3f06f52c1ee9ba597a3e4d5aa63))
 + Results reproduced by [@defAaron](https://github.com/defAaron) on 2026-12-25 (commit [`8c77604`](https://github.com/castorini/pyserini/commit/8c776043ca4492a08adc7792a70799a01f431b35))
