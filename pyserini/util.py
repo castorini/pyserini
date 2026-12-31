@@ -481,8 +481,7 @@ def check_downloaded(index_name):
 
 def get_sparse_indexes_info():
     df = pd.DataFrame.from_dict({**TF_INDEX_INFO, **IMPACT_INDEX_INFO})
-    for index in df.keys():
-        df[index]['downloaded'] = check_downloaded(index)
+    df.loc['downloaded'] = [check_downloaded(index) for index in df.columns]
 
     with pd.option_context('display.max_rows', None, 'display.max_columns',
                            None, 'display.max_colwidth', None, 'display.colheader_justify', 'left'):
@@ -491,8 +490,7 @@ def get_sparse_indexes_info():
 
 def get_impact_indexes_info():
     df = pd.DataFrame.from_dict({**IMPACT_INDEX_INFO})
-    for index in df.keys():
-        df[index]['downloaded'] = check_downloaded(index)
+    df.loc['downloaded'] = [check_downloaded(index) for index in df.columns]
 
     with pd.option_context('display.max_rows', None, 'display.max_columns',
                            None, 'display.max_colwidth', None, 'display.colheader_justify', 'left'):
@@ -500,9 +498,8 @@ def get_impact_indexes_info():
 
 
 def get_dense_indexes_info():
-    df = pd.DataFrame.from_dict(FAISS_INDEX_INFO)
-    for index in df.keys():
-        df[index]['downloaded'] = check_downloaded(index)
+    df = pd.DataFrame.from_dict(dict(FAISS_INDEX_INFO))
+    df.loc['downloaded'] = [check_downloaded(index) for index in df.columns]
 
     with pd.option_context('display.max_rows', None, 'display.max_columns',
                            None, 'display.max_colwidth', None, 'display.colheader_justify', 'left'):
