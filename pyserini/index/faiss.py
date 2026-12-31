@@ -66,9 +66,8 @@ if __name__ == '__main__':
     print(f"Vector Shape: {vectors.shape}")
 
     if args.hnsw and args.pq:
-        index = faiss.IndexHNSWPQ(args.dim, args.pq_m, args.M)
+        index = faiss.IndexHNSWPQ(args.dim, args.pq_m, args.M, args.pq_nbits, faiss.METRIC_INNER_PRODUCT)
         index.hnsw.efConstruction = args.efC
-        index.metric_type = faiss.METRIC_INNER_PRODUCT
     elif args.hnsw:
         index = faiss.IndexHNSWFlat(args.dim, args.M, faiss.METRIC_INNER_PRODUCT)
         index.hnsw.efConstruction = args.efC
