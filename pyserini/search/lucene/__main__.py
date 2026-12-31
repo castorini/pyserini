@@ -389,7 +389,7 @@ if __name__ == "__main__":
                 # For some test collections, a query is doc from the corpus (e.g., arguana in BEIR).
                 # We want to remove the query from the results.
                 if args.remove_query:
-                    hits = [hit for hit in hits if hit.docid != topic]
+                    hits = [hit for hit in hits if hit.docid != str(topic)]
 
                 if bright_queries:
                     excluded = bright_queries.get(str(topic), ())
