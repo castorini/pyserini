@@ -240,4 +240,4 @@ done
 
 These results can be reproduced using the provided scripts in this repository.
 
-+ Results reproduced by [@sHyanorn](https://github.com/sHyanorn) on 2026-12-30 (commit [`e3b5169`](https://github.com/castorini/pyserini/commit/e3b51699bcc9db538eeda406fe2130491fb8728e)) for ArguAna, NFCorpus, SciFact, and SciDocs
++ Results reproduced by [@sHyanorn](https://github.com/sHyanorn) on 2026-12-30 (commit [`e3b5169`](https://github.com/castorini/pyserini/commit/e3b51699bcc9db538eeda406fe2130491fb8728e))
