@@ -14,8 +14,10 @@
 # limitations under the License.
 #
 
+import hashlib
 import json
 import os
+import pickle
 import warnings
 
 import numpy as np
@@ -26,6 +28,38 @@ from transformers import AutoTokenizer, BertTokenizer, RobertaTokenizer
 from transformers.utils import cached_file
 
 from pyserini.util import download_encoded_queries
+
+
+# PyTorch 2.16 rejects these legacy non-ZIP checkpoints with weights_only=True.
+# Pin both the Hub revision and the SHA-256 of pytorch_model.bin for each exception.
+_LEGACY_QUERY_CHECKPOINTS = {
+    'sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco': (
+        'a03882cb371476b74ca3557366452cd868ac4f42',
+        '6dc56a56d0f65ec2d057be4507775c47a79713f0b25f6c832a00eb6f59004a49',
+    ),
+    'facebook/dpr-question_encoder-single-nq-base': (
+        'd04a52f6d2f96c60117a925e8c24c4043a75f265',
+        '7fd8074bf164ea506267e1894b4b7579d25c56858d4890d707272557b7c7cc00',
+    ),
+}
+
+
+def load_query_model(model_class, encoder_dir):
+    try:
+        return model_class.from_pretrained(encoder_dir)
+    except pickle.UnpicklingError as error:
+        if (encoder_dir not in _LEGACY_QUERY_CHECKPOINTS or os.path.exists(encoder_dir)
+                or 'checkpoint that is not in the zipfile format' not in str(error)):
+            raise
+
+    # Unrestricted pickle loading can execute code. Verify the pinned weights before retrying.
+    revision, expected_digest = _LEGACY_QUERY_CHECKPOINTS[encoder_dir]
+    checkpoint = cached_file(encoder_dir, 'pytorch_model.bin', revision=revision)
+    with open(checkpoint, 'rb') as f:
+        if hashlib.file_digest(f, 'sha256').hexdigest() != expected_digest:
+            raise ValueError(f'Refusing to load unverified checkpoint for {encoder_dir}.')
+    return model_class.from_pretrained(encoder_dir, revision=revision, use_safetensors=False,
+                                       weights_only=False, local_files_only=True)
 
 
 def load_bert_tokenizer(tokenizer_name, **kwargs):

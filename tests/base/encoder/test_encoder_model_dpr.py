@@ -16,9 +16,11 @@
 
 import json
 import os
+import pickle
 import unittest
+from unittest.mock import patch
 
-from transformers import DPRQuestionEncoderTokenizer
+from transformers import DPRQuestionEncoder, DPRQuestionEncoderTokenizer
 
 from pyserini.encode import DprDocumentEncoder, DprQueryEncoder
 from pyserini.encode._dpr import _load_dpr_tokenizer
@@ -54,6 +56,18 @@ class TestEncodeDpr(unittest.TestCase):
     def test_dpr_query_encoder_direct(self):
         encoder = DprQueryEncoder('facebook/dpr-question_encoder-multiset-base', device='cpu')
         assert_query_encoder_output(self, 'dpr-nq-test', encoder, EXPECTED_VALUES)
+
+    def test_dpr_single_nq_legacy_checkpoint(self):
+        load = DPRQuestionEncoder.from_pretrained
+
+        def reject_legacy_weights(*args, **kwargs):
+            if kwargs.get('weights_only', True):
+                raise pickle.UnpicklingError('checkpoint that is not in the zipfile format')
+            return load(*args, **kwargs)
+
+        with patch.object(DPRQuestionEncoder, 'from_pretrained', side_effect=reject_legacy_weights):
+            encoder = DprQueryEncoder('facebook/dpr-question_encoder-single-nq-base', device='cpu')
+            self.assertEqual(encoder.encode('What is the capital of Canada?').shape, (768,))
 
     def test_cased_dpr_tokenizer(self):
         tokenizer = _load_dpr_tokenizer(DPRQuestionEncoderTokenizer, 'castorini/mdpr-question-nq', clean_up_tokenization_spaces=True)

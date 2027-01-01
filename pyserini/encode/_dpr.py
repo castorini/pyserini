@@ -28,7 +28,7 @@ from transformers import (
 from transformers import __version__ as transformers_version
 from transformers.utils import logging
 
-from pyserini.encode import DocumentEncoder, QueryEncoder
+from pyserini.encode._base import DocumentEncoder, QueryEncoder, load_query_model
 
 
 class _LegacyDprTokenizer:
@@ -288,7 +288,7 @@ class DprQueryEncoder(QueryEncoder):
         if encoder_dir:
             self.device = device
             with log_level(logging.ERROR):
-                self.model = DPRQuestionEncoder.from_pretrained(encoder_dir)
+                self.model = load_query_model(DPRQuestionEncoder, encoder_dir)
             self.model.to(self.device)
             self.tokenizer = _load_dpr_tokenizer(DPRQuestionEncoderTokenizer, tokenizer_name or encoder_dir,
                                                  clean_up_tokenization_spaces=True)
