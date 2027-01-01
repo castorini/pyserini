@@ -62,6 +62,8 @@ from pyserini.search import get_qrels_file
 def trec_eval(
     args, query_id=None, return_per_query_results=False
 ) -> float | dict[Any, float]:
+    # Option parsing and run conversion rewrite arguments for this invocation.
+    args = list(args)
     cmd_prefix = ['java', '-cp', jar_path, 'trec_eval']
 
     if return_per_query_results or query_id:
