@@ -19,7 +19,9 @@ import os
 import subprocess
 import tempfile
 import unittest
+from io import StringIO
 
+from pyserini.fusion import reciprocal_rank_fusion
 from pyserini.search import get_qrels_file
 from pyserini.trectools import Qrels, RescoreMethod, TrecRun
 
@@ -90,6 +92,15 @@ class TestTrecTools(unittest.TestCase):
 
             self.assertEqual(run.retain_qrels(qrels).run_data['docid'].tolist(), ['7067032', '0042'])
             self.assertEqual(run.discard_qrels(qrels).run_data['docid'].tolist(), ['555'])
+
+    def test_literal_docids_in_fusion_and_qrels(self):
+        run = TrecRun(StringIO('1 Q0 NA 1 4 run\n1 Q0 NULL 2 3 run\n1 Q0 0042 3 2 run\n'))
+        qrels = Qrels(StringIO('1 0 NA 2\n1 0 0042 1\n'))
+
+        fused = reciprocal_rank_fusion([run, run])
+        self.assertEqual(fused.run_data['docid'].tolist(), ['NA', 'NULL', '0042'])
+        self.assertEqual(qrels.get_docids(1), ['NA', '0042'])
+        self.assertEqual(fused.retain_qrels(qrels).run_data['docid'].tolist(), ['NA', '0042'])
 
     def test_normalize_scores(self):
         run = TrecRun(os.path.join(self.root, 'tests/resources/simple_trec_run_fusion_1.txt'))
