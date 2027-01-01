@@ -162,6 +162,14 @@ class FaissSearcher:
             distances = (1.0 + distances) / 2.0
         return distances
 
+    def _distances_to_scores(self, distances: np.ndarray) -> np.ndarray:
+        """FAISS returns distances for L2 indexes, where lower is better. Negate them so that, as everywhere
+        else in Pyserini, a higher score means a better hit. Inner product scores are returned unchanged.
+        """
+        if getattr(self.index, 'metric_type', None) == faiss.METRIC_L2:
+            return 0.0 - distances
+        return distances
+
     def search(
         self,
         query: Union[str, np.ndarray, Dict],
@@ -204,7 +212,7 @@ class FaissSearcher:
         if return_vector:
             distances, indexes, vectors = self.index.search_and_reconstruct(emb_q_32, k)
             vectors = vectors[0]
-            distances = distances.flat
+            distances = self._distances_to_scores(distances).flat
             indexes = indexes.flat
             return emb_q, [
                 PrfDenseSearchResult(self.docids[idx], score, vector)
@@ -213,7 +221,7 @@ class FaissSearcher:
             ]
         else:
             distances, indexes = self.index.search(emb_q_32, k)
-            distances = distances.flat
+            distances = self._distances_to_scores(distances).flat
             indexes = indexes.flat
             if self.normalize_distances:
                 distances = self._normalize_to_unit_interval(distances)
@@ -291,6 +299,7 @@ class FaissSearcher:
         faiss.omp_set_num_threads(threads)
         if return_vector:
             D, I, V = self.index.search_and_reconstruct(q_embs_32, k)
+            D = self._distances_to_scores(D)
             return q_embs, {
                 key: [
                     PrfDenseSearchResult(self.docids[idx], score, vector)
@@ -301,6 +310,7 @@ class FaissSearcher:
             }
         else:
             D, I = self.index.search(q_embs_32, k)
+            D = self._distances_to_scores(D)
             if self.normalize_distances:
                 D = self._normalize_to_unit_interval(D)
             return {
