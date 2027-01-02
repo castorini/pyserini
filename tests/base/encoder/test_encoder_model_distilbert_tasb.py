@@ -14,10 +14,15 @@
 # limitations under the License.
 #
 
+import pickle
 import unittest
+from unittest.mock import patch
+
+from transformers import AutoModel
 
 from pyserini.encode import AutoQueryEncoder
-from tests.base.encoder.utils import assert_encode_query_cli_output, assert_query_encoder_output
+from pyserini.encode._base import load_query_model
+from tests.base.encoder.utils import assert_encode_query_cli_output, assert_query_encoder_output, load_legacy_checkpoint
 
 
 # For the second vector, there are minor macOS/Linux differences, so back off to 4 places
@@ -27,6 +32,19 @@ EXPECTED_VALUES = [(0.18463, -0.08488, 5), (-0.28631, 0.20652, 4)]
 class TestEncodeDistilBertTasB(unittest.TestCase):
     def test_distilbert_tas_b_encode_query_cli(self):
         assert_encode_query_cli_output(self, 'msmarco-passage-dev-subset', 'sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco', EXPECTED_VALUES)
+
+    def test_legacy_checkpoint(self):
+        with patch('torch.load', side_effect=load_legacy_checkpoint) as load:
+            self.test_distilbert_tas_b_query_encoder_direct()
+        self.assertIs(load.call_args.kwargs.get('weights_only'), False)
+
+    def test_reject_unverified_checkpoint(self):
+        error = pickle.UnpicklingError('checkpoint that is not in the zipfile format')
+        with patch.object(AutoModel, 'from_pretrained', side_effect=error) as load, \
+                patch('pyserini.encode._base.cached_file', return_value=__file__):
+            with self.assertRaisesRegex(ValueError, 'unverified'):
+                load_query_model(AutoModel, 'sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco')
+            load.assert_called_once()
 
     def test_distilbert_tas_b_query_encoder_direct(self):
         encoder = AutoQueryEncoder('sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco', device='cpu')

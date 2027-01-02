@@ -15,17 +15,26 @@
 #
 
 import os
+import pickle
 import subprocess
 import sys
 import tempfile
 
 import pandas as pd
+from torch import load as torch_load
 
 from pyserini.encode import QueryEncoder
 from pyserini.query_iterator import DefaultQueryIterator
 
 
 REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+
+
+def load_legacy_checkpoint(*args, **kwargs):
+    # Simulate PyTorch 2.16 at the actual load site, including any reload by Transformers.
+    if kwargs.get('weights_only', True):
+        raise pickle.UnpicklingError('checkpoint that is not in the zipfile format')
+    return torch_load(*args, **kwargs)
 
 
 def assert_encode_query_cli_output(testcase, topics, encoder, expected_values, embedding_dim=768):

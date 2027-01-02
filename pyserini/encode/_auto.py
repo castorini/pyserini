@@ -18,7 +18,7 @@ import numpy as np
 from sklearn.preprocessing import normalize
 from transformers import AutoModel
 
-from pyserini.encode._base import DocumentEncoder, QueryEncoder, load_auto_tokenizer
+from pyserini.encode._base import DocumentEncoder, QueryEncoder, load_auto_tokenizer, load_query_model
 
 
 class AutoDocumentEncoder(DocumentEncoder):
@@ -72,7 +72,7 @@ class AutoQueryEncoder(QueryEncoder):
         super().__init__(encoded_queries_dir)
         if encoder_dir:
             self.device = device
-            self.model = AutoModel.from_pretrained(encoder_dir)
+            self.model = load_query_model(AutoModel, encoder_dir)
             self.model.to(self.device)
             self.tokenizer = load_auto_tokenizer(tokenizer_name or encoder_dir, clean_up_tokenization_spaces=True)
             self.has_model = True

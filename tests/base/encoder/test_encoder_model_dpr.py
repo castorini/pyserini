@@ -17,12 +17,13 @@
 import json
 import os
 import unittest
+from unittest.mock import patch
 
 from transformers import DPRQuestionEncoderTokenizer
 
 from pyserini.encode import DprDocumentEncoder, DprQueryEncoder
 from pyserini.encode._dpr import _load_dpr_tokenizer
-from tests.base.encoder.utils import assert_encode_query_cli_output, assert_query_encoder_output
+from tests.base.encoder.utils import assert_encode_query_cli_output, assert_query_encoder_output, load_legacy_checkpoint
 
 
 # For the first vector, there are minor macOS/Linux differences, so back off to 4 places
@@ -54,6 +55,12 @@ class TestEncodeDpr(unittest.TestCase):
     def test_dpr_query_encoder_direct(self):
         encoder = DprQueryEncoder('facebook/dpr-question_encoder-multiset-base', device='cpu')
         assert_query_encoder_output(self, 'dpr-nq-test', encoder, EXPECTED_VALUES)
+
+    def test_dpr_single_nq_legacy_checkpoint(self):
+        with patch('torch.load', side_effect=load_legacy_checkpoint) as load:
+            encoder = DprQueryEncoder('facebook/dpr-question_encoder-single-nq-base', device='cpu')
+            self.assertEqual(encoder.encode('What is the capital of Canada?').shape, (768,))
+        self.assertIs(load.call_args.kwargs.get('weights_only'), False)
 
     def test_cased_dpr_tokenizer(self):
         tokenizer = _load_dpr_tokenizer(DPRQuestionEncoderTokenizer, 'castorini/mdpr-question-nq', clean_up_tokenization_spaces=True)
