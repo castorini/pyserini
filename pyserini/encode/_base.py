@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import torch
 from tqdm import tqdm
-from transformers import AutoTokenizer, BertTokenizer, RobertaTokenizer
+from transformers import AutoConfig, AutoModel, AutoTokenizer, BertTokenizer, RobertaTokenizer
 from transformers.utils import cached_file
 
 from pyserini.util import download_encoded_queries
@@ -58,8 +58,18 @@ def load_query_model(model_class, encoder_dir):
     with open(checkpoint, 'rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != expected_digest:
             raise ValueError(f'Refusing to load unverified checkpoint for {encoder_dir}.')
-    return model_class.from_pretrained(encoder_dir, revision=revision, use_safetensors=False,
-                                       weights_only=False, local_files_only=True)
+
+        # Transformers can drop weights_only=False when it reopens the checkpoint.
+        # Load the verified file directly and pass the weights in memory instead.
+        f.seek(0)
+        state_dict = torch.load(f, map_location='cpu', weights_only=False)
+
+    config = AutoConfig.from_pretrained(encoder_dir, revision=revision)
+    # AutoModel expects a path, but in-memory state dicts require a None path.
+    if model_class is AutoModel:
+        from transformers import DistilBertModel
+        model_class = DistilBertModel
+    return model_class.from_pretrained(None, config=config, state_dict=state_dict)
 
 
 def load_bert_tokenizer(tokenizer_name, **kwargs):

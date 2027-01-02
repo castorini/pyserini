@@ -22,7 +22,7 @@ from transformers import AutoModel
 
 from pyserini.encode import AutoQueryEncoder
 from pyserini.encode._base import load_query_model
-from tests.base.encoder.utils import assert_encode_query_cli_output, assert_query_encoder_output
+from tests.base.encoder.utils import assert_encode_query_cli_output, assert_query_encoder_output, load_legacy_checkpoint
 
 
 # For the second vector, there are minor macOS/Linux differences, so back off to 4 places
@@ -34,16 +34,9 @@ class TestEncodeDistilBertTasB(unittest.TestCase):
         assert_encode_query_cli_output(self, 'msmarco-passage-dev-subset', 'sebastian-hofstaetter/distilbert-dot-tas_b-b256-msmarco', EXPECTED_VALUES)
 
     def test_legacy_checkpoint(self):
-        load = AutoModel.from_pretrained
-        error = pickle.UnpicklingError('checkpoint that is not in the zipfile format')
-
-        def reject_legacy_weights(*args, **kwargs):
-            if kwargs.get('weights_only', True):
-                raise error
-            return load(*args, **kwargs)
-
-        with patch.object(AutoModel, 'from_pretrained', side_effect=reject_legacy_weights):
+        with patch('torch.load', side_effect=load_legacy_checkpoint) as load:
             self.test_distilbert_tas_b_query_encoder_direct()
+        self.assertIs(load.call_args.kwargs.get('weights_only'), False)
 
     def test_reject_unverified_checkpoint(self):
         error = pickle.UnpicklingError('checkpoint that is not in the zipfile format')
